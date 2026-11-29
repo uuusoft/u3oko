@@ -5,7 +5,7 @@
 */
 #include "../../utility-lib-includes_int.hpp"
 #include "mmedia/libs/ilink/consts/libs-ilink-const-vals.hpp"
-#include "mmedia/libs/events/includes.hpp"
+#include "mmedia/libs/events/-libs-events-includes.hpp"
 #include "mmedia/libs/link/libs-link-includes.hpp"
 #include "expanded-times-helpers.hpp"
 
@@ -13,14 +13,15 @@ namespace libs::utility::statistic::helpers::functors
 {
 AddOpTime::AddOpTime (
   ExpandedTimes&                  obj,
-  ExpandedTimes::key_storage_type id_set,
-  ExpandedTimes::key_storage_type id_element) :
+  ExpandedTimes::key_storage_type set_id,
+  ExpandedTimes::key_storage_type element_id) :
+
   obj_ (obj),
   skip_ (false),
-  id_set_ (std::move (id_set)),
-  id_element_ (std::move (id_element))
+  set_id_ (std::move (set_id)),
+  element_id_ (std::move (element_id))
 {
-  obj_.begin (id_set_, id_element_);
+  obj_.begin (set_id_, element_id_);
 }
 
 

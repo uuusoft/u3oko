@@ -4,7 +4,7 @@
 \date       26.07.2016
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "video-sender-includes_int.hpp"
+#include "-video-sender-includes-int.hpp"
 #include "video-sender-info-filter.hpp"
 #include "video-sender-filter-dll.hpp"
 

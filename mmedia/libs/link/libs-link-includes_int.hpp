@@ -7,7 +7,7 @@
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
 #include "mmedia/libs/ilink/consts/libs-ilink-const-vals.hpp"
-#include "mmedia/libs/events/includes.hpp"
+#include "mmedia/libs/events/-libs-events-includes.hpp"
 #include "libs-link-includes.hpp"
 
 #undef U3_FILE_LOG_TAG

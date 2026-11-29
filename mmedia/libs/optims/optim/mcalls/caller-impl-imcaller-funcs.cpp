@@ -23,7 +23,10 @@ CallerImpl::mthreads_call (
   try
   {
     lock_type      lock (mtx_);
-    syn::AddOpTime exp_stat (expand_time_algs, ::libs::core::graph::get_ext_graph_node_id (id_node), funct.pfunc_->get_algoritm_name ());
+    const auto     ext_node_id = ::libs::core::graph::get_ext_graph_node_id (id_node);
+    const auto     alg_name    = funct.pfunc_->get_algoritm_name ();
+    syn::AddOpTime exp_stat (expand_time_algs, ext_node_id, alg_name);
+
     mthreads_call_int (funct, info, athreads);
   }
   catch (const std::exception& excpt)

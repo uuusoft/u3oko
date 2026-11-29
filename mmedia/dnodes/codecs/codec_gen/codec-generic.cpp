@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.07.2016
 */
-#include "codec-gen-includes_int.hpp"
+#include "-codec-gen-includes-int.hpp"
 #include "codec-generic.hpp"
 
 namespace dnodes::codecs::codec_gen

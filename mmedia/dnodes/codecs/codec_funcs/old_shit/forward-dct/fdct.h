@@ -7,7 +7,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../codec-funcs-const-vals.hpp"
+#include "../-codec-funcs-const-vals.hpp"
 
 namespace dnodes::codecs::dct
 {

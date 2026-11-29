@@ -3,7 +3,7 @@
 \date       01.08.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../../codec-funcs-includes_int.hpp"
+#include "../../../-codec-funcs-includes-int.hpp"
 #include "../../codec-funcs-bitgen-includes.hpp"
 
 namespace dnodes::codecs::bitgen::lossy::pack_64s_to_70b_1

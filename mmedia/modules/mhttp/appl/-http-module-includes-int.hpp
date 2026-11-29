@@ -11,12 +11,12 @@
 
 #include "mmedia/includes/includes.hpp"
 #include "../../-modules-includes-int.hpp"
-#include "mmedia/dnodes/terminals/video_sender/consts/video-sender-const-vals.hpp"
+#include "mmedia/dnodes/terminals/video_sender/-video-sender-const-vals.hpp"
 #include "mmedia/libs/icore/impl/base/-libs-icore-impl-base-includes.hpp"
 
-#include "mmedia/dnodes/codecs/codec_funcs/codec-funcs-includes.hpp"
+#include "mmedia/dnodes/codecs/codec_funcs/-codec-funcs-includes.hpp"
 #include "mmedia/dnodes/codecs/codec_funcs/bitgen/codec-funcs-bitgen-includes.hpp"
-#include "mmedia/dnodes/codecs/codec_gen/codec-gen-includes.hpp"
+#include "mmedia/dnodes/codecs/codec_gen/-codec-gen-includes.hpp"
 
 #define BOOST_SPIRIT_THREADSAFE
 

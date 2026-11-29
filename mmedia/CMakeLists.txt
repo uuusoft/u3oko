@@ -77,7 +77,7 @@ if (U3_COMMERCIAL_PART EQUAL 1)
 endif ()
 
 # internal dnodes targets, depends from internal libs
-include("./dnodes/dnodes-list.cmake")
+include("./dnodes/-dnodes-list.cmake")
 # lib-proxy depends from internal dnodes
 include("./libs/proxy/libs-proxy.cmake")
 # list applicaions

@@ -75,7 +75,7 @@ echo U3_GENERATOR=%U3_GENERATOR%
 
 cd ./../../
 cmake %U3_GENERATOR% -S . -B %U3_BIN% -DCMAKE_TOOLCHAIN_FILE:FILEPATH=%U3_TOOLCHAIN_PATH% -DCMAKE_BUILD_TYPE=%U3_BUILD% -DU3_BUILD_AS_MONOLITH=%U3_AS_LIBS% -DU3_SANITY_TYPE=%U3_SANITY% %U3_EXT_PARAMS%
-cmake --build %U3_BIN% -j 1 --config %U3_BUILD%
+cmake --build %U3_BIN% -j 8 --config %U3_BUILD%
 REM #cmake --build %U3_BIN%
 REM echo xcopy ./.assets/xmls/templates  "%U3_BIN%/%U3_OS%/%U3_BUILD%" /s /e
 xcopy .\assets\xmls\templates  "%U3_BIN%\%U3_OS%\%U3_BUILD%\templates" /s /e

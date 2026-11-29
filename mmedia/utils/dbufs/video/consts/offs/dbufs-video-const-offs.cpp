@@ -4,7 +4,7 @@
 \date       01.01.2017
 \brief      Объявление зарезервированных констант типов-индексов буфера данных
 */
-#include "../../../dbufs-includes_int.hpp"
+#include "../../../-dbufs-includes-int.hpp"
 
 namespace utils::dbufs::video::consts::offs
 {

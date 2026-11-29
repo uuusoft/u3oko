@@ -5,7 +5,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "mmedia/libs/events/includes.hpp"
+#include "mmedia/libs/events/-libs-events-includes.hpp"
 #include "ievents-proxy.hpp"
 
 namespace libs::proxy
@@ -36,10 +36,12 @@ IEventsProxy::IEventsProxy (const std::string& dll_path)
   U3_MARK_UNUSED_HERE (lib_);
   creator_ = create_impl_vdd_devents;
 #else
+
   boost::filesystem::path cpath (dll_path);
   cpath /= ::libs::utility::dlls::decorate_dll_name ("vdd_devents");
   lib_.load (cpath, boost::dll::load_mode::rtld_now | boost::dll::load_mode::search_system_folders);
   creator_ = ::boost::dll::import_symbol< create_func_type > (lib_, "create_impl_vdd_devents");
+
 #endif
   ::libs::utility::checks::throw_ifn ((bool) creator_);
 }

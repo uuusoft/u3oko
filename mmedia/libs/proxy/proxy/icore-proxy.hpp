@@ -8,5 +8,5 @@
 
 namespace libs::proxy
 {
-auto get_create_data_path_module_func (const std::string& plib_id) -> std::function< libs::icore::impl::base::obj::dll::create_impl_func_type >;
+auto get_create_data_path_module_func (const std::string&) -> std::function< libs::icore::impl::base::obj::dll::create_impl_func_type >;
 }   // namespace libs::proxy

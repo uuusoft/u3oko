@@ -35,8 +35,8 @@
  * scaled quantization values.  However, that problem does not arise if
  * we use floating point arithmetic.
  */
-#include "../../codec-funcs-includes_int.hpp"
-#include "../../codec-funcs-const-vals.hpp"
+#include "../../-codec-funcs-includes-int.hpp"
+#include "../../-codec-funcs-const-vals.hpp"
 
 
 // #define JPEG_INTERNALS

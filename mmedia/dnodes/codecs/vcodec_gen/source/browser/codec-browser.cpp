@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \brief      Реализация объекта для поиска кодеков в системе
 */
-#include "../vcodec-gen-includes_int.hpp"
+#include "../-vcodec-gen-includes-int.hpp"
 #include "codec-browser.hpp"
 
 namespace dnodes::codecs::vcodec_gen::browser::consts

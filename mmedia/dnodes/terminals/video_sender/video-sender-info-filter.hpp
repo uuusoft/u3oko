@@ -11,8 +11,8 @@ struct InfoFilter : public ::libs::icore::impl::base::obj::dll::BaseInfoFilter {
   InfoFilter ();
   virtual ~InfoFilter () = default;
 
-  syn::EndPointProp::raw_ptr rprops_       = nullptr;   //< Настроенный указатель на свойства (для удобства)
-  std::uint64_t              count_frames_ = 0;         //< Счетчик обработанных кадров
-  syn::IBaseId::weak_ptr     active_impl_;              //< Интерфейс для маршрутизации данных
+  syn::EndPointProp::raw_ptr rprops_ { nullptr };   //< Настроенный указатель на свойства (для удобства)
+  std::uint64_t              count_frames_ { 0 };   //< Счетчик обработанных кадров
+  syn::IBaseId::weak_ptr     active_impl_;          //< Интерфейс для маршрутизации данных
 };
 }   // namespace dnodes::terminals::video_sender

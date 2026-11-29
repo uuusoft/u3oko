@@ -14,7 +14,7 @@ class Bufs final
 {
   public:
   // ext types
-  using enum_bufs_func_type = std::function< void (const syn::off_buf_type indx, const syn::IVideoBuf::cptr& buf) >;
+  using enum_bufs_func_type = std::function< void (const syn::off_buf_type, const syn::IVideoBuf::cptr&) >;
   U3_ADD_POINTERS_TO_SELF (Bufs)
 
   Bufs ();

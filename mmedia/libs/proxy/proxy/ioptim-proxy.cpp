@@ -36,10 +36,12 @@ IOptimProxy::IOptimProxy (const std::string& dll_path)
   U3_MARK_UNUSED_HERE (lib_);
   creator_ = create_impl_vdd_doptim;
 #else
+
   boost::filesystem::path cpath (dll_path);
   cpath /= ::libs::utility::dlls::decorate_dll_name ("vdd_doptim");
   lib_.load (cpath, boost::dll::load_mode::rtld_now | boost::dll::load_mode::search_system_folders);
   creator_ = ::boost::dll::import_symbol< create_ioptim_func_type > (cpath, "create_impl_vdd_doptim");
+
 #endif
   ::libs::utility::checks::throw_ifn ((bool) creator_);
 }

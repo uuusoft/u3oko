@@ -4,7 +4,7 @@
 \date       26.07.2016
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "vcodec-gen-includes_int.hpp"
+#include "-vcodec-gen-includes-int.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"
 #include "vcodec-gen-filter-dll.hpp"
 

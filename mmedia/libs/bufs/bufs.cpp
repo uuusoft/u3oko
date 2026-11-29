@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       16.05.2016
 */
-#include "libs-bufs-includes_int.hpp"
+#include "-libs-bufs-includes-int.hpp"
 #include "bufs.hpp"
 
 namespace libs::bufs

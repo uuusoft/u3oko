@@ -4,7 +4,7 @@
 \date       06.03.2016
 \brief      Модуль передачи данных в другие подсистемы (http/etc)
 */
-#include "video-sender-includes_int.hpp"
+#include "-video-sender-includes-int.hpp"
 #include "video-sender-info-filter.hpp"
 #include "video-sender-filter-dll.hpp"
 

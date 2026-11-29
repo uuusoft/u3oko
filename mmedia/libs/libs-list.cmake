@@ -8,12 +8,12 @@
 
 include("${U3_PATH_ROOT}/libs/utility/libs-utility.cmake")
 
-include("${U3_PATH_ROOT}/libs/bufs/libs-dbufs.cmake")
+include("${U3_PATH_ROOT}/libs/bufs/-libs-dbufs.cmake")
 
 include("${U3_PATH_ROOT}/libs/link/libs-links-link.cmake")
 include("${U3_PATH_ROOT}/libs/ilink/libs-links-ilink.cmake")
 
-include("${U3_PATH_ROOT}/libs/events/libs-events-events.cmake")
+include("${U3_PATH_ROOT}/libs/events/-libs-events-events.cmake")
 include("${U3_PATH_ROOT}/libs/events_base/libs-events-base.cmake")
 include("${U3_PATH_ROOT}/libs/events_log/-libs-events-log.cmake")
 include("${U3_PATH_ROOT}/libs/events_media/libs-events-media.cmake")
@@ -23,7 +23,7 @@ include("${U3_PATH_ROOT}/libs/events_http/libs-events-http.cmake")
 include("${U3_PATH_ROOT}/libs/events_storage/libs-events-storage.cmake")
 include("${U3_PATH_ROOT}/libs/events_user/libs-events-user.cmake")
 
-include("${U3_PATH_ROOT}/libs/core/libs-cores-core.cmake")
+include("${U3_PATH_ROOT}/libs/core/-libs-cores-core.cmake")
 include("${U3_PATH_ROOT}/libs/icore/libs-cores-icore.cmake")
 
 include("${U3_PATH_ROOT}/libs/properties/libs-properties-properties.cmake")

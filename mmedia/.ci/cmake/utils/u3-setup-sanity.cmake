@@ -11,12 +11,12 @@ if (U3_SANITY_TYPE STREQUAL "ub")
 
   set(U3_SHARED_COMPILE_OPTIONS_CPP ${U3_SHARED_COMPILE_OPTIONS_CPP} -fsanitize=undefined)
   set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} -fsanitize=undefined -lubsan)
-  #-lubsan
 
 elseif (U3_SANITY_TYPE STREQUAL "address")
 
   set(U3_SHARED_COMPILE_OPTIONS_CPP ${U3_SHARED_COMPILE_OPTIONS_CPP} -fsanitize=address)
   set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} -fsanitize=address -static-libasan)
+  #-lasan
 
 elseif (U3_SANITY_TYPE STREQUAL "hwaddress")
 

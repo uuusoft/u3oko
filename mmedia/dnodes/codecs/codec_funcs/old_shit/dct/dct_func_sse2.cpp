@@ -3,7 +3,7 @@
 \date       01.08.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../codec-funcs-includes_int.hpp"
+#include "../../-codec-funcs-includes-int.hpp"
 #include "dct_func_mmx_sse_sse2.h"
 
 #ifdef U3_CPU_X86

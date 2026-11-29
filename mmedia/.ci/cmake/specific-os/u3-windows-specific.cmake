@@ -40,6 +40,3 @@ if (CMAKE_BUILD_TYPE STREQUAL "Debug")
 else ()
   set(U3_WINDOWS_BUILD_TYPE_ID Release)
 endif ()
-
-#set(U3_TARGET_PROPERTY_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL" CACHE FORCE)
-#set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} -Wl, --no-undefined )

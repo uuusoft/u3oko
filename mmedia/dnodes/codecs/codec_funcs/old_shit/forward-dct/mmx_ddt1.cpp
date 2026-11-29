@@ -39,7 +39,7 @@
 //
 //  liaor@iname.com  http://members.tripod.com/~liaor
 //////////////////////////////////////////////////////////////////////////////
-#include "../../codec-funcs-includes_int.hpp"
+#include "../../-codec-funcs-includes-int.hpp"
 
 namespace dnodes::codecs::dct
 {

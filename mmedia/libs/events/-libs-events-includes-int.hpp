@@ -1,0 +1,13 @@
+#pragma once
+/**
+\file       -libs-events-includes-int.hpp
+\date       01.05.2017
+\author     Erashov Anton erashov2026@proton.me
+*/
+#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes.hpp"
+#include "-libs-events-includes.hpp"
+#include "mmedia/libs/link/libs-link-includes.hpp"
+
+#undef U3_FILE_LOG_TAG
+#define U3_FILE_LOG_TAG "u3events+pure         "

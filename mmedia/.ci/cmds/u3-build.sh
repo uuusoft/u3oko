@@ -65,6 +65,7 @@ U3_FILE_TOOLCHAIN=$(basename ${U3_TOOLCHAIN} .cmake)
 U3_BIN=./../../u3builds-bin-${U3_FILE_TOOLCHAIN}-${U3_LIBS_PREFIX}-${U3_BUILD_PREFIX}-${U3_SANITY}-${U3_GENERATOR_PATH_NAME}
 #U3_EXT_PARAMS="-DU3_FORCE_RECOMPILE_3RDLIBS=0"
 U3_TOOLCHAIN_PATH=$(realpath ${U3_TOOLCHAIN})
+U3_BUILDS_JOB=12
 
 echo U3_APPL_NAME=${U3_APPL_NAME}
 echo U3_TOOLCHAIN=${U3_TOOLCHAIN}
@@ -81,6 +82,7 @@ echo U3_GENERATOR=${U3_GENERATOR}
 echo U3_GENERATOR_PATH_NAME=${U3_GENERATOR_PATH_NAME}
 echo U3_USE_GIT_HASH_FOR_MARK_BUILD=${U3_USE_GIT_HASH_FOR_MARK_BUILD}
 echo U3_COMMERCIAL_PART=${U3_COMMERCIAL_PART}
+echo U3_BUILDS_JOB=${U3_BUILDS_JOB}
 
 cd ./../../
 
@@ -110,13 +112,13 @@ cmake \
     ${U3_EXT_PARAMS}
 
 if [[ ${U3_BUILD_TESTING} == "1" ]]; then
-    cmake --build ${U3_BIN} -j 1 --config ${U3_BUILD} --target ${U3_APPL_NAME}-tests
+    cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD} --target ${U3_APPL_NAME}-tests
     ./${U3_BIN}/Linux/Release/${U3_APPL_NAME}-tests
     exit 1
 fi
 
 # build
-cmake --build ${U3_BIN} -j 1 --config ${U3_BUILD}
+cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD}
 
 # copy resource
 echo cp -r ./.assets/xmls/templates   ${U3_BIN}/${U3_OS}/${U3_BUILD}

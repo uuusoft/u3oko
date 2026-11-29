@@ -43,9 +43,9 @@ class NodeID final
   void serialize (Archive& arh, const std::uint32_t /* file_version */);
 };
 
-void        tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const NodeID& src);
-NodeID      tag_invoke (::boost::json::value_to_tag< NodeID >, const ::boost::json::value& jvs);
-std::string get_ext_graph_node_id (const NodeID&);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const NodeID&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< NodeID >, const ::boost::json::value&) -> NodeID;
+auto get_ext_graph_node_id (const NodeID&) -> std::string;
 }   // namespace libs::core::graph
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::core::graph::NodeID);

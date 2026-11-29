@@ -42,13 +42,13 @@ class CorrectImageImpl final : public ::libs::events_base::runtime::interf::inte
   auto bright_correct (syn::IVideoBuf&) -> void;
   auto sat2byte_correct (syn::IVideoBuf&) -> void;
 
-  syn::VideoCorrectProp::craw_ptr props_ = nullptr;   //<
-  ::libs::optim::io::hioptim      mfunc_const_add_;   //<
-  ::libs::optim::io::hioptim      mfunc_sat2byte_;    //<
-  ::libs::optim::io::hioptim      mfunc_grad_func_;   //<
-  graduent_array_type             contrasts_ {};      //<
-  graduent_array_type             saturations_ {};    //<
-  graduent_array_type             hues_ {};           //<
-  syn::IMCaller::ptr              pthreads_;          //<
+  syn::VideoCorrectProp::craw_ptr props_ { nullptr };   //<
+  ::libs::optim::io::hioptim      mfunc_const_add_;     //<
+  ::libs::optim::io::hioptim      mfunc_sat2byte_;      //<
+  ::libs::optim::io::hioptim      mfunc_grad_func_;     //<
+  graduent_array_type             contrasts_;           //<
+  graduent_array_type             saturations_;         //<
+  graduent_array_type             hues_;                //<
+  syn::IMCaller::ptr              pthreads_;            //<
 };
 }   // namespace dnodes::uplifters::vcorrect::soft

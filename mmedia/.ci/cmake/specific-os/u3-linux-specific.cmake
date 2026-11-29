@@ -15,7 +15,6 @@ set(U3_SHARED_COMPILE_OPTIONS_CPP
 
 set(U3_SHARED_LINK_OPTIONS_CPP
     ${U3_SHARED_LINK_OPTIONS_CPP}
-    -Wl,--no-undefined
     -Wl,-rpath='${ORIGIN}'
     -lpthread
     -ldl

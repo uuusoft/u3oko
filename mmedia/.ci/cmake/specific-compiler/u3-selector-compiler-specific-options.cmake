@@ -21,6 +21,9 @@ elseif (CMAKE_C_COMPILER_ID STREQUAL "GNU" OR
   set(U3_SHARED_COMPILE_OPTIONS_CPP ${U3_SHARED_COMPILE_OPTIONS_CPP} -Wno-deprecated-declarations)
   set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} -lstdc++exp) # backtrace support
   set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} $<$<STREQUAL:${U3_SYSTEM_PROCESSOR_ARCH},x86_64>:-lquadmath>)
+  # undefined error: undefined symbol: __asan_stack_malloc etc
+  set(U3_DLLS_LINK_OPTIONS_CPP ${U3_DLLS_LINK_OPTIONS_CPP} $<$<OR:$<STREQUAL:${U3_SANITY_TYPE},none>,$<BOOL:${U3_BUILD_AS_MONOLITH}>>:-Wl,--no-undefined>)
+  set(U3_APPLS_LINK_OPTIONS_CPP ${U3_APPLS_LINK_OPTIONS_CPP} -Wl,--no-undefined)
 
   set(CMAKE_CXX_FLAGS_DEBUG "-g -O0")
   set(CMAKE_CXX_FLAGS_RELEASE "-g -O3 -flto=auto")
@@ -37,6 +40,9 @@ elseif (CMAKE_C_COMPILER_ID STREQUAL "Clang" OR
   set(U3_SHARED_COMPILE_OPTIONS_CPP ${U3_SHARED_COMPILE_OPTIONS_CPP} -Wall -Wextra -Wpedantic)
   set(U3_SHARED_COMPILE_OPTIONS_CPP ${U3_SHARED_COMPILE_OPTIONS_CPP} -Wno-invalid-utf8 -Wno-unused-parameter -Wno-reorder-ctor -Wno-reorder)
   set(U3_SHARED_COMPILE_OPTIONS_CPP ${U3_SHARED_COMPILE_OPTIONS_CPP} -Wno-deprecated-declarations)
+  # undefined ld.lld: error: undefined symbol: __asan_stack_malloc etc for so and sanytizers
+  set(U3_DLLS_LINK_OPTIONS_CPP ${U3_DLLS_LINK_OPTIONS_CPP} $<$<OR:$<STREQUAL:${U3_SANITY_TYPE},none>,$<BOOL:${U3_BUILD_AS_MONOLITH}>>:-Wl,--no-undefined>)
+  set(U3_APPLS_LINK_OPTIONS_CPP ${U3_APPLS_LINK_OPTIONS_CPP} -Wl,--no-undefined)
 
   set(CMAKE_CXX_FLAGS_DEBUG "-g -O0")
   set(CMAKE_CXX_FLAGS_RELEASE "-g -O3")
@@ -63,5 +69,5 @@ elseif (CMAKE_C_COMPILER_ID STREQUAL "AppleClang")
   set(CMAKE_CXX_FLAGS_RELEASE "-g -O3")
 
 else ()
-  message(FATAL_ERROR "unknown compiler CMAKE_C_COMPILER_ID=" ${CMAKE_C_COMPILER_ID} ", CMAKE_CXX_COMPILER_ID=" ${CMAKE_CXX_COMPILER_ID})
+  message(FATAL_ERROR "unknown compilers CMAKE_C_COMPILER_ID:" ${CMAKE_C_COMPILER_ID} " CMAKE_CXX_COMPILER_ID:" ${CMAKE_CXX_COMPILER_ID})
 endif ()

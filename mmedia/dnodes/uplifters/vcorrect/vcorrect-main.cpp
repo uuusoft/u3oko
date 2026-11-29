@@ -4,7 +4,7 @@
 \date       26.07.2016
 \brief      Модуль базовой коррекции изображения
 */
-#include "vcorrect-includes_int.hpp"
+#include "-vcorrect-includes-int.hpp"
 #include "vcorrect-info-filter-dll.hpp"
 #include "vcorrect-filter-dll.hpp"
 

@@ -11,7 +11,7 @@
 #include "mmedia/libs/optims/optim/io/libs-optims-optim-io-includes.hpp"
 
 #include "mmedia/libs/core/includes.hpp"
-#include "mmedia/libs/core/events/includes.hpp"
+#include "mmedia/libs/core/events/-libs-events-includes.hpp"
 #include "mmedia/libs/core/events/props/includes.hpp"
 #include "mmedia/libs/core/link/includes.hpp"
 #include "mmedia/libs/core/link/appl/includes.hpp"
@@ -26,5 +26,5 @@
 
 #include "mmedia/libs/optims/optims.hpp"
 
-#include "mmedia/modules/mlog/source/io/events/includes.hpp"
+#include "mmedia/modules/mlog/source/io/events/-libs-events-includes.hpp"
 #include "mmedia/modules/mlog/source/helper_log_call_defines.hpp"

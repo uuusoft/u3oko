@@ -9,7 +9,7 @@
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
 
-#include "../../dnodes-includes_int.hpp"
+#include "../../-dnodes-includes-int.hpp"
 
 #ifndef U3_EXTLIB_DLIB_FORCE_SKIP_USE
 #  include "dlib/image_processing/frontal_face_detector.h"
@@ -17,7 +17,7 @@
 #endif
 
 #include "turbojpeg.h"   // debug
-#include "mmedia/utils/dbufs/dbufs-includes.hpp"
+#include "mmedia/utils/dbufs/-dbufs-includes.hpp"
 #include "detect-face-syn.hpp"
 
 #ifndef U3_EXTLIB_DLIB_FORCE_SKIP_USE

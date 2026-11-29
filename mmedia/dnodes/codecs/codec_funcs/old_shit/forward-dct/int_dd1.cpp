@@ -24,8 +24,8 @@
  * multiplication; this allows a very simple and accurate implementation in
  * scaled fixed-point arithmetic, with a minimal number of shifts.
  */
-#include "../../codec-funcs-includes_int.hpp"
-#include "../../codec-funcs-const-vals.hpp"
+#include "../../-codec-funcs-includes-int.hpp"
+#include "../../-codec-funcs-const-vals.hpp"
 
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY

@@ -35,8 +35,8 @@
  */
 #include <cstddef>
 
-#include "../../codec-funcs-includes_int.hpp"
-#include "../../codec-funcs-const-vals.hpp"
+#include "../../-codec-funcs-includes-int.hpp"
+#include "../../-codec-funcs-const-vals.hpp"
 
 namespace dnodes::codecs::dct
 {

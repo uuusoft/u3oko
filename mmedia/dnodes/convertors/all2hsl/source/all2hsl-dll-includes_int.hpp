@@ -6,7 +6,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../../../dnodes-includes_int.hpp"
+#include "../../../-dnodes-includes-int.hpp"
 #include "all2hsl-dll-syn.hpp"
 #include "consts/all2hsl-dll-const-vals.hpp"
 

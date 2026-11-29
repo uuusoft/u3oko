@@ -6,7 +6,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../../dnodes-includes_int.hpp"
+#include "../../-dnodes-includes-int.hpp"
 #include "all2rgb-dll-syn.hpp"
 
 #undef U3_FILE_LOG_TAG

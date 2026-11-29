@@ -4,7 +4,7 @@
 \date       20.02.2026
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../dnodes-includes_int.hpp"
+#include "../../-dnodes-includes-int.hpp"
 
 #include "mmedia/dnodes/sources/vgen_lib/gen-lib-includes.hpp"
 
@@ -15,9 +15,9 @@
 #include "V4l2Capture.h"
 #include "logger.h"
 
-#include "mmedia/dnodes/codecs/codec_funcs/codec-funcs-includes.hpp"
+#include "mmedia/dnodes/codecs/codec_funcs/-codec-funcs-includes.hpp"
 #include "mmedia/dnodes/codecs/codec_funcs/bitgen/codec-funcs-bitgen-includes.hpp"
-#include "mmedia/dnodes/codecs/codec_gen/codec-gen-includes.hpp"
+#include "mmedia/dnodes/codecs/codec_gen/-codec-gen-includes.hpp"
 
 #include "v4l2-vgen-syn.hpp"
 

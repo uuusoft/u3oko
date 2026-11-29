@@ -10,7 +10,8 @@ function(u3_add_target_dylib)
       U3_GVXX
       ""
       "TARGET_NAME;SOURCE_PATH;OUTPUT_NAME;FORCE_TO_DYLIB;USE_EXACTLY_SOURCE_FILES" "EXTENDED_LIBS;DEPEND_TARGETS;SOURCE_FILES"
-      ${ARGN})
+      ${ARGN}
+  )
 
   file(TO_CMAKE_PATH "${U3_GVXX_SOURCE_PATH}" ${U3_GVXX_TARGET_NAME}-PATH)
 
@@ -38,30 +39,35 @@ function(u3_add_target_dylib)
   target_compile_definitions(
       ${U3_GVXX_TARGET_NAME}
       PUBLIC
-      ${U3_SHARED_COMPILE_DEF_CPP})
+      ${U3_SHARED_COMPILE_DEF_CPP}
+  )
 
   target_compile_options(
       ${U3_GVXX_TARGET_NAME}
       PUBLIC
-      ${U3_SHARED_COMPILE_OPTIONS_CPP} $<$<COMPILE_LANGUAGE:CXX>:${shared_cpp_compile_options}>)
+      ${U3_SHARED_COMPILE_OPTIONS_CPP} $<$<COMPILE_LANGUAGE:CXX>:${shared_cpp_compile_options}>
+  )
 
   add_dependencies(
       ${U3_GVXX_TARGET_NAME}
       ${U3_SELECTED_3RDLIBS_LIST}
       ${U3_DEPENDENCY_TARGETS_LIST}
-      ${U3_GVXX_DEPEND_TARGETS})
+      ${U3_GVXX_DEPEND_TARGETS}
+  )
 
   if (U3_BUILD_AS_MONOLITH AND
       NOT U3_GVXX_FORCE_TO_DYLIB)
 
     set(U3_DEPENDENCY_TARGETS_LIST
         ${U3_DEPENDENCY_TARGETS_LIST}
-        ${U3_GVXX_DEPEND_TARGETS})
+        ${U3_GVXX_DEPEND_TARGETS}
+    )
 
     set(U3_SELECTED_LIBS_VARIABLE_LIST
         ${U3_SELECTED_LIBS_VARIABLE_LIST}
         ${U3_GVXX_TARGET_NAME}
-        ${U3_GVXX_EXTENDED_LIBS})
+        ${U3_GVXX_EXTENDED_LIBS}
+    )
 
     # ulimit env ARG_MAX
     list(REMOVE_DUPLICATES U3_SELECTED_LIBS_VARIABLE_LIST)
@@ -81,7 +87,9 @@ function(u3_add_target_dylib)
         utility-lib
         ${U3_SELECTED_3RDLIBS_LIST}
         PAR_LIBS
-        ${U3_SHARED_LINK_OPTIONS_CPP})
+        ${U3_SHARED_LINK_OPTIONS_CPP}
+        ${U3_DLLS_LINK_OPTIONS_CPP}
+    )
 
   endif ()
 

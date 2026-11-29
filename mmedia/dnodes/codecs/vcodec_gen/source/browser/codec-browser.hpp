@@ -29,7 +29,7 @@ class CodecBrowser final
   using format2file_type = std::unordered_multimap< syn::minor::id_val, std::string >;
 
   /// Функция обновляет список кодеков
-  void refresh_list_codecs ();
+  auto refresh_list_codecs () -> void;
 
   sync_type        mtx_;                   //< Т.к у объкту возможен доступ из разных потоков, кладем объект для синхронизации доступа
   bool             refreshed_ { false };   //< Флаг, список кодеков обновлен

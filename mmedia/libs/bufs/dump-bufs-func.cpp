@@ -3,13 +3,13 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       09.03.2022
 */
-#include "libs-bufs-includes_int.hpp"
+#include "-libs-bufs-includes-int.hpp"
 #include "dump-bufs-func.hpp"
 
 namespace libs::bufs
 {
-void
-dump (Bufs::craw_ptr bufs, bool only_filled)
+auto
+dump (Bufs::craw_ptr bufs, bool only_filled) -> void
 {
   if (only_filled && bufs->get_flag (BufsFlags::empty))
   {

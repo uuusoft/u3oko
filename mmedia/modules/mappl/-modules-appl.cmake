@@ -44,11 +44,12 @@ if (NOT U3_BUILD_LOCAL_MODULE_APPL_AS_LIB EQUAL 1)
         ${U3_SELECTED_LIBS_VARIABLE_LIST}
         ${U3_SELECTED_LIBS_LIST}
         turbo_jpeg-lib
-        ${U3_SELECTED_3RDLIBS_LIST})
+        #${U3_SELECTED_3RDLIBS_LIST}
+    )
   endif ()
 
   # ulimit env ARG_MAX
-  #list( REMOVE_DUPLICATES U3_LOCAL_MODULE_APPL_EXTLIBS )
+  #list(REMOVE_DUPLICATES U3_LOCAL_MODULE_APPL_EXTLIBS)
 
   u3_link_libs_to_target(
       PAR_TARGET
@@ -63,14 +64,45 @@ if (NOT U3_BUILD_LOCAL_MODULE_APPL_AS_LIB EQUAL 1)
       ${U3_LINK_EVENTS_LIBS}
       optim_gen_convert-lib
       ${U3_LIBS_SYSTEM_STATIC_LIST}
-      PAR_LIBS
+      proxy-lib
+      #PAR_LIBS
       ${U3_SELECTED_3RDLIBS_LIST}
+      #proxy-lib
+      #${U3_LOCAL_MODULE_APPL_EXTLIBS}
+      #utility-lib
+      #proxy-lib
+      #${U3_LOCAL_MODULE_APPL_EXTLIBS}
+      #utility-lib
+      PAR_LIBS
+      proxy-lib
       ${U3_SHARED_LINK_OPTIONS_CPP}
-      proxy-lib
-      ${U3_LOCAL_MODULE_APPL_EXTLIBS}
-      utility-lib
-      proxy-lib
-      ${U3_LOCAL_MODULE_APPL_EXTLIBS}
+      ${U3_APPLS_LINK_OPTIONS_CPP}
   )
+
+  #u3_link_libs_to_target(
+  #    PAR_TARGET
+  #    module-mappl
+  #    PAR_GROUP_LIBS
+  #    ${U3_LOCAL_MODULE_APPL_EXTLIBS}
+  #    ${U3_LINK_IBASE_LIBS}
+  #    ${U3_LINK_BASE_LIBS}
+  #    devents-dll
+  #    doptim-dll
+  #    #${all-ievent-libs}
+  #    ${U3_LINK_EVENTS_LIBS}
+  #    optim_gen_convert-lib
+  #    ${U3_LIBS_SYSTEM_STATIC_LIST}
+  #    proxy-lib
+  #    PAR_LIBS
+  #    ${U3_SELECTED_3RDLIBS_LIST}
+  #    ${U3_SHARED_LINK_OPTIONS_CPP}
+  #    ${U3_APPLS_LINK_OPTIONS_CPP}
+  #    proxy-lib
+  #    ${U3_LOCAL_MODULE_APPL_EXTLIBS}
+  #    utility-lib
+  #    proxy-lib
+  #    ${U3_LOCAL_MODULE_APPL_EXTLIBS}
+  #    #utility-lib
+  #)
 
 endif ()

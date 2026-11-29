@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.05.2017
 */
-#include "vcodec-mjpg-includes_int.hpp"
+#include "-vcodec-mjpg-includes-int.hpp"
 #include "mjpeg-impl.hpp"
 #include "mmedia/libs/optims/optim/mcalls/helpers/buf_helpers_funcs.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"

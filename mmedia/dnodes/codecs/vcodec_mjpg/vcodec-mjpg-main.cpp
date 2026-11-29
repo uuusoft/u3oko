@@ -5,7 +5,7 @@
 */
 #include <algorithm>
 
-#include "vcodec-mjpg-includes_int.hpp"
+#include "-vcodec-mjpg-includes-int.hpp"
 #include "mjpeg-impl.hpp"
 
 U3_CODEC_CREATE_FUNCT_EXTERN (vvd_vcodec_mjpg, ::dnodes::codecs::vcodec_mjpg::MjpegImpl)

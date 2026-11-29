@@ -3,13 +3,15 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       16.07.2018
 */
-#include "base_id-includes_int.hpp"
+#include "-base_id-includes-int.hpp"
 #include "base_id-filter-dll.hpp"
 
 namespace dnodes::base_id
 {
 void
-Filter::load_int (syn::FilterInfo* info, const ::pugi::xml_named_node_iterator& node)
+Filter::load_int (
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node)
 {
   init_pts (&info->pts_);
   finfo_.load (node);

@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.07.2016
 */
-#include "vcodec-gen-includes_int.hpp"
+#include "-vcodec-gen-includes-int.hpp"
 #include "vcodec-gen-info-filter-dll.hpp"
 #include "vcodec-gen-filter-dll.hpp"
 

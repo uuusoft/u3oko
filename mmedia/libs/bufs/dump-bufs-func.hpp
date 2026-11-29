@@ -7,5 +7,5 @@
 
 namespace libs::bufs
 {
-void dump (Bufs::craw_ptr bufs, bool only_filled);
+auto dump (Bufs::craw_ptr, bool) -> void;
 }   // namespace libs::bufs

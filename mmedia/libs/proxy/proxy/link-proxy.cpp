@@ -11,7 +11,10 @@
 #include "mmedia/modules/mappl/-module-appl-includes.hpp"
 #include "mmedia/appls/u3oko/-appls-u3oko-includes.hpp"
 
+// EAI-REFACT
 // #include "mmedia/modules/mlog/-module-log-includes.hpp"
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_mpl_mlog () -> ::libs::link::appl::IApplication*;
+extern "C" BOOST_SYMBOL_EXPORT auto delete_impl_mpl_mlog (::libs::link::appl::IApplication*) -> void;
 
 #if (U3_MODULES_ENABLE_MDATA == 1)
 #  include "mmedia/modules/mdata/-module-mdata-includes.hpp"
@@ -38,10 +41,6 @@
 #if (U3_MODULES_ENABLE_EVENTS == 1)
 #  include "mmedia/modules/mevents/-module-events-includes.hpp"
 #endif
-
-// EAI-REFACT
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_mpl_mlog () -> ::libs::link::appl::IApplication*;
-extern "C" BOOST_SYMBOL_EXPORT void delete_impl_mpl_mlog (::libs::link::appl::IApplication* appl);
 
 namespace libs::proxy
 {

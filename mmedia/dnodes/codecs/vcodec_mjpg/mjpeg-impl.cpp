@@ -4,12 +4,20 @@
 \date       01.05.2017
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "vcodec-mjpg-includes_int.hpp"
+#include "-vcodec-mjpg-includes-int.hpp"
 #include "mjpeg-impl.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"
 
 namespace dnodes::codecs::vcodec_mjpg
 {
+std::string
+get_error_text ()
+{
+  const char* jerr = tjGetErrorStr ();
+  return std::string ("jpeg coder ") + std::string (jerr ? jerr : "unknown null turbojpeg error");
+}
+
+
 MjpegImpl::MjpegImpl ()
 {
 }

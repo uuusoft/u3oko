@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.11.2016
 */
-#include "../../../../codec-funcs-includes_int.hpp"
+#include "../../../../-codec-funcs-includes-int.hpp"
 #include "../../../codec-funcs-bitgen-includes.hpp"
 #include "adaptive_huffman.hpp"
 

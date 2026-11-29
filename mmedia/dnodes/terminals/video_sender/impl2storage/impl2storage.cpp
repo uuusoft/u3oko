@@ -3,8 +3,8 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       14.08.2018
 */
-#include "../video-sender-includes_int.hpp"
-#include "impl2storage-syn.hpp"
+#include "../-video-sender-includes-int.hpp"
+#include "-impl2storage-syn.hpp"
 #include "impl2storage.hpp"
 
 namespace dnodes::terminals::video_sender::impl2storage

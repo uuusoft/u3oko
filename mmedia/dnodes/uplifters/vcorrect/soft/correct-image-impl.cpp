@@ -3,7 +3,7 @@
 \date       01.01.2018
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../vcorrect-includes_int.hpp"
+#include "../-vcorrect-includes-int.hpp"
 #include "correct-image-impl.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"
 
@@ -196,7 +196,9 @@ CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s)
 
 
 void
-CorrectImageImpl::graduent_correct (syn::IVideoBuf& buf, const graduent_array_type& vals2vals)
+CorrectImageImpl::graduent_correct (
+  syn::IVideoBuf&            buf,
+  const graduent_array_type& vals2vals)
 {
   ::libs::optim::io::MCallInfo cinfo;
 

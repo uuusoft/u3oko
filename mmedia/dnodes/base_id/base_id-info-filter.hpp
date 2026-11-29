@@ -11,6 +11,6 @@ struct InfoFilter final : public ::libs::icore::impl::base::obj::dll::BaseInfoFi
   InfoFilter ();
   virtual ~InfoFilter () = default;
 
-  syn::BaseIdProp::raw_ptr rprops_ = nullptr;   //<
+  syn::BaseIdProp::raw_ptr rprops_ { nullptr };   //<
 };
 }   // namespace dnodes::base_id

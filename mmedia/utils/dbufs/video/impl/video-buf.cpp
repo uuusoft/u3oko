@@ -4,7 +4,7 @@
 \author       Erashov Anton erashov2026@proton.me
 \brief        Реализация буфера под видео
 */
-#include "../../dbufs-includes_int.hpp"
+#include "../../-dbufs-includes-int.hpp"
 #include "video-buf.hpp"
 
 namespace utils::dbufs::video::impl

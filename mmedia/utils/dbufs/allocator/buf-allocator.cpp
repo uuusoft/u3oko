@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.07.2016
 */
-#include "../dbufs-includes_int.hpp"
+#include "../-dbufs-includes-int.hpp"
 #include "buf-allocator.hpp"
 #include "mmedia/utils/dbufs/video/impl/video-buf.hpp"
 

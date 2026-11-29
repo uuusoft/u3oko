@@ -3,7 +3,7 @@
 \date       14.04.2022
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../vcodec-gen-includes_int.hpp"
+#include "../-vcodec-gen-includes-int.hpp"
 #include "load-codec-from-file-funcs.hpp"
 
 namespace dnodes::codecs::vcodec_gen::helpers
