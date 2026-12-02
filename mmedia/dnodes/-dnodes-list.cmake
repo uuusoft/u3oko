@@ -3,8 +3,8 @@
 # copyright   Erashov A.I.
 # file        -dnodes-list.cmake
 
-#include("${U3_PATH_ROOT}/utils/doptim/utils-doptim.cmake")
-#include("${U3_PATH_ROOT}/dnodes/devents/-utils-devents.cmake")
+#include("${U3_PATH_ROOT}/utils/doptim/-utils-doptim.cmake")
+#include("${U3_PATH_ROOT}/dnodes/devents/--utils-devents.cmake")
 include("${U3_PATH_ROOT}/dnodes/base_id/-generics-base-id.cmake")
 
 include("${U3_PATH_ROOT}/dnodes/convertors/all2rgb/-convertors-all2rgb.cmake")

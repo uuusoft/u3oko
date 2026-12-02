@@ -4,8 +4,8 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../libs-ilink-includes_int.hpp"
-#include "../libs-ilink-appl-includes_int.hpp"
+#include "../../-libs-ilink-includes-int.hpp"
+#include "../-libs-ilink-appl-includes-int.hpp"
 #include "root-module.hpp"
 
 namespace libs::ilink::appl::root
@@ -37,8 +37,8 @@ change_module_state (
 }
 
 // EAI-REFACT function
-void
-RootModule::appl_work_int ()
+auto
+RootModule::appl_work_int () -> void
 {
   ::libs::utility::thread::set_thread_priority (
     std::this_thread::get_id (),
@@ -48,10 +48,10 @@ RootModule::appl_work_int ()
   {
     try
     {
-      bool                     now_recv_msg  = false;
-      const auto               now           = boost::posix_time::microsec_clock::universal_time ();
-      const auto               duration_time = now - time_dump_status_;
-      recv_links_type          srss          = get_recv_link ();
+      bool                     now_recv_msg { false };
+      const auto               now { boost::posix_time::microsec_clock::universal_time () };
+      const auto               duration_time { now - time_dump_status_ };
+      recv_links_type          srss { get_recv_link () };
       list_catch_msg_func_type funcs;
 
       if (duration_time.minutes () >= consts::minute_period_dump_state)

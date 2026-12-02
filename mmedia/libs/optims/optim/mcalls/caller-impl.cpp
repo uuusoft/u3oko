@@ -6,7 +6,7 @@
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "libs-optims-optim-mcalls-includes_int.hpp"
+#include "-libs-optims-optim-mcalls-includes-int.hpp"
 #include "mmedia/libs/utility/thread/generic-thread-func.hpp"
 #include "caller-impl.hpp"
 #include "mmedia/libs/utility/statistic/helpers/expanded-times-helpers.hpp"
@@ -41,7 +41,7 @@ get_count_work_threads_by_count_cpu (unsigned long val) -> unsigned long
 }
 
 // EAI-REFACT
-void
+auto
 get_thread_per_height (
   const MTFuncInfo&             func,
   ::libs::optim::io::MCallInfo& info,
@@ -49,7 +49,7 @@ get_thread_per_height (
   std::uint32_t&                thread_per_height,
   std::uint32_t&                selected_src_height,
   std::uint32_t&                selected_dst_height,
-  std::uint32_t&                width_macro)
+  std::uint32_t&                width_macro) -> void
 {
   thread_per_height   = 0;
   selected_src_height = 0;
@@ -57,9 +57,9 @@ get_thread_per_height (
   width_macro         = 0;
 
   //  get info about function from key
-  bool          find_fulled_buf       = false;
-  std::uint32_t thread_per_height_src = std::numeric_limits< std::uint32_t >::max ();
-  std::uint32_t thread_per_height_dst = std::numeric_limits< std::uint32_t >::max ();
+  bool          find_fulled_buf { false };
+  std::uint32_t thread_per_height_src { std::numeric_limits< std::uint32_t >::max () };
+  std::uint32_t thread_per_height_dst { std::numeric_limits< std::uint32_t >::max () };
 
   width_macro = 1;
 
@@ -128,12 +128,12 @@ get_thread_per_height (
 }
 
 
-void
+auto
 get_count_threads_func (
   const MTFuncInfo&   func,
   io::MCallInfo&      info,
   const std::uint16_t max_threads,
-  std::uint16_t&      athreads)
+  std::uint16_t&      athreads) -> void
 {
   ::libs::utility::checks::throw_ifn (info.srcs_.size () || info.dsts_.size ());   // очевидно, какие то данные алгоритм должен или получать или генерировать
 
@@ -162,11 +162,11 @@ get_count_threads_func (
 }
 
 // EAI-REFACT
-void
+auto
 CallerImpl::mthreads_call_int (
   const MTFuncInfo&             func,
   ::libs::optim::io::MCallInfo& info,
-  std::uint16_t                 athreads)
+  std::uint16_t                 athreads) -> void
 {
   func.self_test ();
 
@@ -179,6 +179,7 @@ CallerImpl::mthreads_call_int (
 
   athreads = (0 == athreads) ? max_threads_ : athreads;            // вызывающий может явно установить количество потоков для обработки, иначе испольуем максимум
   athreads = std::min< std::uint16_t > (athreads, max_threads_);   // явно установленное значение не может быть больше максимального
+
   ::libs::utility::checks::throw_ifn (max_threads_ > 0);
   ::libs::utility::checks::throw_ifn (athreads <= max_threads_);
   ::libs::utility::checks::throw_ifn (athreads > 0);
@@ -208,10 +209,10 @@ CallerImpl::mthreads_call_int (
     info.dsts_.size () || info.srcs_.size (),
     U3_FORMAT ("useless call without data {} {}", info.dsts_.size (), info.srcs_.size ()));
 
-  std::uint32_t thread_per_height   = 0;
-  std::uint32_t selected_src_height = 0;
-  std::uint32_t selected_dst_height = 0;
-  std::uint32_t width_macro         = 0;
+  std::uint32_t thread_per_height { 0 };
+  std::uint32_t selected_src_height { 0 };
+  std::uint32_t selected_dst_height { 0 };
+  std::uint32_t width_macro { 0 };
 
   // вычисляем количество рабочих потоков на основе выравнивания данных в алгоритме и размеров буферов
   get_thread_per_height (
@@ -268,9 +269,9 @@ CallerImpl::mthreads_call_int (
           new_add.width_  = new_add.width_ / width_macro;
           new_add.height_ = height_cur_block * func.src_align_.ay_;
 
-          std::uint32_t off_rows = indxy * height_prev_block * func.src_align_.ay_;
-          std::uint32_t off_cols = static_cast< unsigned long > (indxx * new_add.width_) * sizeof (std::int16_t);
-          std::uint32_t off_src  = off_rows * new_add.stride_ + off_cols;
+          std::uint32_t off_rows { indxy * height_prev_block * func.src_align_.ay_ };
+          std::uint32_t off_cols { static_cast< std::uint32_t > (indxx * new_add.width_ * sizeof (std::int16_t)) };
+          std::uint32_t off_src { off_rows * new_add.stride_ + off_cols };
 
           new_add.set_ubuf (new_add.ubuf () + off_src);
         }
@@ -284,9 +285,9 @@ CallerImpl::mthreads_call_int (
         ::libs::utility::checks::throw_ifn (new_add.buf (), "new add buf empty");
         if (new_add.buf ())
         {
-          const std::uint32_t macro_height      = new_add.height_ / func.dst_align_.ay_;
-          const std::uint32_t height_prev_block = macro_height / thread_per_height;
-          std::uint32_t       height_cur_block  = height_prev_block;
+          const std::uint32_t macro_height { new_add.height_ / func.dst_align_.ay_ };
+          const std::uint32_t height_prev_block { macro_height / thread_per_height };
+          std::uint32_t       height_cur_block { height_prev_block };
 
           if (indxy + 1 == thread_per_height)
           {
@@ -299,9 +300,9 @@ CallerImpl::mthreads_call_int (
           new_add.width_  = new_add.width_ / width_macro;
           new_add.height_ = height_cur_block * func.dst_align_.ay_;
 
-          std::uint32_t off_rows = indxy * height_prev_block * func.dst_align_.ay_ * func.dest_mul_koeffy_ / func.dest_div_koeffy_;
-          std::uint32_t off_cols = static_cast< unsigned long > (indxx * new_add.width_) * sizeof (std::int16_t);
-          std::uint32_t off_src  = off_rows * new_add.stride_ + off_cols;
+          std::uint32_t off_rows { indxy * height_prev_block * func.dst_align_.ay_ * func.dest_mul_koeffy_ / func.dest_div_koeffy_ };
+          std::uint32_t off_cols { static_cast< std::uint32_t > (indxx * new_add.width_ * sizeof (std::int16_t)) };
+          std::uint32_t off_src { off_rows * new_add.stride_ + off_cols };
 
           new_add.set_ubuf (new_add.ubuf () + off_src);
         }
@@ -321,8 +322,8 @@ CallerImpl::mthreads_call_int (
 }
 
 
-void
-CallerImpl::stop_and_wait_threads ()
+auto
+CallerImpl::stop_and_wait_threads () -> void
 {
   U3_CALL_TRACE_DBG;
   try
@@ -362,8 +363,8 @@ CallerImpl::stop_and_wait_threads ()
 }
 
 
-void
-CallerImpl::create_threads ()
+auto
+CallerImpl::create_threads () -> void
 {
   U3_CALL_TRACE_DBG;
   sinfo_.bstart_       = std::make_unique< MTFuncSharedInfo::barier_type > (max_threads_ + 1);
@@ -385,10 +386,12 @@ CallerImpl::create_threads ()
 }
 
 
-void
-CallerImpl::thread_func_impl (const std::uint32_t thread_indx)
+auto
+CallerImpl::thread_func_impl (const std::uint32_t thread_indx) -> void
 {
-  ::libs::utility::thread::set_thread_priority (std::this_thread::get_id (), ::libs::utility::thread::Priorities::below_normal);
+  ::libs::utility::thread::set_thread_priority (
+    std::this_thread::get_id (),
+    ::libs::utility::thread::Priorities::below_normal);
 
   do
   {
@@ -431,8 +434,8 @@ CallerImpl::thread_func_impl (const std::uint32_t thread_indx)
 }
 
 
-void
-CallerImpl::thread_postfunc_impl (std::uint32_t thread_indx)
+auto
+CallerImpl::thread_postfunc_impl (std::uint32_t) -> void
 {
 }
 }   // namespace libs::optim::mcalls

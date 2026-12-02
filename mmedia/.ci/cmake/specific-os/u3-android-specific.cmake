@@ -64,7 +64,8 @@ set(U3_SHARED_LINK_OPTIONS_CPP
     ${android-cpufeatures-lib}
     android
     ${android-app-glue-lib}
-    ${android-log-lib})
+    ${android-log-lib}
+)
 
 include_directories("${U3_PATH_ROOT}/../")
 

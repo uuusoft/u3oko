@@ -8,8 +8,8 @@
 #include "sqlite3.h"
 #include "SQLiteCpp/SQLiteCpp.h"
 #include "mmedia/libs/utility/sqlite/sqlite-call-helper-funcs.hpp"
-#include "appl/events-module-syn.hpp"
-#include "appl/consts/module-events-const-vals.hpp"
+#include "appl/-events-module-syn.hpp"
+#include "appl/-module-events-const-vals.hpp"
 #include "appl/impls/ievent-module-impl.hpp"
 
 #if (U3_COMMERCIAL_PART == 1)

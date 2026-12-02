@@ -63,5 +63,5 @@ class BaseModule : public ::libs::link::appl::IApplication
   virtual auto get_recv_link_int () -> recv_links_type = 0;
 };
 
-void register_events_for_module ();
+auto register_events_for_module () -> void;
 }   // namespace libs::ilink::appl::base

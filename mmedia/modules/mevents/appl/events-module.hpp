@@ -38,7 +38,7 @@ class EventsModule final : public ::libs::ilink::appl::leaf::LeafModule
   virtual auto is_now_thread_to_sleep_int (bool) -> bool override;
 
   auto check_process () -> void;
-  auto error_callback (const std::string& error_text) -> void;
+  auto error_callback (const std::string&) -> void;
   auto process_change_state_process (syn::IEvent::ptr&, syn::ChangeStateProcessEvent::raw_ptr) -> void;
   auto process_update_listener (syn::IEvent::ptr&, syn::UpdateListenerEventsMsg::raw_ptr) -> void;
 

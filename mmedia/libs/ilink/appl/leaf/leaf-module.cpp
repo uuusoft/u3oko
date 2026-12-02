@@ -3,8 +3,8 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.11.2016
 */
-#include "../../libs-ilink-includes_int.hpp"
-#include "../libs-ilink-appl-includes_int.hpp"
+#include "../../-libs-ilink-includes-int.hpp"
+#include "../-libs-ilink-appl-includes-int.hpp"
 #include "leaf-module.hpp"
 
 namespace libs::ilink::appl::leaf

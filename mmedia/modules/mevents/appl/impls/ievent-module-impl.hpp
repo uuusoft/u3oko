@@ -25,18 +25,21 @@ class IEventModuleImpl
   auto
   add_event2base (syn::IEvent::ptr& msg, syn::AddEvent2EventsMsg::raw_ptr props) -> void
   {
+    ::libs::utility::checks::must_valid_ptr (props);
     add_event2base_impl (msg, props);
   }
 
   auto
   get_data_graphs (syn::IEvent::ptr& msg, syn::GetDataGraphsEventsMsg::raw_ptr props) -> void
   {
+    ::libs::utility::checks::must_valid_ptr (props);
     get_data_graphs_impl (msg, props);
   }
 
   auto
   get_events_from_base (syn::IEvent::ptr& msg, syn::GetEventsFromBase::raw_ptr props) -> void
   {
+    ::libs::utility::checks::must_valid_ptr (props);
     get_events_from_base_impl (msg, props);
   }
 

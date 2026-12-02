@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "includes_int.hpp"
+#include "-picter-vgen-includes-int.hpp"
 #include "pict-vgen-source-impl.hpp"
 
 namespace dnodes::sources::pict_vgen
@@ -65,9 +65,11 @@ SourceImpl::print_images2buf (utils::dbufs::video::IVideoBuf::ptr& genimage)
   const auto   folder         = ::libs::utility::files::update_home_folder (srcimpinfo_.props_->ext_vals_.at (std::string (consts::param_keys::picter_folder)));
   auto         loc_image_indx = indx_image_file_;
   std::int32_t cycle_counter  = 0;
+
   while (++cycle_counter)
   {
-    loc_image_indx             = loc_image_indx % enum_files_.files_.size ();
+    loc_image_indx = loc_image_indx % enum_files_.files_.size ();
+
     const auto image_file_name = ::libs::utility::files::make_path (folder, enum_files_.files_[loc_image_indx].name_);
     if (!is_image_valid (image_file_name))
     {
@@ -119,7 +121,7 @@ SourceImpl::print_images2buf (utils::dbufs::video::IVideoBuf::ptr& genimage)
 
     if (image_height != capheight)
     {
-      U3_LOG_DATA_ERROR ("error in implementation capwidth:{} image_height:{}", capwidth, image_height);
+      U3_LOG_DATA_ERROR ("warning, probably change params, skip loaded images, capwidth:{} image_height:{}", capwidth, image_height);
       ++indx_image_file_;
       ++loc_image_indx;
       break;
@@ -201,19 +203,29 @@ SourceImpl::load_image2buf (const std::string& name) -> LoadedImage
 }
 
 
-void
-SourceImpl::refresh_files ()
+auto
+SourceImpl::refresh_files () -> void
 {
+  const auto raw_folder     = srcimpinfo_.props_->ext_vals_.at (std::string (consts::param_keys::picter_folder));
+  const auto picters_folder = ::libs::utility::files::update_home_folder (raw_folder);
+
+  if (picters_folder_ == picters_folder)
+  {
+    return;
+  }
+
   const std::string loc_mask (
     "?.bmp?.cut?.dds?.exr?.g3?.gif?.hdr?.ico?.iff?.ibm?.j2k?.j2c?.jng?\
           .jp2?.jpg?.jif?.jpeg?.jpe?.koa?.mng?.pbm?.pcd?.pcx?.pgm?.png?.ppm?\
               .psd?.ras?.sgi?.tga?.targa?.tif?.tiff?.wap?.wbmp?.wbm?.xbm?\
                   .xpm?.djvu?");
 
+  loaded_images_.clear ();
   enum_files_.clear ();
+  picters_folder_  = picters_folder;
+  off_first_image_ = 0.0F;
 
   syn::DefaultFileMask check_cond (loc_mask);
-  const auto           picters_folder = ::libs::utility::files::update_home_folder (srcimpinfo_.props_->ext_vals_.at (std::string (consts::param_keys::picter_folder)));
 
   U3_LOG_DATA_DEV ("updating image files:{}", picters_folder);
   ::libs::utility::files::get_files (
@@ -243,18 +255,18 @@ SourceImpl::refresh_files ()
 }
 
 
-void
-SourceImpl::sync_internal_structures ()
+auto
+SourceImpl::sync_internal_structures () -> void
 {
-  loaded_images_.clear ();
-  off_first_image_ = 0.0F;
+  // loaded_images_.clear ();
+  // off_first_image_ = 0.0F;
   refresh_files ();
   image2frame_style_ = image2frame (srcimpinfo_.props_->ext_vals_.at (std::string (consts::param_keys::image2frame)));
 }
 
 
-void
-SourceImpl::stop_and_free ()
+auto
+SourceImpl::stop_and_free () -> void
 {
   stop ();
 }

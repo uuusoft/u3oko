@@ -4,7 +4,7 @@
 \date       01.01.2017
 \brief      Реализация функции копирования блока памяти для всей системы
 */
-#include "../utility-lib-includes_int.hpp"
+#include "../-utility-lib-includes-int.hpp"
 #include "mem-copy-raw-func.hpp"
 
 namespace libs::utility::mem

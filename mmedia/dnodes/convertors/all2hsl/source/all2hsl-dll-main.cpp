@@ -4,7 +4,7 @@
 \date       26.07.2016
 \brief      Модуль преобразование RGB24->HSL
 */
-#include "all2hsl-dll-includes_int.hpp"
+#include "-all2hsl-dll-includes-int.hpp"
 #include "all2hsl-dll-info-filter-dll.hpp"
 #include "all2hsl-dll-filter-dll.hpp"
 

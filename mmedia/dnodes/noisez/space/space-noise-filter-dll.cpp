@@ -6,7 +6,7 @@
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
 //  #include "memory"
-#include "space-noise-includes_int.hpp"
+#include "-space-noise-includes-int.hpp"
 #include "space-noise-filter-dll.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"
 
@@ -14,8 +14,8 @@ namespace dnodes::noisez::space
 {
 void
 Filter::load_int (
-  ::libs::icore::impl::base::obj::FilterInfo* info,
-  const ::pugi::xml_named_node_iterator&      node)
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node)
 {
   init_pts (&info->pts_);
   finfo_.load (node);

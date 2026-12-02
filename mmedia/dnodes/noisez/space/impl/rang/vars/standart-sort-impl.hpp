@@ -14,7 +14,7 @@ class StandartSortAlg final
   StandartSortAlg ()  = default;
   ~StandartSortAlg () = default;
 
-  void
+  auto
   process (
     const std::int16_t* beg_spx,
     std::uint32_t       indxx,
@@ -26,13 +26,13 @@ class StandartSortAlg final
     std::uint32_t       sstride,
     const std::int32_t  rang,
     const std::int16_t* spx,
-    std::int16_t*       ipx)
+    std::int16_t*       ipx) -> void
   {
     if (size_core)
     {
       //  копируем во временный буфер, чтобы отсортировать.
-      int                 off_core     = 0;
-      const std::int16_t* temp_beg_spx = spx;
+      std::int32_t        off_core { 0 };
+      const std::int16_t* temp_beg_spx { spx };
 
       temp_beg_spx = ::libs::utility::mem::move_cptr_back (temp_beg_spx, beg_cond_core);
 

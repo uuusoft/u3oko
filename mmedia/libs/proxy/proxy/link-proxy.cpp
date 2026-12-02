@@ -5,7 +5,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "mmedia/libs/ilink/consts/libs-ilink-const-vals.hpp"
+#include "mmedia/libs/ilink/-libs-ilink-const-vals.hpp"
 #include "link-proxy.hpp"
 
 #include "mmedia/modules/mappl/-module-appl-includes.hpp"

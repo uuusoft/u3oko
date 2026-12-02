@@ -4,8 +4,8 @@
 \date       01.11.2016
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../libs-ilink-includes_int.hpp"
-#include "../libs-ilink-appl-includes_int.hpp"
+#include "../../-libs-ilink-includes-int.hpp"
+#include "../-libs-ilink-appl-includes-int.hpp"
 #include "base-module.hpp"
 
 namespace libs::ilink::appl::base
@@ -52,7 +52,11 @@ update_template_for_application (const std::string& path2folder, const std::stri
     { "UUU_XML_ID__________MACHINE__________GUID__________ID__________PLACEHOLDER", ::boost::lexical_cast< std::string > (machine_cid.get_raw_uuid_vals ()) }
   };
 
-  const auto counter_ops = ::libs::utility::files::replace_strings_in_files (path2folder, tmps2vals, std::size (tmps2vals));
+  const auto counter_ops = ::libs::utility::files::replace_strings_in_files (
+    path2folder,
+    tmps2vals,
+    std::size (tmps2vals));
+
   ::libs::utility::checks::test (
     counter_ops > 0U,
     U3_FORMAT ("failed, zero replace in templates {} {}", counter_ops, path2folder));

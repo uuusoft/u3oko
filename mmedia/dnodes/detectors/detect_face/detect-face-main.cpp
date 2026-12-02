@@ -4,7 +4,7 @@
 \date       01.05.2017
 \brief      Модуль детекции лица на основе dlib
 */
-#include "detect-face-includes_int.hpp"
+#include "-detect-face-includes-int.hpp"
 #include "detect-face-info-filter-dll.hpp"
 #include "detect-face-filter-dll.hpp"
 

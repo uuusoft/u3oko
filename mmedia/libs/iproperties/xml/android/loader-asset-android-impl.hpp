@@ -26,10 +26,10 @@ class LoaderAssetAndroidImpl final : public ILoaderImpl
   void enum_items_struct (const std::string&, const std::string&, ::libs::utility::files::NodeEnumFiles&);
   bool storage_not_in_asset (const appl_paths::Paths&) const;
 
-  InitLoaderInfo                 iinfo_;                     //<
-  AAssetManager*                 asset_manager_ = nullptr;   //<
-  AAssetDir*                     aroot_         = nullptr;   //<
-  std::unique_ptr< ILoaderImpl > common_impl_;               //< Некоторые данные находятся на диске, поэтому используем общую реализацию
+  InitLoaderInfo                 iinfo_;                       //<
+  AAssetManager*                 asset_manager_ { nullptr };   //<
+  AAssetDir*                     aroot_ { nullptr };           //<
+  std::unique_ptr< ILoaderImpl > common_impl_;                 //< Некоторые данные находятся на диске, поэтому используем общую реализацию
 };
 }   // namespace libs::iproperties::xml::android
 

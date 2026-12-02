@@ -7,8 +7,8 @@
 
 namespace libs::ilink::appl::helpers
 {
-void save_event_to_bin_file (const std::string&, ::libs::events::IEvent::ptr&);
-void save_event_to_json_file (const std::string&, ::libs::events::IEvent::ptr&);
-void load_event_from_bin_file (const std::string&, ::libs::events::IEvent::ptr&);
-void load_event_from_json_file (const std::string&, ::libs::events::IEvent::ptr&);
+auto save_event_to_bin_file (const std::string&, ::libs::events::IEvent::ptr&) -> void;
+auto save_event_to_json_file (const std::string&, ::libs::events::IEvent::ptr&) -> void;
+auto load_event_from_bin_file (const std::string&, ::libs::events::IEvent::ptr&) -> void;
+auto load_event_from_json_file (const std::string&, ::libs::events::IEvent::ptr&) -> void;
 }   // namespace libs::ilink::appl::helpers

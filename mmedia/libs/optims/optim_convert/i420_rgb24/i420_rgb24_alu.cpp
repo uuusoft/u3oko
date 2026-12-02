@@ -5,7 +5,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "mmedia/libs/optims/optim_convert/includes_int.hpp"
+#include "mmedia/libs/optims/optim_convert/-libs-optims-convert-optim-gen-convert-includes-int.hpp"
 #include "mmedia/libs/optims/optim_convert/gen/yuy2_rgb_gen.hpp"
 #include "i420_rgb24.hpp"
 #include "i420_rgb24_int.hpp"

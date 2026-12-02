@@ -77,7 +77,7 @@
 #include "defines-includes.hpp"
 
 // impls
-#include "mmedia/libs/utility/utility-lib-includes.hpp"
+#include "mmedia/libs/utility/-utility-lib-includes.hpp"
 #include "mmedia/utils/mems/-mems-includes.hpp"
 #include "mmedia/libs/optims/s16bit/optim_conv/optim-conv-const-vals.hpp"
 #include "mmedia/utils/dbufs/-dbufs-includes.hpp"

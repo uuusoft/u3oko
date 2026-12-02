@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "space-noise-impl-rang-includes_int.hpp"
+#include "-space-noise-impl-rang-includes-int.hpp"
 #include "rang-filter.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"
 
@@ -15,12 +15,12 @@ namespace dnodes::noisez::space::impl::rang
 /// \param[out] iinfo      параметры области изображения, над которой будет работать данный поток
 /// \param[out] impl_info  параметры фильтрации, разделяемые между всеми потоками пула
 /// \param[out] ppimpls    реализации фильтрации для всех потоков пула
-void
+auto
 get_params (
-  ::libs::optim::io::MCallInfo&        mcinfo,
+  syn::MCallInfo&                      mcinfo,
   ProcessAlgInfo&                      iinfo,
   syn::MedianSpaceFilterProp::raw_ptr& impl_info,
-  RangFilter::algs_storage_type**      ppimpls)
+  RangFilter::algs_storage_type**      ppimpls) -> void
 {
   iinfo.reset ();
 
@@ -43,14 +43,15 @@ get_params (
 
 /// Вспомогательная функция для вызова реализации фильтрации в пуле потоков над частью изображения
 /// \param[in]  info параметры фильтрации, которые нужно использовать над данной частью изображения
-void
-ext_mcall (::libs::optim::io::MCallInfo& info)
+auto
+ext_mcall (syn::MCallInfo& info) -> void
 {
   ProcessAlgInfo                      icall_info;
-  RangFilter::algs_storage_type*      pimpls    = nullptr;
-  syn::MedianSpaceFilterProp::raw_ptr impl_info = nullptr;
+  RangFilter::algs_storage_type*      pimpls { nullptr };
+  syn::MedianSpaceFilterProp::raw_ptr impl_info { nullptr };
 
   get_params (info, icall_info, impl_info, &pimpls);
+
   auto& algs = (*pimpls)[impl_info->sort_type_];
   // проверяем на рассинхронизацию, если пользователь изменил параметры рабочих потоков
   ::libs::utility::checks::throw_ifn (
@@ -92,6 +93,7 @@ RangFilter::transform_int (
   {
     auto* impl_info = ::libs::iproperties::helpers::cast_event< syn::MedianSpaceFilterProp > (bufs.impl_info_);
     ::libs::utility::checks::throw_ifn (impl_info, "empty syn::MedianSpaceFilterProp");
+
     if (libs::events_base::props::videos::noises::space::ext::Sortings::skip == impl_info->sort_type_)
     {
       continue;
@@ -147,10 +149,10 @@ RangFilter::transform_int (
     }
 
     {
-      ::libs::optim::io::ProxyBuf  src_dst (use_temp_buf ? tbuf : dst, "sbuf dnodes::noisez::space::impl::rang");
-      ::libs::optim::io::ProxyBuf  diff (impl_info->use_cond_buf_ ? cdiff : nullptr, "cdiff dnodes::noisez::space::impl::rang");
-      ::libs::optim::io::ProxyBuf  proxy_src (src, "temp_src_buf dnodes::noisez::space::impl::rang");
-      ::libs::optim::io::MCallInfo cinfo;
+      syn::ProxyBuf  src_dst (use_temp_buf ? tbuf : dst, "dnodes::noisez::space::impl::rang::sbuf");
+      syn::ProxyBuf  diff (impl_info->use_cond_buf_ ? cdiff : nullptr, "dnodes::noisez::space::impl::rang::cdiff");
+      syn::ProxyBuf  proxy_src (src, "dnodes::noisez::space::impl::rang::temp_src_buf");
+      syn::MCallInfo cinfo;
 
       cinfo.srcs_.emplace_back (proxy_src);
       cinfo.srcs_.emplace_back (diff);
@@ -181,7 +183,9 @@ RangFilter::transform_int (
 
 
 auto
-RangFilter::make_rang_impl (InfoFilter& finfo, syn::MedianSpaceFilterProp::raw_ptr impl_info) -> IAlgImpl::ptr
+RangFilter::make_rang_impl (
+  InfoFilter&                         finfo,
+  syn::MedianSpaceFilterProp::raw_ptr impl_info) -> IAlgImpl::ptr
 {
   switch (impl_info->sort_type_)
   {

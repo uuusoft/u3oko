@@ -3,8 +3,8 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.11.2016
 */
-#include "libs-ilink-includes_int.hpp"
-#include "impl/libs-ilink-impl-includes.hpp"
+#include "-libs-ilink-includes-int.hpp"
+#include "impl/-libs-ilink-impl-includes.hpp"
 #include "link-creator-proxy.hpp"
 
 namespace libs::ilink

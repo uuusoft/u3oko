@@ -55,6 +55,7 @@ inline constexpr key_storage_type appl2ai { libs::link::details::ModuleLinks::ap
 inline constexpr key_storage_type unknown { libs::link::details::ModuleLinks::unknown, libs::link::details::ModuleLinks::unknown };
 }   // namespace libs::properties::vers::links::mids
 
+
 namespace libs::properties::vers::links
 {
 struct pair_hash {

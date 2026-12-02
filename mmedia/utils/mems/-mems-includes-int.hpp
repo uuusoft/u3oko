@@ -6,7 +6,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "mmedia/libs/utility/utility-lib-includes.hpp"
+#include "mmedia/libs/utility/-utility-lib-includes.hpp"
 #include "-mems-includes.hpp"
 #include "impl/block-mem.hpp"
 

@@ -3,7 +3,7 @@
 \date       01.08.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../libs-iproperties-xml-includes_int.hpp"
+#include "../-libs-iproperties-xml-includes-int.hpp"
 #include "loader-asset-android-impl.hpp"
 
 #ifdef U3_OS_ANDROID

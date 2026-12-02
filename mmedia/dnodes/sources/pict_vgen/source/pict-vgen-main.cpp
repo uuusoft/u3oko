@@ -14,7 +14,7 @@
 #  pragma GCC diagnostic ignored "-Wpedantic"
 #endif
 
-#include "includes_int.hpp"
+#include "-picter-vgen-includes-int.hpp"
 
 #ifdef U3_COMPILER_MSC
 #  pragma warning(pop)

@@ -3,10 +3,10 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "../../utility-lib-includes_int.hpp"
-#include "mmedia/libs/ilink/consts/libs-ilink-const-vals.hpp"
+#include "../../-utility-lib-includes-int.hpp"
+#include "mmedia/libs/ilink/-libs-ilink-const-vals.hpp"
 #include "mmedia/libs/events/-libs-events-includes.hpp"
-#include "mmedia/libs/link/libs-link-includes.hpp"
+#include "mmedia/libs/link/-libs-link-includes.hpp"
 #include "expanded-times-helpers.hpp"
 
 namespace libs::utility::statistic::helpers::functors

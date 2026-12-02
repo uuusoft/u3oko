@@ -16,8 +16,8 @@ struct qoptim final {
 
   ~qoptim () = default;
 
-  void
-  check () const
+  auto
+  check () const -> void
   {
     ::libs::utility::checks::throw_if (id_.empty (), "empty qoptim id");
   }

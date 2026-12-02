@@ -13,7 +13,7 @@
 #endif
 
 #ifndef DEBUG_ALG_SORT_FUND_RANG_ELEMENT
-// #define DEBUG_ALG_SORT_FUND_RANG_ELEMENT
+// #  define DEBUG_ALG_SORT_FUND_RANG_ELEMENT
 #endif
 
 namespace dnodes::noisez::space::impl::rang::vars
@@ -33,10 +33,11 @@ class FinderNthElementByCount final
 
   FinderNthElementByCount ()
   {
-    static_assert (std::is_integral< source_value_type >::value, "integer required.");
-    static_assert (std::is_signed< source_value_type >::value, "signed integer required.");
-    static_assert (std::is_integral< int_value_type >::value, "integer required.");
-    static_assert (std::is_unsigned< int_value_type >::value, "signed integer required.");
+    static_assert (std::is_integral< source_value_type >::value, "integer required");
+    static_assert (std::is_signed< source_value_type >::value, "signed integer required");
+    static_assert (std::is_integral< int_value_type >::value, "integer required");
+    static_assert (std::is_unsigned< int_value_type >::value, "signed integer required");
+
     freq_counters_.fill (0);
   }
 
@@ -86,12 +87,13 @@ class FinderNthElementByCount final
   }
 
   /// Функция сброса объекта в начальное состояния, для использования его с новой строки данных (например)
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     last_size_core_ = 0;
-    min_            = std::numeric_limits< int_value_type >::max ();
-    max_            = std::numeric_limits< int_value_type >::min ();
+
+    min_ = std::numeric_limits< int_value_type >::max ();
+    max_ = std::numeric_limits< int_value_type >::min ();
 
     freq_counters_.fill (0);
   }
@@ -101,11 +103,11 @@ class FinderNthElementByCount final
   /// \param[in]  beg_core   начало области фильтрации
   /// \param[in]  size_core  размер области фильтрации
   /// \param[in]  sstride    шаг строки буфера
-  void
+  auto
   update_min_max (
     const source_value_type* beg_core,
     const std::int32_t       size_core,
-    std::uint32_t            sstride)
+    std::uint32_t            sstride) -> void
   {
 #ifdef SKIP_OPERATIONS_FOR_FINDER_NELEMENT
     //  debug
@@ -136,11 +138,11 @@ class FinderNthElementByCount final
   /// \param[in]  beg_core   начало области фильтрации
   /// \param[in]  size_core  размер области фильтрации
   /// \param[in]  sstride    шаг строки буфера
-  void
+  auto
   refresh_min_max (
     const source_value_type* beg_core,
     const std::int32_t       size_core,
-    std::uint32_t            sstride)
+    std::uint32_t            sstride) -> void
   {
 #ifdef SKIP_OPERATIONS_FOR_FINDER_NELEMENT
     // debug
@@ -214,11 +216,11 @@ class FinderNthElementByCount final
   /// \param[in]  beg_core   начало области фильтрации
   /// \param[in]  size_core  размер области фильтрации
   /// \param[in]  sstride    шаг строки буфера
-  void
+  auto
   update_freqs (
     const source_value_type* beg_core,
     const std::int32_t       size_core,
-    std::uint32_t            sstride)
+    std::uint32_t            sstride) -> void
   {
 #ifdef SKIP_OPERATIONS_FOR_FINDER_NELEMENT
     return;
@@ -250,13 +252,14 @@ class FinderNthElementByCount final
   /// Вспомогательная функция поиска n-го элемента по массиву частот
   /// \param[in]  rang ранг элемента (фактически его индекс в отсортированном массиве
   /// \return     n-ный элемент
-  source_value_type
-  get_val_rang (const std::int32_t rang)
+  auto
+  get_val_rang (const std::int32_t rang) -> source_value_type
   {
 #ifdef SKIP_OPERATIONS_FOR_FINDER_NELEMENT
     // Ищем ранг.
     return rand () % 256;
 #endif
+
     int        summ_vals  = 0;
     const auto counts_beg = &get_counter (min_);
     const auto counts_end = &get_counter (max_) + 1;
@@ -271,15 +274,14 @@ class FinderNthElementByCount final
     }
 
 #ifdef DEBUG_ALG_SORT_FUND_RANG_ELEMENT
-    ::libs::utility::checks::throw_exception ("beg=" << *counts_beg << " end=" << *counts_end << " min=" << min_ << " max=" << max_ << " rang=" << rang << " summ_vals=" << summ_vals);
-    throw std::runtime_error ("");
+    ::libs::utility::checks::throw_exception (U3_FORMAT ("beg:{} end:{} min:{} max:{} rang:{} summ_vals:{}", *counts_beg, *counts_end, min_, max_, rang, summ_vals));
 #endif
     return min_;
   }
 
 
-  const source_value_type&
-  get_counter (source_value_type indx) const
+  auto
+  get_counter (source_value_type indx) const -> const source_value_type&
   {
     indx = std::max< source_value_type > (std::numeric_limits< int_value_type >::min (), indx);
     indx = std::min< source_value_type > (std::numeric_limits< int_value_type >::max (), indx);
@@ -287,16 +289,16 @@ class FinderNthElementByCount final
   }
 
 
-  source_value_type&
-  update_counter (source_value_type indx)
+  auto
+  update_counter (source_value_type indx) -> source_value_type&
   {
     indx = std::max< source_value_type > (std::numeric_limits< int_value_type >::min (), indx);
     indx = std::min< source_value_type > (std::numeric_limits< int_value_type >::max (), indx);
     return freq_counters_[indx];
   }
 
-  void
-  zero_counters ()
+  auto
+  zero_counters () -> void
   {
     auto counts_beg = &update_counter (min_);
     auto counts_end = &update_counter (max_) + 1;
@@ -311,9 +313,9 @@ class FinderNthElementByCount final
   //  internal typess
   using counters_array_type = std::array< source_value_type, std::numeric_limits< int_value_type >::max () + 1 >;   //< Тип для хранения частот всех значений. На данный момент все значения должны умещаться в беззнаковый символ. +1 добавлен для удобства итерации по ним
 
-  counters_array_type freq_counters_;                                                       //< Счетчик частот символов
-  source_value_type   min_            = std::numeric_limits< source_value_type >::max ();   //< Минимальный индекс счетчика, с значением отличным от 0
-  source_value_type   max_            = std::numeric_limits< source_value_type >::min ();   //< Максимальный индекс счетчика, с значением отличным от 0
-  std::int32_t        last_size_core_ = 0;                                                  //< Последний использованный размер ядра фильтрации. Может меняться по условию
+  counters_array_type freq_counters_;                                              //< Счетчик частот символов
+  source_value_type   min_ { std::numeric_limits< source_value_type >::max () };   //< Минимальный индекс счетчика, с значением отличным от 0
+  source_value_type   max_ { std::numeric_limits< source_value_type >::min () };   //< Максимальный индекс счетчика, с значением отличным от 0
+  std::int32_t        last_size_core_ { 0 };                                       //< Последний использованный размер ядра фильтрации. Может меняться по условию
 };
 }   // namespace dnodes::noisez::space::impl::rang::vars

@@ -5,8 +5,8 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "mmedia/libs/optims/optim_convert/includes_int.hpp"
-#include "../includes_int.hpp"
+#include "mmedia/libs/optims/optim_convert/-libs-optims-convert-optim-gen-convert-includes-int.hpp"
+#include "../-libs-optims-convert-optim-gen-convert-includes-int.hpp"
 #include "nv21_rgb24.hpp"
 #include "nv21_rgb24_int.hpp"
 

@@ -8,8 +8,8 @@
 #include "appl/u3oko-appl.hpp"
 
 static std::mutex                                g_sinc;
-static volatile std::int32_t                     counter_refs_ = 0;
-static ::libs::link::appl::IApplication::raw_ptr g_appl        = nullptr;
+static volatile std::int32_t                     counter_refs_ { 0 };
+static ::libs::link::appl::IApplication::raw_ptr g_appl { nullptr };
 
 extern "C" BOOST_SYMBOL_EXPORT auto
 create_impl_appl_u3oko () -> ::libs::link::appl::IApplication::raw_ptr

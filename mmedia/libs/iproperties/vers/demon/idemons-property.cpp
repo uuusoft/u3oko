@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../libs-iproperties-includes_int.hpp"
+#include "../../-libs-iproperties-includes-int.hpp"
 #include "idemons-property.hpp"
 
 namespace libs::iproperties::vers::demon

@@ -18,8 +18,8 @@ class GenericImpl : public IAlgImpl
   GenericImpl ()          = default;
   virtual ~GenericImpl () = default;
 
-  virtual void
-  process (const ProcessAlgInfo& info) override
+  virtual auto
+  process (const ProcessAlgInfo& info) -> void override
   {
     TTImpl                    alg;
     const bool                dbuf_exist           = info.dbuf_->self_test ();

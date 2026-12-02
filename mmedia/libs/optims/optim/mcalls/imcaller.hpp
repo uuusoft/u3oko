@@ -18,14 +18,15 @@ class IMCaller
 
   /// Функция установки количества рабочих потоков
   /// \param[in]  count  количество рабочих потоков
-  virtual void set_count_threads (std::uint16_t) = 0;
+  virtual auto set_count_threads (std::uint16_t) -> void = 0;
 
   /// Функция возращает количество рабочих потоков
   /// \return количество рабочих потоков
-  virtual std::uint16_t get_count_threads () const = 0;
+  virtual auto get_count_threads () const -> std::uint16_t = 0;
 
+  // EAI-REFACT
   /// Функция для вызова алгоритма, с использованием нескольких потоков исполнения одновременно
-  virtual void mthreads_call (const ::libs::core::graph::NodeID&, const MTFuncInfo&, ::libs::optim::io::MCallInfo&, syn::ExpandedTimes&, const std::uint16_t = 0) = 0;
+  virtual auto mthreads_call (const ::libs::core::graph::NodeID&, const MTFuncInfo&, ::libs::optim::io::MCallInfo&, syn::ExpandedTimes&, const std::uint16_t = 0) -> void = 0;
 
   protected:
   IMCaller () = default;

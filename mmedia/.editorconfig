@@ -1,0 +1,13 @@
+root = true
+
+[*.{kt,kts}]
+# Code style: ktlint_official (default), intellij_idea, or android_studio
+ktlint_code_style = android_studio
+
+# Indentation and line length
+indent_size = 2
+max_line_length = 160
+
+# Disable specific rules (example: wildcard imports or filename matching)
+ktlint_standard_no-wildcard-imports = disabled
+ktlint_standard_filename = disabled

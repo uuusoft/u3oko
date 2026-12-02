@@ -39,8 +39,8 @@ struct BuffVideoSpaceNoiseRemoverProp final : public ::libs::events::buf::EventB
   void serialize (Archive& arh, const std::uint32_t /* file_version */);
 };
 
-void                           tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const BuffVideoSpaceNoiseRemoverProp& src);
-BuffVideoSpaceNoiseRemoverProp tag_invoke (::boost::json::value_to_tag< BuffVideoSpaceNoiseRemoverProp >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const BuffVideoSpaceNoiseRemoverProp&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< BuffVideoSpaceNoiseRemoverProp >, const ::boost::json::value&) -> BuffVideoSpaceNoiseRemoverProp;
 }   // namespace libs::events_base::props::videos::noises::space
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::noises::space::BuffVideoSpaceNoiseRemoverProp);

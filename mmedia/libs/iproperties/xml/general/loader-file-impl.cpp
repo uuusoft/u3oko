@@ -3,7 +3,7 @@
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../libs-iproperties-xml-includes_int.hpp"
+#include "../-libs-iproperties-xml-includes-int.hpp"
 #include "mmedia/libs/proxy/proxy/iproperties-proxy.hpp"
 #include "loader-file-impl.hpp"
 

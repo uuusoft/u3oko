@@ -5,7 +5,7 @@
 */
 #include "mmedia/includes/control-defines-includes.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "mmedia/libs/optims/optim_convert/includes_int.hpp"
+#include "mmedia/libs/optims/optim_convert/-libs-optims-convert-optim-gen-convert-includes-int.hpp"
 #include "nv21_y16.hpp"
 #include "nv21_y16_int.hpp"
 

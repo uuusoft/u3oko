@@ -26,12 +26,10 @@ class ILoaderCodeImpl
   /// \param[in]  name_lib   имя библиотеки
   /// \param[in]  args       аргументы
   /// \param[in]  cntx
-  void
-  load (
-    const syn::CreateInfo* info,
-    const std::string&     name_proc,
-    const std::string&     name_lib)
-  // const args_type&       args)
+  auto
+  load (const syn::CreateInfo* info,
+        const std::string&     name_proc,
+        const std::string&     name_lib) -> void
   {
     load_int (info, name_proc, name_lib);   //, args);
   }

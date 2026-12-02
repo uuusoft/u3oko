@@ -38,9 +38,9 @@ class IDemonsProperty final : public ::libs::properties::ISharedProperty
   virtual bool  self_test_int () const override;
   virtual void* cast2top_int () override;
 
-  std::atomic< syn::BlockMemAllocatorProxy::raw_ptr > all2mem_     = nullptr;   //< Интерфейс для работы с блочной памятью
-  std::atomic< syn::BufAllocatorProxy::raw_ptr >      all2buf_     = nullptr;   //< Интерфейс для работы с буферами данных
-  std::atomic< ::libs::proxy::IOptimProxy* >          all2optim_   = nullptr;   //< Интерфейс для работы с реализациями алгоритмов
-  std::atomic< ::libs::proxy::IEventsProxy* >         all2mevents_ = nullptr;   //< Интерфейс для создания объектов-свойств по текстовым идентификаторорам
+  std::atomic< syn::BlockMemAllocatorProxy::raw_ptr > all2mem_ { nullptr };       //< Интерфейс для работы с блочной памятью
+  std::atomic< syn::BufAllocatorProxy::raw_ptr >      all2buf_ { nullptr };       //< Интерфейс для работы с буферами данных
+  std::atomic< ::libs::proxy::IOptimProxy* >          all2optim_ { nullptr };     //< Интерфейс для работы с реализациями алгоритмов
+  std::atomic< ::libs::proxy::IEventsProxy* >         all2mevents_ { nullptr };   //< Интерфейс для создания объектов-свойств по текстовым идентификаторорам
 };
 }   // namespace libs::iproperties::vers::demon

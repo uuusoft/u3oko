@@ -7,10 +7,10 @@
 
 namespace libs::events_base::props::videos::noises::space::ext::consts
 {
-inline constexpr std::int32_t min_size_core = 3;                                                               //< Минимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
-inline constexpr std::int32_t max_size_core = ::libs::optim::s16bit::conv::consts::bufs::max_size_core_conv;   //< Максимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
-inline constexpr std::int32_t min_dim_core  = 1;                                                               //< Минимальная размерность ядра
-inline constexpr std::int32_t max_dim_core  = 2;                                                               //< Макимальная размерность ядра
+inline constexpr std::int32_t min_size_core { 3 };                                                               //< Минимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
+inline constexpr std::int32_t max_size_core { ::libs::optim::s16bit::conv::consts::bufs::max_size_core_conv };   //< Максимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
+inline constexpr std::int32_t min_dim_core { 1 };                                                                //< Минимальная размерность ядра
+inline constexpr std::int32_t max_dim_core { 2 };                                                                //< Макимальная размерность ядра
 }   // namespace libs::events_base::props::videos::noises::space::ext::consts
 
 
@@ -29,9 +29,9 @@ enum class Sortings : std::uint32_t
   unknown  = 0xFF    //< Не определенно для общности
 };
 
-auto     to_string (const Sortings&) -> const std::string&;
-void     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sortings& src);
-Sortings tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value& jvs);
+auto to_string (const Sortings&) -> const std::string&;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sortings& src) -> void;
+auto tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value& jvs) -> Sortings;
 
 class MedianSpaceFilterProp final : virtual public events_base::Event
 {

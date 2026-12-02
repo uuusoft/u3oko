@@ -182,7 +182,6 @@ HttpModule::process_request_event_debug (
   const std::string& content,
   const std::string& id_data) -> bool
 {
-  return true;
   if ("libs/events_http/events/mem-resource-http-event" == id_event)
   {
     return false;
@@ -200,7 +199,7 @@ HttpModule::process_request_event (
   const std::string&,
   const std::string& body) -> HttpModule::process_res_type
 {
-  U3_CALL_TRACE_INFO ("{}", body);
+  U3_CALL_TRACE_INFO_DBG ("{}", body);
   syn::http::status bstatus = syn::http::status::ok;
 
   std::string mime = "text/plain";
@@ -361,7 +360,7 @@ HttpModule::process_request_file (
 void
 HttpModule::start_http_server ()
 {
-  U3_CALL_TRACE_DBG;
+  U3_CALL_TRACE;
 
   prepare_resources ();
   debug ();

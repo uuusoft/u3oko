@@ -29,39 +29,7 @@
   - [msys2](https://www.msys2.org)
   - [cygwin](https://www.cygwin.com/install.html)
 
-Для примера, подготовка Ubuntu/Debian для сборки
-```
-sudo apt update
-sudo apt install build-essential
-wget -qO- https://apt.llvm.org/llvm.sh | sudo bash -s -- 23
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-23 100 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-23
-sudo apt install clang-format-23
-sudo ln -sf /usr/bin/clang-format-23 /usr/bin/clang-format
-sudo apt install autoconf automake libtool
-sudo apt update && sudo apt-get install pkg-config
-sudo apt install meson
-sudo apt install ninja-build
-sudo apt install -y nasm
-sudo apt install libx11-dev
-sudo apt install libdrm-dev
-#sudo apt-get install pkg-config
-sudo apt install libsystemd-dev
-sudo apt install binutils gcc-arm-linux-gnueabihf crossbuild-essential-armhf
-
-sudo dpkg --add-architecture armhf && apt update 
-sudo apt install -y libstdc++-10-dev:armhf 
-
-#sudo add-apt-repository ppa:pipewire-debian/pipewire-upstream
-#sudo apt update
-#sudo apt install pipewire-media-session-wireplumber
-#sudo apt install libpipewire-0.3-{0,dev,modules}
-#sudo apt install pipewire-audio-client-libraries
-#sudo apt install libavutil-dev
-#sudo apt install libavcodec-dev
-#sudo apt install libavformat-dev
-#sudo apt install libavfilter-dev
-```
-
+Для примера, подготовка Ubuntu/Debian для сборки ```mmedia/.ci/cmd-prebuilds/prepare-ubuntu-26.04.sh```
 
 ### Сборка:
 

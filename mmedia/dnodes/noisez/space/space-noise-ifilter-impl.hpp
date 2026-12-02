@@ -18,7 +18,8 @@ class IFilterImpl
   IFilterImpl ()          = default;
   virtual ~IFilterImpl () = default;
 
-  //  IFilterImpl interface
+  // EAI-REFACT
+  // IFilterImpl interface
   virtual void transform_int (const ::libs::core::graph::NodeID&, ::libs::icore::impl::base::obj::dll::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) = 0;
   virtual void load_int ()                                                                                                                               = 0;
 };

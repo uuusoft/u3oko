@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.05.2017
 */
-#include "all2hsl-dll-includes_int.hpp"
+#include "-all2hsl-dll-includes-int.hpp"
 #include "all2hsl-dll-info-filter-dll.hpp"
 #include "all2hsl-dll-filter-dll.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"

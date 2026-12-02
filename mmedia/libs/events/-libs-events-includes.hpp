@@ -22,8 +22,8 @@ file        -libs-events-includes.hpp
 
 #include "io/ievents.hpp"
 
-// EAI-REFACT remove exception include cast_events_funcs.hpp
-#include "mmedia/libs/iproperties/helpers/cast_events_funcs.hpp"
+// EAI-REFACT remove exception include cast-events-funcs.hpp
+#include "mmedia/libs/iproperties/helpers/cast-events-funcs.hpp"
 
 #include "helpers/get-base-msg-funcs.hpp"
 #include "helpers/wrap-events-funcs.hpp"

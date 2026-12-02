@@ -8,10 +8,11 @@
 namespace libs::utility::checks
 {
 template< typename T >
-  requires (
-    std::is_pointer_v< T >)
-T
-ptr (T val, const std::source_location& place = std::source_location::current ())
+  requires (std::is_pointer_v< T >)
+auto
+ptr (
+  T                           val,
+  const std::source_location& place = std::source_location::current ()) -> T
 {
   ::libs::utility::checks::throw_ifn ((bool) val, "", place);
   return val;
@@ -19,8 +20,10 @@ ptr (T val, const std::source_location& place = std::source_location::current ()
 
 
 template< typename T >
-const std::shared_ptr< T >&
-ptr (const std::shared_ptr< T >& val, const std::source_location& place = std::source_location::current ())
+auto
+ptr (
+  const std::unique_ptr< T >& val,
+  const std::source_location& place = std::source_location::current ()) -> const std::unique_ptr< T >&
 {
   ::libs::utility::checks::throw_ifn ((bool) val, "", place);
   return val;
@@ -28,8 +31,10 @@ ptr (const std::shared_ptr< T >& val, const std::source_location& place = std::s
 
 
 template< typename T >
-const std::weak_ptr< T >&
-ptr (const std::weak_ptr< T >& val, const std::source_location& place = std::source_location::current ())
+auto
+ptr (
+  const std::shared_ptr< T >& val,
+  const std::source_location& place = std::source_location::current ()) -> const std::shared_ptr< T >&
 {
   ::libs::utility::checks::throw_ifn ((bool) val, "", place);
   return val;
@@ -37,26 +42,52 @@ ptr (const std::weak_ptr< T >& val, const std::source_location& place = std::sou
 
 
 template< typename T >
-  requires (
-    std::is_pointer_v< T >)
-void
-must_valid_ptr (T val, const std::source_location& place = std::source_location::current ())
+auto
+ptr (
+  const std::weak_ptr< T >&   val,
+  const std::source_location& place = std::source_location::current ()) -> const std::weak_ptr< T >&
+{
+  ::libs::utility::checks::throw_ifn ((bool) val, "", place);
+  return val;
+}
+
+
+template< typename T >
+  requires (std::is_pointer_v< T >)
+auto
+must_valid_ptr (
+  T                           val,
+  const std::source_location& place = std::source_location::current ()) -> void
 {
   ::libs::utility::checks::throw_ifn ((bool) val, "", place);
 }
 
 
 template< typename T >
-void
-must_valid_ptr (const std::shared_ptr< T >& val, const std::source_location& place = std::source_location::current ())
+auto
+must_valid_ptr (
+  const std::unique_ptr< T >&& val,
+  const std::source_location&  place = std::source_location::current ()) -> void
 {
   ::libs::utility::checks::throw_ifn ((bool) val, "", place);
 }
 
 
 template< typename T >
-void
-must_valid_ptr (const std::weak_ptr< T >& val, const std::source_location& place = std::source_location::current ())
+auto
+must_valid_ptr (
+  const std::shared_ptr< T >&& val,
+  const std::source_location&  place = std::source_location::current ()) -> void
+{
+  ::libs::utility::checks::throw_ifn ((bool) val, "", place);
+}
+
+
+template< typename T >
+auto
+must_valid_ptr (
+  const std::weak_ptr< T >&&  val,
+  const std::source_location& place = std::source_location::current ()) -> void
 {
   ::libs::utility::checks::throw_ifn ((bool) val, "", place);
 }

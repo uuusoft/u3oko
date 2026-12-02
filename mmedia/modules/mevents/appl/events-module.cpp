@@ -5,8 +5,7 @@
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "../-module-events-includes-int.hpp"
-// #include "consts/module-events-const-vals.hpp"
-#include "events-module-syn.hpp"
+#include "-events-module-syn.hpp"
 #include "events-module.hpp"
 
 namespace modules::mevents::appl
@@ -14,7 +13,7 @@ namespace modules::mevents::appl
 void
 free_error_callback (void* parg, int code, const char* msg)
 {
-  U3_CALL_TRACE_DBG;
+  U3_CALL_TRACE;
   auto*             parent     = ::libs::utility::casts::reinterpret_cast_helper< EventsModule* > (parg);
   const std::string error_text = std::string (msg) + ", " + std::to_string (code);
   parent->error_callback (error_text);
@@ -46,23 +45,23 @@ EventsModule::~EventsModule ()
 }
 
 
-void
-EventsModule::check_process ()
+auto
+EventsModule::check_process () -> void
 {
 }
 
 
-void
-EventsModule::error_callback (const std::string& error_text)
+auto
+EventsModule::error_callback (const std::string& error_text) -> void
 {
   U3_LOG_EVENTS_ERROR ("sqlite error:{}", error_text);
 }
 
 
-void
+auto
 EventsModule::process_change_state_process (
   syn::IEvent::ptr&                     msg,
-  syn::ChangeStateProcessEvent::raw_ptr props)
+  syn::ChangeStateProcessEvent::raw_ptr props) -> void
 {
   try
   {
@@ -82,10 +81,10 @@ EventsModule::process_change_state_process (
 }
 
 
-void
+auto
 EventsModule::process_update_listener (
   syn::IEvent::ptr&                     msg,
-  syn::UpdateListenerEventsMsg::raw_ptr props)
+  syn::UpdateListenerEventsMsg::raw_ptr props) -> void
 {
   U3_CALL_TRACE_DBG;
   try
@@ -112,13 +111,15 @@ EventsModule::process_update_listener (
 
 
 auto
-process_error (syn::IEvent::ptr& msg, const std::string_view info) noexcept -> void
+process_error (
+  syn::IEvent::ptr&      msg,
+  const std::string_view info) noexcept -> void
 {
   U3_CALL_TRACE;
   try
   {
     auto* props = ::libs::iproperties::helpers::cast_event< syn::OpsStatusEvent > (msg);
-    ::libs::utility::checks::throw_ifn (props, U3_FORMAT ("failed cast to OpsStatusEvent for return error {}", info));
+    ::libs::utility::checks::throw_ifn (props, U3_FORMAT ("failed cast to OpsStatusEvent:{}", info));
     props->set_ops_status (::libs::events_base::OpsStatus::failed);
     props->set_ops_info (std::string (info));
   }

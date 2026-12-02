@@ -82,5 +82,11 @@
     },
     "files.associations": {
         "*.vue": "html"
+    },
+    "[kotlin]": {
+        "editor.defaultFormatter": "rnoro.vscode-ktlint-formatter" // or "mskelton.ktlint"
+    },
+    "[kotlin-script]": {
+        "editor.defaultFormatter": "rnoro.vscode-ktlint-formatter"
     }
 }

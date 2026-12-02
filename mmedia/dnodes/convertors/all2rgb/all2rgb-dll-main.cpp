@@ -4,7 +4,7 @@
 \date       01.05.2017
 \brief      Модуль преобразования всех форматов в RGB24
 */
-#include "all2rgb-dll-includes_int.hpp"
+#include "-all2rgb-dll-includes-int.hpp"
 #include "all2rgb-dll-info-filter-dll.hpp"
 #include "all2rgb-dll-filter-dll.hpp"
 

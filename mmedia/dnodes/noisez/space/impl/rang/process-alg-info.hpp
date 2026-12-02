@@ -12,8 +12,8 @@ struct ProcessAlgInfo final {
   ProcessAlgInfo ()  = default;
   ~ProcessAlgInfo () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     buf_       = nullptr;
     sbuf_      = nullptr;
@@ -22,16 +22,14 @@ struct ProcessAlgInfo final {
     impl_info_ = nullptr;
   }
 
-  bool
-  check () const
+  auto
+  check () const -> bool
   {
     if (!buf_ || !sbuf_ || !pfinfo_ || !impl_info_)
     {
       ::libs::utility::checks::mark ("failed");
       return false;
     }
-
-    // if (pfinfo_->rprops_->use_cond_buf_)
     if (impl_info_->use_cond_buf_)
     {
       return dbuf_ ? true : false;
@@ -39,10 +37,10 @@ struct ProcessAlgInfo final {
     return true;
   }
 
-  ::libs::optim::io::ProxyBuf*         buf_       = nullptr;   //< Буфер для результата фильтрации
-  const ::libs::optim::io::ProxyBuf*   sbuf_      = nullptr;   //< Буфер входных данных
-  const ::libs::optim::io::ProxyBuf*   dbuf_      = nullptr;   //< Опциональный буфер условий фильтрации
-  InfoFilter*                          pfinfo_    = nullptr;   //< Указатель на узел графа потока фильтрации
-  syn::MedianSpaceFilterProp::craw_ptr impl_info_ = nullptr;   //< Параметры фильтрации
+  syn::ProxyBuf*                       buf_ { nullptr };         //< Буфер для результата фильтрации
+  const syn::ProxyBuf*                 sbuf_ { nullptr };        //< Буфер входных данных
+  const syn::ProxyBuf*                 dbuf_ { nullptr };        //< Опциональный буфер условий фильтрации
+  InfoFilter*                          pfinfo_ { nullptr };      //< Указатель на узел графа потока фильтрации
+  syn::MedianSpaceFilterProp::craw_ptr impl_info_ { nullptr };   //< Параметры фильтрации
 };
 }   // namespace dnodes::noisez::space::impl::rang

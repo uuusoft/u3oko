@@ -28,6 +28,14 @@ chmod +x ./gradlew
 ./gradlew installDebug
 
 #adb pair 192.168.88.216:41325 <code from device>
+#adb devices
+#export ANDROID_SERIAL=<device>
+#adb -s <device> shell
+#adb shell monkey -p com.uuusoft.u3oko 1
+
+#adb logcat *:E
+#adb logcat *:W
+
 #adb connect 192.168.88.216:45289
 #adb -s 192.168.88.216:41807 shell pidof com.uuusoft.u3oko
 #adb -s 192.168.88.216:41807 logcat uuu:V *:S

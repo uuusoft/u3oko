@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "libs-iproperties-includes_int.hpp"
+#include "-libs-iproperties-includes-int.hpp"
 #include "shared-property-storage.hpp"
 
 namespace libs::iproperties

@@ -4,7 +4,7 @@
 \date       01.01.2017
 \brief      Функции для получения количества байт и размерности от формата данных
 */
-#include "../../utility-lib-includes_int.hpp"
+#include "../../-utility-lib-includes-int.hpp"
 #include "uids2bytes_funcs.hpp"
 
 namespace libs::utility::uids::helpers

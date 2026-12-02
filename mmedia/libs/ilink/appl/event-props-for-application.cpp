@@ -3,8 +3,8 @@
 \date       02.03.2022
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../libs-ilink-includes_int.hpp"
-#include "libs-ilink-appl-includes_int.hpp"
+#include "../-libs-ilink-includes-int.hpp"
+#include "-libs-ilink-appl-includes-int.hpp"
 #include "event-props-for-application.hpp"
 
 namespace libs::ilink::appl

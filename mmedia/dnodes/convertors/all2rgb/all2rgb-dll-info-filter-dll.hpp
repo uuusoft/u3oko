@@ -13,6 +13,6 @@ struct InfoFilter final : public ::libs::icore::impl::base::obj::dll::BaseInfoFi
 
   auto init () -> void;
 
-  syn::VideoConvertProp::raw_ptr rprops_ = nullptr;   //< Настроенный указатель на свойства (для удобства)
+  syn::VideoConvertProp::raw_ptr rprops_ { nullptr };   //< Настроенный указатель на свойства (для удобства)
 };
 }   // namespace dnodes::convertors::all2rgb

@@ -5,8 +5,8 @@
 \date       10.11.2026
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../libs-ilink-includes_int.hpp"
-#include "../libs-ilink-appl-includes_int.hpp"
+#include "../../-libs-ilink-includes-int.hpp"
+#include "../-libs-ilink-appl-includes-int.hpp"
 #include "enum-deinit-stages.hpp"
 
 namespace libs::ilink::appl::root

@@ -18,6 +18,6 @@ class IAlgImpl
   IAlgImpl ()          = default;
   virtual ~IAlgImpl () = default;
 
-  virtual void process (const ProcessAlgInfo& info) = 0;
+  virtual auto process (const ProcessAlgInfo&) -> void = 0;
 };
 }   // namespace dnodes::noisez::space::impl::rang

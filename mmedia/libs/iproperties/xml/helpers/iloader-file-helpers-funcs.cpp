@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       17.02.2022
 */
-#include "../libs-iproperties-xml-includes_int.hpp"
+#include "../-libs-iproperties-xml-includes-int.hpp"
 
 namespace libs::iproperties::xml::helpers
 {

@@ -44,10 +44,10 @@ struct LoadedImage final {
 
   ~LoadedImage () = default;
 
-  std::int32_t        width_  = 0;
-  std::int32_t        height_ = 0;
-  std::int32_t        bppx_   = 0;
-  syn::IBlockMem::ptr data_   = {};
+  std::int32_t        width_ { 0 };
+  std::int32_t        height_ { 0 };
+  std::int32_t        bppx_ { 0 };
+  syn::IBlockMem::ptr data_ {};
 };
 
 
@@ -91,5 +91,6 @@ class SourceImpl final : public ::dnodes::sources::gen_lib::ISourceImpl
   bufs_storage_type          loaded_images_;                                               //<
   float                      off_first_image_ { 0.0F };                                    //<
   syn::IHardwareCapture::ptr icapture_ { std::make_shared< syn::IHardwareCapture > () };   //<
+  std::string                picters_folder_;                                              //<
 };
 }   // namespace dnodes::sources::pict_vgen

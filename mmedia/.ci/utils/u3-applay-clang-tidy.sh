@@ -4,4 +4,4 @@
 # date        01.04.2026
 # copyright   Erashov A.I.
 
-run-clang-tidy -p .
+run-clang-tidy -p ./../../../../u3builds-bin-linux-x64-clang-lib-dbg-address-Ninja

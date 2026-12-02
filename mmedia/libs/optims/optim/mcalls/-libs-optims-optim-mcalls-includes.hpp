@@ -1,0 +1,16 @@
+#pragma once
+/**
+\file       -libs-optims-optim-mcalls-includes.hpp
+\date       01.05.2017
+\author     Erashov Anton erashov2026@proton.me
+*/
+#include "-lib-optim-mcalls-const-vals.hpp"
+
+#include "../-lib-optim-syn.hpp"
+#include "../io/-libs-optims-optim-io-includes.hpp"
+#include "helpers/check_mcall_align_func.hpp"
+#include "aligns.hpp"
+#include "mtfunc-info.hpp"
+#include "mtfunc-shared-info.hpp"
+#include "imcaller.hpp"
+#include "caller-impl.hpp"

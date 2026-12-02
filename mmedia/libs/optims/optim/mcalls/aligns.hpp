@@ -11,15 +11,15 @@ struct Aligns final {
   Aligns ()  = default;
   ~Aligns () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     ax_ = 16;
     ay_ = 1;
   }
 
-  void
-  self_test () const
+  auto
+  self_test () const -> void
   {
     ::libs::utility::checks::throw_ifn (
       ::libs::optim::mcalls::helpers::check_mcall_align (ax_),

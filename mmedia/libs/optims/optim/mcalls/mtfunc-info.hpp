@@ -16,8 +16,8 @@ struct MTFuncInfo final {
 
   ~MTFuncInfo () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     pfunc_           = nullptr;
     dest_div_koeffy_ = 1;

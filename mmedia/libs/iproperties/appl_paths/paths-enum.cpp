@@ -3,8 +3,8 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       17.02.2012
 */
-#include "../libs-iproperties-includes_int.hpp"
-#include "libs-iproperties-appl-paths-includes.hpp"
+#include "../-libs-iproperties-includes-int.hpp"
+#include "-libs-iproperties-appl-paths-includes.hpp"
 
 namespace libs::iproperties::appl_paths
 {

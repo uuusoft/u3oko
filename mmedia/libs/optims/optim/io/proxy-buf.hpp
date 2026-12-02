@@ -122,8 +122,8 @@ struct ProxyBuf final {
     check (debinfo);
   }
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     buf_        = nullptr;
     stride_     = 0;
@@ -135,14 +135,14 @@ struct ProxyBuf final {
   /// Функция отключения флага константности
   /// Введена т.к. иногда требуется изменить параметры константного буфера
   /// EAI-REFACT
-  void
-  reset_const ()
+  auto
+  reset_const () -> void
   {
     const_data_ = false;
   }
 
-  void
-  check (const char* info) const
+  auto
+  check (const char* info) const -> void
   {
     if (!buf_)
     {
@@ -155,55 +155,55 @@ struct ProxyBuf final {
     ::libs::utility::checks::throw_if (width_ > stride_, U3_FORMAT ("stride less width {} {} {}", width_, stride_, info));
   }
 
-  bool
-  self_test () const
+  auto
+  self_test () const -> bool
   {
     return buf_ && stride_ && width_ && height_ && width_ <= stride_;
   }
 
-  std::int16_t*
-  buf ()
+  auto
+  buf () -> std::int16_t*
   {
     ::libs::utility::checks::throw_ifn (!const_data_);
     return buf_;
   }
 
-  const std::int16_t*
-  buf () const
+  auto
+  buf () const -> const std::int16_t*
   {
     return buf_;
   }
 
-  std::uint8_t*
-  ubuf ()
+  auto
+  ubuf () -> std::uint8_t*
   {
     ::libs::utility::checks::throw_ifn (!const_data_);
     return U3_CAST_CPROXY_BUFF< std::uint8_t* > (buf_);
   }
 
-  const std::uint8_t*
-  ubuf () const
+  auto
+  ubuf () const -> const std::uint8_t*
   {
     return U3_CAST_CPROXY_BUFF< const std::uint8_t* > (buf_);
   }
 
-  void
-  set_buf (int16_t* buf)
+  auto
+  set_buf (int16_t* buf) -> void
   {
     buf_        = buf;
     const_data_ = false;
   }
 
-  void
-  set_ubuf (uint8_t* buf)
+  auto
+  set_ubuf (uint8_t* buf) -> void
   {
     ::libs::utility::checks::throw_ifn ((bool) buf);
     buf_        = U3_CAST_CPROXY_BUFF< std::int16_t* > (buf);
     const_data_ = false;
   }
 
-  std::int16_t*
-  get_line (std::uint32_t indx, bool unsafe = false)
+  auto
+  get_line (std::uint32_t indx, bool unsafe = false) -> std::int16_t*
   {
     ::libs::utility::checks::throw_ifn (!const_data_);
     ::libs::utility::checks::throw_ifn (buf_, "buf_");
@@ -211,14 +211,15 @@ struct ProxyBuf final {
     return U3_CAST_CPROXY_BUFF< std::int16_t* > (ubuf () + stride_ * indx);
   }
 
-  const std::int16_t*
-  get_cline (std::uint32_t indx, bool unsafe = false) const
+  auto
+  get_cline (std::uint32_t indx, bool unsafe = false) const -> const std::int16_t*
   {
     ::libs::utility::checks::throw_ifn (buf_, "buf_:");
     ::libs::utility::checks::throw_if (indx >= height_, U3_FORMAT ("indx < height_ {} {}", indx, height_));
     return U3_CAST_CPROXY_BUFF< const std::int16_t* > (ubuf () + stride_ * indx);
   }
 
+  // EAI-REFACT
   std::uint32_t width_ { 0 };    //< Ширина данных в пикселях
   std::uint32_t height_ { 0 };   //< Высота данных в пикселях
   std::uint32_t stride_ { 0 };   //< Ширина строки в байтах

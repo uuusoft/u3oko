@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "includes_int.hpp"
+#include "-picter-vgen-includes-int.hpp"
 #include "pict-vgen-source-impl.hpp"
 
 namespace dnodes::sources::pict_vgen

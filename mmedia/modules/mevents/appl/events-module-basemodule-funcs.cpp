@@ -5,8 +5,7 @@
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "../-module-events-includes-int.hpp"
-// #include "consts/module-events-const-vals.hpp"
-#include "events-module-syn.hpp"
+#include "-events-module-syn.hpp"
 #include "events-module.hpp"
 
 namespace modules::mevents::appl
@@ -25,7 +24,10 @@ EventsModule::init_proxys_int ()
 {
   U3_CALL_TRACE_DBG;
   super::init_proxys_int ();
-  ::libs::utility::checks::throw_ifn (::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (), "create block mem allocator");
+
+  ::libs::utility::checks::throw_ifn (
+    ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (),
+    "create block mem allocator");
 }
 
 

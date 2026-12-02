@@ -11,8 +11,8 @@
 
 #include "mmedia/libs/utility/sqlite/sqlite-call-helper-funcs.hpp"
 
-#include "appl/storage-module-syn.hpp"
-#include "appl/consts/storage-module-const-vals.hpp"
+#include "appl/-storage-module-syn.hpp"
+#include "appl/-storage-module-const-vals.hpp"
 #include "appl/impl/enum-impl-runs.hpp"
 #include "appl/impl/id-storage-chunk.hpp"
 #include "appl/impl/istorage-impl.hpp"

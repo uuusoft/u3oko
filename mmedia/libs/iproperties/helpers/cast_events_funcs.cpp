@@ -3,8 +3,8 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       04.08.2018
 */
-#include "../libs-iproperties-includes_int.hpp"
-#include "cast_events_funcs.hpp"
+#include "../-libs-iproperties-includes-int.hpp"
+#include "cast-events-funcs.hpp"
 
 namespace libs::iproperties::helpers
 {

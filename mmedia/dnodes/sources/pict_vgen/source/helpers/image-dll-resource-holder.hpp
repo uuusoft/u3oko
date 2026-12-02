@@ -7,9 +7,7 @@
 
 namespace dnodes::sources::pict_vgen::helpers
 {
-template<
-  typename TTRes,
-  void (__stdcall* free_func) (TTRes*) >
+template< typename TTRes, void (__stdcall* free_func) (TTRes*) >
 class ResourceHolder final
 {
   public:
@@ -84,6 +82,6 @@ class ResourceHolder final
   }
 
   private:
-  TTRes* val_ = nullptr;
+  TTRes* val_ { nullptr };
 };
 }   // namespace dnodes::sources::pict_vgen::helpers

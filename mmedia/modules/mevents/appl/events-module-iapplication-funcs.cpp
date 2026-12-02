@@ -4,8 +4,7 @@
 \date       01.01.2017
 */
 #include "../-module-events-includes-int.hpp"
-// #include "consts/module-events-const-vals.hpp"
-#include "events-module-syn.hpp"
+#include "-events-module-syn.hpp"
 #include "events-module.hpp"
 
 namespace modules::mevents::appl

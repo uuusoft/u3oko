@@ -35,8 +35,8 @@ class VideoSpaceNoiseRemoverProp final : virtual public events_base::Event
     return ret;
   }
 
-  std::string      name_impl_ = "default";   //< Имя реализации, которая будет использована для фильтрации
-  source_bufs_type bufs_;                    //< Список буферов с настройками для фильтрации
+  std::string      name_impl_ { "default" };   //< Имя реализации, которая будет использована для фильтрации
+  source_bufs_type bufs_;                      //< Список буферов с настройками для фильтрации
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)

@@ -26,69 +26,69 @@ class hioptim final
 
   ~hioptim () = default;
 
-  bool
-  self_test () const
+  auto
+  self_test () const -> bool
   {
     return pfunc_ ? true : false;
   }
 
-  ::libs::optim::io::mtcall_func
-  get () const
+  auto
+  get () const -> ::libs::optim::io::mtcall_func
   {
     ::libs::utility::checks::throw_ifn (self_test ());
     const ::libs::optim::io::mtcall_func ret = pfunc_->load ();
     return ret;
   }
 
-  void
-  set (::libs::optim::io::mtcall_func pfunct)
+  auto
+  set (::libs::optim::io::mtcall_func pfunct) -> void
   {
     ::libs::utility::checks::throw_ifn (self_test ());
     pfunc_->store (pfunct);
   }
 
-  void
-  set_algoritm_name (const std::string& id)
+  auto
+  set_algoritm_name (const std::string& id) -> void
   {
     ::libs::utility::checks::throw_ifn (!id.empty ());
     id_func_ = id;
   }
 
-  std::string
-  get_algoritm_name () const
+  auto
+  get_algoritm_name () const -> std::string
   {
     ::libs::utility::checks::throw_ifn (!id_func_.empty ());
     return id_func_;
   }
 
-  std::uint32_t
-  get_block_align_x () const
+  auto
+  get_block_align_x () const -> std::uint32_t
   {
     return block_align_x_;
   }
 
-  void
-  set_block_align_x (std::uint32_t val)
+  auto
+  set_block_align_x (std::uint32_t val) -> void
   {
     block_align_x_ = val;
   }
 
-  std::uint32_t
-  get_block_align_y () const
+  auto
+  get_block_align_y () const -> std::uint32_t
   {
     return block_align_y_;
   }
 
-  void
-  set_block_align_y (std::uint32_t val)
+  auto
+  set_block_align_y (std::uint32_t val) -> void
   {
     block_align_y_ = val;
   }
 
   private:
-  func_type*    pfunc_         = nullptr;         //< Указатель на функцию
-  std::uint32_t block_align_x_ = 1;               //< Выравнение блока по оси X
-  std::uint32_t block_align_y_ = 1;               //< Выравнение блока по оси Y
-  std::string   id_func_       = "unknown alg";   //< Текстовый идентификатор алгоритма функции
+  func_type*    pfunc_ { nullptr };           //< Указатель на функцию
+  std::uint32_t block_align_x_ { 1 };         //< Выравнение блока по оси X
+  std::uint32_t block_align_y_ { 1 };         //< Выравнение блока по оси Y
+  std::string   id_func_ { "unknown alg" };   //< Текстовый идентификатор алгоритма функции
 };
 }   // namespace libs::optim::io

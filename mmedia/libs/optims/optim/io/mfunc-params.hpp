@@ -26,16 +26,16 @@ struct MTFuncParams final {
 
   ~MTFuncParams () = default;
 
-  std::vector< std::int16_t* >       arrayss_;                 //< old shit U3-REFACT
-  std::vector< std::int16_t** >      parrayss_;                //< old shit U3-REFACT
-  std::vector< std::uint32_t >       uints_;                   //< old shit U3-REFACT
-  std::vector< std::int32_t >        ints_;                    //< old shit U3-REFACT
-  std::vector< std::int32_t* >       pints_;                   //< old shit U3-REFACT
-  std::vector< float >               floats_;                  //< old shit U3-REFACT
-  std::vector< bool >                bools_;                   //< old shit U3-REFACT
-  std::vector< const std::int16_t* > consts_;                  //< old shit U3-REFACT
-  const std::uint16_t*               dest_mask_   = nullptr;   //< old shit U3-REFACT
-  const std::uint16_t*               source_mask_ = nullptr;   //< old shit U3-REFACT
-  any_params_type                    evals_;                   //<
+  std::vector< std::int16_t* >       arrayss_;                   //< old shit U3-REFACT
+  std::vector< std::int16_t** >      parrayss_;                  //< old shit U3-REFACT
+  std::vector< std::uint32_t >       uints_;                     //< old shit U3-REFACT
+  std::vector< std::int32_t >        ints_;                      //< old shit U3-REFACT
+  std::vector< std::int32_t* >       pints_;                     //< old shit U3-REFACT
+  std::vector< float >               floats_;                    //< old shit U3-REFACT
+  std::vector< bool >                bools_;                     //< old shit U3-REFACT
+  std::vector< const std::int16_t* > consts_;                    //< old shit U3-REFACT
+  const std::uint16_t*               dest_mask_ { nullptr };     //< old shit U3-REFACT
+  const std::uint16_t*               source_mask_ { nullptr };   //< old shit U3-REFACT
+  any_params_type                    evals_;                     //<
 };
 }   // namespace libs::optim::io

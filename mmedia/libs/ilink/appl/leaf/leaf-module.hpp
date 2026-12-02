@@ -22,17 +22,17 @@ class LeafModule : public ::libs::ilink::appl::base::BaseModule
   /// Функция обработки сообщения
   /// \param[in]  evnt сообщение
   /// \return     true, если нужно продолжить работу цикла выборки сообщений, или false
-  auto catch_event (::libs::events::IEvent::ptr& evnt) -> bool;
+  auto catch_event (::libs::events::IEvent::ptr&) -> bool;
 
   /// Функция решения, нужно ли засыпать в рабочем потоке после обработки текущего сообщения
   /// \param[in]  now_recv_evnt  флаг, сообщение было получено
   /// \return     true, если нужно заснуть в рабочем потоке на некоторое время
-  auto is_now_thread_to_sleep (bool now_recv_evnt) -> bool;
+  auto is_now_thread_to_sleep (bool) -> bool;
 
   private:
   U3_ADD_SUPER_CLASS (::libs::ilink::appl::base::BaseModule)
 
-  virtual auto catch_event_int (::libs::events::IEvent::ptr& evnt) -> bool = 0;
-  virtual auto is_now_thread_to_sleep_int (bool now_recv_evnt) -> bool     = 0;
+  virtual auto catch_event_int (::libs::events::IEvent::ptr&) -> bool = 0;
+  virtual auto is_now_thread_to_sleep_int (bool) -> bool              = 0;
 };
 }   // namespace libs::ilink::appl::leaf

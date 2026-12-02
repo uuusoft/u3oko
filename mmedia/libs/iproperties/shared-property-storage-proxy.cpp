@@ -3,8 +3,8 @@
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "libs-iproperties-includes_int.hpp"
-#include "libs-iproperties-includes.hpp"
+#include "-libs-iproperties-includes-int.hpp"
+#include "-libs-iproperties-includes.hpp"
 #include "shared-property-storage-proxy.hpp"
 
 namespace libs::iproperties

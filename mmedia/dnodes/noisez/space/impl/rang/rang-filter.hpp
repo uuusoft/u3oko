@@ -22,17 +22,17 @@ class RangFilter final : public IFilterImpl
 
   private:
   // IFilterImpl overrides
-  virtual void transform_int (const ::libs::core::graph::NodeID&, space::syn::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) override;
-  virtual void load_int () override;
+  virtual auto transform_int (const ::libs::core::graph::NodeID&, space::syn::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) -> void override;
+  virtual auto load_int () -> void override;
 
   /// Функция выбора наиболее подходящего алгоритма сортировки Учитывается длина сортируемой последовательности и ранг числа
   /// \return реализация
-  IAlgImpl::ptr make_rang_impl (InfoFilter& finfo, syn::MedianSpaceFilterProp::raw_ptr impl_info);
+  auto make_rang_impl (InfoFilter&, syn::MedianSpaceFilterProp::raw_ptr) -> IAlgImpl::ptr;
 
-  ::libs::optim::mcalls::IMCaller::ptr  pthreads_;                    //< Пул рабочих потоков
-  ::libs::optim::io::hioptim::func_type store_call_;                  //< Поле для многопоточного вызова
-  ::libs::optim::io::hioptim            ext_call_ { &store_call_ };   //< Поле для многопоточного вызова
-  syn::IVideoBuf::ptr                   temp_src_buf_;                //< Временный буфер, для хранения буфера-источника
-  algs_storage_type                     algs_;                        //< Массив реализации для каждого рабочего потока
+  syn::IMCaller::ptr      pthreads_;                    //< Пул рабочих потоков
+  syn::hioptim::func_type store_call_;                  //< Поле для многопоточного вызова
+  syn::hioptim            ext_call_ { &store_call_ };   //< Поле для многопоточного вызова
+  syn::IVideoBuf::ptr     temp_src_buf_;                //< Временный буфер, для хранения буфера-источника
+  algs_storage_type       algs_;                        //< Массив реализации для каждого рабочего потока
 };
 }   // namespace dnodes::noisez::space::impl::rang

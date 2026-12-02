@@ -3,7 +3,7 @@
 \date       25.02.2026
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../utility-lib-includes_int.hpp"
+#include "../-utility-lib-includes-int.hpp"
 #include "update_register_lib_func.hpp"
 #include "libs-helpers-files-includes.hpp"
 #include "update-home-folder-func.hpp"

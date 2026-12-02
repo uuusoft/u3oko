@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "mmedia/libs/optims/optims.hpp"
+#include "mmedia/libs/optims/-libs-optims-includes.hpp"
 
 #include "../ioptim-alg.hpp"
 #include "../ioptim-impl.hpp"

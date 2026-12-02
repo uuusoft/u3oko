@@ -1,0 +1,11 @@
+#pragma once
+/**
+file        -libs-ilink-includes.hpp
+\author     Erashov Anton erashov2026@proton.me
+\date       10.12.2016
+\brief      Файл, определяет набор интерфейсов и типов для ядра
+*/
+#include "-libs-ilink-syn.hpp"
+#include "-libs-ilink-const-vals.hpp"
+#include "link-creator-proxy.hpp"
+#include "loader/-libs-ilink-loader-includes.hpp"

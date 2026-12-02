@@ -12,9 +12,9 @@ struct InfoFilter final : public ::libs::icore::impl::base::obj::dll::BaseInfoFi
   InfoFilter ();
   virtual ~InfoFilter () = default;
 
-  syn::VideoSpaceNoiseRemoverProp::raw_ptr rprops_ = nullptr;    //< Настроенный указатель на свойства (для удобства)
-  syn::ExpandedTimes                       expand_time_algs_;    //< Поле для логирования времени работы
-  std::int64_t                             counter_frame_ = 0;   //< Количество обработанных кадров
-  syn::MedianSpaceFilterProp               median_props_;        //<
+  syn::VideoSpaceNoiseRemoverProp::raw_ptr rprops_ { nullptr };    //< Настроенный указатель на свойства (для удобства)
+  syn::ExpandedTimes                       expand_time_algs_;      //< Поле для логирования времени работы
+  std::int64_t                             counter_frame_ { 0 };   //< Количество обработанных кадров
+  syn::MedianSpaceFilterProp               median_props_;          //<
 };
 }   // namespace dnodes::noisez::space

@@ -4,8 +4,8 @@
 \date       01.01.2017
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "libs-ilink-loader-includes_int.hpp"
-#include "../libs-ilink-includes_int.hpp"
+#include "-libs-ilink-loader-includes-int.hpp"
+#include "../-libs-ilink-includes-int.hpp"
 #include "memory"
 #include "loader-code.hpp"
 

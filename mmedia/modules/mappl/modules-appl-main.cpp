@@ -17,8 +17,8 @@
 #include "-module-appl-includes-int.hpp"
 #include "modules-appl.hpp"
 
-void
-signal_stop_process (int signal)
+auto
+signal_stop_process (int signal) -> void
 {
   static std::atomic< std::uint32_t > stop_counter = 0;
   if (::modules::mappl::g_module_appl && ::modules::mappl::g_module_appl->impl () && 0 == stop_counter)
@@ -34,13 +34,13 @@ signal_stop_process (int signal)
 }
 
 
-void
-signal_abort_process (int signal)
+auto
+signal_abort_process (int signal) -> void
 {
   static std::atomic< std::uint32_t > abort_counter = 0;
   if (0 == abort_counter % 32)
   {
-    U3_XLOG_WARN ("signal_abort_process {} counter:{}", signal, abort_counter.load ());
+    U3_XLOG_WARN ("signal_abort_process num:{} counter:{}", signal, abort_counter.load ());
     // std::abort ();   // debug
     std::exit (signal);
   }
@@ -48,8 +48,8 @@ signal_abort_process (int signal)
 }
 
 
-void
-prepare_process ()
+auto
+prepare_process () -> void
 {
   U3_CALL_TRACE_DBG;
   ::libs::ilink::appl::base::register_events_for_module ();
@@ -82,8 +82,8 @@ prepare_process ()
 }
 
 
-void
-init_process (int argc, char* argv[])
+auto
+init_process (int argc, char* argv[]) -> void
 {
   const std::string curfolder = ::libs::iproperties::appl_paths::get_current_folder ();
   U3_CALL_TRACE_INFO ("argc:{} curfolder{}", argc, curfolder);
@@ -95,15 +95,15 @@ init_process (int argc, char* argv[])
 }
 
 
-void
-work_process ()
+auto
+work_process () -> void
 {
   ::modules::mappl::g_module_appl->impl ()->appl_work ();
 }
 
 
-void
-deinit_impl_application ()
+auto
+deinit_impl_application () -> void
 {
   U3_CALL_TRACE;
   auto applimpl = ::modules::mappl::g_module_appl->impl ();
@@ -112,8 +112,8 @@ deinit_impl_application ()
 }
 
 
-void
-deinit_properties ()
+auto
+deinit_properties () -> void
 {
   U3_CALL_TRACE;
   const auto& istorage = ::libs::iproperties::helpers::get_storage ();
@@ -123,8 +123,8 @@ deinit_properties ()
 }
 
 
-void
-deinit_links ()
+auto
+deinit_links () -> void
 {
   U3_CALL_TRACE;
   ::libs::ilink::LinkCreatorProxy::raw_ptr lproxy = ::libs::ilink::LinkCreatorProxy::instance ();
@@ -133,8 +133,8 @@ deinit_links ()
 }
 
 
-void
-deinit_process ()
+auto
+deinit_process () -> void
 {
   U3_CALL_TRACE;
   deinit_impl_application ();
@@ -143,8 +143,8 @@ deinit_process ()
 }
 
 
-void
-setup_signals_catch ()
+auto
+setup_signals_catch () -> void
 {
   U3_CALL_TRACE;
   std::signal (SIGINT, signal_stop_process);
@@ -160,7 +160,7 @@ extern "C" BOOST_SYMBOL_EXPORT auto
 main_impl (int argc, char* argv[]) -> int
 {
   U3_CALL_TRACE;
-  int ret = 0;
+  int ret { 0 };
 
   try
   {

@@ -4,9 +4,6 @@
 # date        01.01.2026
 # copyright   Erashov A.I.
 
-# ./u3oko-android-rel-lib-none-clang-ninja.sh
-# ./u3oko-linux-dbg-dll-none-clang-ninja.sh
-
 clear
 
 if [[ ! -v ASAN_OPTIONS ]]; then
@@ -65,7 +62,12 @@ U3_FILE_TOOLCHAIN=$(basename ${U3_TOOLCHAIN} .cmake)
 U3_BIN=./../../u3builds-bin-${U3_FILE_TOOLCHAIN}-${U3_LIBS_PREFIX}-${U3_BUILD_PREFIX}-${U3_SANITY}-${U3_GENERATOR_PATH_NAME}
 #U3_EXT_PARAMS="-DU3_FORCE_RECOMPILE_3RDLIBS=0"
 U3_TOOLCHAIN_PATH=$(realpath ${U3_TOOLCHAIN})
-U3_BUILDS_JOB=12
+
+
+if [[ -z ${U3_BUILDS_JOB} ]]; then
+    #U3_BUILDS_JOB=$(nproc)
+    U3_BUILDS_JOB=$(LC_ALL=C lscpu | awk '/^Core\(s\) per socket:/ {cores=$NF} /^Socket\(s\):/ {sockets=$NF} END {print cores*sockets}')
+fi
 
 echo U3_APPL_NAME=${U3_APPL_NAME}
 echo U3_TOOLCHAIN=${U3_TOOLCHAIN}
@@ -118,7 +120,8 @@ if [[ ${U3_BUILD_TESTING} == "1" ]]; then
 fi
 
 # build
-cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD}
+result=$(cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD})
+echo "result=${result}"
 
 # copy resource
 echo cp -r ./.assets/xmls/templates   ${U3_BIN}/${U3_OS}/${U3_BUILD}

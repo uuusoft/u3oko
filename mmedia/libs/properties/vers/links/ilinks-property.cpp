@@ -4,9 +4,9 @@
 \date       02.03.2022
 */
 // REFACTOR include
-#include "../../libs-properties-includes_int.hpp"
+#include "../../-libs-properties-includes-int.hpp"
 #include "../../../events/-libs-events-includes.hpp"
-#include "../../../link/libs-link-includes.hpp"
+#include "../../../link/-libs-link-includes.hpp"
 
 #include "../../ishared-property.hpp"
 #include "links-application.hpp"

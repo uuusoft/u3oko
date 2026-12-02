@@ -6,7 +6,7 @@
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "-module-events-includes-int.hpp"
-#include "appl/events-module-syn.hpp"
+#include "appl/-events-module-syn.hpp"
 #include "appl/events-module.hpp"
 
 namespace modules::mevents::appl
@@ -19,8 +19,8 @@ factory_impl_mevents (
   static std::mutex eventssinc;
   std::scoped_lock  lock (eventssinc);
 
-  static std::int64_t               count_eventsrefs = 0;
-  static syn::IApplication::raw_ptr eventsappl       = nullptr;
+  static std::int64_t               count_eventsrefs { 0 };
+  static syn::IApplication::raw_ptr eventsappl { nullptr };
 
   if (create)
   {
