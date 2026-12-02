@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       20.02.2026
 */
-#include "../v4l2-vgen-includes_int.hpp"
+#include "../-v4l2-vgen-includes-int.hpp"
 #include "v4l2-vgen-video-impl.hpp"
 
 // old shit
@@ -335,7 +335,7 @@ VideoImpl::buf_callback_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
     {
       time_type  end        = U3_GET_CURRENT_TIME;
       auto       diff_time  = end - video_beg_time_;
-      const auto req_stride = width * ::libs::utility::uids::helpers::get_count_bytes_from_format (::libs::utility::uids::minor::id_val::rgb32);
+      const auto req_stride = width * ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32);
 
       buf->buf_alloc (::utils::dbufs::video::AllocParams (width, height, req_stride, ::libs::utility::uids::minor::id_val::y8));
 

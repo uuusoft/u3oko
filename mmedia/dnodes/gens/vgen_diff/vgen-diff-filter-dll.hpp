@@ -17,7 +17,7 @@ class Filter final :
 
   private:
   //  internal typess
-  using off2bufs_type = boost::unordered_flat_map< syn::persistent_off_buf_type, ::utils::dbufs::video::IVideoBuf::ptr, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using off2bufs_type = boost::unordered_flat_map< syn::persistent_off_buf_type, ::utils::dbufs::video::IVideoBuf::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
   U3_ADD_SUPER_CLASS (::libs::icore::impl::base::obj::dll::FilterImpl< InfoFilter >)
 
   // IFilter overrides

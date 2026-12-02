@@ -13,12 +13,12 @@
 #include "checks/check-state-funcs.hpp"
 #include "checks/check-ptr-funcs.hpp"
 
-#include "utils/int2type.hpp"
+// #include "utils/int2type.hpp"
 #include "utils/cuuid.hpp"
 #include "utils/check-bounds-funcs.hpp"
 #include "utils/values-storage.hpp"
 #include "utils/val-transform-block.hpp"
-#include "utils/transparet-string-hash.hpp"
+#include "utils/unified-string-hash.hpp"
 
 #include "sys/isys-info.hpp"
 #include "sys/factory_about_sys.hpp"

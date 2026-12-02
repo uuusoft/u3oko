@@ -11,7 +11,7 @@ namespace utils::dbufs::video::consts::offs
 auto
 str2eoffbuf (const std::string& key) -> const off_buf_type
 {
-  static const boost::unordered_flat_map< std::string, const off_buf_type, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > valmap = {
+  static const boost::unordered_flat_map< std::string, const off_buf_type, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > valmap = {
     { "", invalid },
     { "-", invalid },
     { "?", invalid },

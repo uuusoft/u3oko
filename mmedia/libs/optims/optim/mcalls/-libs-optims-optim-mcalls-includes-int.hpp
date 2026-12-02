@@ -9,7 +9,7 @@
 #include "mmedia/libs/link/-libs-link-includes.hpp"
 #include "mmedia/libs/core/-libs-cores-core-includes.hpp"
 #include "mmedia/libs/properties/-libs-properties-includes.hpp"
-#include "mmedia/libs/events_base/events-base-includes.hpp"
+#include "mmedia/libs/events_base/-events-base-includes.hpp"
 #include "mmedia/libs/events_log/-libs-events-log-includes.hpp"
 #include "-libs-optims-optim-mcalls-includes.hpp"
 #include "helpers/buf_divide_funcs.hpp"

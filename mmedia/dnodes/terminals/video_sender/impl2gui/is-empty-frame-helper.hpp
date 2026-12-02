@@ -5,7 +5,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 
-// old shit
+// EAI-REFACT remove old shit
 namespace dnodes::terminals::video_sender::impl2gui
 {
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY

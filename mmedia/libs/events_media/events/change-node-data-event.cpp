@@ -3,9 +3,9 @@
 \date       01.08.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../includes_int.hpp"
+#include "../-events-media-includes-int.hpp"
 #include "change-node-data-event.hpp"
 
 namespace libs::events_media::events
@@ -16,6 +16,7 @@ ChangeNodeDataEvent::ChangeNodeDataEvent (
   const id_graph_type&      id_graph,
   const id_node_graph_type& id_node,
   events_list_type          events) :
+
   BaseNodesDataEvent (BaseNodesDataEvent::Acessor (0), id_graph),
   action_ (action),
   id_node_ (id_node),

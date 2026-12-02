@@ -4,7 +4,7 @@
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 #include "mmedia/libs/ilink/-libs-ilink-const-vals.hpp"
 #include "mmedia/libs/events/-libs-events-includes.hpp"
@@ -12,7 +12,7 @@
 #include "mmedia/libs/core/-libs-cores-core-includes.hpp"
 #include "mmedia/libs/properties/-libs-properties-includes.hpp"
 
-#include "mmedia/libs/events_base/events-base-includes.hpp"
+#include "mmedia/libs/events_base/-events-base-includes.hpp"
 #include "mmedia/libs/events_log/-libs-events-log-includes.hpp"
 
 #include "mmedia/libs/optims/optim/io/-libs-optims-optim-io-includes.hpp"
@@ -24,11 +24,11 @@
 #include "mmedia/libs/icore/-libs-icore-includes.hpp"
 
 #include "mmedia/libs/events_gui/includes.hpp"
-#include "mmedia/libs/events_media/includes.hpp"
+#include "mmedia/libs/events_media/-events-media-includes.hpp"
 #include "mmedia/libs/events_msg/events-msg-includes.hpp"
-#include "mmedia/libs/events_http/includes.hpp"
-#include "mmedia/libs/events_storage/events-storage-includes.hpp"
-#include "mmedia/libs/events_user/events-user-includes.hpp"
+#include "mmedia/libs/events_http/-events-http-includes.hpp"
+#include "mmedia/libs/events_storage/-events-storage-includes.hpp"
+#include "mmedia/libs/events_user/-events-user-includes.hpp"
 
 #include "mmedia/libs/ilink/-libs-ilink-includes.hpp"
 #include "mmedia/libs/ilink/appl/-libs-ilink-appl-includes.hpp"

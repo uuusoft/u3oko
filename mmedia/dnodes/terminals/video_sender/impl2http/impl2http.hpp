@@ -15,10 +15,6 @@ class Impl2Http final : public IImplSender
 
   private:
   //  IImplSender overrides
-  virtual void send_int (
-    const InfoFilter&,
-    const syn::TransformInfo&,
-    const syn::Buff2ModuleInfo::craw_ptr,
-    syn::IVideoBuf::raw_ptr) override;
+  virtual auto send_int (const InfoFilter&, const syn::TransformInfo&, const syn::Buff2ModuleInfo::craw_ptr, syn::IVideoBuf::raw_ptr) -> void override;
 };
 }   // namespace dnodes::terminals::video_sender::impl2http

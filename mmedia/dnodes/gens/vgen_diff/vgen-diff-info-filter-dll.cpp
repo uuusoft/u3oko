@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.07.2016
 */
-#include "vgen-diff-includes_int.hpp"
+#include "-vgen-diff-includes-int.hpp"
 #include "vgen-diff-info-filter-dll.hpp"
 #include "vgen-diff-filter-dll.hpp"
 
@@ -18,9 +18,7 @@ InfoFilter::InfoFilter ()
 void
 InfoFilter::init ()
 {
-  //????
-  rprops_ = ::libs::iproperties::helpers::create_event_in_list< ::libs::events_base::props::videos::gens::diff::VideoDiffProp > (ef_props_);
-  // str2props_.insert ({ ef_props_.front ()->get_mid (), rprops_ });
+  rprops_                                    = ::libs::iproperties::helpers::create_event_in_list< ::libs::events_base::props::videos::gens::diff::VideoDiffProp > (ef_props_);
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 }
 }   // namespace dnodes::gens::vgen_diff

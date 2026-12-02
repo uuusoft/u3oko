@@ -4,7 +4,7 @@
 \date       26.06.2016
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "includes_int.hpp"
+#include "fake-vgen-includes-int.hpp"
 #include "fake-vgen-source-impl.hpp"
 
 namespace dnodes::sources::fake_vgen
@@ -136,7 +136,7 @@ void
 SourceImpl::init_gen_funcs ()
 {
   U3_LOG_DATA_DBG ("dnodes::sources::fake_vgen::SourceImpl::init_gen_funcs");
-  constexpr uint32_t col_width = 30;
+  constexpr uint32_t col_width { 30 };
 
   auto col2r = [this] (std::uint32_t colpos) -> std::uint8_t { 
     const std::uint8_t bcomp = rand_bcomp_[indx_bcomp_ % rand_bcomp_.size ()];    

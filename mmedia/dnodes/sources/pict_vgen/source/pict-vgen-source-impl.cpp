@@ -11,7 +11,7 @@ namespace dnodes::sources::pict_vgen
 auto
 image2frame (const std::string& val) -> Image2Frames
 {
-  static const boost::unordered_flat_map< std::string, const Image2Frames, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > vals = {
+  static const boost::unordered_flat_map< std::string, const Image2Frames, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals = {
     { "one", Image2Frames::one },
     { "scroll", Image2Frames::scroll }
   };

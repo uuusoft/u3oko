@@ -3,7 +3,7 @@
 \date       10.02.2018
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "events-base-includes_int.hpp"
+#include "-events-base-includes-int.hpp"
 #include "events-base-register_events_in_archives.hpp"
 
 namespace libs::events_base

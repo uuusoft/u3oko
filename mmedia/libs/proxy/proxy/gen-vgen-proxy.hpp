@@ -4,7 +4,7 @@
 \date       17.04.2022
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "mmedia/dnodes/sources/vgen_lib/gen-lib-const-vals.hpp"
+#include "mmedia/dnodes/sources/vgen_lib/-gen-lib-const-vals.hpp"
 
 namespace libs::proxy
 {

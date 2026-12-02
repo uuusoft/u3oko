@@ -16,7 +16,7 @@ Filter::alloc_temp_bufs ()
   const auto          sbuf          = (*pbuf_)[finfo_.rprops_->buf_.indx_sbuf_];
   const auto          source_format = sbuf->get_format ();
   const auto          px_format     = is_result_mono (source_format) ? syn::id_val::y16 : syn::id_val::rgb24;
-  const std::uint32_t byte2px       = ::libs::utility::uids::helpers::get_count_bytes_from_format (px_format);
+  const std::uint32_t byte2px       = ::libs::utility::uids::helpers::get_count_bytes_format (px_format);
   const auto          swidth        = sbuf->get_dim_var (::utils::dbufs::video::Dims::width);
   const auto          sheight       = sbuf->get_dim_var (::utils::dbufs::video::Dims::height);
   const std::uint32_t req_stride    = ::libs::utility::mem::align_value (swidth * byte2px, 64U, true);

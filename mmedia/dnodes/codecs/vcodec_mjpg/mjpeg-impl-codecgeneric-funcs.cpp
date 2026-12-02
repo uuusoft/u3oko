@@ -173,7 +173,7 @@ MjpegImpl::decode_int (
     return false;
   }
 
-  const auto stride_alloc = info_head.width_ * ::libs::utility::uids::helpers::get_count_bytes_from_format (::libs::utility::uids::minor::id_val::rgb32);   //
+  const auto stride_alloc = info_head.width_ * ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32);   //
   const auto px_preformat = use_color ? ::libs::utility::uids::minor::id_val::rgb24 : ::libs::utility::uids::minor::id_val::y8;
 
   temp_buf_->buf_alloc (syn::AllocParams (info_head.width_, info_head.height_, stride_alloc, px_preformat));

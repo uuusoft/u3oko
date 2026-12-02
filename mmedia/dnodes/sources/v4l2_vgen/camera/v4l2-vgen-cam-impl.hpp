@@ -21,7 +21,7 @@ class CamImpl final
   auto is_init () const -> bool;
 
   private:
-  void sync_runtime_props (const syn::VideoDriverCaptureProp&);
+  auto sync_runtime_props (const syn::VideoDriverCaptureProp&) -> void;
 
   const gen_lib::SourceImplInfo&  srcparams_;                 //<
   std::mutex                      sync_;                      //<

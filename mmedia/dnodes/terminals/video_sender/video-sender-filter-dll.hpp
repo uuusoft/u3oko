@@ -29,9 +29,9 @@ class Filter final :
   U3_ADD_SUPER_CLASS (::libs::icore::impl::base::obj::dll::FilterImpl< InfoFilter >)
 
   using send_func_type       = std::function< void (syn::TransformInfo&, const syn::Buff2ModuleInfo::craw_ptr) >;
-  using send_funcs_type      = boost::unordered_flat_map< syn::persisent_id_link_type, send_func_type, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using send_funcs_type      = boost::unordered_flat_map< syn::persisent_id_link_type, send_func_type, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
   using send_impl_func_type  = std::function< void (syn::TransformInfo&, const syn::Buff2ModuleInfo::craw_ptr) >;
-  using send_impl_funcs_type = boost::unordered_flat_map< syn::persisent_id_link_type, IImplSender::ptr, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using send_impl_funcs_type = boost::unordered_flat_map< syn::persisent_id_link_type, IImplSender::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   // IFilter overrides
   virtual auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;

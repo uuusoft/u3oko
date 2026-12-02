@@ -6,8 +6,8 @@
 */
 #include "../../-dnodes-includes-int.hpp"
 #include "mmedia/libs/events_gui/includes.hpp"
-#include "mmedia/libs/events_storage/events-storage-includes.hpp"
-#include "mmedia/libs/events_http/includes.hpp"
+#include "mmedia/libs/events_storage/-events-storage-includes.hpp"
+#include "mmedia/libs/events_http/-events-http-includes.hpp"
 #include "mmedia/modules/mgui/io/includes.hpp"
 #include "mmedia/modules/mlog/-module-log-includes.hpp"
 #include "mmedia/libs/ilink/-libs-ilink-includes.hpp"

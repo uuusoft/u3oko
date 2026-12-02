@@ -5,7 +5,7 @@
 \brief      Базовый файл системы, для загрузки всех связанных с ней модулей
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 
 #ifdef U3_OS_WIN32_DESKTOP
@@ -16,6 +16,7 @@
 #include <regex>
 #include "-module-appl-includes-int.hpp"
 #include "modules-appl.hpp"
+
 
 auto
 signal_stop_process (int signal) -> void

@@ -7,33 +7,9 @@
 
 namespace utils::devents::impl
 {
-struct string_hash {
-  using is_transparent = void;   // Enables heterogeneous lookup capability
-
-  std::size_t
-  operator() (std::string_view&& sv) const
-  {
-    return std::hash< std::string_view > {}(sv);
-  }
-
-  std::size_t
-  operator() (const std::string& str) const
-  {
-    return std::hash< std::string > {}(str);
-  }
-
-  std::size_t
-  operator() (const char* ptr) const
-  {
-    return std::hash< std::string_view > {}(ptr);
-  }
-};
-
-// EAI-REFACT
-// template< typename TTVal >
-// using strings_unordered_map = std::unordered_map< std::string, TTVal, string_hash, std::equal_to<> >;
+///
 template< typename TTVal >
-using strings_unordered_map = boost::unordered_flat_map< std::string, TTVal >;
+using strings_unordered_map = boost::unordered_flat_map< std::string, TTVal, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
 /// Реализация управлением событиями в системе
 class EventsImpl final : public ::libs::events::io::IEvents
@@ -77,8 +53,8 @@ class EventsImpl final : public ::libs::events::io::IEvents
   }
 
   template< typename TTEvent >
-  void
-  add_event_cast ()
+  auto
+  add_event_cast () -> void
   {
     cast_func_events_[id_event_type { TTEvent::gen_get_mid () }] = [] (syn::IEvent::craw_ptr src) -> const void* {
       auto* res = dynamic_cast< typename TTEvent::craw_ptr > (src);
@@ -87,12 +63,13 @@ class EventsImpl final : public ::libs::events::io::IEvents
   }
 
   template< typename TTEvent >
-  void
-  add_event ()
+  auto
+  add_event () -> void
   {
     add_event_generator< TTEvent > ();
     add_event_cast< TTEvent > ();
   }
+
 
   str2gen_events_type      gen_func_events_;         //< Функции для создания событий по их идентификаторам
   str2cast_events_type     cast_func_events_;        //< Функции преобразования событий

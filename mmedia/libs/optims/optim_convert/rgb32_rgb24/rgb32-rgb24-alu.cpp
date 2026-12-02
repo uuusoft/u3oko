@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       22.02.2026
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 #include "mmedia/libs/optims/optim_convert/-libs-optims-convert-optim-gen-convert-includes-int.hpp"
 #include "rgb32-rgb24.hpp"
@@ -15,8 +15,8 @@ alu (::libs::optim::io::MCallInfo& info)
 {
   const auto&         rgb32      = info.srcs_.at (0);
   auto&               rgb24      = info.dsts_.at (0);
-  const auto          rgb32_bpp  = ::libs::utility::uids::helpers::get_count_bytes_from_format (::libs::utility::uids::minor::id_val::rgb32);
-  const auto          rgb24_bpp  = ::libs::utility::uids::helpers::get_count_bytes_from_format (::libs::utility::uids::minor::id_val::rgb24);
+  const auto          rgb32_bpp  = ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32);
+  const auto          rgb24_bpp  = ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb24);
   const std::uint8_t* rgb32_buf  = rgb32.ubuf ();
   std::uint8_t*       rgb24_buf  = rgb24.ubuf ();
   const uint32_t      rgb32_leak = rgb32.stride_ - rgb32.width_ * rgb32_bpp;

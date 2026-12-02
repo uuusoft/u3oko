@@ -4,13 +4,13 @@
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 #include "mmedia/libs/ilink/-libs-ilink-const-vals.hpp"
 #include "mmedia/libs/events/-libs-events-includes.hpp"
 #include "mmedia/libs/link/-libs-link-includes.hpp"
 #include "mmedia/libs/core/-libs-cores-core-includes.hpp"
-#include "mmedia/libs/events_base/events-base-includes.hpp"
+#include "mmedia/libs/events_base/-events-base-includes.hpp"
 #include "mmedia/libs/properties/-libs-properties-includes.hpp"
 
 #include "mmedia/libs/optims/optim/io/-libs-optims-optim-io-includes.hpp"

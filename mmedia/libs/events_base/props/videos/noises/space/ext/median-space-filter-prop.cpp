@@ -3,7 +3,7 @@
 \date       01.08.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../../../../events-base-includes_int.hpp"
+#include "../../../../../-events-base-includes-int.hpp"
 #include "median-space-filter-prop.hpp"
 
 namespace libs::events_base::props::videos::noises::space::ext
@@ -35,7 +35,7 @@ to_string (const Sortings& val) -> const std::string&
 auto
 str2sort (const std::string& str) -> Sortings
 {
-  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > str2sort = {
+  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > str2sort = {
     { "usual", Sortings::usual },
     { "adaptive", Sortings::adaptive },
     { "skip", Sortings::skip },

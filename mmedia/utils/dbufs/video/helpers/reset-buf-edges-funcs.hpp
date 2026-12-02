@@ -36,7 +36,7 @@ reset_edges (IVideoBuf::raw_ptr buf)
   ::libs::utility::mem::set_buf< std::uint8_t > (buf->get_buf () + off_leak, 0, (*buf)[MemVars::size_buf] - off_leak);
 
   const auto _height     = buf->get_dim_var (Dims::height);
-  const auto _data_width = buf->get_dim_var (Dims::width) * ::libs::utility::uids::helpers::get_count_bytes_from_format (buf_format);
+  const auto _data_width = buf->get_dim_var (Dims::width) * ::libs::utility::uids::helpers::get_count_bytes_format (buf_format);
   const auto _leak_width = buf->get_dim_var (Dims::stride) - _data_width;
 
   //  заполняем каждый остаток строки.

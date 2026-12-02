@@ -3,7 +3,7 @@
 \date       14.09.2018
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../../events-base-includes_int.hpp"
+#include "../../../-events-base-includes-int.hpp"
 #include "events-vals-enum.hpp"
 
 namespace libs::events_base::props::modules::events
@@ -29,7 +29,7 @@ val2str (const EventsVals& val) -> const std::string&
 auto
 str2val (const std::string& str) -> EventsVals
 {
-  static const boost::unordered_flat_map< std::string, EventsVals, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > str2val = {
+  static const boost::unordered_flat_map< std::string, EventsVals, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > str2val = {
     { std::string (consts::max_count_events), EventsVals::max_count_events },
     { std::string (consts::max_size_database), EventsVals::max_size_database }
   };

@@ -10,7 +10,7 @@ namespace dnodes::codecs::codec_gen
 struct StatisticInfo final {
   public:
   //  ext types
-  using stages_type = boost::unordered_flat_map< std::string, StatisticStage, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using stages_type = boost::unordered_flat_map< std::string, StatisticStage, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   StatisticInfo ()  = default;
   ~StatisticInfo () = default;

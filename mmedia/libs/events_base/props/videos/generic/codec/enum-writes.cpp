@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       14.06.2022
 */
-#include "../../../../events-base-includes_int.hpp"
+#include "../../../../-events-base-includes-int.hpp"
 #include "enum-writes.hpp"
 
 namespace libs::events_base::props::videos::generic::codec

@@ -27,7 +27,7 @@
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 #  define JPEG_INTERNALS
-#  include "mmedia/includes/control-defines-includes.hpp"
+#  include "mmedia/includes/includes-control-defines.hpp"
 #  include "mmedia/includes/includes.hpp"
 #  include "jinclude.h"
 #  include "jpeglib.h"

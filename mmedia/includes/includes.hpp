@@ -6,7 +6,7 @@
 \brief      Базовый интерфейс включения для всех файлов системы
 */
 // controls
-#include "control-defines-includes.hpp"
+#include "includes-control-defines.hpp"
 
 // startdard libs
 #include <cstddef>
@@ -67,14 +67,14 @@
 #include <cmath>
 
 // 3rd libs
-#include "os-android-specific-includes.hpp"
-#include "intrunsic-files-include.hpp"
-#include "boost-lib-includes.hpp"
+#include "includes-os-specific-android.hpp"
+#include "includes-intrunsic-files.hpp"
+#include "includes-boost-libs.hpp"
 #include <pugixml.hpp>
 
 // configs
 #include "project_config.hpp"
-#include "defines-includes.hpp"
+#include "includes-defines.hpp"
 
 // impls
 #include "mmedia/libs/utility/-utility-lib-includes.hpp"

@@ -4,7 +4,7 @@
 \date       20.02.2026
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../v4l2-vgen-includes_int.hpp"
+#include "../-v4l2-vgen-includes-int.hpp"
 // EAI-REFACT
 #include <cstddef>
 #include <string>
@@ -90,7 +90,7 @@ CamImpl::get_buf () -> syn::IVideoBuf::ptr
 
   auto       ibuf         = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl ();
   auto       new_buf      = ibuf->create (0);
-  const auto bpp          = ::libs::utility::uids::helpers::get_count_bytes_from_format (capparams_.px_format_);
+  const auto bpp          = ::libs::utility::uids::helpers::get_count_bytes_format (capparams_.px_format_);
   const auto stride       = capparams_.width_ * bpp;
   const auto align_stride = ::libs::utility::mem::align_value (stride, 64U, true);
 
@@ -169,7 +169,7 @@ CamImpl::sync_correct_props (syn::VideoCorrectProp::craw_ptr correctprops)
       continue;
     }
 
-    v4l2_control control {};
+    v4l2_control control;
     memset (&control, 0, sizeof (control));
     control.id    = cid2koeff.first;
     control.value = enable_correct ? U3_CAST_INT32 (convert (queryctrl, cid2koeff.second)) : queryctrl.default_value;

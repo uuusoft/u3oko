@@ -6,6 +6,7 @@
 include("./.ci/cmake/funcs/u3-link-libs-to-target-func.cmake")
 
 function(u3_add_target_dylib)
+
   cmake_parse_arguments(
       U3_GVXX
       ""
@@ -32,8 +33,8 @@ function(u3_add_target_dylib)
   set_target_properties(
       ${U3_GVXX_TARGET_NAME}
       PROPERTIES
-      #PREFIX ""
       OUTPUT_NAME ${U3_GVXX_OUTPUT_NAME}
+      #PREFIX ""
   )
 
   target_compile_definitions(

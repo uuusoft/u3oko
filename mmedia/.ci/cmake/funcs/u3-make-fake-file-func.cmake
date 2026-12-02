@@ -4,7 +4,14 @@
 # file        u3-make-fake-file-func.cmake
 
 function(u3_make_fake_file)
-  cmake_parse_arguments(U3_GVXX "FORCE_CREATE" "FILE_NAME;CONTENT" "" ${ARGN})
+
+  cmake_parse_arguments(
+      U3_GVXX
+      "FORCE_CREATE"
+      "FILE_NAME;CONTENT"
+      ""
+      ${ARGN}
+  )
 
   if (NOT EXISTS "${U3_GVXX_FILE_NAME}" OR ${U3_GVXX_FORCE_CREATE} EQUAL 1)
     string(TIMESTAMP U3_GVXX_CURRENT_TIME)

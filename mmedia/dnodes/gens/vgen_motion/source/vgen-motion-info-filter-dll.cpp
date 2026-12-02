@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       20.05.2017
 */
-#include "vgen-motion-includes_int.hpp"
+#include "-vgen-motion-includes-int.hpp"
 #include "vgen-motion-info-filter-dll.hpp"
 #include "vgen-motion-filter-dll.hpp"
 

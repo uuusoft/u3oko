@@ -70,7 +70,7 @@ fourcc2guid (std::uint32_t par) -> const libs::utility::utils::cuuid&
 
 
 auto
-get_count_bytes_from_format (const libs::utility::uids::minor::id_val& format) -> std::uint32_t
+get_count_bytes_format (const libs::utility::uids::minor::id_val& format) -> std::uint32_t
 {
   const static boost::unordered_flat_map< libs::utility::uids::minor::id_val, std::uint32_t > vals = {
     { minor::id_val::device_specific, 4 },
@@ -95,7 +95,7 @@ get_count_bytes_from_format (const libs::utility::uids::minor::id_val& format) -
   auto finger = vals.find (format);
   if (vals.end () == finger)
   {
-    U3_XLOG_WARN ("get_count_bytes_from_format: unknown id_val format {}", to_string (format));
+    U3_XLOG_WARN ("get_count_bytes_format: unknown id_val format {}", to_string (format));
     // по умолчанию определяем максимальное количество байт на пиксель (т.е. std::int16_t RGBA = 4x2=8 байт)
     return 8;
   }
@@ -104,15 +104,15 @@ get_count_bytes_from_format (const libs::utility::uids::minor::id_val& format) -
 
 
 auto
-get_count_bytes_from_format (const ::libs::utility::utils::cuuid& par) -> std::uint32_t
+get_count_bytes_format (const ::libs::utility::utils::cuuid& par) -> std::uint32_t
 {
   const auto format = libs::utility::uids::minor::get (par);
-  return get_count_bytes_from_format (format);
+  return get_count_bytes_format (format);
 }
 
 
 auto
-get_hkoeff_from_format (const libs::utility::uids::minor::id_val& format) -> std::uint32_t
+get_hkoeff_format (const libs::utility::uids::minor::id_val& format) -> std::uint32_t
 {
   if (minor::id_val::nv21 == format || minor::id_val::i420 == format)
   {
@@ -143,16 +143,16 @@ get_hkoeff_from_format (const libs::utility::uids::minor::id_val& format) -> std
   {
     return 1;
   }
-  U3_XLOG_WARN ("get_hkoeff_from_format: unacceptable guid format name");
+  U3_XLOG_WARN ("get_hkoeff_format: unacceptable guid format name");
   return 1;
 }
 
 
 auto
-get_hkoeff_from_format (const ::libs::utility::utils::cuuid& par) -> std::uint32_t
+get_hkoeff_format (const ::libs::utility::utils::cuuid& par) -> std::uint32_t
 {
   const auto format = libs::utility::uids::minor::get (par);
-  return get_hkoeff_from_format (format);
+  return get_hkoeff_format (format);
 }
 
 

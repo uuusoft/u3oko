@@ -4,7 +4,7 @@
 \author   Erashov Anton erashov2026@proton.me
 \date     26.07.2016
 */
-#include "../../../desk-vgen-includes_int.hpp"
+#include "../../../-desk-vgen-includes-int.hpp"
 #include "hdc2rgb24_func.hpp"
 
 #ifdef U3_OS_WIN32_DESKTOP

@@ -8,7 +8,7 @@
 #include "mmedia/libs/events/-libs-events-includes.hpp"
 #include "mmedia/libs/link/-libs-link-includes.hpp"
 #include "mmedia/libs/core/-libs-cores-core-includes.hpp"
-#include "mmedia/libs/events_base/events-base-includes.hpp"
+#include "mmedia/libs/events_base/-events-base-includes.hpp"
 #include "-libs-events-log-includes.hpp"
 
 #undef U3_FILE_LOG_TAG

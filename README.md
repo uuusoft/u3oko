@@ -1,15 +1,15 @@
-# u3oko
+## u3oko<br>
+Открытая в базовой части кроссплатформенная децентрализованная масштабируемая система видеонаблюдения.<br>
+Поддерживаемые OS: Linux, Android, Windows, Darwin.
 
-Открытая в базовой части кроссплатформенная децентрализованная масштабируемая система видеонаблюдения.
+### Подготовка к сборке
+Общие требования к машине сборке указаны ниже в зависимостях.<br>
+Готовые скрипты подготовки сборочной машины находятся в каталоге ```mmedia/.ci/cmd-prebuilds```<br>
+Для примера, Ubuntu/Debian скрипт ```mmedia/.ci/cmd-prebuilds/prepare-ubuntu-26.04.sh``` далее по аналогии<br>
+Текущие ограничение: кросскомпиляция (android, linux arm etc) поддерживаются только из под Ununtu.
 
-### Поддерживаемые операционные системы:
-- Windows (x86/ARM)
-- Android (ARM)
-- Linux (x86/ARM)
-- Darwin (x86/ARM)
-
-### Зависимости:
-- All platforms
+#### Зависимости
+- Общие для всех платформ
   - [perl](https://strawberryperl.com)
   - [git](https://git-scm.com)
   - wget
@@ -17,22 +17,17 @@
   - [nasm](https://www.nasm.us)
   - [clang](https://clang.llvm.org)
   - [ninja](https://ninja-build.org)
-
-- Linux {orangepi, android, raspberrypi}:
+- Linux {orangepi, android, raspberrypi}
   - meson
   - autoconf
   - automake
   - libtool
   - pkg-config
-
-- Windows:
+- Windows
   - [msys2](https://www.msys2.org)
   - [cygwin](https://www.cygwin.com/install.html)
 
-Для примера, подготовка Ubuntu/Debian для сборки ```mmedia/.ci/cmd-prebuilds/prepare-ubuntu-26.04.sh```
-
-### Сборка:
-
+### Сборка<br>
 Параметры конфигурации сборки в файле ```mmedia/.ci/cmake/vals/env-command-line-vals.cmake```
 ```
 git clone https://github.com/uuusoft/u3oko.git
@@ -46,7 +41,8 @@ cd u3oko/mmedia/.ci/cmds
 ./u3oko-linux-dbg-dll-ub-clang-ninja.sh
 ```
 
-### [Предсобранные артефакты для ряда плафторм/конфигураций/архитектур/версий](https://github.com/uuusoft/u3oko-3rd-artifacts)
+### Предсобранные артефакты для ряда плафторм/конфигураций/архитектур/версий<br>
+https://github.com/uuusoft/u3oko-3rd-artifacts<br>
 
 Пример использования
 ```
@@ -54,5 +50,5 @@ git clone https://github.com/uuusoft/u3oko-3rd-artifacts.git
 cd u3oko-3rd-artifacts
 python3 -m http.server 8011
 ```
-Порт 8011 должен совпадать с переменной cmake ```U3_HOST_PORT``` из файла параметров конфигурации сборки. 
+Порт 8011 должен совпадать с переменной cmake ```U3_HOST_PORT``` из файла параметров конфигурации сборки.<br>
 Имя хоста меняется через переменную cmake ```U3_HOST_NAME``` там же.

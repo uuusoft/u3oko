@@ -19,6 +19,7 @@ class ValTransformBlock final
     TType&              value,
     const begfunc_type& beg_func,
     const endfunc_type& end_funct) :
+
     value_ (value),
     beg_func_ (beg_func),
     end_func_ (end_funct)

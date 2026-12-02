@@ -3,9 +3,9 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../includes_int.hpp"
+#include "../-events-media-includes-int.hpp"
 #include "change-graphs-data-event.hpp"
 
 namespace libs::events_media::events

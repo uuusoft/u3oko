@@ -28,21 +28,22 @@ class cuuid final
 
   virtual ~cuuid () = default;
 
-  cuuid& operator= (const ::boost::uuids::uuid& left);
-  cuuid& operator= (const cuuid& left);
+  cuuid& operator= (const ::boost::uuids::uuid&);
+  cuuid& operator= (const cuuid&);
 
   auto reset () -> void;
   auto empty () const -> bool;
   auto get_raw_uuid_vals () const -> const ::boost::uuids::uuid&;
 
   private:
-  ::boost::uuids::uuid id_ = boost::uuids::nil_uuid ();   //< Поле, которые мы функционально расширяем
+  ::boost::uuids::uuid id_ { boost::uuids::nil_uuid () };   //< Поле, которые мы функционально расширяем
 
   friend class ::boost::serialization::access;
 
   template< class Archive >
   void serialize (Archive& arh, const std::uint32_t /* file_version */);
 };
+
 
 bool operator< (const cuuid& l, const cuuid& r);
 bool operator== (const cuuid& l, const cuuid& r);

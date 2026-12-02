@@ -21,7 +21,7 @@ class FreezerDlls final
 
   private:
   //  internal typess
-  using dnodes_type = boost::unordered_flat_map< std::string, dll_type, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using dnodes_type = boost::unordered_flat_map< std::string, dll_type, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
   using sync_type   = std::mutex;
   using lock_type   = std::scoped_lock< sync_type >;
 

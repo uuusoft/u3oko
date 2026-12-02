@@ -6,12 +6,6 @@
 
 include(./.ci/cmake/toolchains/android.cmake)
 
-#message(NOTICE "ANDROID_ABI=${ANDROID_ABI}")
-#message(NOTICE "ANDROID_ARM_MODE=${ANDROID_ARM_MODE}")
-#message(NOTICE "ANDROID_PLATFORM=${ANDROID_PLATFORM}")
-#message(NOTICE "ANDROID_STL=${ANDROID_STL}")
-#message(NOTICE "ANDROID_NDK=${ANDROID_NDK}")
-
 set(U3_BUILD_AS_MONOLITH 1 CACHE BOOL "force for Android" FORCE)
 set(U3_COMMERCIAL_PART 1 CACHE BOOL "force for Android" FORCE)
 

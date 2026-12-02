@@ -4,7 +4,14 @@
 # file        u3-add-targert-lib-func.cmake
 
 function(u3_add_target_lib)
-  cmake_parse_arguments(U3_GVXX "" "TARGET_NAME;SOURCE_PATH" "" ${ARGN})
+
+  cmake_parse_arguments(
+      U3_GVXX
+      ""
+      "TARGET_NAME;SOURCE_PATH"
+      ""
+      ${ARGN}
+  )
 
   message(VERBOSE "+++ Add library ${U3_GVXX_TARGET_NAME}")
   message(VERBOSE "+++ U3_SHARED_COMPILE_DEF_CPP=${U3_SHARED_COMPILE_DEF_CPP}")

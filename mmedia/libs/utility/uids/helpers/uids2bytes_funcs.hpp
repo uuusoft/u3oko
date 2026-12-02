@@ -9,12 +9,12 @@
 namespace libs::utility::uids::helpers
 {
 /// Функция возращает число байт, на пиксель, которое соответствует данному формату
-auto get_count_bytes_from_format (const ::libs::utility::utils::cuuid&) -> std::uint32_t;
-auto get_count_bytes_from_format (const libs::utility::uids::minor::id_val&) -> std::uint32_t;
+auto get_count_bytes_format (const ::libs::utility::utils::cuuid&) -> std::uint32_t;
+auto get_count_bytes_format (const libs::utility::uids::minor::id_val&) -> std::uint32_t;
 
 /// Функция возращает коэффициент масштабирования по вертикали, которое соответствует данному формату. Т.к. ряд форматов хранят пиксели распределенно
-auto get_hkoeff_from_format (const ::libs::utility::utils::cuuid&) -> std::uint32_t;
-auto get_hkoeff_from_format (const libs::utility::uids::minor::id_val&) -> std::uint32_t;
+auto get_hkoeff_format (const ::libs::utility::utils::cuuid&) -> std::uint32_t;
+auto get_hkoeff_format (const libs::utility::uids::minor::id_val&) -> std::uint32_t;
 
 /// Функция возращает читаемое имя для известных форматов в виде guid
 auto get_readable_name (const ::libs::utility::utils::cuuid&) -> const std::string&;

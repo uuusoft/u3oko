@@ -4,7 +4,7 @@
 \date       20.02.2026
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "v4l2-vgen-includes_int.hpp"
+#include "-v4l2-vgen-includes-int.hpp"
 #include "v4l2-vgen-source-impl.hpp"
 
 namespace dnodes::sources::v4l2_vgen
@@ -120,10 +120,10 @@ SourceImpl::get_sources_int (std::vector< syn::DataSourceInfo > &sources)
 }
 
 
-void
+auto
 SourceImpl::get_raw_data_int (
   syn::pkeys2bufs_type &bufs,
-  syn::tevents_type    *events)
+  syn::tevents_type    *events) -> void
 {
   ::libs::utility::checks::throw_ifn ((bool) events);
   {
@@ -225,6 +225,7 @@ SourceImpl::free_device () noexcept
   v4l2_impl_.reset ();
 }
 
+
 void
 SourceImpl::update_source_info_int (const ::dnodes::sources::gen_lib::SourceImplInfo &info)
 {
@@ -255,8 +256,8 @@ SourceImpl::init_device (const ::dnodes::sources::gen_lib::SourceImplInfo &info)
 }
 
 
-void
-SourceImpl::deinit_device ()
+auto
+SourceImpl::deinit_device () -> void
 {
   if (!v4l2_init_)
   {

@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       17.06.2022
 */
-#include "../../events-base-includes_int.hpp"
+#include "../../-events-base-includes-int.hpp"
 #include "out-channel-info.hpp"
 
 namespace libs::events_base::props::mix_mul

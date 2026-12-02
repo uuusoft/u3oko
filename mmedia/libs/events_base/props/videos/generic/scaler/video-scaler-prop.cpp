@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.11.2016
 */
-#include "../../../../events-base-includes_int.hpp"
+#include "../../../../-events-base-includes-int.hpp"
 #include "video-scaler-prop.hpp"
 
 namespace libs::events_base::props::videos::generic::scaler

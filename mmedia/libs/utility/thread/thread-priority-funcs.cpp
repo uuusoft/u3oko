@@ -42,6 +42,8 @@ to_string (const Priorities& val) -> std::string
 auto
 set_thread_priority (const std::thread::id& thread, const Priorities& val) -> void
 {
+  // EAI-TODO
+  U3_XLOG_DBG ("skip set_thread_priority");
 #ifdef U3_OS_WIN32_DESKTOP
 #elif defined(U3_OS_ANDROID)
 #elif defined(U3_OS_MACX_DESKTOP)

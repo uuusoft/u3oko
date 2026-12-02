@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../../../../events-base-includes_int.hpp"
+#include "../../../../../-events-base-includes-int.hpp"
 #include "median-time-filter-prop.hpp"
 
 namespace libs::events_base::props::videos::noises::time::ext
@@ -12,7 +12,7 @@ namespace libs::events_base::props::videos::noises::time::ext
 auto
 str2sort (const std::string& val) -> Sortings
 {
-  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > val2val = {
+  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > val2val = {
     { "default", Sortings::usual },
     { "adaptive", Sortings::adaptive },
     { "skip", Sortings::skip },

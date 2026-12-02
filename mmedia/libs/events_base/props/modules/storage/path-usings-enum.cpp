@@ -3,7 +3,7 @@
 \date       18.05.2022
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../../events-base-includes_int.hpp"
+#include "../../../-events-base-includes-int.hpp"
 #include "path-usings-enum.hpp"
 
 namespace libs::events_base::props::modules::storage
@@ -11,7 +11,7 @@ namespace libs::events_base::props::modules::storage
 auto
 str2using_path (const std::string& str) -> PathUsings
 {
-  static const boost::unordered_flat_map< std::string, const PathUsings, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > strs2paths = {
+  static const boost::unordered_flat_map< std::string, const PathUsings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > strs2paths = {
     { "", PathUsings::disabled },
     { "disabled", PathUsings::disabled },
     { "read_only", PathUsings::read_only },

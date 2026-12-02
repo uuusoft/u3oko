@@ -3,7 +3,7 @@
 \date       16.05.2022
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../desk-vgen-includes_int.hpp"
+#include "../../-desk-vgen-includes-int.hpp"
 #include "helpers/hdc2rgb24_func.hpp"
 #include "helpers/window2rgb.hpp"
 #include "capture-desk-impl-win32.hpp"

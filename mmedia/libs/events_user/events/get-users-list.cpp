@@ -3,9 +3,9 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       23.06.2026
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../events-user-includes_int.hpp"
+#include "../-events-user-includes-int.hpp"
 #include "get-users-list.hpp"
 
 namespace libs::events_user::events

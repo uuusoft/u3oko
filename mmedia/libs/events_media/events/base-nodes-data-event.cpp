@@ -4,9 +4,9 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../includes_int.hpp"
+#include "../-events-media-includes-int.hpp"
 #include "base-nodes-data-event.hpp"
 
 namespace libs::events_media::events

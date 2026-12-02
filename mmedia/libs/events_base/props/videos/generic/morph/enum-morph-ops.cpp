@@ -3,7 +3,7 @@
 \date       08.03.2022
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "../../../../events-base-includes_int.hpp"
+#include "../../../../-events-base-includes-int.hpp"
 #include "enum-morph-ops.hpp"
 
 namespace libs::events_base::props::videos::generic::morph
@@ -11,7 +11,7 @@ namespace libs::events_base::props::videos::generic::morph
 auto
 str2type_morph_op (const std::string& val) -> MorphOps
 {
-  static const boost::unordered_flat_map< std::string, const MorphOps, ::libs::utility::utils::TransparentStringHash, std::equal_to<> > vals = {
+  static const boost::unordered_flat_map< std::string, const MorphOps, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals = {
     { "erosion", MorphOps::erosion },
     { "dilation", MorphOps::dilation },
     { "binary", MorphOps::binary },

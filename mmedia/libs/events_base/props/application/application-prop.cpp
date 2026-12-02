@@ -4,9 +4,9 @@
 \date       01.01.2017
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../../events-base-includes_int.hpp"
+#include "../../-events-base-includes-int.hpp"
 #include "application-prop.hpp"
 
 namespace libs::events_base::props::application

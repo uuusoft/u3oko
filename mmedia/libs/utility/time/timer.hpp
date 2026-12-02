@@ -27,6 +27,6 @@ class Timer final
   }
 
   private:
-  clock_type::time_point begin_time_ = clock_type::now ();   //<
+  clock_type::time_point begin_time_ { clock_type::now () };   //<
 };
 }   // namespace libs::utility::time

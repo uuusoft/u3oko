@@ -9,11 +9,6 @@ macro(u3_project_add_sync_local_params)
   if (NOT U3_FORCE_USE_EXTURL_3RDLIBS)
     u3_validate_url(URL ${U3_GVXX_ESRC_URL})
 
-    #if (NOT U3_FUNC_RESULT)
-    #message(AUTHOR_ERROR "U3_GVXX_SRC_URL=${U3_GVXX_SRC_URL}")
-    #message(AUTHOR_ERROR "U3_FUNC_RESULT=${U3_FUNC_RESULT}")
-    #endif ()
-
     if (U3_FUNC_RESULT)
       if (NOT U3_GVXX_USE_HTTP_FOR_ESRC AND
           NOT "${U3_GVXX_PROJECT_VERSION}" STREQUAL "")
@@ -121,10 +116,13 @@ endmacro(u3_project_add_not_cmake)
 
 
 function(u3_project_add)
+
   cmake_parse_arguments(
       U3_GVXX ""
       "INSTALL_COMMAND;EXT_CMAKE_ARGS;USE_HTTP_FOR_ESRC;PROJECT_NAME;PROJECT_VERSION;BIN_URL;NAME_BIN_MD5;BIN_MD5;SRC_URL;SRC_MD5;ESRC_URL;ESRC_MD5;BUILD_IN_SOURCE;IT_CMAKE_PROJECT;FORCE_COMPILE;FORCE_SKIP_COMPILE"
-      "PATCH_CMD" ${ARGN})
+      "PATCH_CMD"
+      ${ARGN}
+  )
 
   message(STATUS "****** add external project")
   message(STATUS "*** U3_GVXX_PROJECT_NAME=${U3_GVXX_PROJECT_NAME}")

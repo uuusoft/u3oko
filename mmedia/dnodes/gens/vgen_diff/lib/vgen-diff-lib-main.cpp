@@ -4,5 +4,5 @@
 \date       26.07.2016
 \brief      Модуль вычисления разности кадров
 */
-#include "vgen-diff-lib-includes_int.hpp"
+#include "-vgen-diff-lib-includes-int.hpp"
 #include "diff-impl.hpp"

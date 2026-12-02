@@ -10,7 +10,13 @@ function(u3_validate_url)
     message(FATAL_ERROR "U3_GENV_3RDLIB_FOLDERS=${U3_GENV_3RDLIB_FOLDERS} not defined")
   endif ()
 
-  cmake_parse_arguments(U3_GVXX_VALIDATE_URL "" "URL" "" ${ARGN})
+  cmake_parse_arguments(
+      U3_GVXX_VALIDATE_URL
+      ""
+      "URL"
+      ""
+      ${ARGN}
+  )
 
   set(U3_GVXX_VALIDATE_URL_OUTPUT_FILE "${U3_GENV_3RDLIB_FOLDERS}/temp-output-validate_url.bin")
   set(U3_GVXX_VALIDATE_URL_ERROR_FILE "${U3_GENV_3RDLIB_FOLDERS}/temp-error-validate_url.bin")

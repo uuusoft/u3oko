@@ -3,9 +3,9 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       24.06.2022
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "events-storage-includes_int.hpp"
+#include "-events-storage-includes-int.hpp"
 #include "time-stream.hpp"
 
 namespace libs::events_storage

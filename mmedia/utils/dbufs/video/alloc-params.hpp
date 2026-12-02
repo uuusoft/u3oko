@@ -79,7 +79,7 @@ struct AllocParams {
       return false;
     }
 
-    const auto count_bytes = force_size_ ? 0 : ::libs::utility::uids::helpers::get_count_bytes_from_format (minor_);
+    const auto count_bytes = force_size_ ? 0 : ::libs::utility::uids::helpers::get_count_bytes_format (minor_);
     const auto stride      = force_size_ ? geom_dims_[::utils::dbufs::video::Dims::stride] : geom_dims_[::utils::dbufs::video::Dims::width] * count_bytes;
 
     return geom_dims_[::utils::dbufs::video::Dims::width] > 0 &&

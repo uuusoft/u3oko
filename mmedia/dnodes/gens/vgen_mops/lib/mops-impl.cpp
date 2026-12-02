@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       16.07.2018
 */
-#include "vgen-mops-lib-includes_int.hpp"
+#include "-vgen-mops-lib-includes-int.hpp"
 #include "morph-operator.hpp"
 #include "mops-impl.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"

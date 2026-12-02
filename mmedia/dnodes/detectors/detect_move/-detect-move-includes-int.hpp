@@ -4,11 +4,11 @@
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 #include "../../-dnodes-includes-int.hpp"
-#include "mmedia/dnodes/gens/vgen_diff/lib/vgen-diff-lib-includes.hpp"
-#include "mmedia/dnodes/gens/vgen_mops/lib/vgen-mops-lib-includes.hpp"
+#include "mmedia/dnodes/gens/vgen_diff/lib/-vgen-diff-lib-includes.hpp"
+#include "mmedia/dnodes/gens/vgen_mops/lib/-vgen-mops-lib-includes.hpp"
 
 #include "-detect-move-const-vals.hpp"
 #include "-detect-move-syn.hpp"

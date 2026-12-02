@@ -8,10 +8,10 @@
 
 namespace modules::mappl
 {
-syn::CpuInfo                g_cpu_informer;
-syn::ISysInfo::raw_ptr      g_sys_info (nullptr);
-syn::InitApplication        g_init_appl;
-syn::IApplicationProxy::ptr g_module_appl;
+// syn::CpuInfo                g_cpu_informer;
+// syn::ISysInfo::raw_ptr      g_sys_info (nullptr);
+// syn::InitApplication        g_init_appl;
+// syn::IApplicationProxy::ptr g_module_appl;
 
 auto
 check_process () -> bool
@@ -28,8 +28,8 @@ check_process () -> bool
 }
 
 
-void
-process_cmd_line (std::int32_t argc, char* argv[])
+auto
+process_cmd_line (std::int32_t argc, char* argv[]) -> void
 {
   boost::program_options::options_description options ("allowed options");
 
@@ -113,8 +113,8 @@ find_default_appl_lib (const std::string& fullpath) -> std::string
 }
 
 
-void
-up_links (const std::string& fullpath, std::int32_t argc, char* argv[])
+auto
+up_links (const std::string& fullpath, std::int32_t argc, char* argv[]) -> void
 {
   process_cmd_line (argc, argv);
   if (g_init_appl.lib_name_.empty ())

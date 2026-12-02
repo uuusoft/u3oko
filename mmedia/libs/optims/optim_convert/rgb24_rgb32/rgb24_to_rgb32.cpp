@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.07.2016
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 #include "mmedia/libs/optims/optim_convert/-libs-optims-convert-optim-gen-convert-includes-int.hpp"
 #include "rgb24_to_rgb32.hpp"

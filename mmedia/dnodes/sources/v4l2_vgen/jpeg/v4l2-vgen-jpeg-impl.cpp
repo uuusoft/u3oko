@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       20.02.2026
 */
-#include "../v4l2-vgen-includes_int.hpp"
+#include "../-v4l2-vgen-includes-int.hpp"
 #include "v4l2-vgen-jpeg-impl.hpp"
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY

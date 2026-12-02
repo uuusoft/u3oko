@@ -12,11 +12,13 @@
 #  endif
 #endif
 
+
 #ifndef U3_COMPILER_GNUC
 #  if defined(__clang__)
 #    define U3_COMPILER_CLANG
 #  endif
 #endif
+
 
 #ifndef U3_COMPILER_CLANG
 #  if defined(__GNUC__)

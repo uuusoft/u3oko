@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.07.2016
 */
-#include "vgen-diff-lib-includes_int.hpp"
+#include "-vgen-diff-lib-includes-int.hpp"
 #include "diff-impl.hpp"
 #include "mmedia/utils/doptim/algs/all_algs.hpp"
 

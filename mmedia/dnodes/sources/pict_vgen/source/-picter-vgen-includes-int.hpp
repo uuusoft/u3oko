@@ -5,7 +5,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 #include "../../../-dnodes-includes-int.hpp"
-#include "mmedia/dnodes/sources/vgen_lib/gen-lib-includes.hpp"
+#include "mmedia/dnodes/sources/vgen_lib/-gen-lib-includes.hpp"
 
 #include "helpers/image-dll-resource-holder.hpp"
 

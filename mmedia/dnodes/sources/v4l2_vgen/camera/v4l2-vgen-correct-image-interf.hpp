@@ -5,7 +5,7 @@
 \date       20.02.2026
 */
 
-// old shit
+// EAI-REFACT remove old shit
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 namespace dnodes::sources::v4l2_vgen::camera
 {

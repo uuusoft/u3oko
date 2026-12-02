@@ -4,7 +4,7 @@
 \date       26.06.2016
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "includes_int.hpp"
+#include "fake-vgen-includes-int.hpp"
 #include "fake-vgen-source-impl.hpp"
 
 extern "C" BOOST_SYMBOL_EXPORT auto

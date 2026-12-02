@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       26.06.2016
 */
-#include "desk-vgen-includes_int.hpp"
+#include "-desk-vgen-includes-int.hpp"
 #include "desk-vgen-source-impl.hpp"
 
 namespace dnodes::sources::desk_vgen

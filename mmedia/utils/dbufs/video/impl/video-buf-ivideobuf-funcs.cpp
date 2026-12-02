@@ -190,8 +190,8 @@ VideoBuf::buf_alloc_int (const AllocParams& info)
 
   if (0 == alloc_size)
   {
-    const dim_type px_byte  = ::libs::utility::uids::helpers::get_count_bytes_from_format (params_.minor_);
-    const dim_type khresize = ::libs::utility::uids::helpers::get_hkoeff_from_format (params_.minor_);
+    const dim_type px_byte  = ::libs::utility::uids::helpers::get_count_bytes_format (params_.minor_);
+    const dim_type khresize = ::libs::utility::uids::helpers::get_hkoeff_format (params_.minor_);
 
     if (conv_support)
     {

@@ -4,9 +4,9 @@
 \date       01.01.2017
 \brief      Реализация базового класса события модуля обработки данных
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../includes_int.hpp"
+#include "../-events-media-includes-int.hpp"
 #include "base-data-event.hpp"
 
 namespace libs::events_media::events

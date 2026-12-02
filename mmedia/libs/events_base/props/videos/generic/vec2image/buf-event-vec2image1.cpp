@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../../../events-base-includes_int.hpp"
+#include "../../../../-events-base-includes-int.hpp"
 #include "buf-event-vec2image1.hpp"
 
 namespace libs::events_base::props::videos::generic::vec2image

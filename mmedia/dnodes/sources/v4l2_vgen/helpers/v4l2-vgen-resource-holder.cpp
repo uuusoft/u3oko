@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       20.02.2026
 */
-#include "../v4l2-vgen-includes_int.hpp"
+#include "../-v4l2-vgen-includes-int.hpp"
 #include "v4l2-vgen-resource-holder.hpp"
 
 // old shit

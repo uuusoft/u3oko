@@ -3,9 +3,9 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       14.04.2018
 */
-#include "mmedia/includes/control-defines-includes.hpp"
+#include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../includes_int.hpp"
+#include "../-events-http-includes-int.hpp"
 #include "mem-resource-http-event.hpp"
 
 namespace libs::events_http::events

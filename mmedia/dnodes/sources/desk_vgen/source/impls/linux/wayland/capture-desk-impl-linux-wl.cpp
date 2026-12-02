@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 #define U3_DBG_LOG_LEVEL_ENABLE
-#include "../../../desk-vgen-includes_int.hpp"
+#include "../../../-desk-vgen-includes-int.hpp"
 #include "capture-desk-impl-linux-wl.hpp"
 #include "mmedia/libs/utility/thread/generic-thread-func.hpp"
 

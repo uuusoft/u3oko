@@ -11,18 +11,18 @@ struct EmptyMutex final {
   EmptyMutex ()  = default;
   ~EmptyMutex () = default;
 
-  void
-  lock ()
+  auto
+  lock () noexcept -> void
   {
   }
 
   auto
-  unlock () -> void
+  unlock () noexcept -> void
   {
   }
 
   auto
-  try_lock () -> bool
+  try_lock () noexcept -> bool
   {
     return true;
   }

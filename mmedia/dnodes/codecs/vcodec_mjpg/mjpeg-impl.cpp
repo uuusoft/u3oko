@@ -229,7 +229,7 @@ MjpegImpl::decomp_iframe (
     ::libs::utility::checks::throw_if (codec_error, get_error_text ());
 
     const auto px_format  = temp_buf_->get_format ();
-    const auto stride_res = info_head.width_ * ::libs::utility::uids::helpers::get_count_bytes_from_format (px_format);
+    const auto stride_res = info_head.width_ * ::libs::utility::uids::helpers::get_count_bytes_format (px_format);
     const auto size_res   = info_head.height_ * stride_res;
 
     temp_buf_->set_flag (utils::dbufs::BufFlags::empty, false);

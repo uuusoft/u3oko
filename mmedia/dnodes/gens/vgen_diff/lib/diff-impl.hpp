@@ -25,7 +25,7 @@ class DiffImpl final
 
   private:
   //  internal typess
-  using off2bufs_type = boost::unordered_flat_map< syn::persistent_off_buf_type, syn::IVideoBuf::ptr, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using off2bufs_type = boost::unordered_flat_map< syn::persistent_off_buf_type, syn::IVideoBuf::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   syn::VideoDiffProp::craw_ptr props_ { nullptr };       //< Свойства вычисления разности
   off2bufs_type                indx2prev_buf_;           //< Поле поиска предыдущего буфера (если он существует) по его индексу

@@ -9,7 +9,15 @@ endmacro(u3_dump_var)
 
 
 function(u3_dump_vars)
-  cmake_parse_arguments(U3_GVXX "" "STATUS_INFO;DEBUG_STOP" "" ${ARGN})
+
+  cmake_parse_arguments(
+      U3_GVXX
+      ""
+      "STATUS_INFO;DEBUG_STOP"
+      ""
+      ${ARGN}
+  )
+
   #message(NOTICE "****** BEGIN DUMP ${U3_GVXX_STATUS_INFO}")
 
   u3_dump_var(CMAKE_VERSION)
@@ -53,15 +61,11 @@ function(u3_dump_vars)
   if (U3_PLATFORM_NAME STREQUAL U3_PLATFORM_NAME_ANDROID)
     u3_dump_var(ANDROID_NDK)
     u3_dump_var(ANDROID_ABI)
+    u3_dump_var(ANDROID_ARM_MODE)
     u3_dump_var(ANDROID_PLATFORM)
     u3_dump_var(ANDROID_TOOLCHAIN)
     u3_dump_var(ANDROID_STL)
     #u3_dump_var(ANDROID_CPP_FEATURES)
-    #message(NOTICE "ANDROID_ABI=${ANDROID_ABI}")
-    #message(NOTICE "ANDROID_ARM_MODE=${ANDROID_ARM_MODE}")
-    #message(NOTICE "ANDROID_PLATFORM=${ANDROID_PLATFORM}")
-    #message(NOTICE "ANDROID_STL=${ANDROID_STL}")
-    #message(NOTICE "ANDROID_NDK=${ANDROID_NDK}")
   endif ()
 
   #message(NOTICE "****** END DUMP ${U3_GVXX_STATUS_INFO}")

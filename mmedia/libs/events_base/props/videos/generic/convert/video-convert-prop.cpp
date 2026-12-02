@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
-#include "../../../../events-base-includes_int.hpp"
+#include "../../../../-events-base-includes-int.hpp"
 #include "video-convert-prop.hpp"
 
 namespace libs::events_base::props::videos::generic::convert
@@ -11,7 +11,7 @@ namespace libs::events_base::props::videos::generic::convert
 auto
 str2size_type (const std::string& str) -> Src2DstEqs
 {
-  using convert_type = boost::unordered_flat_map< std::string, Src2DstEqs, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using convert_type = boost::unordered_flat_map< std::string, Src2DstEqs, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   static const convert_type conv = {
     convert_type::value_type ("src_int_dst", Src2DstEqs::src_int_dst),
@@ -33,7 +33,7 @@ str2size_type (const std::string& str) -> Src2DstEqs
 auto
 str2atype (const std::string& str) -> Accuracys
 {
-  using convert_type = boost::unordered_flat_map< std::string, Accuracys, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using convert_type = boost::unordered_flat_map< std::string, Accuracys, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   static const convert_type conv = {
     convert_type::value_type ("default", Accuracys::usual),

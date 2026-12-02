@@ -20,9 +20,10 @@ class TimePoint final
   auto set_time (const time_point& time) -> void;
 
   private:
-  time_point time_;   //<
+  time_point time_ { std::chrono::system_clock::now () };   //<
 };
 
-void      tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const TimePoint& src);
-TimePoint tag_invoke (::boost::json::value_to_tag< TimePoint >, const ::boost::json::value& jvs);
+
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const TimePoint&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< TimePoint >, const ::boost::json::value&) -> TimePoint;
 }   // namespace libs::utility::time

@@ -64,12 +64,12 @@ class MorphOperator final
     ::libs::optim::io::MCallInfo&      cinfo,
     ::libs::optim::mcalls::MTFuncInfo& tfunc);
 
-  syn::IMCaller::ptr         pthreads_ = nullptr;    //< Указатель на пул потоков для вычисления МО
-  ::libs::optim::io::hioptim conv_mod_3x3_;          //< Функция свертки 3х3
-  ::libs::optim::io::hioptim conv_mod_5x5_;          //< Функция свертки 5х5
-  ::libs::optim::io::hioptim conv_mod_7x7_;          //< Функция свертки 7х7
-  ::libs::optim::io::hioptim conv_mod_9x9_;          //< Функция свертки 9х9
-  ::libs::optim::io::hioptim conv_mod_11x11_;        //< Функция свертки 11х11
-  syn::TransformInfo*        transinfo_ = nullptr;   //< Указатель на текущий параметр при вызове функции transform
+  syn::IMCaller::ptr         pthreads_ { nullptr };    //< Указатель на пул потоков для вычисления МО
+  ::libs::optim::io::hioptim conv_mod_3x3_;            //< Функция свертки 3х3
+  ::libs::optim::io::hioptim conv_mod_5x5_;            //< Функция свертки 5х5
+  ::libs::optim::io::hioptim conv_mod_7x7_;            //< Функция свертки 7х7
+  ::libs::optim::io::hioptim conv_mod_9x9_;            //< Функция свертки 9х9
+  ::libs::optim::io::hioptim conv_mod_11x11_;          //< Функция свертки 11х11
+  syn::TransformInfo*        transinfo_ { nullptr };   //< Указатель на текущий параметр при вызове функции transform
 };
 }   // namespace dnodes::gens::vgen_mops::lib::helpers

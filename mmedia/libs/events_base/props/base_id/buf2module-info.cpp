@@ -3,7 +3,7 @@
 \author     Erashov Anton erashov2026@proton.me
 \date       01.03.2022
 */
-#include "../../events-base-includes_int.hpp"
+#include "../../-events-base-includes-int.hpp"
 #include "buf2module-info.hpp"
 
 namespace libs::events_base::props::base_id

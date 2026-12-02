@@ -22,7 +22,7 @@ class BaseModule : public ::libs::link::appl::IApplication
   //  internal typess
   using catch_msg_func_type      = std::function< ::libs::events::IEvent::ptr (::libs::events::IEvent::ptr&, bool, const ::libs::ilink::appl::StateProcessEventExt&) >;
   using list_catch_msg_func_type = std::list< std::pair< catch_msg_func_type, ::libs::events::IEvent::ptr > >;
-  using id_msg2func_type         = boost::unordered_flat_map< ::libs::events::IEvent::persistent_hid_type, catch_msg_func_type, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using id_msg2func_type         = boost::unordered_flat_map< ::libs::events::IEvent::persistent_hid_type, catch_msg_func_type, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   // IApplication overrides
   virtual auto appl_init_int (const ::libs::link::appl::InitApplication&) -> void override;

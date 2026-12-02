@@ -4,7 +4,7 @@
 \date       26.07.2017
 \brief      Реализация загружаемых свойств фильтра МО
 */
-#include "vgen-mops-includes_int.hpp"
+#include "-vgen-mops-includes-int.hpp"
 #include "vgen-mops-info-filter-dll.hpp"
 #include "vgen-mops-filter-dll.hpp"
 
@@ -19,8 +19,7 @@ InfoFilter::InfoFilter ()
 void
 InfoFilter::init ()
 {
-  rprops_ = ::libs::iproperties::helpers::create_event_in_list< syn::VideoMorphologyProp > (ef_props_);
-  // str2props_.insert ({ ef_props_.front ()->get_mid (), rprops_ });
+  rprops_                                    = ::libs::iproperties::helpers::create_event_in_list< syn::VideoMorphologyProp > (ef_props_);
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 }
 }   // namespace dnodes::gens::vgen_mops

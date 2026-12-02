@@ -50,10 +50,10 @@ class IEvent
   auto get_mid () const -> const IEvent::hid_type&;
   /// Виртуальное копирование объекта через указатель на базовый класс
   /// \param[in]  src  указатель на объект-источник, должен быть того же типа, что и назначение
-  void copy (const IEvent::craw_ptr);
+  auto copy (const IEvent::craw_ptr) -> void;
   /// Функция загрузки объекта из json
   /// \param[in]  prop узел
-  void load_json (const std::string&);
+  auto load_json (const std::string&) -> void;
   /// Функция загрузки объекта из json
   /// \param[in]  prop узел
   auto save_json () const -> std::string;
@@ -62,22 +62,22 @@ class IEvent
   auto get_using_state () const -> const PropertyUsings&;
   /// Вспомогательная функция для синронизации текстового поля и значения используемого расширения CPU
   /// Нужна для работы с HTTP сервером, который работает только с текстовым полем
-  void sync_txt2val ();
+  auto sync_txt2val () -> void;
   /// Вспомогательная функция для синронизации текстового поля и значения используемого расширения CPU
   /// Нужна для работы с HTTP сервером, который работает только с текстовым полем
-  void sync_val2txt ();
+  auto sync_val2txt () -> void;
   /// Корректировка внутренних переменных структуры
-  void self_correct ();
+  auto self_correct () -> void;
   ///
-  bool
-  is_failed () const
+  auto
+  is_failed () const -> bool
   {
     return is_failed_int ();
   }
   /// Функция клонирования объекта
   /// \param[in]  deep параметр задает глубину копирования (полное/только создание объекта по умолчанию)
   /// \return     копия объекта
-  IEvent::ptr clone (const ::libs::events::Deeps& = Deeps::full) const;
+  auto clone (const ::libs::events::Deeps& = Deeps::full) const -> IEvent::ptr;
 
   protected:
   struct Acessor {

@@ -35,10 +35,10 @@ class MopsImpl final
     ::utils::dbufs::video::IVideoBuf* pdst);
 
   private:
-  syn::VideoMorphologyProp::craw_ptr   props_ = nullptr;       //< Свойства морфологических операций, загруженных из xml
-  helpers::MorphOperator               morph_helper_;          //< Вспомогательный объект, для реализации функционала МО, т.к возможно он будет использован в ряде лругих фильтров
-  ::libs::optim::io::hioptim           cmp_get_const_;         //< Функция сравнения для бинаризации изображения (подготовка буфера к МО через свертку)
-  ::libs::optim::mcalls::IMCaller::ptr pthreads_;              //< Пул потоков для обработки данных
-  syn::TransformInfo*                  transinfo_ = nullptr;   //< Указатель на текущий параметр при вызове функции transform
+  syn::VideoMorphologyProp::craw_ptr   props_ { nullptr };       //< Свойства морфологических операций, загруженных из xml
+  helpers::MorphOperator               morph_helper_;            //< Вспомогательный объект, для реализации функционала МО, т.к возможно он будет использован в ряде лругих фильтров
+  ::libs::optim::io::hioptim           cmp_get_const_;           //< Функция сравнения для бинаризации изображения (подготовка буфера к МО через свертку)
+  ::libs::optim::mcalls::IMCaller::ptr pthreads_;                //< Пул потоков для обработки данных
+  syn::TransformInfo*                  transinfo_ { nullptr };   //< Указатель на текущий параметр при вызове функции transform
 };
 }   // namespace dnodes::gens::vgen_mops::lib

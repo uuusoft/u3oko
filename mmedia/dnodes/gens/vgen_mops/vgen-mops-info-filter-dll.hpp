@@ -15,6 +15,6 @@ struct InfoFilter final : public ::libs::icore::impl::base::obj::dll::BaseInfoFi
 
   auto init () -> void;
 
-  syn::VideoMorphologyProp::raw_ptr rprops_ = nullptr;   //< Настроенный указатель на свойства (для удобства)
+  syn::VideoMorphologyProp::raw_ptr rprops_ { nullptr };   //< Настроенный указатель на свойства (для удобства)
 };
 }   // namespace dnodes::gens::vgen_mops

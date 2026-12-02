@@ -124,7 +124,6 @@ auto
 to_string (const cuuid& val) -> std::string
 {
   return boost::uuids::to_string (val.get_raw_uuid_vals ());
-  //  return ::boost::lexical_cast< std::string > (val.get_raw_uuid_vals ());
 }
 
 
@@ -137,9 +136,10 @@ cuuid_from_string (const std::string& src) -> cuuid
 void
 cuuid_to_buf (const cuuid& val, std::uint8_t buf[16])
 {
-  std::copy (val.get_raw_uuid_vals ().begin (),
-             val.get_raw_uuid_vals ().end (),
-             buf);
+  std::copy (
+    val.get_raw_uuid_vals ().begin (),
+    val.get_raw_uuid_vals ().end (),
+    buf);
 }
 }   // namespace libs::utility::utils
 

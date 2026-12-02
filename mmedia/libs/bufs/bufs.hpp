@@ -34,7 +34,7 @@ class Bufs final
 
   private:
   //  internal typess
-  using video_bufs_type = boost::unordered_flat_map< syn::persistent_off_buf_type, syn::IVideoBuf::ptr, ::libs::utility::utils::TransparentStringHash, std::equal_to<> >;
+  using video_bufs_type = boost::unordered_flat_map< syn::persistent_off_buf_type, syn::IVideoBuf::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
   using flags_type      = ::libs::utility::utils::ValuesStorage< BufsFlags, bool, BufsFlags::max_bound, false >;
 
   syn::persistent_off_buf_type base_buf_index_ { syn::offs::raw };   //< Индекс базового буфера, который будет ответственен за свойства, общие для всего списка

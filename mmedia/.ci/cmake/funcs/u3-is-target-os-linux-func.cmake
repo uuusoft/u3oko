@@ -5,7 +5,14 @@
 
 function(u3_is_target_os_linux)
   unset(U3_FUNC_RESULT PARENT_SCOPE)
-  cmake_parse_arguments(U3_GVXX "" "OS_TYPE" "" ${ARGN})
+
+  cmake_parse_arguments(
+      U3_GVXX
+      ""
+      "OS_TYPE"
+      ""
+      ${ARGN}
+  )
 
   set(U3_INTERNAL_LINUX_OS_LIST "Linux" "Ubuntu" "Raspberry" "OrangePi" "Debian")
   if (NOT ${U3_GVXX_OS_TYPE} IN_LIST U3_INTERNAL_LINUX_OS_LIST)
