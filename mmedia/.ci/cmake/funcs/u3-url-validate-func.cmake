@@ -11,31 +11,32 @@ function(u3_validate_url)
   endif ()
 
   cmake_parse_arguments(
-      U3_GVXX_VALIDATE_URL
+      U3_GVXX
       ""
       "URL"
       ""
       ${ARGN}
   )
 
-  set(U3_GVXX_VALIDATE_URL_OUTPUT_FILE "${U3_GENV_3RDLIB_FOLDERS}/temp-output-validate_url.bin")
-  set(U3_GVXX_VALIDATE_URL_ERROR_FILE "${U3_GENV_3RDLIB_FOLDERS}/temp-error-validate_url.bin")
-  set(U3_GVXX_VALIDATE_URL_RESULT -1)
+  set(U3_GVXX_OUTPUT_FILE "${U3_GENV_3RDLIB_FOLDERS}/temp-output-validate_url.bin")
+  set(U3_GVXX_ERROR_FILE "${U3_GENV_3RDLIB_FOLDERS}/temp-error-validate_url.bin")
+  set(U3_GVXX_RESULT -1)
 
   # --debug -S for debug
   execute_process(
-      COMMAND ${WGET_EXECUTABLE} --timeout=5 --tries=1 -S --spider ${U3_GVXX_VALIDATE_URL_URL}
-      RESULT_VARIABLE U3_GVXX_VALIDATE_URL_RESULT
-      OUTPUT_FILE ${U3_GVXX_VALIDATE_URL_OUTPUT_FILE}
-      ERROR_FILE ${U3_GVXX_VALIDATE_URL_ERROR_FILE})
+      COMMAND
+      ${WGET_EXECUTABLE} --timeout=5 --tries=1 -S --spider ${U3_GVXX_URL}
+      RESULT_VARIABLE U3_GVXX_RESULT
+      OUTPUT_FILE ${U3_GVXX_OUTPUT_FILE}
+      ERROR_FILE ${U3_GVXX_ERROR_FILE}
+  )
 
-  message(VERBOSE "u3_validate_url::end call WGET_EXECUTABLE=${WGET_EXECUTABLE}")
-  message(STATUS "U3_GVXX_VALIDATE_URL_URL=${U3_GVXX_VALIDATE_URL_URL}")
-  message(STATUS "U3_GVXX_VALIDATE_URL_RESULT=${U3_GVXX_VALIDATE_URL_RESULT}")
-  message(STATUS "U3_GVXX_VALIDATE_URL_ECHO_OUTPUT=${U3_GVXX_VALIDATE_URL_ECHO_OUTPUT}")
-  message(STATUS "U3_GVXX_VALIDATE_URL_OUTPUT_FILE=${U3_GVXX_VALIDATE_URL_OUTPUT_FILE}")
+  message(STATUS "U3_GVXX_URL=${U3_GVXX_URL}")
+  message(STATUS "U3_GVXX_RESULT=${U3_GVXX_RESULT}")
+  message(STATUS "U3_GVXX_ECHO_OUTPUT=${U3_GVXX_ECHO_OUTPUT}")
+  message(STATUS "U3_GVXX_OUTPUT_FILE=${U3_GVXX_OUTPUT_FILE}")
 
-  if (U3_GVXX_VALIDATE_URL_RESULT EQUAL 0)
+  if (U3_GVXX_RESULT EQUAL 0)
     set(U3_FUNC_RESULT TRUE PARENT_SCOPE)
   endif ()
 endfunction(u3_validate_url)

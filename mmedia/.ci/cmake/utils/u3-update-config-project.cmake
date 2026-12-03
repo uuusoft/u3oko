@@ -5,9 +5,9 @@
 
 # mark build
 if (U3_USE_GIT_HASH_FOR_MARK_BUILD)
-  configure_file("includes/project_config.hpp.in" "${CMAKE_CURRENT_SOURCE_DIR}/includes/project_config.hpp")
+  configure_file("includes/project_config.hpp.release" "${CMAKE_CURRENT_SOURCE_DIR}/includes/project_config.hpp")
 else ()
-  configure_file("includes/project_config.hpp.in.develop" "${CMAKE_CURRENT_SOURCE_DIR}/includes/project_config.hpp")
+  configure_file("includes/project_config.hpp.develop" "${CMAKE_CURRENT_SOURCE_DIR}/includes/project_config.hpp")
 endif ()
 
 add_custom_target(

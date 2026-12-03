@@ -73,7 +73,7 @@
 #include <pugixml.hpp>
 
 // configs
-#include "project_config.hpp"
+// #include "project_config.hpp"
 #include "includes-defines.hpp"
 
 // impls

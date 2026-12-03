@@ -1,0 +1,19 @@
+#pragma once
+/**
+\file		project_config.hpp.develop
+\author		Erashov Anton erashov2026@proton.me
+\date       19.10.2024
+*/
+
+// clang-format off
+namespace configure
+{
+inline constexpr const char* project_name     {"@project_name@"};
+inline constexpr const char* git_hash         {"u3-dev-get-hash"};
+inline constexpr const char* start_build_time {"u3-dev-build-time"};
+inline constexpr const char* build_ids        {"@U3_GENV_RAW_3RDLIB_POSTFIX@"};
+
+inline constexpr std::uint32_t project_ver_major {@project_version_major@};
+inline constexpr std::uint32_t project_ver_minor {@project_version_minor@};
+}
+// clang-format on

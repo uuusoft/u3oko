@@ -7,7 +7,8 @@ function(u3_link_libs_to_target)
 
   cmake_parse_arguments(
       U3_GVXX
-      "OPTIONAL" "PAR_TARGET"
+      ""
+      "PAR_TARGET"
       "PAR_GROUP_LIBS;PAR_LIBS"
       ${ARGN}
   )
