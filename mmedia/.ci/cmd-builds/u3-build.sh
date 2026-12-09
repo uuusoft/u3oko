@@ -92,18 +92,6 @@ echo U3_USE_GIT_HASH_FOR_MARK_BUILD=${U3_USE_GIT_HASH_FOR_MARK_BUILD}
 echo U3_COMMERCIAL_PART=${U3_COMMERCIAL_PART}
 echo U3_BUILDS_JOB=${U3_BUILDS_JOB}
 
-#cd ./../../../../
-
-# EAI-REFACT optional clang-tidy
-#echo "start clang-tidy, results at ${U3_BIN}/clang-tidy-fixes.log"
-#run-clang-tidy -p ${U3_BIN} -config-file ./../.clang-tidy > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-#run-clang-tidy -fix -p ${U3_BIN} -config-file ./../.clang-tidy > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-#run-clang-tidy -p ${U3_BIN} -checks='-*,modernize-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-#run-clang-tidy -p ${U3_BIN} -checks='-*,bugprone-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-#run-clang-tidy -p ${U3_BIN} -checks='-*,cppcoreguidelines-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-#run-clang-tidy -p ${U3_BIN} -checks='-*,clang-analyzer-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-#run-clang-tidy -p ${U3_BIN} -checks='-*,performance-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
-
 # config
 cmake \
     -G "${U3_GENERATOR}" \
@@ -117,6 +105,7 @@ cmake \
     -DU3_BUILD_AS_MONOLITH=${U3_AS_LIBS} \
     -DU3_SANITY_TYPE=${U3_SANITY} \
     -DU3_BUILD_TESTING=${U3_BUILD_TESTING} \
+    -DCMAKE_VERBOSE_MAKEFILE=OFF \
     ${U3_EXT_PARAMS}
 
 if [[ ${U3_BUILD_TESTING} == "1" ]]; then
@@ -125,9 +114,28 @@ if [[ ${U3_BUILD_TESTING} == "1" ]]; then
     exit 1
 fi
 
+# EAI-REFACT set optional clang-tidy
+#echo "start clang-tidy, results at ${U3_BIN}/clang-tidy-status.log"
+#run-clang-tidy -p ${U3_BIN} -config-file ./../.clang-tidy > ${U3_BIN}/clang-tidy-status.log 2>&1
+
+#echo "start fix clang-tidy, results at ${U3_BIN}/clang-tidy-fixes.log"
+#run-clang-tidy -p ${U3_BIN} -config-file ./../.clang-tidy -checks='-*,readability-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy --fix -p ${U3_BIN} -config-file ./../.clang-tidy > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy -p ${U3_BIN} -config-file ./../.clang-tidy -checks='-*,readability-*' -fix  --header-filter='^src/.*\.h$' > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#readability-use-concise-preprocessor-directives
+#readability-implicit-bool-conversion
+
+#run-clang-tidy -p ${U3_BIN} -checks='-*,modernize-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy -p ${U3_BIN} -checks='-*,bugprone-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy -p ${U3_BIN} -checks='-*,cppcoreguidelines-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy -p ${U3_BIN} -checks='-*,clang-analyzer-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy -p ${U3_BIN} -checks='-*,performance-*' -fix > ${U3_BIN}/clang-tidy-fixes.log 2>&1
+#run-clang-tidy -p build -fix -checks='-*,modernize-use-override'
+
 # build
-result=$(cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD})
-echo "result=${result}"
+#result=$(cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD})
+#echo "result=${result}"
+cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD}
 
 # copy resource
 echo cp -r ./../../.assets/xmls/templates   ${U3_BIN}/${U3_OS}/${U3_BUILD}

@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CFlipYAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.block.y_mirror";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.block.y_mirror";
 
   CFlipYAlg ()
   {

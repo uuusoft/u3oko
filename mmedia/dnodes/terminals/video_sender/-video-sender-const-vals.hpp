@@ -7,5 +7,6 @@
 
 namespace dnodes::terminals::video_sender::consts
 {
-inline constexpr std::string_view id_zip_buf2storage { "mem.dnodes.terminals.video_sender.2storage.image_camera.jpg" };   //< Идентификатор ресурса (jpeg изображение) для storage
+/// Идентификатор ресурса (jpeg изображение) для storage
+inline constexpr std::string_view id_zip_buf2storage { "mem.dnodes.terminals.video_sender.2storage.image_camera.jpg" };
 }   // namespace dnodes::terminals::video_sender::consts

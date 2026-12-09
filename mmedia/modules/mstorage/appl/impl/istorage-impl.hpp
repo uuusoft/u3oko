@@ -20,14 +20,14 @@ class IStorageImpl
 
   virtual ~IStorageImpl () = default;
 
-  void
-  set_info (const syn::PathInfo::craw_ptr info)
+  auto
+  set_info (const syn::PathInfo::craw_ptr info) -> void
   {
     set_info_int (info);
   }
 
-  void
-  change_state (const ImplRuns& state)
+  auto
+  change_state (const ImplRuns& state) -> void
   {
     if (!change_state_int (state))
     {
@@ -37,40 +37,51 @@ class IStorageImpl
     status_ = state;
   }
 
-  void
-  load (const seance_type& seance, const id_chunk_type& id, syn::IBlockMem::raw_ptr mem)
+  auto
+  load (
+    const seance_type&      seance,
+    const id_chunk_type&    id,
+    syn::IBlockMem::raw_ptr mem) -> void
   {
     check_state_for_ops ("load");
-    ::libs::utility::checks::throw_ifn (id.is_valid ());
+    ::libs::utility::checks::throw_if (false == id.is_valid ());
     load_int (seance, id, mem);
   }
 
-  id_chunk_type
-  save (const seance_type& seance, syn::IBlockMem::craw_ptr mem)
+  auto
+  save (
+    const seance_type&       seance,
+    syn::IBlockMem::craw_ptr mem) -> id_chunk_type
   {
     check_state_for_ops ("save");
     const auto res = save_int (seance, mem);
-    ::libs::utility::checks::throw_ifn (res.is_valid ());
+    ::libs::utility::checks::throw_if (false == res.is_valid ());
     return res;
   }
 
-  id_chunk_type
-  save (const seance_type& seance, const std::uint8_t* mem, const std::size_t size_mem)
+  auto
+  save (
+    const seance_type&  seance,
+    const std::uint8_t* mem,
+    const std::size_t   size_mem) -> id_chunk_type
   {
     check_state_for_ops ("save");
     const auto res = save_int (seance, mem, size_mem);
-    ::libs::utility::checks::throw_ifn (res.is_valid ());
+    ::libs::utility::checks::throw_if (false == res.is_valid ());
     return res;
   }
 
-  id_chunk_type
-  save (const seance_type& seance, ::utils::dbufs::IMemBuf::craw_ptr mem)
+  auto
+  save (
+    const seance_type&                seance,
+    ::utils::dbufs::IMemBuf::craw_ptr mem) -> id_chunk_type
   {
     check_state_for_ops ("save");
     const auto res = save_int (seance, mem->get_block ().get ());
-    ::libs::utility::checks::throw_ifn (res.is_valid ());
+    ::libs::utility::checks::throw_if (false == res.is_valid ());
     return res;
   }
+
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   void
   get_all_ids (ids_chunk_type& ids)
@@ -107,10 +118,12 @@ class IStorageImpl
   protected:
   IStorageImpl () = default;
 
-  void
-  check_state_for_ops (const std::string& op) const
+  auto
+  check_state_for_ops (const std::string& op) const -> void
   {
-    ::libs::utility::checks::throw_ifn (ImplRuns::run == status_, U3_FORMAT ("invalid status for operation {}", op));
+    ::libs::utility::checks::throw_if (
+      ImplRuns::run != status_,
+      U3_FORMAT ("invalid op status :{}", op));
   }
 
   private:

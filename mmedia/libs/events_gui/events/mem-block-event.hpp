@@ -27,23 +27,23 @@ class MemBlockEvent : public BaseGUIEvent
   U3_ADD_DELETE_MOVE_COPY (MemBlockEvent)
 
   explicit MemBlockEvent (
-    const Acessor&                               = Acessor (0),
-    const ::libs::link::mem::IBlockFakeMem& hmem = ::libs::link::mem::IBlockFakeMem (),
-    std::int32_t                            id   = 0);
+    const Acessor&                          = Acessor (0),
+    const ::libs::link::mem::IBlockFakeMem& = ::libs::link::mem::IBlockFakeMem (),
+    std::int32_t                            = 0);
 
   virtual ~MemBlockEvent ();
 
-  virtual TypeEvents get_type () const override;
+  TypeEvents get_type () const override;
 
-  ::libs::link::mem::IBlockFakeMem get_hmem ();
-  void                             set_hmem (const ::libs::link::mem::IBlockFakeMem&);
-  bool                             reset_video (void* pmem) const;
-  std::int32_t                     get_id () const;
+  auto get_hmem () -> ::libs::link::mem::IBlockFakeMem;
+  auto set_hmem (const ::libs::link::mem::IBlockFakeMem&) -> void;
+  auto reset_video (void*) const -> bool;
+  auto get_id () const -> std::int32_t;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_gui/events/props/mem-block-event";
+    static constexpr const char*            chret { "libs/events_gui/events/props/mem-block-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -51,18 +51,18 @@ class MemBlockEvent : public BaseGUIEvent
   private:
   U3_ADD_SUPER_CLASS (::libs::events_gui::events::BaseGUIEvent)
 
-  ::libs::link::mem::IBlockFakeMem hmem_;   //<
-  std::int32_t                     id_;     //<
+  ::libs::link::mem::IBlockFakeMem hmem_;       //<
+  std::int32_t                     id_ { 0 };   //<
 
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 
 
@@ -84,7 +84,7 @@ class CBuffHelper_ResetVideo : public ::libs::link::mem::IHandlerMem
   }
 
   private:
-  mutable MemBlockEvent* obj_;   //<
+  mutable MemBlockEvent* obj_ { nullptr };   //<
 };
 }   // namespace libs::events_gui::events
 

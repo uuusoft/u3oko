@@ -16,12 +16,12 @@ class DiffImpl final
   DiffImpl ()  = default;
   ~DiffImpl () = default;
 
-  void set_props (syn::VideoDiffProp::craw_ptr);
-  void set_transform_info (syn::TransformInfo*);
+  auto set_props (syn::VideoDiffProp::craw_ptr) -> void;
+  auto set_transform_info (syn::TransformInfo*) -> void;
   auto init () -> void;
-  void itransform (const syn::NodeID&, ::libs::bufs::Bufs&);
-  void make_diff_buf (const syn::NodeID&, const syn::IVideoBuf&, syn::IVideoBuf&);
-  void bin_buf (const syn::NodeID&, const std::int16_t, const std::int16_t, syn::IVideoBuf*);
+  auto itransform (const syn::NodeId&, ::libs::bufs::Bufs&) -> void;
+  auto make_diff_buf (const syn::NodeId&, const syn::IVideoBuf&, syn::IVideoBuf&) -> void;
+  auto bin_buf (const syn::NodeId&, const std::int16_t, const std::int16_t, syn::IVideoBuf*) -> void;
 
   private:
   //  internal typess

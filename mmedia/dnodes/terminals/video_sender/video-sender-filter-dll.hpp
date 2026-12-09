@@ -34,17 +34,17 @@ class Filter final :
   using send_impl_funcs_type = boost::unordered_flat_map< syn::persisent_id_link_type, IImplSender::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   // IFilter overrides
-  virtual auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
-  virtual auto transform_int (syn::TransformInfo&) -> void override;
-  virtual auto call_int (syn::CallInterfInfo&) -> void override;
-  virtual auto run_int () -> void override;
-  virtual auto stop_int () -> void override;
+  auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
+  auto transform_int (syn::TransformInfo&) -> void override;
+  auto call_int (syn::CallInterfInfo&) -> void override;
+  auto run_int () -> void override;
+  auto stop_int () -> void override;
 
-  void init_pts (syn::ConnectInfo*);
-  void send_info_msg (syn::TransformInfo&);
-  void process_events (syn::TransformInfo&);
-  void init_send_funcs ();
-  void default_send_func (syn::TransformInfo&, const syn::Buff2ModuleInfo::craw_ptr, const syn::persisent_id_link_type&);
+  auto init_pts (syn::ConnectInfo*) -> void;
+  auto send_info_msg (syn::TransformInfo&) -> void;
+  auto process_events (syn::TransformInfo&) -> void;
+  auto init_send_funcs () -> void;
+  auto default_send_func (syn::TransformInfo&, const syn::Buff2ModuleInfo::craw_ptr, const syn::persisent_id_link_type&) -> void;
 
   send_funcs_type      funcs_;     //< Функции передачи буферов по модулю-назачения
   send_impl_funcs_type senders_;   //<

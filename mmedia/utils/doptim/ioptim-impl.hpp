@@ -12,30 +12,30 @@ class IOptimImpl final : public ::libs::optim::io::IOptim
 {
   public:
   //  ext types
-  using str2funcs_type = boost::unordered_flat_map< std::string, IOptimAlg::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
-  using sync_type      = std::mutex;
-  using lock_type      = std::scoped_lock< sync_type >;
+  using idoptim2funcs_type = boost::unordered_flat_map< std::string, IOptimAlg::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
+  using sync_type          = std::mutex;
+  using lock_type          = std::scoped_lock< sync_type >;
 
   IOptimImpl ();
   virtual ~IOptimImpl () = default;
 
   //  ::libs::optim::io::IOptim overrides
-  virtual auto get (const ::libs::optim::io::qoptim& query) -> ::libs::optim::io::hioptim override;
-  virtual auto sync_impl (const ::libs::optim::io::TInit& iinfo) -> void override;
+  auto get (const ::libs::optim::io::qoptim&) -> ::libs::optim::io::hioptim override;
+  auto sync_impl (const ::libs::optim::io::TInit&) -> void override;
 
   private:
-  void construct ();
+  auto construct () -> void;
 
   template< typename TTAlg >
-  void
-  add_alg ()
+  auto
+  add_alg () -> void
   {
-    const auto& key = TTAlg::val_key;
-    ::libs::utility::checks::throw_ifn (algs_.end () == algs_.find (key));
-    algs_.insert (str2funcs_type::value_type (key, std::make_shared< TTAlg > ()));
+    const auto& key { TTAlg::val_key };
+    ::libs::utility::checks::throw_if (algs_.end () != algs_.find (key));
+    algs_.insert (idoptim2funcs_type::value_type (key, std::make_shared< TTAlg > ()));
   }
 
-  str2funcs_type algs_;   //< Массив для быстрого поиска алгоритма по строке
-  sync_type      mtx_;    //< Синхронизирующий примитив
+  sync_type          mtx_;    //<
+  idoptim2funcs_type algs_;   //< массив для быстрого поиска алгоритма по строке
 };
 }   // namespace utils::doptim::impl

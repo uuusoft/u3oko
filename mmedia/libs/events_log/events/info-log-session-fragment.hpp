@@ -15,14 +15,14 @@ struct InfoLogSessionFragment final {
   virtual ~InfoLogSessionFragment () = default;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   data_session_type data_ = {};   //<
   std::uint64_t     off_  = 0;    //<
   std::uint64_t     size_ = 0;    //<
 };
 
-void                   tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoLogSessionFragment& src);
+auto                   tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoLogSessionFragment& src) -> void;
 InfoLogSessionFragment tag_invoke (::boost::json::value_to_tag< InfoLogSessionFragment >, const ::boost::json::value& jvs);
 }   // namespace libs::events_log::events
 

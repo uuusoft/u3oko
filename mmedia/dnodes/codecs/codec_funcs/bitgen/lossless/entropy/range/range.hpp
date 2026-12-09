@@ -126,7 +126,7 @@ typedef struct {
 /* Start the encoder                                         */
 /* rc is the range coder to be used                          */
 /* c is written as first byte in the datastream (header,...) */
-void start_encoding (rangecoder *rc, char c, int initlength);
+auto start_encoding (rangecoder *rc, char c, int initlength) -> void;
 
 
 /* Encode a symbol using frequencies                         */
@@ -135,8 +135,8 @@ void start_encoding (rangecoder *rc, char c, int initlength);
 /* lt_f is the lower end (frequency sum of < symbols)        */
 /* tot_f is the total interval length ( total frequency sum)  */
 /* or ( a lot faster): tot_f = 1<<shift                       */
-void encode_freq (rangecoder *rc, freq sy_f, freq lt_f, freq tot_f);
-void encode_shift (rangecoder *rc, freq sy_f, freq lt_f, freq shift);
+auto encode_freq (rangecoder *rc, freq sy_f, freq lt_f, freq tot_f) -> void;
+auto encode_shift (rangecoder *rc, freq sy_f, freq lt_f, freq shift) -> void;
 
 /* Encode a byte/short without modelling                     */
 /* rc is the range coder to be used                          */
@@ -169,7 +169,7 @@ freq decode_culshift (rangecoder *ac, freq shift);
 /* sy_f is the interval length (frequency of the symbol)     */
 /* lt_f is the lower end (frequency sum of < symbols)        */
 /* tot_f is the total interval length ( total frequency sum)  */
-void decode_update (rangecoder *rc, freq sy_f, freq lt_f, freq tot_f);
+auto decode_update (rangecoder *rc, freq sy_f, freq lt_f, freq tot_f) -> void;
 #    define decode_update_shift(rc, f1, f2, f3) decode_update ((rc), (f1), (f2), (freq) 1 << (f3));
 
 /* Decode a byte/short without modelling                     */
@@ -180,7 +180,7 @@ std::uint16_t decode_short (rangecoder *rc);
 
 /* Finish decoding                                           */
 /* rc is the range coder to be used                          */
-void done_decoding (rangecoder *rc);
+auto done_decoding (rangecoder *rc) -> void;
 
 #  endif
 #endif

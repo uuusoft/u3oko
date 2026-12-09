@@ -11,7 +11,7 @@
 #  define U3_CODEC_CREATE_FUNCT_EXTERN(name, type)                                                                     \
     extern "C" BOOST_SYMBOL_EXPORT auto create_codec_##name (::dnodes::codecs::codec_gen::CodecGeneric** pobj) -> void \
     {                                                                                                                  \
-      ::libs::utility::checks::throw_ifn (nullptr == *pobj);                                                           \
+      ::libs::utility::checks::throw_if (*pobj);                                                                       \
       *pobj = new type;                                                                                                \
     }
 #endif
@@ -23,7 +23,7 @@
       if (obj)                                                                                                       \
       {                                                                                                              \
         type* del = dynamic_cast< type* > (obj);                                                                     \
-        ::libs::utility::checks::throw_ifn (del);                                                                    \
+        ::libs::utility::checks::throw_if (nullptr == del);                                                          \
         delete del;                                                                                                  \
       }                                                                                                              \
     }

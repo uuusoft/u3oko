@@ -36,8 +36,8 @@ struct BuffVideoConvolutionProp final : public ::libs::events::buf::EventBufs {
   std::vector< std::int16_t > core_vals_;                        //<
 
   protected:
-  virtual void check_int () override;
-  virtual void correct_int () override;
+  auto check_int () -> void override;
+  auto correct_int () -> void override;
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events::buf::EventBufs)
@@ -45,10 +45,10 @@ struct BuffVideoConvolutionProp final : public ::libs::events::buf::EventBufs {
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-void                     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const BuffVideoConvolutionProp& src);
+auto                     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const BuffVideoConvolutionProp& src) -> void;
 BuffVideoConvolutionProp tag_invoke (::boost::json::value_to_tag< BuffVideoConvolutionProp >, const ::boost::json::value& jvs);
 }   // namespace libs::events_base::props::videos::generic::convolution
 

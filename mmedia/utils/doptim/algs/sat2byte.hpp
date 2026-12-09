@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CSat2ByteAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.ops.sat2byte";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.ops.sat2byte";
 
   CSat2ByteAlg ()
   {

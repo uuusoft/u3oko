@@ -16,15 +16,14 @@ class IIndexerImpl
 
   virtual ~IIndexerImpl () = default;
 
-  void
-  set_info (const syn::PathInfo::craw_ptr info)
+  auto
+  set_info (const syn::PathInfo::craw_ptr info) -> void
   {
-    // ::libs::utility::checks::throw_ifn (info);
     set_info_int (info);
   }
 
-  void
-  change_state (const ImplRuns& state)
+  auto
+  change_state (const ImplRuns& state) -> void
   {
     if (!change_state_int (state))
     {
@@ -34,15 +33,15 @@ class IIndexerImpl
     status_ = state;
   }
 
-  void
-  update_stream (syn::UpdateStream::raw_ptr info)
+  auto
+  update_stream (syn::UpdateStream::raw_ptr info) -> void
   {
-    ::libs::utility::checks::throw_ifn (info);
+    ::libs::utility::checks::throw_if (nullptr == info);
     update_stream_int (info);
   }
 
-  void
-  get_objects (std::vector< syn::TypeObjectId >& objs)
+  auto
+  get_objects (std::vector< syn::TypeObjectId >& objs) -> void
   {
     get_objects_int (objs);
   }
@@ -52,10 +51,10 @@ class IIndexerImpl
 
   private:
   // IIndexerImpl
-  virtual void get_objects_int (std::vector< syn::TypeObjectId >&) = 0;
-  virtual bool change_state_int (const ImplRuns&)                  = 0;
-  virtual void set_info_int (const syn::PathInfo::craw_ptr)        = 0;
-  virtual void update_stream_int (syn::UpdateStream::raw_ptr)      = 0;
+  virtual auto get_objects_int (std::vector< syn::TypeObjectId >&) -> void = 0;
+  virtual auto change_state_int (const ImplRuns&) -> bool                  = 0;
+  virtual auto set_info_int (const syn::PathInfo::craw_ptr) -> void        = 0;
+  virtual auto update_stream_int (syn::UpdateStream::raw_ptr) -> void      = 0;
 
   ImplRuns status_ { ImplRuns::stop };   //<
 };

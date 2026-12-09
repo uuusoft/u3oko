@@ -11,7 +11,6 @@ namespace utils::devents::impl
 class EventsImpl;
 }   // namespace utils::devents::impl
 
-
 namespace libs::events
 {
 /// Базовый класс (интерфейс) всех событий системы
@@ -34,7 +33,7 @@ class IEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events/ievent";
+    static constexpr const char*            chret { "libs/events/ievent" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -97,13 +96,13 @@ class IEvent
   virtual auto sync_val2txt_int () -> void;
   virtual auto is_failed_int () const -> bool;
 
-  PropertyUsings state_ = PropertyUsings::disabled;   //< Общее состояние свойства (события) [отключено, включено и прочее]
+  PropertyUsings state_ { PropertyUsings::disabled };   //< Общее состояние свойства (события) [отключено, включено и прочее]
 
   private:
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 /// Вспомогательная функция для облегчения реализации клонирования в производных типах
@@ -112,10 +111,12 @@ class IEvent
 /// \param[in]  deep     глубина клонирования (только тип или еще и данные в нем)
 /// \return     копия события
 template< typename EventType >
-IEvent::ptr
-deep_clone (typename EventType::craw_ptr src, const Deeps& deep)
+auto
+deep_clone (
+  typename EventType::craw_ptr src,
+  const Deeps&                 deep) -> IEvent::ptr
 {
-  auto res = EventType::make_shared_this ();   //  статическое создание типа.
+  auto res { EventType::make_shared_this () };   //  статическое создание типа.
   if (Deeps::full == deep)
   {
     res->copy (src);   //  виртуальное копирование.

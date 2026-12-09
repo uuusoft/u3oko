@@ -77,7 +77,7 @@ include("./.ci/cmake/specific-module/u3-define-modules.cmake")
 # external targets
 include("./.ci/cmake/specific-module/u3-shared-3rd-libs-list.cmake")
 # internal libs targets, depends from external targets
-include("./libs/libs-list.cmake")
+include("./libs/-libs-list.cmake")
 include("./utils/-utils-list.cmake")
 # for debug test compile
 include("./modules/mtest/-module-test.cmake")
@@ -92,7 +92,7 @@ include("./dnodes/-dnodes-list.cmake")
 # lib-proxy depends from internal dnodes
 include("./libs/proxy/-libs-proxy.cmake")
 # list applicaions
-include("./appls/appls-list.cmake")
+include("./appls/-appls-list.cmake")
 # list modules, depends from applications
 include("./modules/-modules-list.cmake")
 

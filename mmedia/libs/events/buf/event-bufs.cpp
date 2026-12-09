@@ -26,8 +26,8 @@ EventBufs::EventBufs (
 }
 
 
-void
-EventBufs::check (bool check_src, bool check_dst)
+auto
+EventBufs::check (bool check_src, bool check_dst) -> void
 {
   ::libs::utility::checks::throw_ifn (!check_src || utils::dbufs::video::consts::offs::invalid != indx_sbuf_, "invalid src");
   ::libs::utility::checks::throw_ifn (!check_dst || utils::dbufs::video::consts::offs::invalid != indx_dbuf_, "invalid dst");
@@ -36,33 +36,33 @@ EventBufs::check (bool check_src, bool check_dst)
 }
 
 
-void
-EventBufs::check_int ()
+auto
+EventBufs::check_int () -> void
 {
 }
 
 
-void
-EventBufs::correct_int ()
+auto
+EventBufs::correct_int () -> void
 {
 }
 
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-EventBufs::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+EventBufs::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& BOOST_SERIALIZATION_NVP (indx_sbuf_);
   arh& BOOST_SERIALIZATION_NVP (indx_dbuf_);
 }
 #endif
 
-void
+auto
 tag_invoke (
   ::boost::json::value_from_tag,
   ::boost::json::value& jvs,
-  const EventBufs&      src)
+  const EventBufs&      src) -> void
 {
   jvs = {
     { "indx_sbuf", src.indx_sbuf_ },
@@ -72,7 +72,9 @@ tag_invoke (
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< EventBufs >, const ::boost::json::value& jvs) -> EventBufs
+tag_invoke (
+  ::boost::json::value_to_tag< EventBufs >,
+  const ::boost::json::value& jvs) -> EventBufs
 {
   EventBufs                    ret;
   const ::boost::json::object& obj = jvs.as_object ();

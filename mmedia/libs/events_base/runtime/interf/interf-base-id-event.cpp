@@ -29,8 +29,8 @@ InterfBaseIdEvent::get_interface () -> InterfBaseIdEvent::impl_ptr_type
 }
 
 
-void
-InterfBaseIdEvent::set_interface (const impl_ptr_type& impl)
+auto
+InterfBaseIdEvent::set_interface (const impl_ptr_type& impl) -> void
 {
   impl_ = impl;
 }
@@ -43,8 +43,8 @@ InterfBaseIdEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs
 }
 
 
-void
-InterfBaseIdEvent::copy_int (const IEvent::craw_ptr src)
+auto
+InterfBaseIdEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< InterfBaseIdEvent > (src);
   super::copy_int (src);
@@ -53,8 +53,8 @@ InterfBaseIdEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-InterfBaseIdEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+InterfBaseIdEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP (super);
   arh& BOOST_SERIALIZATION_NVP (impl_);

@@ -10,8 +10,8 @@
 
 namespace libs::utility::proxy::consts
 {
-constexpr std::size_t min_size = static_cast< const std::size_t > (1 * 1024);    //< Минимальный размер памяти под разделяемый буфер
-constexpr std::size_t max_size = static_cast< const std::size_t > (16 * 1024);   //< Максимальный размер памяти под разделяемый буфер
+inline constexpr std::size_t min_size { static_cast< const std::size_t > (1 * 1024) };    //< Минимальный размер памяти под разделяемый буфер
+inline constexpr std::size_t max_size { static_cast< const std::size_t > (16 * 1024) };   //< Максимальный размер памяти под разделяемый буфер
 }   // namespace libs::utility::proxy::consts
 
 
@@ -22,8 +22,8 @@ MemProxyBase::MemProxyBase (const std::string& prefix, std::size_t req_size)
   ::libs::utility::checks::throw_ifn (!prefix.empty ());
   ::libs::utility::checks::throw_ifn (req_size <= consts::max_size);
 
-  const std::string pid   = std::to_string (process::get_id ());
-  const std::string times = std::to_string (process::get_start_time ());
+  const std::string pid { std::to_string (process::get_id ()) };
+  const std::string times { std::to_string (process::get_start_time ()) };
 
   mem_id_ = prefix + "pid_" + pid + "times_" + times;
   obj_id_ = mem_id_ + ".obj";

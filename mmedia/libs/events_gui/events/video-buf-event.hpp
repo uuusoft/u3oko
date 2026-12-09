@@ -25,21 +25,20 @@ class VideoBufEvent : public BaseGUIEvent
   U3_ADD_MAKE_SHARED_THIS (VideoBufEvent)
   U3_ADD_DELETE_MOVE_COPY (VideoBufEvent)
 
-  explicit VideoBufEvent (const Acessor& = Acessor (0), Bufs::ptr buf = ::libs::bufs::Bufs::ptr (), int id = 0);
-
+  explicit VideoBufEvent (const Acessor& = Acessor (0), Bufs::ptr = ::libs::bufs::Bufs::ptr (), int = 0);
   virtual ~VideoBufEvent ();
 
-  virtual TypeEvents get_type () const override;
+  auto get_type () const -> TypeEvents override;
 
-  const Bufs::ptr get_buf () const;
-  void            set_buf (Bufs::ptr&);
-  int             get_id () const;
-  void            set_id (int);
+  auto get_buf () const -> const Bufs::ptr;
+  auto set_buf (Bufs::ptr&) -> void;
+  auto get_id () const -> int;
+  auto set_id (int) -> void;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_gui/events/props/video-buf-event";
+    static constexpr const char*            chret { "libs/events_gui/events/props/video-buf-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -47,18 +46,18 @@ class VideoBufEvent : public BaseGUIEvent
   private:
   U3_ADD_SUPER_CLASS (::libs::events_gui::events::BaseGUIEvent)
 
-  Bufs::ptr    buf_;   //<
-  std::int32_t id_;    //<
+  Bufs::ptr    buf_;        //<
+  std::int32_t id_ { 0 };   //<
 
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_gui::events
 

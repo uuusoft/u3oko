@@ -29,8 +29,8 @@ InterfCodecImageEvent::get_interface () -> InterfCodecImageEvent::impl_ptr_type
 }
 
 
-void
-InterfCodecImageEvent::set_interface (const impl_ptr_type& impl)
+auto
+InterfCodecImageEvent::set_interface (const impl_ptr_type& impl) -> void
 {
   impl_ = impl;
 }
@@ -43,8 +43,8 @@ InterfCodecImageEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::
 }
 
 
-void
-InterfCodecImageEvent::copy_int (const IEvent::craw_ptr src)
+auto
+InterfCodecImageEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< InterfCodecImageEvent > (src);
   super::copy_int (src);
@@ -53,8 +53,8 @@ InterfCodecImageEvent::copy_int (const IEvent::craw_ptr src)
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 template< class Archive >
-void
-InterfCodecImageEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+InterfCodecImageEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP (super);
   arh& BOOST_SERIALIZATION_NVP (impl_);

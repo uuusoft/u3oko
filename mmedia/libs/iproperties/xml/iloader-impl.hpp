@@ -16,19 +16,19 @@ class ILoaderImpl
 
   virtual ~ILoaderImpl () = default;
 
-  bool is_exist_file (const std::string&, const appl_paths::Paths&) const;
-  bool is_exist_folder (const std::string&, const appl_paths::Paths&) const;
-  bool get (const std::string&, const appl_paths::Paths&, syn::IBlockMem::ptr&);
-  void get_enum (const appl_paths::Paths&, syn::NodeEnumFiles&, const std::string&);
+  auto is_exist_file (const std::string&, const appl_paths::Paths&) const -> bool;
+  auto is_exist_folder (const std::string&, const appl_paths::Paths&) const -> bool;
+  auto get (const std::string&, const appl_paths::Paths&, syn::IBlockMem::ptr&) -> bool;
+  auto get_enum (const appl_paths::Paths&, syn::NodeEnumFiles&, const std::string&) -> void;
 
   protected:
   ILoaderImpl () = default;
 
   private:
   //  ILoaderImpl interface
-  virtual bool is_exist_file_int (const std::string&, const appl_paths::Paths&) const           = 0;
-  virtual bool is_exist_folder_int (const std::string&, const appl_paths::Paths&) const         = 0;
-  virtual bool get_int (const std::string&, const appl_paths::Paths&, syn::IBlockMem::ptr&)     = 0;
-  virtual void get_enum_int (const appl_paths::Paths&, syn::NodeEnumFiles&, const std::string&) = 0;
+  virtual auto is_exist_file_int (const std::string&, const appl_paths::Paths&) const -> bool           = 0;
+  virtual auto is_exist_folder_int (const std::string&, const appl_paths::Paths&) const -> bool         = 0;
+  virtual auto get_int (const std::string&, const appl_paths::Paths&, syn::IBlockMem::ptr&) -> bool     = 0;
+  virtual auto get_enum_int (const appl_paths::Paths&, syn::NodeEnumFiles&, const std::string&) -> void = 0;
 };
 }   // namespace libs::iproperties::xml

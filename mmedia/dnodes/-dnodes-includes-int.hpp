@@ -21,7 +21,7 @@
 #include "mmedia/libs/iproperties/-libs-iproperties-includes.hpp"
 #include "mmedia/libs/events_media/-events-media-includes.hpp"
 #include "mmedia/libs/events_http/-events-http-includes.hpp"
-#include "mmedia/libs/events_msg/events-msg-includes.hpp"
+#include "mmedia/libs/events_msg/-events-msg-includes.hpp"
 #include "mmedia/libs/events_storage/-events-storage-includes.hpp"
 #include "mmedia/libs/events_user/-events-user-includes.hpp"
 

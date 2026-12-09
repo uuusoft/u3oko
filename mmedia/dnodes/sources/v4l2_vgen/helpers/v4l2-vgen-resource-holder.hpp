@@ -36,7 +36,7 @@ class ResourceHolder final
 
     try
     {
-      camera_status_t res = helpers::checks::throw_ifn_camera (free_func (resource_));
+      camera_status_t res = helpers::checks::throw_if.n_camera (free_func (resource_));
     }
     catch (const std::exception& excpt)
     {

@@ -35,7 +35,7 @@ class UserIdEvent : virtual public events_base::OpsStatusEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/user-id-event";
+    static constexpr const char*            chret { "libs/events_base/user-id-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -50,11 +50,9 @@ class UserIdEvent : virtual public events_base::OpsStatusEvent
   user_session_id_type user_session_id_;   //<
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
-  // virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  // virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 
   private:
   // internal types
@@ -63,7 +61,7 @@ class UserIdEvent : virtual public events_base::OpsStatusEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 }   // namespace libs::events_base
 

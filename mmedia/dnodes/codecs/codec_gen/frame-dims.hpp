@@ -10,33 +10,33 @@ namespace dnodes::codecs::codec_gen
 struct FrameDims final {
   ~FrameDims () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     width_  = 0;
     height_ = 0;
     stride_ = 0;
   }
 
-  bool
-  check () const
+  auto
+  check () const -> bool
   {
-    ::libs::utility::checks::throw_ifn (width_ >= 0);
-    ::libs::utility::checks::throw_ifn (height_ >= 0);
-    ::libs::utility::checks::throw_ifn (width_ <= stride_);
+    ::libs::utility::checks::throw_if (width_ < 0);
+    ::libs::utility::checks::throw_if (height_ < 0);
+    ::libs::utility::checks::throw_if (width_ > stride_);
     return width_ >= 0 && height_ >= 0 && width_ <= stride_;
   }
 
-  std::int16_t width_  = 0;   //< Ширина кадра
-  std::int16_t height_ = 0;   //< Высота сохраняемых кадров
-  std::int16_t stride_ = 0;   //< Шаг в байтах кадра
+  std::int16_t width_ { 0 };    //< Ширина кадра
+  std::int16_t height_ { 0 };   //< Высота сохраняемых кадров
+  std::int16_t stride_ { 0 };   //< Шаг в байтах кадра
 };
 
 /// Функция сброса поля в текстовый вид
 /// \param[in]  val указатель на поле
 /// \return текстовое описание поля
-inline std::string
-to_string (const FrameDims& val)
+inline auto
+to_string (const FrameDims& val) -> std::string
 {
   std::stringstream str;
   str << val.width_ << "x" << val.height_ << "x" << val.stride_;

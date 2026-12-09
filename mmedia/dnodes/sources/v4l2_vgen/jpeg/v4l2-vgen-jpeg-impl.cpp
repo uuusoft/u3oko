@@ -18,7 +18,7 @@ JpegImpl::JpegImpl (DriverState* device_state) :
   jpeg_frame_size_ (0),
   jpeg_beg_time_ (U3_GET_CURRENT_TIME)
 {
-  ::libs::utility::checks::throw_ifn (devstate_);
+  ::libs::utility::checks::throw_if.n (devstate_);
 }
 
 JpegImpl::~JpegImpl ()
@@ -29,7 +29,7 @@ JpegImpl::~JpegImpl ()
 IEvent::ptr
 JpegImpl::get_interface_event ()
 {
-  auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< ::libs::events_base::runtime::interf::InterfCodecImageEvent > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events_base::runtime::interf::InterfCodecImageEvent > () };
   revnt->set_active (true);
   return evnt;
 }
@@ -273,7 +273,7 @@ JpegImpl::encoder_buf_callback (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
 
       VideoCodecProp::craw_ptr props = jpeg_codec_interf_->get_codec_property ();
 
-      const std::uint32_t val = ::libs::utility::utils::ret_check_bound (U3_CAST_UINT32 (props->plane_.quality_), 1U, 100U);
+      const std::uint32_t val = ::libs::utility::utils::check_bounds (U3_CAST_UINT32 (props->plane_.quality_), 1U, 100U);
 
       CHECK_STATUS (mmal_port_parameter_set_uint32 (encoder_output, MMAL_PARAMETER_JPEG_Q_FACTOR, val), "update jpeg quality");
     }

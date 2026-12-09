@@ -8,10 +8,10 @@
 
 namespace dnodes::base_id
 {
-void
+auto
 Filter::load_int (
   syn::FilterInfo*                       info,
-  const ::pugi::xml_named_node_iterator& node)
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
@@ -19,8 +19,8 @@ Filter::load_int (
 }
 
 
-void
-Filter::call_int (syn::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
@@ -28,41 +28,44 @@ Filter::call_int (syn::CallInterfInfo& info)
 }
 
 
-void
-Filter::run_int ()
+auto
+Filter::run_int () -> void
 {
   send_base_interf_ = false;
 }
 
 
-void
-Filter::stop_int ()
+auto
+Filter::stop_int () -> void
 {
   send_base_interf_ = false;
 }
 
 
-void
-Filter::init_pts (syn::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
+
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);
 }
 
 
-void
-Filter::transform_int (syn::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
 
-  auto events = info.frame_events_;
-  ::libs::utility::checks::throw_ifn ((bool) events);
+  auto events { info.frame_events_ };
+  ::libs::utility::checks::throw_if (false == (bool) events);
 
   if (!send_base_interf_)
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::InterfBaseIdEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::InterfBaseIdEvent > () };
     revnt->set_interface (base_interf_);
     revnt->set_active (true);
     events->push_back (evnt);

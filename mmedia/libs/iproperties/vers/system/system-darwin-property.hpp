@@ -18,14 +18,14 @@ class SystemDarwinProperty final : public ::libs::properties::ISharedProperty
   virtual ~SystemDarwinProperty () = default;
 
   private:
-  virtual bool
-  self_test_int () const override
+  auto
+  self_test_int () const -> bool override
   {
     return true;
   }
 
-  virtual void*
-  cast2top_int () override
+  auto
+  cast2top_int () -> void* override
   {
     return this;
   }

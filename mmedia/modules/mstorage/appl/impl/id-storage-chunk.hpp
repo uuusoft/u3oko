@@ -10,15 +10,15 @@ namespace modules::mstorage::appl::impl
 struct IdStorageChunk final {
   using id_type = std::int32_t;
 
-  static constexpr id_type invalid_id = -1;
+  static constexpr id_type invalid_id { -1 };
 
   IdStorageChunk ()
   {
-    ::libs::utility::checks::throw_ifn (!is_valid ());
+    ::libs::utility::checks::throw_if (is_valid ());
   }
 
-  bool
-  is_valid () const
+  auto
+  is_valid () const -> bool
   {
     if (invalid_id == id_file_ || invalid_id == id_fragment_)   // || id_session_.empty ())
     {
@@ -27,8 +27,8 @@ struct IdStorageChunk final {
     return true;
   }
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     id_file_     = invalid_id;
     id_fragment_ = invalid_id;
@@ -42,8 +42,8 @@ struct IdStorageChunk final {
 
 #if (U3_USE_BOOST_SERIALIZTION)
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */)
+  auto
+  serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
   {
     // arh& BOOST_SERIALIZATION_NVP (id_session_);
     arh& BOOST_SERIALIZATION_NVP (id_file_);
@@ -52,8 +52,8 @@ struct IdStorageChunk final {
 #endif
 };
 
-inline std::ostream&
-operator<< (std::ostream& stream, const IdStorageChunk& val)
+inline auto
+operator<< (std::ostream& stream, const IdStorageChunk& val) -> std::ostream&
 {
   stream << val.id_file_ << "." << val.id_fragment_;
   return stream;

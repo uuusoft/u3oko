@@ -8,8 +8,8 @@
 
 namespace utils::dbufs
 {
-void
-IMemBuf::resize (const mem_var_type& size)
+auto
+IMemBuf::resize (const mem_var_type& size) -> void
 {
   if (!raw_block_)
   {
@@ -17,7 +17,7 @@ IMemBuf::resize (const mem_var_type& size)
     raw_block_ = _imem->alloc (size);
   }
 
-  ::libs::utility::checks::throw_ifn ((bool) raw_block_, "get empty raw_block_");
+  ::libs::utility::checks::throw_if (false == (bool) raw_block_, "get empty raw_block_");
   if (raw_block_->get_capacity () < size)
   {
     raw_block_->resize (size);
@@ -42,15 +42,19 @@ IMemBuf::set_mem_var_int (const MemVars& type, mem_var_type val)
     if (val > 0)
     {
       ::libs::utility::checks::throw_ifn (val || raw_block_, "try set size_data to empty raw_block_");
-      ::libs::utility::checks::throw_ifn (
-        val <= raw_block_->get_capacity (),
-        U3_FORMAT ("{} {}", val, raw_block_->get_capacity ()));
+      ::libs::utility::checks::throw_if (
+        val > raw_block_->get_capacity (),
+        U3_FORMAT ("{} {}",
+                   val,
+                   raw_block_->get_capacity ()));
     }
     break;
   case MemVars::offset_data:
     ::libs::utility::checks::throw_ifn (
       val < (*this)[MemVars::size_buf] || 0 == val,
-      U3_FORMAT ("offset large size {} {}", val, (*this)[MemVars::size_buf]));
+      U3_FORMAT ("offset large size :{} :{}",
+                 val,
+                 (*this)[MemVars::size_buf]));
     break;
   case MemVars::size_buf:
     U3_XLOG_ERROR ("try set size_buf:{}", val);
@@ -80,7 +84,7 @@ IMemBuf::get_mem_var_int (const ::utils::dbufs::MemVars& type) const -> IMemBuf:
 auto
 IMemBuf::get_buf_int () -> std::uint8_t*
 {
-  ::libs::utility::checks::throw_ifn ((bool) raw_block_);
+  ::libs::utility::checks::throw_if (false == (bool) raw_block_);
   return raw_block_->get ();
 }
 
@@ -88,7 +92,7 @@ IMemBuf::get_buf_int () -> std::uint8_t*
 auto
 IMemBuf::get_cbuf_int () const -> const std::uint8_t*
 {
-  ::libs::utility::checks::throw_ifn ((bool) raw_block_);
+  ::libs::utility::checks::throw_if (false == (bool) raw_block_);
   return raw_block_->get ();
 }
 

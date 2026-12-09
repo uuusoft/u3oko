@@ -22,10 +22,11 @@ factory_impl_mevents (
   static std::int64_t               count_eventsrefs { 0 };
   static syn::IApplication::raw_ptr eventsappl { nullptr };
 
+  U3_CALL_TRACE_INFO ("count_eventsrefs:{}", count_eventsrefs);
   if (create)
   {
     ::libs::utility::checks::assert_soft (nullptr == impl);
-    if (!eventsappl)
+    if (nullptr == eventsappl)
     {
       eventsappl = new ::modules::mevents::appl::EventsModule;
     }
@@ -52,12 +53,14 @@ factory_impl_mevents (
 extern "C" BOOST_SYMBOL_EXPORT auto
 create_impl_mpl_mevents () -> ::libs::link::appl::IApplication::raw_ptr
 {
-  U3_CALL_TRACE_DBG;
-  return modules::mevents::appl::factory_impl_mevents (nullptr, true);
+  auto impl = modules::mevents::appl::factory_impl_mevents (nullptr, true);
+  U3_CALL_TRACE_INFO ("impl:{}", U3_CAST_PTR2INT_FORCE (impl));
+  return impl;
 }
 
 extern "C" BOOST_SYMBOL_EXPORT auto
 delete_impl_mpl_mevents (::libs::link::appl::IApplication::raw_ptr impl) -> void
 {
+  U3_CALL_TRACE_INFO ("impl:{}", U3_CAST_PTR2INT_FORCE (impl));
   modules::mevents::appl::factory_impl_mevents (impl, false);
 }

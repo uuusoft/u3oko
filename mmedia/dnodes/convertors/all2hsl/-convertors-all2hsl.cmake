@@ -5,7 +5,7 @@
 
 u3_add_target_dylib(
     TARGET_NAME hsl-vcd
-    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/convertors/all2hsl/source
+    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/convertors/all2hsl
     OUTPUT_NAME vcd_all2hsl
     FORCE_TO_DYLIB FALSE
     USE_EXACTLY_SOURCE_FILES FALSE

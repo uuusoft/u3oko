@@ -17,10 +17,10 @@ class LoaderFileImpl final : public ILoaderImpl
 
   private:
   //  ILoaderImpl overrides
-  virtual bool is_exist_file_int (const std::string&, const appl_paths::Paths&) const override;
-  virtual bool is_exist_folder_int (const std::string&, const appl_paths::Paths&) const override;
-  virtual void get_enum_int (const appl_paths::Paths&, syn::NodeEnumFiles&, const std::string&) override;
-  virtual bool get_int (const std::string&, const appl_paths::Paths&, syn::IBlockMem::ptr&) override;
+  auto is_exist_file_int (const std::string&, const appl_paths::Paths&) const -> bool override;
+  auto is_exist_folder_int (const std::string&, const appl_paths::Paths&) const -> bool override;
+  auto get_enum_int (const appl_paths::Paths&, syn::NodeEnumFiles&, const std::string&) -> void override;
+  auto get_int (const std::string&, const appl_paths::Paths&, syn::IBlockMem::ptr&) -> bool override;
 
   InitLoaderInfo     iinfo_;   //< нформация, переданная при создании экзепляра
   syn::NodeEnumFiles enums_;   //< Список файлов и директорий

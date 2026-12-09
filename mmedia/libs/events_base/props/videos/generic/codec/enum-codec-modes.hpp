@@ -15,6 +15,7 @@ enum class CodecModes : std::uint32_t
   unknown = 0xFF    //< Не определенно для общности
 };
 
-void       tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const CodecModes& src);
-CodecModes tag_invoke (::boost::json::value_to_tag< CodecModes >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const CodecModes&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< CodecModes >, const ::boost::json::value&) -> CodecModes;
+auto to_string (const CodecModes&) -> const std::string&;
 }   // namespace libs::events_base::props::videos::generic::codec

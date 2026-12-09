@@ -7,5 +7,5 @@
 
 namespace libs::events::buf::consts
 {
-inline constexpr std::string_view node_name = "evbufs";   //<
+inline constexpr std::string_view node_name { "evbufs" };   //<
 }   // namespace libs::events::buf::consts

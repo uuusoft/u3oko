@@ -5,15 +5,15 @@
 # copyright     Erashov A.I.
 # ai-prompt
 # Напиши на питоне функцию, которая принимает в качестве аргумента начальный путь к каталогу. 
-# Содержимое всех подкаталогов указанного каталога, в которых есть файл с именем u3-folder-with-commercial-part.mark нужно удалить
-# кроме файлов с именем u3-folder-with-commercial-part.mark
+# Содержимое всех подкаталогов указанного каталога, в которых есть файл с именем -u3-folder-with-commercial-part.mark нужно удалить
+# кроме файлов с именем -u3-folder-with-commercial-part.mark
 
 import os
 import subprocess
 import shutil
 
 def remove_contents_in_marked_dirs(root_dir: str):
-    marker_name = 'u3-folder-with-commercial-part.mark'
+    marker_name = '-u3-folder-with-commercial-part.mark'
     # Обходим каталог снизу вверх, чтобы корректно удалять вложенные структуры
     for dirpath, dirnames, filenames in os.walk(root_dir, topdown=False):
         if marker_name in filenames:

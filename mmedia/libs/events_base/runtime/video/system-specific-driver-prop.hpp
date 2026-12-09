@@ -28,13 +28,13 @@ class SystemSpecificDriverProp final : public RuntimeEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/runtime/video/system-specific-driver-prop";
+    static constexpr const char*            chret { "libs/events_base/runtime/video/system-specific-driver-prop" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
 
   // EAI-REFACT
-  bool show_system_page_ = false;   //<
+  bool show_system_page_ { false };   //<
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)
@@ -42,14 +42,14 @@ class SystemSpecificDriverProp final : public RuntimeEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_base::runtime::video
 

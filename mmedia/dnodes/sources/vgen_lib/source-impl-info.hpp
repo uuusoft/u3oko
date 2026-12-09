@@ -8,7 +8,6 @@
 namespace dnodes::sources::gen_lib
 {
 struct SourceImplInfo final {
-  // SourceImplInfo () = default;
   syn::VideoDriverProp::craw_ptr        props_ { nullptr };           //<
   syn::VideoDriverCaptureProp::craw_ptr capture_props_ { nullptr };   //<
   syn::LinksVideoDriverProp::craw_ptr   links_props_ { nullptr };     //<

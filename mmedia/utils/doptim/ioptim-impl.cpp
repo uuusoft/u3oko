@@ -21,36 +21,35 @@ auto
 IOptimImpl::get (const ::libs::optim::io::qoptim& query) -> syn::hioptim
 {
   lock_type lock (mtx_);
-  auto      find = algs_.find (query.id_);
 
+  auto find = algs_.find (query.id_);
   if (algs_.end () == find)
   {
     ::libs::utility::checks::throw_ifn (query.id_.c_str () && 0);
     return syn::hioptim (nullptr);
   }
 
-  ::libs::utility::checks::throw_ifn ((bool) find->second);
+  ::libs::utility::checks::throw_if (false == (bool) find->second);
   syn::hioptim ret = find->second->get ();
-  ::libs::utility::checks::throw_ifn (ret.self_test ());
+  ::libs::utility::checks::throw_if (false == ret.self_test ());
   return ret;
 }
 
 
-void
-IOptimImpl::sync_impl (const ::libs::optim::io::TInit& iinfo)
+auto
+IOptimImpl::sync_impl (const ::libs::optim::io::TInit& iinfo) -> void
 {
-  ::libs::utility::sys::cpu::TextExtCpu cpu_helper;
-  lock_type                             lock (mtx_);
-  for (str2funcs_type::value_type& val : algs_)
+  lock_type lock (mtx_);
+  for (idoptim2funcs_type::value_type& val : algs_)
   {
-    ::libs::utility::checks::throw_ifn ((bool) val.second);
+    ::libs::utility::checks::throw_if (false == (bool) val.second);
     val.second->sync_impl (iinfo);
   }
 }
 
 
-void
-IOptimImpl::construct ()
+auto
+IOptimImpl::construct () -> void
 {
   ::libs::utility::checks::throw_ifn (algs_.empty ());
 

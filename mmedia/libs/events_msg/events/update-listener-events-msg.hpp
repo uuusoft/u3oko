@@ -46,7 +46,7 @@ class UpdateListenerEventsMsg : public BaseEventsMsg
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_msg/events/update-listener-events-msg";
+    static constexpr const char*            chret { "libs/events_msg/events/update-listener-events-msg" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -62,21 +62,21 @@ class UpdateListenerEventsMsg : public BaseEventsMsg
   //  internal typess
   U3_ADD_SUPER_CLASS (BaseEventsMsg)
 
-  listener_id_type  listener_id_;   //<
-  hids_storage_type event_types_;   //<
-  SubscribeActions  action_;        //<
+  listener_id_type  listener_id_;                           //<
+  hids_storage_type event_types_;                           //<
+  SubscribeActions  action_ { SubscribeActions::enable };   //<
 
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_msg::events
 

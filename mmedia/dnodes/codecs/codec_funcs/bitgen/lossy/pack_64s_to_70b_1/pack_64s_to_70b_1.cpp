@@ -4,7 +4,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 #include "../../../-codec-funcs-includes-int.hpp"
-#include "../../codec-funcs-bitgen-includes.hpp"
+#include "../../-codec-funcs-bitgen-includes.hpp"
 
 namespace dnodes::codecs::bitgen::lossy::pack_64s_to_70b_1
 {

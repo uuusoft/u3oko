@@ -58,7 +58,7 @@ process_cmd_line (std::int32_t argc, char* argv[]) -> void
   {
     const auto         sdelay = mapvars.find (std::string (::libs::link::consts::text::id_delay_ms))->second.as< std::string > ();
     const std::int32_t rdelay = std::stoi (sdelay);
-    const auto         delay  = ::libs::utility::utils::ret_check_bound< std::int32_t > (rdelay, 0, 60 * 1000);
+    const auto         delay  = ::libs::utility::utils::check_bounds< std::int32_t > (rdelay, 0, 60 * 1000);
     U3_XLOG_WARN ("debug delay before start {} ms", delay)
     std::this_thread::sleep_for (std::chrono::milliseconds (delay));
   }

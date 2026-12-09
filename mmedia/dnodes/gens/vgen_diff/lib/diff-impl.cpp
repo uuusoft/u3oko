@@ -9,17 +9,17 @@
 
 namespace dnodes::gens::vgen_diff::lib
 {
-void
-DiffImpl::set_props (syn::VideoDiffProp::craw_ptr props)
+auto
+DiffImpl::set_props (syn::VideoDiffProp::craw_ptr props) -> void
 {
   props_ = props;
 }
 
 
-void
-DiffImpl::init ()
+auto
+DiffImpl::init () -> void
 {
-  auto ioptim = ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl ();
+  auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
   cmp_get_const_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCmpGTConstAlg::val_key));
   abs_diff_      = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CAbsDiffAlg::val_key));
@@ -27,36 +27,38 @@ DiffImpl::init ()
 }
 
 
-void
-DiffImpl::set_transform_info (syn::TransformInfo* tranform_info)
+auto
+DiffImpl::set_transform_info (syn::TransformInfo* tranform_info) -> void
 {
   transinfo_ = tranform_info;
 }
 
 
-void
-DiffImpl::itransform (const syn::NodeID& id_node, ::libs::bufs::Bufs& pbufs)
+auto
+DiffImpl::itransform (
+  const syn::NodeId&  id_node,
+  ::libs::bufs::Bufs& pbufs) -> void
 {
-  ::libs::utility::checks::throw_ifn (props_);
-  auto ibuf = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl ();
+  ::libs::utility::checks::throw_if (nullptr == props_);
+  auto ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl () };
 
   for (const syn::VideoDiffProp::buf2info_type& b2b : props_->diffs_)
   {
-    const auto              sindx = b2b.first;
-    const auto              dindx = b2b.second.bindx_diff_;
-    syn::IVideoBuf::raw_ptr psrc  = pbufs[sindx];
+    const auto              sindx { b2b.first };
+    const auto              dindx { b2b.second.bindx_diff_ };
+    syn::IVideoBuf::raw_ptr psrc { pbufs[sindx] };
 
     if (!psrc || psrc->get_flag (::utils::dbufs::BufFlags::empty))
     {
       continue;
     }
 
-    ::libs::bufs::alloc_buf_by_indx (&pbufs, dindx, psrc);
+    ::libs::bufs::alloc_buf_at_indx (&pbufs, dindx, psrc);
 
-    bool                    copy2prev = true;
-    const bool              copy2temp = sindx == dindx ? true : false;
-    syn::IVideoBuf::raw_ptr pdst      = pbufs[dindx];
-    syn::IVideoBuf::ptr&    prevbuf   = indx2prev_buf_[sindx];
+    bool                    copy2prev { true };
+    const bool              copy2temp { sindx == dindx ? true : false };
+    syn::IVideoBuf::raw_ptr pdst { pbufs[dindx] };
+    syn::IVideoBuf::ptr&    prevbuf { indx2prev_buf_[sindx] };
 
     pdst->clone (psrc, 100.0F);
 
@@ -93,11 +95,11 @@ DiffImpl::itransform (const syn::NodeID& id_node, ::libs::bufs::Bufs& pbufs)
 }
 
 
-void
+auto
 DiffImpl::make_diff_buf (
-  const syn::NodeID&    id_obj,
+  const syn::NodeId&    id_obj,
   const syn::IVideoBuf& src1,
-  syn::IVideoBuf&       src2res)
+  syn::IVideoBuf&       src2res) -> void
 {
   ::libs::optim::io::MCallInfo cinfo;
 
@@ -116,12 +118,12 @@ DiffImpl::make_diff_buf (
 }
 
 
-void
+auto
 DiffImpl::bin_buf (
-  const syn::NodeID& id_node,
+  const syn::NodeId& id_node,
   const std::int16_t bound,
   const std::int16_t val,
-  syn::IVideoBuf*    pdst)
+  syn::IVideoBuf*    pdst) -> void
 {
   ::libs::optim::io::MCallInfo cinfo;
 

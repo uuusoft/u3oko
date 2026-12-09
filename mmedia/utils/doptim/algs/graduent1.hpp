@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CGraduent1Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.gen.graduent1";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.gen.graduent1";
 
   CGraduent1Alg ()
   {

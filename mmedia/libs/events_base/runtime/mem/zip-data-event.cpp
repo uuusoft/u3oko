@@ -88,8 +88,8 @@ ZipDataEvent::update_zip () -> ZipDataEvent::zip_buf_type&
 }
 
 
-void
-ZipDataEvent::update_zip (::utils::dbufs::video::IVideoBuf::raw_ptr& buf)
+auto
+ZipDataEvent::update_zip (::utils::dbufs::video::IVideoBuf::raw_ptr& buf) -> void
 {
   utils::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
   size_zip_buf_ = zip_buf_.size ();
@@ -110,8 +110,8 @@ ZipDataEvent::get_id () const -> const ZipDataEvent::id_buf_type&
 }
 
 
-void
-ZipDataEvent::set_id (const std::string_view id)
+auto
+ZipDataEvent::set_id (const std::string_view id) -> void
 {
   id_zip_buf_ = id;
 }
@@ -138,8 +138,8 @@ ZipDataEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::eve
 }
 
 
-void
-ZipDataEvent::copy_int (const IEvent::craw_ptr src)
+auto
+ZipDataEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ZipDataEvent > (src);
   super::copy_int (src);
@@ -153,8 +153,8 @@ ZipDataEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-ZipDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+ZipDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoruntimeoRuntimeEvent", super);
   arh& BOOST_SERIALIZATION_NVP (zip_buf_);

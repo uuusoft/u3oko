@@ -29,7 +29,7 @@ cuuid::cuuid (const data_type val_array)
 
 cuuid::cuuid (const std::initializer_list< value_type > val_array)
 {
-  ::libs::utility::checks::throw_ifn (16 == val_array.size ());
+  ::libs::utility::checks::throw_if (16 != val_array.size ());
   std::ranges::copy (val_array, id_.begin ());
   ::libs::utility::checks::throw_ifn (!id_.is_nil () || 0 == *val_array.begin ());
 }
@@ -77,8 +77,8 @@ cuuid::get_raw_uuid_vals () const -> const boost::uuids::uuid&
 }
 
 
-void
-cuuid::reset ()
+auto
+cuuid::reset () -> void
 {
   id_ = boost::uuids::nil_uuid ();
 }
@@ -133,8 +133,8 @@ cuuid_from_string (const std::string& src) -> cuuid
   return cuuid (::boost::lexical_cast< boost::uuids::uuid > (src));
 }
 
-void
-cuuid_to_buf (const cuuid& val, std::uint8_t buf[16])
+auto
+cuuid_to_buf (const cuuid& val, std::uint8_t buf[16]) -> void
 {
   std::copy (
     val.get_raw_uuid_vals ().begin (),

@@ -28,9 +28,8 @@ class ISysInfo
   virtual ~ISysInfo () = default;
 
   /// Получить текстовое описание к подсистеме
-  virtual std::string get (const HardwareType&) const = 0;
-
+  virtual auto get (const HardwareType&) const -> std::string = 0;
   /// Получить количество процессоров в системе
-  virtual std::int16_t count_cpu () const = 0;
+  virtual auto count_cpu () const -> std::int16_t = 0;
 };
 }   // namespace libs::utility::sys

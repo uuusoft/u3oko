@@ -35,20 +35,20 @@ class DimVars final
   {
   }
 
-  dim_type&
-  operator[] (const Dims& _indx)
+  auto
+  operator[] (const Dims& indx) -> dim_type&
   {
-    return vals_[_indx];
+    return vals_[indx];
   }
 
-  const dim_type&
-  operator[] (const Dims& _indx) const
+  auto
+  operator[] (const Dims& indx) const -> const dim_type&
   {
-    return vals_[_indx];
+    return vals_[indx];
   }
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     vals_.fill (0);
   }

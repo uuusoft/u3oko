@@ -12,10 +12,10 @@ namespace libs::iproperties::xml::helpers
 /// \param[in]      file_name    имя "файла"
 /// \param[in]      storage_type тип хранилища, которому принадлежит "файл". Например, конфигурация графа обработки данных, конфигурация страницы графического интерфейса и т.п
 /// \param[out]     xml_doc      выходной xml документ
-bool
+auto
 load_xml (
   Loader::raw_ptr          loader,
   const std::string&       file_name,
   const appl_paths::Paths& storage_type,
-  pugi::xml_document&      xml_doc);
+  pugi::xml_document&      xml_doc) -> bool;
 }   // namespace libs::iproperties::xml::helpers

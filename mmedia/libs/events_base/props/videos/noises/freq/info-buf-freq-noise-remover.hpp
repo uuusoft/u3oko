@@ -33,10 +33,10 @@ struct InfoBuffFreqNoiseRemover final : public ::libs::events::buf::EventBufs {
   float                        dwt_koeff2_     = { 1.0F };           //<
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-void                     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoBuffFreqNoiseRemover& src);
+auto                     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoBuffFreqNoiseRemover& src) -> void;
 InfoBuffFreqNoiseRemover tag_invoke (::boost::json::value_to_tag< InfoBuffFreqNoiseRemover >, const ::boost::json::value& jvs);
 }   // namespace libs::events_base::props::videos::noises::freq
 

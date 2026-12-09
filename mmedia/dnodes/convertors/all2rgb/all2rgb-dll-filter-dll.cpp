@@ -10,25 +10,25 @@
 
 namespace dnodes::convertors::all2rgb
 {
-void
-Filter::alloc_temp_bufs ()
+auto
+Filter::alloc_temp_bufs () -> void
 {
-  const auto          sbuf          = (*pbuf_)[finfo_.rprops_->buf_.indx_sbuf_];
-  const auto          source_format = sbuf->get_format ();
-  const auto          px_format     = is_result_mono (source_format) ? syn::id_val::y16 : syn::id_val::rgb24;
-  const std::uint32_t byte2px       = ::libs::utility::uids::helpers::get_count_bytes_format (px_format);
-  const auto          swidth        = sbuf->get_dim_var (::utils::dbufs::video::Dims::width);
-  const auto          sheight       = sbuf->get_dim_var (::utils::dbufs::video::Dims::height);
-  const std::uint32_t req_stride    = ::libs::utility::mem::align_value (swidth * byte2px, 64U, true);
-  const std::uint32_t req_size      = req_stride * sheight;
+  const auto          sbuf { (*pbuf_)[finfo_.rprops_->buf_.indx_sbuf_] };
+  const auto          source_format { sbuf->get_format () };
+  const auto          px_format { is_result_mono (source_format) ? syn::id_val::y16 : syn::id_val::rgb24 };
+  const std::uint32_t byte2px { ::libs::utility::uids::helpers::get_count_bytes_format (px_format) };
+  const auto          swidth { sbuf->get_dim_var (::utils::dbufs::video::Dims::width) };
+  const auto          sheight { sbuf->get_dim_var (::utils::dbufs::video::Dims::height) };
+  const std::uint32_t req_stride { ::libs::utility::mem::align_value (swidth * byte2px, 64U, true) };
+  const std::uint32_t req_size { req_stride * sheight };
 
-  const ::utils::dbufs::video::consts::offs::off_buf_type indx_bufs[] = {
-    ::utils::dbufs::video::consts::offs::temp1
+  const syn::offs::off_buf_type indx_bufs[] = {
+    syn::offs::temp1
   };
 
-  for (const ::utils::dbufs::video::consts::offs::off_buf_type indx_buf : indx_bufs)
+  for (const syn::offs::off_buf_type indx_buf : indx_bufs)
   {
-    syn::IVideoBuf::raw_ptr tbuf = (*pbuf_)[indx_buf];
+    syn::IVideoBuf::raw_ptr tbuf { (*pbuf_)[indx_buf] };
 
     if (is_result_mono (source_format))
     {
@@ -60,16 +60,16 @@ Filter::alloc_temp_bufs ()
 auto
 Filter::is_result_mono (const syn::id_val& format) const -> bool
 {
-  //< see Filter::get_func_for_format
-  const bool mono_support = format != syn::id_val::rgb32 && format != syn::id_val::rgb24;
+  //< see Filter::get_convert_func
+  const bool mono_support { format != syn::id_val::rgb32 && format != syn::id_val::rgb24 };
   return finfo_.rprops_->strip_color_ && mono_support;
 }
 
 
 auto
-Filter::get_func_for_format (const syn::id_val& format) -> ::libs::optim::io::hioptim*
+Filter::get_convert_func (const syn::id_val& format) -> ::libs::optim::io::hioptim*
 {
-  const auto mono = is_result_mono (format);
+  const auto mono { is_result_mono (format) };
   if (syn::id_val::yuy2 == format || syn::id_val::yuyv == format)
   {
     return mono ? &yuy2_to_y16_ : &yuy2_to_rgb24_;
@@ -92,10 +92,10 @@ Filter::get_func_for_format (const syn::id_val& format) -> ::libs::optim::io::hi
   }
   if (syn::id_val::rgb32 == format)
   {
-    ::libs::utility::checks::throw_ifn (!mono, "result mono for rgb32");
+    ::libs::utility::checks::throw_if (mono, "mono not valid for rgb32");
     return &rgb32_to_rgb24_;
   }
-  U3_LOG_DATA_ERROR ("unknown pixel format");
+  U3_LOG_DATA_ERROR ("unknown pixel format:{}", to_string (format));
   return nullptr;
 }
 
@@ -107,24 +107,26 @@ Filter::get_out_format_from_format (const syn::id_val& format) -> syn::id_val
 }
 
 
-void
-Filter::init_pts (::libs::icore::impl::base::obj::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
 
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);
 }
 
 
-void
-Filter::convert_bufs ()
+auto
+Filter::convert_bufs () -> void
 {
-  auto       base_buf  = (*pbuf_)[finfo_.rprops_->buf_.indx_sbuf_];
-  const auto pixformat = base_buf->get_format ();
-  auto       rcbuf     = (*pbuf_)[finfo_.rprops_->buf_.indx_dbuf_];
-  auto       tempbuf   = (*pbuf_)[::utils::dbufs::video::consts::offs::temp1];
+  auto       base_buf { (*pbuf_)[finfo_.rprops_->buf_.indx_sbuf_] };
+  const auto pixformat { base_buf->get_format () };
+  auto       rcbuf { (*pbuf_)[finfo_.rprops_->buf_.indx_dbuf_] };
+  auto       tempbuf { (*pbuf_)[syn::offs::temp1] };
 
   ::libs::optim::io::MCallInfo      cinfo;
   ::libs::optim::mcalls::MTFuncInfo tfunc;
@@ -134,7 +136,7 @@ Filter::convert_bufs ()
 
   tempbuf->set_format (get_out_format_from_format (pixformat));
 
-  tfunc.pfunc_         = get_func_for_format (pixformat);
+  tfunc.pfunc_         = get_convert_func (pixformat);
   tfunc.src_align_.ax_ = tfunc.pfunc_->get_block_align_x ();
   tfunc.dst_align_.ax_ = tfunc.pfunc_->get_block_align_x ();
   tfunc.src_align_.ay_ = tfunc.pfunc_->get_block_align_y ();
@@ -150,14 +152,14 @@ Filter::convert_bufs ()
 
   if (is_result_mono (pixformat))
   {
-    (*pbuf_)[::utils::dbufs::video::consts::offs::hue]->flush ();
-    (*pbuf_)[::utils::dbufs::video::consts::offs::sat]->flush ();
+    (*pbuf_)[syn::offs::hue]->flush ();
+    (*pbuf_)[syn::offs::sat]->flush ();
   }
 }
 
 
-void
-Filter::itransform ()
+auto
+Filter::itransform () -> void
 {
   alloc_temp_bufs ();
   convert_bufs ();

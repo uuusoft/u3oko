@@ -7,78 +7,78 @@
 
 namespace utils::dbufs::video::helpers
 {
-inline void
-fill (IVideoBuf::raw_ptr buf, std::uint8_t _val)
+inline auto
+fill (IVideoBuf::raw_ptr buf, std::uint8_t val) -> void
 {
-  ::libs::utility::checks::throw_ifn (buf, "empty buf for fill");
+  ::libs::utility::checks::throw_if (nullptr == buf, "empty buf for fill");
   if (!buf->get_buf () || !(*buf)[MemVars::size_buf])
   {
     return;
   }
 
-  memset (buf->get_buf (), _val, (*buf)[MemVars::size_buf]);
+  memset (buf->get_buf (), val, (*buf)[MemVars::size_buf]);
 }
 
 
 template< typename TPx >
-void
+auto
 fill (
-  IVideoBuf::raw_ptr                                                                buf,
-  const std::function< void (std::uint32_t indxx, std::uint32_t indxy, TPx& val) >& func)
+  IVideoBuf::raw_ptr                                                    buf,
+  const std::function< void (std::uint32_t, std::uint32_t, TPx& val) >& func) -> void
 {
-  ::libs::utility::checks::throw_ifn (buf, "empty buf for fill");
+  ::libs::utility::checks::throw_if (nullptr == buf, "empty buf for fill");
   if (!buf->get_buf () || 0 == (*buf)[MemVars::size_buf] || buf->get_flag (BufFlags::empty))
   {
     return;
   }
 
-  const auto _height = buf->get_dim_var (Dims::height);
-  const auto _width  = buf->get_dim_var (Dims::width);
+  const auto height { buf->get_dim_var (Dims::height) };
+  const auto width { buf->get_dim_var (Dims::width) };
 
-  for (std::uint32_t indxy = 0; indxy < _height; ++indxy)
+  for (std::uint32_t indxy = 0; indxy < height; ++indxy)
   {
-    auto _line = get_line_data_as< TPx* > (buf, indxy);
-    for (std::uint32_t indxx = 0; indxx < _width; ++indxx)
+    auto line { get_line_data_as< TPx* > (buf, indxy) };
+    for (std::uint32_t indxx = 0; indxx < width; ++indxx)
     {
-      func (indxx, indxy, _line[indxx]);
+      func (indxx, indxy, line[indxx]);
     }
   }
 }
 
 
 template< typename TPx >
-void
+auto
 fill_buf (
-  IVideoBuf::raw_ptr                                          buf,
-  const std::function< void (std::uint32_t indx, TPx& val) >& func)
+  IVideoBuf::raw_ptr                                 buf,
+  const std::function< void (std::uint32_t, TPx&) >& func) -> void
 {
-  ::libs::utility::checks::throw_ifn (buf, "empty buf for fill");
-  const auto size   = (*buf)[MemVars::size_data];
-  auto       begbuf = get_buf_as< TPx* > (buf);
+  ::libs::utility::checks::throw_if (nullptr == buf, "empty buf for fill");
+  const auto size { (*buf)[MemVars::size_data] };
+  auto       begbuf { get_buf_as< TPx* > (buf) };
 
   if (!begbuf || 0 == size || buf->get_flag (BufFlags::null))
   {
     return;
   }
 
-  for (std::uint32_t _indx = 0; _indx < size; ++_indx)
+  for (std::uint32_t indx = 0; indx < size; ++indx)
   {
-    func (_indx, begbuf[_indx]);
+    func (indx, begbuf[indx]);
   }
 }
 
 
-inline void
+inline auto
 raw_copy (
   const std::uint8_t* rbuf,
   std::uint32_t       size,
   IVideoBuf::raw_ptr  buf,
-  std::uint32_t       off_dest = 0)
+  std::uint32_t       off_dest = 0) -> void
 {
-  ::libs::utility::checks::throw_ifn (buf, "empty buf for raw copy");
-  ::libs::utility::checks::throw_ifn (rbuf, "empty source for raw copy");
-  ::libs::utility::checks::throw_ifn (size, "null for raw copy");
-  ::libs::utility::checks::throw_ifn ((*buf)[MemVars::size_buf] >= size + off_dest, "size too small");
+  ::libs::utility::checks::throw_if (nullptr == buf, "null buf for raw copy");
+  ::libs::utility::checks::throw_if (nullptr == rbuf, "null source for raw copy");
+  ::libs::utility::checks::throw_if (size <= 0, "zero for raw copy");
+  ::libs::utility::checks::throw_if ((*buf)[MemVars::size_buf] < size + off_dest, "size too small");
 
   buf->set_mem_var (MemVars::size_data, size);
   buf->set_mem_var (MemVars::offset_data, 0);
@@ -87,16 +87,16 @@ raw_copy (
 }
 
 
-inline void
+inline auto
 copy_video_buf2vector (
   ::utils::dbufs::video::IVideoBuf::raw_ptr buf,
-  std::vector< std::uint8_t >&              out)
+  std::vector< std::uint8_t >&              out) -> void
 {
-  ::libs::utility::checks::throw_ifn (buf, "empty source buf for copy to zip buf");
-  auto const raw_buf  = buf->get_cbuf ();
-  const auto size_buf = (*buf)[utils::dbufs::MemVars::size_data];
-  ::libs::utility::checks::throw_ifn (raw_buf);
-  ::libs::utility::checks::throw_ifn (size_buf);
+  ::libs::utility::checks::throw_if (nullptr == buf, "null source buf for copy to zip buf");
+  auto const raw_buf { buf->get_cbuf () };
+  const auto size_buf { (*buf)[utils::dbufs::MemVars::size_data] };
+  ::libs::utility::checks::throw_if (nullptr == raw_buf);
+  ::libs::utility::checks::throw_if (size_buf <= 0);
 
   if (!raw_buf || !size_buf)
   {

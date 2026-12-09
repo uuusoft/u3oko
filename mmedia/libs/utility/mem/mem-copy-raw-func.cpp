@@ -9,11 +9,11 @@
 
 namespace libs::utility::mem
 {
-void
-mem_copy_raw (const void* src, void* dst, std::size_t size)
+auto
+mem_copy_raw (const void* src, void* dst, std::size_t size) -> void
 {
-  ::libs::utility::checks::throw_ifn (src);
-  ::libs::utility::checks::throw_ifn (dst);
+  ::libs::utility::checks::throw_if (nullptr == src);
+  ::libs::utility::checks::throw_if (nullptr == dst);
   if (size)
   {
     memcpy (dst, src, size);

@@ -30,16 +30,16 @@ class VideoDriverProp final : virtual public events_base::Event
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/props/videos/generic/driver/video-driver-prop";
+    static constexpr const char*            chret { "libs/events_base/props/videos/generic/driver/video-driver-prop" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
 
-  std::string                   name_impl_dll_;     //< Имя DLL реализации захвата данных из источника
-  ::libs::utility::utils::cuuid cat_dshow_;         //< Идентификатор каталога dshow DEPRECATED
-  std::string                   device_name_;       //< Имя устройства
-  std::int32_t                  device_indx_ = 0;   //< Индекс устройства в каталоге dshow DEPRECATED
-  ext_vals_storage_type         ext_vals_;          //<
+  std::string                   name_impl_dll_;       //< Имя DLL реализации захвата данных из источника
+  ::libs::utility::utils::cuuid cat_dshow_;           //< Идентификатор каталога dshow DEPRECATED
+  std::string                   device_name_;         //< Имя устройства
+  std::int32_t                  device_indx_ { 0 };   //< Индекс устройства в каталоге dshow DEPRECATED
+  ext_vals_storage_type         ext_vals_;            //<
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)
@@ -47,14 +47,14 @@ class VideoDriverProp final : virtual public events_base::Event
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   void sync_data ();
 };

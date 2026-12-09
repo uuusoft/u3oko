@@ -12,8 +12,8 @@ namespace modules::mlog::appl
 auto
 make_suppressor_key (const syn::IEvent::ptr& val) -> std::string
 {
-  auto        evnt = ::libs::utility::checks::ptr (::libs::iproperties::helpers::cast_event< syn::InfoLogEvent > (val));
-  const auto& info = evnt->get_appl_info ();
+  auto        evnt { ::libs::utility::checks::ptr (::libs::iproperties::helpers::cast_event< syn::InfoLogEvent > (val)) };
+  const auto& info { evnt->get_appl_info () };
   return evnt->text (::libs::events_log::LogTexts::text) + ":" + info.file_ + ":" + std::to_string (info.line_);
 }
 
@@ -24,17 +24,17 @@ LogModule::LogModule ()
 }
 
 
-void
-LogModule::check_process ()
+auto
+LogModule::check_process () -> void
 {
 }
 
 
-void
-LogModule::add_msg_from_self (const std::string& info)
+auto
+LogModule::add_msg_from_self (const std::string& info) -> void
 {
   ::libs::utility::checks::assert_hard (!info.empty ());
-  auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::InfoLogEvent > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::InfoLogEvent > () };
 
   revnt->change_appl_info (
     ::libs::events_log::AppllPartLogInfo (
@@ -47,8 +47,8 @@ LogModule::add_msg_from_self (const std::string& info)
 }
 
 
-void
-LogModule::process_property_log_module (syn::PropertyLogModuleEvent::raw_ptr props)
+auto
+LogModule::process_property_log_module (syn::PropertyLogModuleEvent::raw_ptr props) -> void
 {
   try
   {
@@ -61,8 +61,10 @@ LogModule::process_property_log_module (syn::PropertyLogModuleEvent::raw_ptr pro
 }
 
 
-void
-LogModule::process_info_log (syn::InfoLogEvent::raw_ptr props, const syn::IEvent::ptr& msg)
+auto
+LogModule::process_info_log (
+  syn::InfoLogEvent::raw_ptr props,
+  const syn::IEvent::ptr&    msg) -> void
 {
   try
   {
@@ -78,8 +80,8 @@ LogModule::process_info_log (syn::InfoLogEvent::raw_ptr props, const syn::IEvent
 }
 
 
-void
-LogModule::process_change_state_process (syn::ChangeStateProcessEvent::raw_ptr props)
+auto
+LogModule::process_change_state_process (syn::ChangeStateProcessEvent::raw_ptr props) -> void
 {
   U3_CALL_TRACE_INFO ("is_start:{}", props->is_start ());
   try
@@ -101,12 +103,12 @@ LogModule::process_change_state_process (syn::ChangeStateProcessEvent::raw_ptr p
 }
 
 
-void
-LogModule::process_list_logs (syn::ProcessListLogsEvent::raw_ptr props)
+auto
+LogModule::process_list_logs (syn::ProcessListLogsEvent::raw_ptr props) -> void
 {
   try
   {
-    const auto action = props->get_action ();
+    const auto action { props->get_action () };
     switch (action)
     {
     case ::libs::events_log::events::LogActions::delete_sessions: {
@@ -114,23 +116,25 @@ LogModule::process_list_logs (syn::ProcessListLogsEvent::raw_ptr props)
       break;
     }
     case ::libs::events_log::events::LogActions::get_sessions: {
-      const auto             folders = libs::utility::files::get_sort_by_time_folders (path2sessions_);
+      const auto             folders { libs::utility::files::get_sort_by_time_folders (path2sessions_) };
       syn::list_folders_type sessions;
 
       sessions.reserve (folders.size ());
 
       for (const auto& folder : folders)
       {
-        const std::string                     path2files = ::libs::utility::files::make_path (path2sessions_, folder);
-        ::libs::utility::files::NodeEnumFiles enum_files;
+        const std::string         path2files { syn::files::make_path (path2sessions_, folder) };
+        syn::files::NodeEnumFiles enum_files;
 
-        ::libs::utility::files::get_files (
+        syn::files::get_files (
           path2files,
           enum_files,
-          { .include_fiolders_ = ::libs::utility::files::IncludeSubFolders::disabled, .include_files_ = ::libs::utility::files::IncludeFiles::enabled, .recursive_ = ::libs::utility::files::Recursives::disabled },
-          ::libs::utility::files::DefaultFileMask ("?.log?"));
+          { .include_fiolders_ = syn::files::IncludeSubFolders::disabled,
+            .include_files_    = syn::files::IncludeFiles::enabled,
+            .recursive_        = syn::files::Recursives::disabled },
+          syn::files::DefaultFileMask ("?.log?"));
 
-        std::uint64_t size_files = 0;
+        std::uint64_t size_files { 0 };
         for (const auto& file : enum_files.files_)
         {
           size_files += file.size_;
@@ -138,7 +142,6 @@ LogModule::process_list_logs (syn::ProcessListLogsEvent::raw_ptr props)
 
         U3_XLOG_DBG ("session:{} :{} :{}", path2files, enum_files.files_.size (), size_files);
         sessions.emplace_back (folder, size_files);
-        // sessions.emplace_back (syn::InfoLogSession (folder, size_files));
       }
       props->set_sessions (std::move (sessions));
       break;
@@ -155,21 +158,21 @@ LogModule::process_list_logs (syn::ProcessListLogsEvent::raw_ptr props)
 }
 
 
-void
-LogModule::process_log (syn::ProcessLogEvent::raw_ptr props)
+auto
+LogModule::process_log (syn::ProcessLogEvent::raw_ptr props) -> void
 {
   try
   {
-    const auto action = props->get_action ();
+    const auto action { props->get_action () };
 
     switch (action)
     {
     case ::libs::events_log::events::LogProcessActions::get_raw_log: {
-      const auto         raw_session  = props->get_session ();
-      const std::string& session      = raw_session.empty () ? active_session_folder_ : raw_session;
-      const std::string  path2session = ::libs::utility::files::make_path (path2sessions_, session);
-      const auto         files        = libs::utility::files::get_sort_by_time_files (path2session);
-      auto               temp_buf     = ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree ()->impl ()->alloc (0);
+      const auto         raw_session { props->get_session () };
+      const std::string& session { raw_session.empty () ? active_session_folder_ : raw_session };
+      const std::string  path2session { syn::files::make_path (path2sessions_, session) };
+      const auto         files { libs::utility::files::get_sort_by_time_files (path2session) };
+      auto               temp_buf { ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree ()->impl ()->alloc (0) };
 
       flush_events ();
 
@@ -177,9 +180,9 @@ LogModule::process_log (syn::ProcessLogEvent::raw_ptr props)
       U3_XLOG_MARK ("process LogProcessActions::get_raw_log {}", files.size ());
       for (const auto& file : files)
       {
-        ::boost::filesystem::path path2file (::libs::utility::files::make_path (path2session, file));
+        ::boost::filesystem::path path2file (syn::files::make_path (path2session, file));
 
-        if (!::libs::utility::files::load_file2mem (path2file.string (), temp_buf))
+        if (!syn::files::load_file2mem (path2file.string (), temp_buf))
         {
           add_msg_from_self (U3_FORMAT ("call load_file2mem {}", path2file.string ()));
           continue;
@@ -193,10 +196,12 @@ LogModule::process_log (syn::ProcessLogEvent::raw_ptr props)
 
         const auto old_size = info.data_.size ();
         const auto new_size = add_size + old_size;
-        U3_XLOG_MARK ("add raw file to log {} {} {}", old_size, new_size, path2file.string ());
+        U3_XLOG_MARK ("add raw file to log :{} :{} :{}", old_size, new_size, path2file.string ());
         info.data_.reserve (new_size);
-        std::copy (temp_buf->get (), temp_buf->get () + add_size, std::back_inserter (info.data_));
-        // add_msg_from_self( std::string( "load log file: " + file + ", add_size= " + to_str( add_size ) + ", info.data_.size=" + to_str( info.data_.size() ) ) );
+        std::copy (
+          temp_buf->get (),
+          temp_buf->get () + add_size,
+          std::back_inserter (info.data_));
       }
 
       props->set_log_info (std::move (info));

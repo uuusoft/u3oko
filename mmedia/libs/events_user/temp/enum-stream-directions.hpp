@@ -16,7 +16,7 @@ enum class StreamDirections : std::uint32_t
 };
 
 std::string      to_string (const StreamDirections& );
-void             tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const StreamDirections& src);
+auto              tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const StreamDirections& src) -> void;
 StreamDirections tag_invoke (::boost::json::value_to_tag< StreamDirections >, const ::boost::json::value& jvs);
 }   // namespace libs::events_storage
 #endif

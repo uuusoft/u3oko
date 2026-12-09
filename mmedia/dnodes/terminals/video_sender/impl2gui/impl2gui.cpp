@@ -10,17 +10,20 @@
 
 namespace dnodes::terminals::video_sender::impl2gui
 {
-void
+auto
 Impl2Gui::send_int (
   const InfoFilter&                    finfo,
   const syn::TransformInfo&            info,
   const syn::Buff2ModuleInfo::craw_ptr minfo,
-  syn::IVideoBuf::raw_ptr              send_buf)
+  syn::IVideoBuf::raw_ptr              send_buf) -> void
 {
-  ::libs::link::ILink::ptr helper = ::libs::iproperties::helpers::get_prop_links ()->get_links_lockfree ()[syn::mids::mdata2appl].lock ();
+  ::libs::link::ILink::ptr helper { ::libs::iproperties::helpers::get_prop_links ()->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
   if (!helper)
   {
-    U3_LOG_DATA_WRN ("skip send msg to gui: {} {}", finfo.count_frames_, send_buf->get_dim_var (utils::dbufs::video::Dims::height));
+    U3_LOG_DATA_WRN (
+      "skip send msg to gui count frames:{} height:{}",
+      finfo.count_frames_,
+      send_buf->get_dim_var (utils::dbufs::video::Dims::height));
     return;
   }
 
@@ -31,13 +34,13 @@ Impl2Gui::send_int (
 auto
 Impl2Gui::fill_frame (const syn::TransformInfo& info, void* pmem) -> bool
 {
-  ::libs::utility::checks::throw_ifn (pmem);
-  bool ret = true;
+  ::libs::utility::checks::throw_if (nullptr == pmem);
+  bool ret { true };
 
   try
   {
-    auto*      header = ::libs::utility::casts::reinterpret_cast_helper< ::modules::mgui::appl::io::VideoIO* > (pmem);
-    const auto bbuf   = (**info.ibuf_)[utils::dbufs::video::consts::offs::lit];
+    auto*      header { ::libs::utility::casts::reinterpret_cast_helper< ::modules::mgui::appl::io::VideoIO* > (pmem) };
+    const auto bbuf { (**info.ibuf_)[utils::dbufs::video::consts::offs::lit] };
 
     ::libs::utility::checks::throw_ifn (header, "empty header video frame");
     // ::libs::utility::checks::throw_ifn( header->check(), "check header video frame" );
@@ -64,18 +67,22 @@ Impl2Gui::fill_frame (const syn::TransformInfo& info, void* pmem) -> bool
 
     for (std::size_t bindx = 0; bindx < std::size (buf_indxs); ++bindx)
     {
-      auto buf = (**info.ibuf_)[buf_indxs[bindx]];
+      auto buf { (**info.ibuf_)[buf_indxs[bindx]] };
       if (!buf || buf->get_flag (::utils::dbufs::BufFlags::empty))
       {
         continue;
       }
 
-      void* dest_buf = ::libs::utility::mem::move_ptr< void* > (pmem, off_buf);
+      void* dest_buf { ::libs::utility::mem::move_ptr< void* > (pmem, off_buf) };
 
       header->in_.stride_ = buf->get_dim_var (::utils::dbufs::video::Dims::stride);
       *buf_offs[bindx]    = off_buf;
 
-      ::libs::utility::mem::mem_copy_raw (utils::dbufs::video::helpers::get_const_data (buf), dest_buf, (*buf)[::utils::dbufs::MemVars::size_data]);
+      ::libs::utility::mem::mem_copy_raw (
+        utils::dbufs::video::helpers::get_const_data (buf),
+        dest_buf,
+        (*buf)[::utils::dbufs::MemVars::size_data]);
+
       off_buf += (*buf)[::utils::dbufs::MemVars::size_data];
     }
   }
@@ -97,20 +104,21 @@ auto
 Impl2Gui::is_empty_frame (const void* pmem) const -> bool
 {
   ::libs::utility::checks::throw_ifn (pmem);
-  const auto* header = ::libs::utility::casts::reinterpret_cast_helper< const ::modules::mgui::appl::io::VideoIO* > (pmem);
+  const auto* header { ::libs::utility::casts::reinterpret_cast_helper< const ::modules::mgui::appl::io::VideoIO* > (pmem) };
   return header->in_.is_valid () ? false : true;
 }
 
 
-void
+auto
 Impl2Gui::send_frame (
   const InfoFilter&               finfo,
   const syn::TransformInfo&       info,
-  const ::libs::link::ILink::ptr& helper)
+  const ::libs::link::ILink::ptr& helper) -> void
 {
   if (U3_MARK_UNUSED auto imem = helper->get_imem ())
   {
     ::libs::utility::checks::throw_exception ("failed");
+
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
     if (finfo_.last_hmem_.check ())
     {
@@ -122,7 +130,7 @@ Impl2Gui::send_frame (
 
     std::size_t size_mem = sizeof (::modules::mgui::appl::io::VideoIO) + 16;
     {
-      std::size_t count_bufs = 0;
+      std::size_t count_bufs { 0 };
 
       const ::utils::dbufs::video::consts::offs::off_buf_type buf_indxs[] = {
         utils::dbufs::video::consts::offs::hue,
@@ -132,7 +140,7 @@ Impl2Gui::send_frame (
 
       for (std::size_t buf_indx = 0; buf_indx < std::size (buf_indxs); ++buf_indx)
       {
-        auto buf = (**info.ibuf_)[buf_indxs[buf_indx]];
+        auto buf { (**info.ibuf_)[buf_indxs[buf_indx]] };
         if (!buf)
         {
           continue;
@@ -181,7 +189,7 @@ Impl2Gui::send_frame (
     {
       fast_buf2gui_->swap (**info.ibuf_);
 
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< ::libs::events_gui::events::VideoBufEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events_gui::events::VideoBufEvent > () };
       revnt->set_buf (fast_buf2gui_);
       // revnt->set_id (finfo.rprops_->get_id ());
       helper->send_msg (evnt);

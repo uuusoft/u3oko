@@ -7,8 +7,8 @@
 
 namespace utils::dbufs::video::helpers
 {
-inline bool
-buf_dimension_equal (const IVideoBuf& lplh, const IVideoBuf& rplh)
+inline auto
+buf_dimension_equal (const IVideoBuf& lplh, const IVideoBuf& rplh) -> bool
 {
   return lplh.get_dim_var (Dims::width) == rplh.get_dim_var (Dims::width) &&
          lplh.get_dim_var (Dims::height) == rplh.get_dim_var (Dims::height) &&

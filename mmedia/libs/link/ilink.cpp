@@ -50,8 +50,10 @@ ILink::send_msg (const syn::IEvent::ptr& msg, const CallState& call) -> ::libs::
 }
 
 
-void
-ILink::complite_msg (const syn::IEvent::ptr& msg, const StateProcessEvent& state)
+auto
+ILink::complite_msg (
+  const syn::IEvent::ptr&  msg,
+  const StateProcessEvent& state) -> void
 {
   complite_msg_int (msg, state);
 }

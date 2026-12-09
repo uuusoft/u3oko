@@ -36,11 +36,11 @@ ILoaderImpl::get (
 }
 
 
-void
+auto
 ILoaderImpl::get_enum (
   const appl_paths::Paths&               storage_type,
   ::libs::utility::files::NodeEnumFiles& fenum,
-  const std::string&                     mask)
+  const std::string&                     mask) -> void
 {
   get_enum_int (storage_type, fenum, mask);
 }

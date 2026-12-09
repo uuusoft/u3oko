@@ -27,14 +27,14 @@ struct MTFuncInfo final {
     dst_align_.reset ();
   }
 
-  bool
-  is_empty () const
+  auto
+  is_empty () const -> bool
   {
     return nullptr == pfunc_ || !pfunc_->self_test () ? true : false;
   }
 
-  void
-  self_test () const
+  auto
+  self_test () const -> void
   {
     src_align_.self_test ();
     dst_align_.self_test ();

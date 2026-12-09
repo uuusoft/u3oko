@@ -14,8 +14,8 @@ struct InitApplication final {
   InitApplication ()  = default;
   ~InitApplication () = default;
 
-  bool
-  check () const
+  auto
+  check () const -> bool
   {
     return company_name_.empty () || appl_name_.empty () || service_name_.empty () ? false : true;
   }

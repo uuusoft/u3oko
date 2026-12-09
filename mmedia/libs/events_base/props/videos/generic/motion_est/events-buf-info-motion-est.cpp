@@ -23,20 +23,20 @@ EventBufsMotionEst::EventBufsMotionEst (const ::libs::events::buf::EventBufs& bu
 }
 
 
-void
-EventBufsMotionEst::check_int ()
+auto
+EventBufsMotionEst::check_int () -> void
 {
-  ::libs::utility::checks::throw_ifn (min_error_ >= 0.0F, "min large 0");
-  ::libs::utility::checks::throw_ifn (max_error_ > 0.0F, "max less 0");
-  ::libs::utility::checks::throw_ifn (min_error_ < max_error_, "min large max");
+  ::libs::utility::checks::throw_if (min_error_ < 0.0F, "min large 0");
+  ::libs::utility::checks::throw_if (max_error_ <= 0.0F, "max less 0");
+  ::libs::utility::checks::throw_if (min_error_ >= max_error_, "min large max");
   ::libs::utility::checks::throw_ifn (8 == size_block_ || 16 == size_block_ || 32 == size_block_, "invalid blok size");
-  ::libs::utility::checks::throw_ifn (size_search_ > 0, "size search less 0");
-  ::libs::utility::checks::throw_ifn (size_search_ <= 126, "size search large 126");   // 127 reserved for invalid
+  ::libs::utility::checks::throw_if (size_search_ <= 0, "size search less 0");
+  ::libs::utility::checks::throw_if (size_search_ > 126, "size search large 126");   // 127 reserved for invalid
 }
 
 
-void
-EventBufsMotionEst::correct_int ()
+auto
+EventBufsMotionEst::correct_int () -> void
 {
   min_error_   = std::max (0.0F, min_error_);
   max_error_   = std::max (0.001f, max_error_);
@@ -53,8 +53,8 @@ EventBufsMotionEst::correct_int ()
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-EventBufsMotionEst::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+EventBufsMotionEst::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoeventsobufoEventBufsMotionEst", super);
   arh& BOOST_SERIALIZATION_NVP (max_error_);
@@ -65,8 +65,11 @@ EventBufsMotionEst::serialize (Archive& arh, const std::uint32_t /* file_version
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const EventBufsMotionEst& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag tag,
+  ::boost::json::value&         jvs,
+  const EventBufsMotionEst&     src) -> void
 {
   ::boost::json::value pjv;
   ::libs::events::buf::tag_invoke (
@@ -87,11 +90,13 @@ tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const 
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< EventBufsMotionEst >, const ::boost::json::value& jvs) -> EventBufsMotionEst
+tag_invoke (
+  ::boost::json::value_to_tag< EventBufsMotionEst >,
+  const ::boost::json::value& jvs) -> EventBufsMotionEst
 {
-  const auto&                  pobj = jvs.at ("parent").as_object ();
-  EventBufsMotionEst           ret (::libs::events::buf::tag_invoke (::boost::json::value_to_tag< ::libs::events::buf::EventBufs > (), pobj));
-  const ::boost::json::object& obj = jvs.as_object ();
+  const auto&                  pobj { jvs.at ("parent").as_object () };
+  EventBufsMotionEst           ret { ::libs::events::buf::tag_invoke (::boost::json::value_to_tag< ::libs::events::buf::EventBufs > (), pobj) };
+  const ::boost::json::object& obj { jvs.as_object () };
 
   ret.max_error_   = ::libs::utility::json::get_float (obj.at ("max_error"));
   ret.min_error_   = ::libs::utility::json::get_float (obj.at ("min_error"));

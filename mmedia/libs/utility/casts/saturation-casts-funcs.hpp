@@ -13,7 +13,7 @@ template< typename TTin, typename TTout >
     std::is_arithmetic_v< TTin > &&
     std::is_arithmetic_v< TTout > &&
     !std::is_same_v< TTin, TTout >)
-constexpr auto
+inline constexpr auto
 saturation_cast (const TTin& val) -> TTout
 {
   if (val < std::numeric_limits< TTout >::min ())

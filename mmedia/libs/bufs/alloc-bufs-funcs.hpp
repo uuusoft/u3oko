@@ -7,5 +7,8 @@
 
 namespace libs::bufs
 {
-auto alloc_buf_by_indx (Bufs::raw_ptr, const syn::off_buf_type, syn::IVideoBuf::raw_ptr) -> void;
+auto alloc_buf_at_indx (
+  Bufs::raw_ptr,
+  const syn::off_buf_type,
+  syn::IVideoBuf::raw_ptr) -> void;
 }   // namespace libs::bufs

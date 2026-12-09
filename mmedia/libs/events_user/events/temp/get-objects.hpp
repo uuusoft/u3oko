@@ -39,7 +39,7 @@ class GetObjects : public BaseStorageEvent
 
   protected:
   //  events_base::Event overrides
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+   auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -48,11 +48,11 @@ class GetObjects : public BaseStorageEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+   auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+   auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 };
 }   // namespace libs::events_storage::events
 

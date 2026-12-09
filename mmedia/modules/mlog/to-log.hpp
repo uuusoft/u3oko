@@ -5,24 +5,8 @@
 \date       01.04.2026
 */
 
-namespace modules::mlog::syn
-{
-using key_storage_type = ::libs::properties::vers::links::mids::key_storage_type;
-using LogLevels        = ::libs::events_base::props::modules::log::LogLevels;
-
-namespace log = ::libs::events_base::props::modules::log;
-}   // namespace modules::mlog::syn
-
-
 namespace modules::mlog
 {
-enum class LogControl : std::uint8_t
-{
-  disable = 0,     //<
-  enable  = 1,     //<
-  unknown = 0xFF   //<
-};
-
 template< LogControl = LogControl::enable >
 class ToLog final
 {
@@ -70,7 +54,7 @@ class ToLog final
 #endif
 
   auto
-  operator() (const std::string_view par) -> void
+  operator() (const std::string_view par) const -> void
   {
     if (level_ > syn::log::g_log_level)
     {
@@ -82,9 +66,9 @@ class ToLog final
 
     if (::libs::iproperties::helpers::check_prop_links ())
     {
-      auto* props_links = ::libs::iproperties::helpers::get_prop_links ();
-      auto  logger      = props_links ? props_links->get_links_lockfree ()[key_].lock () : nullptr;
-      if (logger)
+      auto* props_links { ::libs::iproperties::helpers::get_prop_links () };
+      auto  logger { props_links ? props_links->get_links_lockfree ()[key_].lock () : nullptr };
+      if (nullptr != logger)
       {
         msg2logger (logger.get (), res);
       }
@@ -96,23 +80,22 @@ class ToLog final
   auto
   msg2logger (
     ::libs::link::ILink::raw_ptr logger,
-    const std::string&           buf) -> void
+    const std::string&           buf) const -> void
   {
-    if (!logger)
+    if (nullptr == logger)
     {
       return;
     }
 
-    const auto msglm_demons = ::libs::iproperties::helpers::cast_prop_demons ();
-    const auto msglm_events = msglm_demons->get_events_lockfree ();
-    if (!msglm_events)
+    const auto msglm_demons { ::libs::iproperties::helpers::cast_prop_demons () };
+    const auto msglm_events { msglm_demons->get_events_lockfree () };
+    if (nullptr == msglm_events)
     {
       return;
     }
 
-    // const auto thread_id = std::format ("{}\t|", std::hash< std::thread::id > {}(thread_id_));
-    const auto thread_id = std::format ("{}", std::hash< std::thread::id > {}(thread_id_));
-    auto [evnt, revnt]   = ::libs::iproperties::helpers::create_event< ::libs::events_log::events::InfoLogEvent > ();
+    const auto thread_id { std::format ("{}", std::hash< std::thread::id > {}(thread_id_)) };
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events_log::events::InfoLogEvent > () };
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
         level_,
@@ -129,22 +112,22 @@ class ToLog final
   auto
   msg2logger (
     ::libs::link::ILink::raw_ptr logger,
-    const std::stringstream&     buf) -> void
+    const std::stringstream&     buf) const -> void
   {
     msg2logger (logger, buf.str ());
   }
 
 
   auto
-  msg2stream (const std::string& streambuf) -> void
+  msg2stream (const std::string& streambuf) const -> void
   {
     if (syn::LogLevels::disable == level_)
     {
       return;
     }
 
-    const auto place_info = ::libs::utility::log::get_text_source_place (place_);
-    const auto buf        = streambuf + "  <...>  " + place_info;
+    const auto place_info { ::libs::utility::log::get_text_source_place (place_) };
+    const auto buf { streambuf + "  <...>  " + place_info };
 
     switch (level_)
     {
@@ -184,7 +167,7 @@ class ToLog final
 
 
   auto
-  msg2stream (const std::stringstream& streambuf) -> void
+  msg2stream (const std::stringstream& streambuf) const -> void
   {
     msg2stream (streambuf.str ());
   }

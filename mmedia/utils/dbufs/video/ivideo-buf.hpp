@@ -28,8 +28,8 @@ class IVideoBuf : public IMemBuf
 
   /// Функция установки формата пикселя в буфере
   /// \param[in]  idv формат пикселей
-  void
-  set_format (const libs::utility::uids::minor::id_val& idv)
+  auto
+  set_format (const libs::utility::uids::minor::id_val& idv) -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
     set_format_int (idv);
@@ -37,8 +37,8 @@ class IVideoBuf : public IMemBuf
 
   /// Функция получения  формата пикселя в буфере
   /// \return   формат пикселей
-  libs::utility::uids::minor::id_val
-  get_format () const
+  auto
+  get_format () const -> libs::utility::uids::minor::id_val
   {
     std::scoped_lock lock (threadsan_mtx_);
     return get_format_int ();
@@ -47,8 +47,8 @@ class IVideoBuf : public IMemBuf
   /// Функция установки значения переменной геометрии кадра
   /// \param[in]  type тип переменной
   /// \param[in]  val  значение переменной
-  void
-  set_dim_var (const Dims& type, dim_type val)
+  auto
+  set_dim_var (const Dims& type, dim_type val) -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
     set_dim_var_int (type, val);
@@ -57,8 +57,8 @@ class IVideoBuf : public IMemBuf
   /// Функция получения значения переменной геометрии кадра
   /// \param[in]  type тип переменной
   /// \return     значение переменной
-  dim_type
-  get_dim_var (const Dims& type) const
+  auto
+  get_dim_var (const Dims& type) const -> dim_type
   {
     std::scoped_lock lock (threadsan_mtx_);
     return get_dim_var_int (type);
@@ -66,8 +66,8 @@ class IVideoBuf : public IMemBuf
 
   /// Функция получения значений всех переменных геометрии кадра
   /// \return     значение переменной
-  const ::utils::dbufs::video::DimVars&
-  get_dim_vars () const
+  auto
+  get_dim_vars () const -> const ::utils::dbufs::video::DimVars&
   {
     std::scoped_lock lock (threadsan_mtx_);
     return get_dim_vars_int ();
@@ -76,8 +76,8 @@ class IVideoBuf : public IMemBuf
   /// Функция установки значения признака к кадру в целом
   /// \param[in]  type тип признака
   /// \param[in]  val  значение признака
-  void
-  set_flag (const BufFlags& type, bool val)
+  auto
+  set_flag (const BufFlags& type, bool val) -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
     set_flag_int (type, val);
@@ -86,8 +86,8 @@ class IVideoBuf : public IMemBuf
   /// Функция получения значения признака к кадру в целом
   /// \param[in]  type тип признака
   /// \return     значение признака
-  bool
-  get_flag (const BufFlags& type) const
+  auto
+  get_flag (const BufFlags& type) const -> bool
   {
     std::scoped_lock lock (threadsan_mtx_);
     return get_flag_int (type);
@@ -95,16 +95,16 @@ class IVideoBuf : public IMemBuf
 
   /// Функция выделения памяти под буфер
   /// \param[in]  info параметры выделения памяти
-  void
-  buf_alloc (const AllocParams& info)
+  auto
+  buf_alloc (const AllocParams& info) -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
     buf_alloc_int (info);
   }
 
   /// Функция сброса буфера в значение по умолчанию
-  void
-  flush ()
+  auto
+  flush () -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
     flush_int ();
@@ -113,8 +113,8 @@ class IVideoBuf : public IMemBuf
   /// Функция тестирования буфера с помощью специализированной функции
   /// \param[in]  _obj  функция тестирования
   /// \return     true, при успехе, иначе false
-  bool
-  check (const check_func_type& _obj) const
+  auto
+  check (const check_func_type& _obj) const -> bool
   {
     std::scoped_lock lock (threadsan_mtx_);
     return check_int (_obj);
@@ -133,16 +133,16 @@ class IVideoBuf : public IMemBuf
 #endif
 
   //  IVideoBuf interface
-  virtual auto set_format_int (const libs::utility::uids::minor::id_val&) -> void = 0;
-  virtual auto get_format_int () const -> libs::utility::uids::minor::id_val      = 0;
-  virtual auto set_dim_var_int (const Dims&, dim_type) -> void                    = 0;
-  virtual auto get_dim_var_int (const Dims&) const -> dim_type                    = 0;
-  virtual auto get_dim_vars_int () const -> const DimVars&                        = 0;
-  virtual auto set_flag_int (const BufFlags&, bool) -> void                       = 0;
-  virtual auto get_flag_int (const BufFlags&) const -> bool                       = 0;
-  virtual auto buf_alloc_int (const AllocParams&) -> void                         = 0;
-  virtual auto flush_int () -> void                                               = 0;
-  virtual auto check_int (const check_func_type&) const -> bool                   = 0;
+  virtual auto set_format_int (const ::libs::utility::uids::minor::id_val&) -> void = 0;
+  virtual auto get_format_int () const -> libs::utility::uids::minor::id_val        = 0;
+  virtual auto set_dim_var_int (const Dims&, dim_type) -> void                      = 0;
+  virtual auto get_dim_var_int (const Dims&) const -> dim_type                      = 0;
+  virtual auto get_dim_vars_int () const -> const DimVars&                          = 0;
+  virtual auto set_flag_int (const BufFlags&, bool) -> void                         = 0;
+  virtual auto get_flag_int (const BufFlags&) const -> bool                         = 0;
+  virtual auto buf_alloc_int (const AllocParams&) -> void                           = 0;
+  virtual auto flush_int () -> void                                                 = 0;
+  virtual auto check_int (const check_func_type&) const -> bool                     = 0;
 
   mutable sync_type threadsan_mtx_;   //< чтобы успокоить thread sanitizer, т.к. объекты этого типа могут использоваться повторно то и в разных потоках но с разделением по времени Оно этого не понимает
 };

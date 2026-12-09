@@ -17,13 +17,13 @@ class IBaseId : public IBaseRuntimeInterf
 
   virtual ~IBaseId () = default;
 
-  void
-  change_state (bool enable)
+  auto
+  change_state (bool enable) -> void
   {
     change_state_int (enable);
   }
 
-  void
+  auto
   update_property (const ::libs::events::IEvent::craw_ptr info)
   {
     update_property_int (info);
@@ -31,16 +31,16 @@ class IBaseId : public IBaseRuntimeInterf
 
   /// Функция возвращает информацию маршрутизации данных от данного источника
   /// \return информация маршрутизации
-  buf_infos_type
-  get_module_infos (const syn::off_buf_type indx_buf) const
+  auto
+  get_module_infos (const syn::off_buf_type indx_buf) const -> buf_infos_type
   {
     return get_module_infos_int (indx_buf);
   }
 
   /// Функция возвращает имя (идентификатор) источника данных (камера, микрофон etc)
   /// \return идентификатор источника
-  const syn::source_name_type&
-  get_source_name () const
+  auto
+  get_source_name () const -> const syn::source_name_type&
   {
     return get_source_name_int ();
   }
@@ -50,9 +50,9 @@ class IBaseId : public IBaseRuntimeInterf
 
   private:
   //  IBaseId interface
-  virtual auto change_state_int (bool) -> void                                                 = 0;
-  virtual auto update_property_int (const ::libs::events::IEvent::craw_ptr) -> void            = 0;
-  virtual auto get_module_infos_int (const syn::off_buf_type indx_buf) const -> buf_infos_type = 0;
-  virtual auto get_source_name_int () const -> const syn::source_name_type&                    = 0;
+  virtual auto change_state_int (bool) -> void                                        = 0;
+  virtual auto update_property_int (const ::libs::events::IEvent::craw_ptr) -> void   = 0;
+  virtual auto get_module_infos_int (const syn::off_buf_type) const -> buf_infos_type = 0;
+  virtual auto get_source_name_int () const -> const syn::source_name_type&           = 0;
 };
 }   // namespace libs::events_base::runtime::interf::interfaces

@@ -17,7 +17,7 @@ HttpModule::HttpModule ()
   {
     isys_ = ::libs::iproperties::helpers::get_shared_prop_os ();
 
-    auto iappl = isys_->get_paths_lockfree ();
+    auto iappl { isys_->get_paths_lockfree () };
 
     resource_loader_ = std::make_shared< syn::Loader > (::libs::iproperties::xml::InitLoaderInfo (iappl));
     module_id_       = ::libs::ilink::consts::id_http;
@@ -30,14 +30,14 @@ HttpModule::HttpModule ()
 }
 
 
-void
-HttpModule::check_process ()
+auto
+HttpModule::check_process () -> void
 {
 }
 
 
-void
-HttpModule::delete_rw_copy ()
+auto
+HttpModule::delete_rw_copy () -> void
 {
   if (!temp_folder_.empty ())
   {
@@ -51,19 +51,19 @@ HttpModule::delete_rw_copy ()
 }
 
 
-void
-HttpModule::prepare_resources ()
+auto
+HttpModule::prepare_resources () -> void
 {
   delete_rw_copy ();
   create_rw_copy ();
 }
 
 
-void
-HttpModule::create_rw_copy ()
+auto
+HttpModule::create_rw_copy () -> void
 {
-  auto       iappl    = isys_->get_paths_lockfree ();
-  const auto temppath = iappl->get_path (libs::iproperties::appl_paths::Paths::temp);
+  auto       iappl { isys_->get_paths_lockfree () };
+  const auto temppath { iappl->get_path (libs::iproperties::appl_paths::Paths::temp) };
 
   temp_folder_ = ::libs::utility::files::make_path (temppath, std::string (consts::temp_folder_name));
 
@@ -76,8 +76,8 @@ HttpModule::create_rw_copy ()
 }
 
 
-void
-HttpModule::process_change_state_process (syn::ChangeStateProcessEvent::raw_ptr props)
+auto
+HttpModule::process_change_state_process (syn::ChangeStateProcessEvent::raw_ptr props) -> void
 {
   U3_CALL_TRACE_DBG;
   try
@@ -102,16 +102,18 @@ HttpModule::process_change_state_process (syn::ChangeStateProcessEvent::raw_ptr 
 }
 
 
-void
-HttpModule::process_zip_data_event (syn::ZipDataEvent::raw_ptr props)
+auto
+HttpModule::process_zip_data_event (syn::ZipDataEvent::raw_ptr props) -> void
 {
   try
   {
-    auto       buf          = props->get_zip ();
-    const auto sending_size = shared_state_->get_size_pending_send ();
+    auto       buf { props->get_zip () };
+    const auto sending_size { shared_state_->get_size_pending_send () };
+
     if (sending_size >= consts::max_size_sending_data)
     {
-      const auto now = std::chrono::high_resolution_clock::now ();
+      const auto now { std::chrono::high_resolution_clock::now () };
+
       skip_state_.skip_send_bytes_ += sending_size;
       ++skip_state_.skip_send_request_;
       if (now - skip_state_.last_send_time_ >= consts::skip_data_timeout_info)
@@ -120,21 +122,24 @@ HttpModule::process_zip_data_event (syn::ZipDataEvent::raw_ptr props)
         U3_LOG_HTTP_WRN ("max size limit send size:{} max_size_sending_data:{}", sending_size, consts::max_size_sending_data);
         U3_LOG_HTTP_WRN ("max size limit send skip:{} skip_send_bytes:{}", skip_state_.skip_send_request_, skip_state_.skip_send_bytes_);
       }
-      ::libs::utility::checks::throw_ifn (
-        U3_CAST_INT64 (buf.size ()) <= consts::max_size_sending_data,
-        U3_FORMAT ("max sending size too small {} {}", buf.size (), consts::max_size_sending_data));
+
+      ::libs::utility::checks::throw_if (
+        U3_CAST_INT64 (buf.size ()) > consts::max_size_sending_data,
+        U3_FORMAT ("max sending size too small :{} :{}",
+                   buf.size (),
+                   consts::max_size_sending_data));
       return;
     }
 
-    const auto  off_data  = helpers::get_offset_iframe (buf.data ());
-    const auto& source_id = props->get_id ();
-    auto        tempbuf   = std::vector< char > { buf.data (), buf.data () + buf.size () };
+    const auto  off_data { helpers::get_offset_iframe (buf.data ()) };
+    const auto& source_id { props->get_id () };
+    auto        tempbuf { std::vector< char > { buf.data (), buf.data () + buf.size () } };
 
-    ::libs::utility::checks::throw_ifn (off_data <= 255, U3_FORMAT ("off_data <= 255 {}", off_data));
-    ::libs::utility::checks::throw_ifn (U3_CAST_INT32 (source_id.length ()) <= off_data, U3_FORMAT ("source_id.length () <= off_data {} {}", source_id.length (), off_data));
-    ::libs::utility::checks::throw_ifn (source_id.length () <= 253, U3_FORMAT ("source_id.length () <= 253 {}", source_id.length ()));
+    ::libs::utility::checks::throw_if (off_data > 255, U3_FORMAT ("off_data > 255 :{}", off_data));
+    ::libs::utility::checks::throw_if (U3_CAST_INT32 (source_id.length ()) > off_data, U3_FORMAT ("source_id.length :{} > off_data :{}", source_id.length (), off_data));
+    ::libs::utility::checks::throw_if (source_id.length () > 253, U3_FORMAT ("source_id.length :{} > 253", source_id.length ()));
 
-    constexpr std::uint32_t count_sizes = 2;
+    constexpr std::uint32_t count_sizes { 2 };
 
     tempbuf[0] = off_data;
     tempbuf[1] = source_id.length ();
@@ -148,8 +153,8 @@ HttpModule::process_zip_data_event (syn::ZipDataEvent::raw_ptr props)
 }
 
 
-void
-HttpModule::debug ()
+auto
+HttpModule::debug () -> void
 {
 }
 
@@ -200,12 +205,11 @@ HttpModule::process_request_event (
   const std::string& body) -> HttpModule::process_res_type
 {
   U3_CALL_TRACE_INFO_DBG ("{}", body);
-  syn::http::status bstatus = syn::http::status::ok;
-
-  std::string mime = "text/plain";
-  std::string content;
-  std::string id_event;
-  std::string event_data;
+  syn::http::status bstatus { syn::http::status::ok };
+  std::string       mime { "text/plain" };
+  std::string       content;
+  std::string       id_event;
+  std::string       event_data;
 
   try
   {
@@ -216,29 +220,39 @@ HttpModule::process_request_event (
 
     boost::property_tree::read_json (strcontent, pt);
 
-    const auto url_id_event  = pt.get< std::string > ("id_event", "/libs/events/event");
-    const auto id_data       = pt.get< std::string > ("id_data", "xml");
-    const auto url_xml_event = pt.get< std::string > ("event");
-    const auto request_txt   = pt.get< std::string > ("id_request", "request");
-    const auto request       = ::libs::link::details::to_request (request_txt);
-    const auto xml_type_data = "xml" == id_data ? true : false;
+    const auto url_id_event { pt.get< std::string > ("id_event", "/libs/events/event") };
+    const auto id_data { pt.get< std::string > ("id_data", "xml") };
+    const auto url_xml_event { pt.get< std::string > ("event") };
+    const auto request_txt { pt.get< std::string > ("id_request", "request") };
+    const auto request { ::libs::link::details::to_request (request_txt) };
+    const auto xml_type_data { "xml" == id_data ? true : false };
 
-    ::libs::utility::checks::throw_ifn (helpers::url_decode (url_id_event, id_event), U3_FORMAT ("{}", url_id_event));
-    ::libs::utility::checks::throw_ifn (helpers::url_decode (url_xml_event, event_data), U3_FORMAT ("{}", url_xml_event));
+    ::libs::utility::checks::throw_if (
+      false == helpers::url_decode (url_id_event, id_event),
+      U3_FORMAT (":{}", url_id_event));
 
-    const auto dbg_enable = process_request_event_debug (id_event, content, id_data);
+    ::libs::utility::checks::throw_if (
+      false == helpers::url_decode (url_xml_event, event_data),
+      U3_FORMAT (":{}", url_xml_event));
+
+    const auto dbg_enable { process_request_event_debug (id_event, content, id_data) };
     if (dbg_enable)
     {
       U3_LOG_HTTP_DEV ("request:{} url_id_event:{} id_event:{}", ::libs::link::details::to_string (request), url_id_event, id_event);
       U3_LOG_HTTP_DEV ("event_data:{} xml_type_data:{}", event_data, xml_type_data);
     }
 
-    auto idemons     = ::libs::iproperties::helpers::cast_prop_demons ();
-    auto events_base = idemons->get_events_lockfree ();
-    auto recv_event  = events_base->impl ()->get (id_event);
+    auto idemons { ::libs::iproperties::helpers::cast_prop_demons () };
+    auto events_base { idemons->get_events_lockfree () };
+    auto recv_event { events_base->impl ()->get (id_event) };
 
-    ::libs::utility::checks::throw_ifn ((bool) recv_event, U3_FORMAT ("null decode event {}", id_event));
-    ::libs::utility::checks::throw_ifn (id_event == recv_event->get_mid (), U3_FORMAT ("{} {}", id_event, recv_event->get_mid ()));
+    ::libs::utility::checks::throw_if (false == (bool) recv_event, U3_FORMAT ("null decode event {}", id_event));
+
+    ::libs::utility::checks::throw_if (
+      id_event != recv_event->get_mid (),
+      U3_FORMAT ("{} {}",
+                 id_event,
+                 recv_event->get_mid ()));
 
     if (syn::Calls::generate == request)
     {
@@ -254,8 +268,8 @@ HttpModule::process_request_event (
 #if (U3_USE_BOOST_SERIALIZTION)
         if (xml_type_data)
         {
-          ::libs::utility::checks::throw_ifn (
-            ::libs::iproperties::helpers::xml2event (event_data, recv_event),
+          ::libs::utility::checks::throw_if (
+            false == ::libs::iproperties::helpers::xml2event (event_data, recv_event),
             U3_FORMAT ("{}", event_data));
         }
         else
@@ -317,10 +331,10 @@ HttpModule::process_request_file (
   lock_type lock (mtx_);
 
   impl::beast::handler_data_type::value_type mem;
-  syn::http::status                          bstatus = syn::http::status::ok;
+  syn::http::status                          bstatus { syn::http::status::ok };
 
-  std::string mime     = "text/html";
-  auto        req_path = req.substr (0, req.find ('?'));
+  std::string mime { "text/html" };
+  auto        req_path { req.substr (0, req.find ('?')) };
 
   if ("/" == req_path)
   {
@@ -333,9 +347,9 @@ HttpModule::process_request_file (
   {
     full_path = ::libs::utility::files::make_path (std::string (consts::temp_folder_name), req_path);
 
-    auto       iappl     = isys_->get_paths_lockfree ();
-    const auto dir_path  = iappl->get_path (::libs::iproperties::appl_paths::Paths::temp);
-    const auto file_path = ::libs::utility::files::make_path (dir_path, full_path);
+    auto       iappl { isys_->get_paths_lockfree () };
+    const auto dir_path { iappl->get_path (::libs::iproperties::appl_paths::Paths::temp) };
+    const auto file_path { ::libs::utility::files::make_path (dir_path, full_path) };
 
     ::libs::utility::files::load_file2mem (file_path, mem);
     if (mem.empty ())
@@ -357,8 +371,8 @@ HttpModule::process_request_file (
 }
 
 
-void
-HttpModule::start_http_server ()
+auto
+HttpModule::start_http_server () -> void
 {
   U3_CALL_TRACE;
 
@@ -370,8 +384,8 @@ HttpModule::start_http_server ()
       U3_CALL_TRACE;
       try
       {
-        const auto address  = boost::asio::ip::make_address ("0.0.0.0");
-        const auto endpoint = boost::asio::ip::tcp::endpoint { address, consts::port };
+        const auto address { boost::asio::ip::make_address ("0.0.0.0") };
+        const auto endpoint { boost::asio::ip::tcp::endpoint { address, consts::port } };
 
         impl_state_.impl_ = std::make_shared< impl::beast::listener > (
           impl_state_.ioc_,
@@ -414,8 +428,8 @@ HttpModule::start_http_server ()
       try
       {
         U3_CALL_TRACE;
-        const auto address  = boost::asio::ip::make_address ("0.0.0.0");
-        const auto endpoint = boost::asio::ip::tcp::endpoint { address, consts::ssl_port };
+        const auto address { boost::asio::ip::make_address ("0.0.0.0") };
+        const auto endpoint { boost::asio::ip::tcp::endpoint { address, consts::ssl_port } };
 
         // This holds the self-signed certificate used by the server
         load_server_certificate (impl_ssl_state_.ctx_);
@@ -456,8 +470,8 @@ HttpModule::start_http_server ()
 }
 
 
-void
-HttpModule::stop_http_server ()
+auto
+HttpModule::stop_http_server () -> void
 {
   U3_CALL_TRACE;
   skip_state_.reset ();

@@ -9,24 +9,26 @@
 
 namespace modules::mlog::appl
 {
-void
-LogModule::appl_init_int (const ::libs::link::appl::InitApplication& info)
+auto
+LogModule::appl_init_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   super::appl_init_int (info);
   check_process ();
 }
 
 
-void
-LogModule::init_proxys_int ()
+auto
+LogModule::init_proxys_int () -> void
 {
   super::init_proxys_int ();
-  ::libs::utility::checks::throw_ifn (::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (), "alloc mem proxy");
+  ::libs::utility::checks::throw_if (
+    nullptr == ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (),
+    "alloc mem proxy");
 }
 
 
-void
-LogModule::init_done_int ()
+auto
+LogModule::init_done_int () -> void
 {
   U3_CALL_TRACE_DBG;
   super::init_done_int ();
@@ -35,14 +37,14 @@ LogModule::init_done_int ()
 }
 
 
-void
-LogModule::init_links_int (const ::libs::link::appl::InitApplication& info)
+auto
+LogModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   U3_CALL_TRACE_DBG;
-  const std::string name_data = "";
-  auto              lproxy    = ::libs::ilink::LinkCreatorProxy::instance ();
-  volatile auto     ipstorage = ::libs::iproperties::helpers::get_storage ();
-  volatile auto     imstorage = ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree ();
+  const std::string name_data { "" };
+  auto              lproxy { ::libs::ilink::LinkCreatorProxy::instance () };
+  volatile auto     ipstorage { ::libs::iproperties::helpers::get_storage () };
+  volatile auto     imstorage { ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree () };
 
   U3_MARK_UNUSED_HERE (ipstorage);
   U3_MARK_UNUSED_HERE (imstorage);
@@ -59,9 +61,9 @@ LogModule::init_links_int (const ::libs::link::appl::InitApplication& info)
 
   //  нужно установить свои связи в свойства разделяемые и спользовать их
   {
-    auto* proplinks = ::libs::iproperties::helpers::get_prop_links ();
-    auto& links     = proplinks->update_links_lockfree ();
-    auto  log2appl  = links_[syn::mids::log2appl];
+    auto* proplinks { ::libs::iproperties::helpers::get_prop_links () };
+    auto& links { proplinks->update_links_lockfree () };
+    auto  log2appl { links_[syn::mids::log2appl] };
 
     links.set (syn::mids::log2appl, log2appl);
     logger_ = log2appl;
@@ -76,7 +78,7 @@ LogModule::appl_deinit_int () -> bool
   flush_events ();
 
   {
-    auto* links = ::libs::iproperties::helpers::get_prop_links ();
+    auto* links { ::libs::iproperties::helpers::get_prop_links () };
     links->update_links_lockfree ().reset_link (syn::mids::log2appl);
   }
 
@@ -86,8 +88,8 @@ LogModule::appl_deinit_int () -> bool
 }
 
 
-void
-LogModule::update_catch_funcs_int ()
+auto
+LogModule::update_catch_funcs_int () -> void
 {
   super::update_catch_funcs_int ();
 
@@ -95,8 +97,8 @@ LogModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::InfoLogEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::InfoLogEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_info_log (props, msg);
       return {};
     }
@@ -107,8 +109,8 @@ LogModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_property_log_module (props);
       return {};
     }
@@ -119,8 +121,8 @@ LogModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_change_state_process (props);
       return {};
     }
@@ -131,8 +133,8 @@ LogModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::ProcessListLogsEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::ProcessListLogsEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_list_logs (props);
       return {};
     }
@@ -143,8 +145,8 @@ LogModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::ProcessLogEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::ProcessLogEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_log (props);
       return {};
     }

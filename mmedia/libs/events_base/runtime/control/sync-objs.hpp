@@ -18,7 +18,7 @@ class SyncObjs : public RuntimeEvent
   };
 
   public:
-  constexpr static std::uint32_t max_group_count = 6;   //< с учетом количество действия 4 достаточно для всех случаев синхронизации
+  constexpr static std::uint32_t max_group_count { 6 };   //< с учетом количество действия 4 достаточно для всех случаев синхронизации
   //  ext types
   using obj_id_type = std::string;
   using groups_type = std::array< SyncObjsGroup, max_group_count >;
@@ -34,7 +34,7 @@ class SyncObjs : public RuntimeEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/runtime/control/sync-objs";
+    static constexpr const char*            chret { "libs/events_base/runtime/control/sync-objs" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -53,14 +53,14 @@ class SyncObjs : public RuntimeEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_base::runtime::control
 

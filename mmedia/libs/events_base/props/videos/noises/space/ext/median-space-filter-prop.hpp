@@ -7,10 +7,10 @@
 
 namespace libs::events_base::props::videos::noises::space::ext::consts
 {
-inline constexpr std::int32_t min_size_core { 3 };                                                               //< Минимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
-inline constexpr std::int32_t max_size_core { ::libs::optim::s16bit::conv::consts::bufs::max_size_core_conv };   //< Максимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
-inline constexpr std::int32_t min_dim_core { 1 };                                                                //< Минимальная размерность ядра
-inline constexpr std::int32_t max_dim_core { 2 };                                                                //< Макимальная размерность ядра
+inline constexpr std::int32_t min_size_core { 3 };                                                          //< Минимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
+inline constexpr std::int32_t max_size_core { ::libs::optim::s16bit::conv::consts::bufs::max_core_size };   //< Максимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
+inline constexpr std::int32_t min_dim_core { 1 };                                                           //< Минимальная размерность ядра
+inline constexpr std::int32_t max_dim_core { 2 };                                                           //< Макимальная размерность ядра
 }   // namespace libs::events_base::props::videos::noises::space::ext::consts
 
 
@@ -54,7 +54,7 @@ class MedianSpaceFilterProp final : virtual public events_base::Event
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/props/videos/noises/space/ext/median-space-filter-prop";
+    static constexpr const char*            chret { "libs/events_base/props/videos/noises/space/ext/median-space-filter-prop" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -74,15 +74,15 @@ class MedianSpaceFilterProp final : virtual public events_base::Event
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
-  virtual void self_correct_int () override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto self_correct_int () -> void override;
 };
 }   // namespace libs::events_base::props::videos::noises::space::ext
 

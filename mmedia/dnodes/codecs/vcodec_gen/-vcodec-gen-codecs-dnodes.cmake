@@ -6,7 +6,7 @@
 
 u3_add_target_dylib(
     TARGET_NAME vcodec_gen-vdd
-    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/codecs/vcodec_gen/source
+    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/codecs/vcodec_gen
     OUTPUT_NAME vdd_vcodec_gen
     FORCE_TO_DYLIB FALSE
     USE_EXACTLY_SOURCE_FILES FALSE

@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CHistogramAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.statistics.histogram";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.statistics.histogram";
 
   CHistogramAlg ()
   {

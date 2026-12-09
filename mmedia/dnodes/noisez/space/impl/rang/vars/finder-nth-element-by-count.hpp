@@ -51,14 +51,14 @@ class FinderNthElementByCount final
   /// \param[in]  sstride    шаг строки буфера
   /// \param[in]  rang       ранг элемента
   /// \return     значение n-го элемента
-  source_value_type
+  auto
   get_nth_element (
     const source_value_type* beg_core,
     std::uint32_t            indxx,
     std::uint32_t            indxy,
     const std::int32_t       size_core,
     std::uint32_t            sstride,
-    const std::int32_t       rang)
+    const std::int32_t       rang) -> source_value_type
   {
     //  Нулевое значение допустимо, как признак отсутствия фильтрации для данного пикселя.
     //  Например если он представляет собой точку перегиба изображения.
@@ -121,11 +121,10 @@ class FinderNthElementByCount final
     min_ = std::numeric_limits< source_value_type >::max ();
     max_ = std::numeric_limits< source_value_type >::min ();
 
-    auto minmaxbeg = beg_core;
-
+    auto minmaxbeg { beg_core };
     for (int indxy = 0; indxy < size_core; ++indxy)
     {
-      const auto minmax = std::minmax_element (minmaxbeg, minmaxbeg + size_core);   // локальный min+max для строки ядра
+      const auto minmax { std::minmax_element (minmaxbeg, minmaxbeg + size_core) };   // локальный min+max для строки ядра
       // глобальный min+max для всего ядра
       min_      = std::min< source_value_type > (*minmax.first, min_);
       max_      = std::max< source_value_type > (*minmax.second, max_);
@@ -153,7 +152,7 @@ class FinderNthElementByCount final
 
     //  уменьшаем частоты удаленного левого столбца.
     {
-      const source_value_type* del_val = beg_core - 1;
+      const source_value_type* del_val { beg_core - 1 };
       for (int indxy = 0; indxy < size_core; ++indxy)
       {
         auto val = del_val[0];
@@ -229,7 +228,6 @@ class FinderNthElementByCount final
     zero_counters ();   //  обновляем массив частот.
 
     const source_value_type* cur_val = beg_core;
-
     for (int indxy = 0; indxy < size_core; ++indxy)
     {
       for (int indxx = 0; indxx < size_core; ++indxx)

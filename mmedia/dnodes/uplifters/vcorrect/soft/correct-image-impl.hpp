@@ -18,6 +18,7 @@ inline constexpr float         bound_gradient_val = static_cast< float > (max_gr
 #endif
 }   // namespace dnodes::uplifters::vcorrect::soft::consts
 
+
 namespace dnodes::uplifters::vcorrect::soft
 {
 class CorrectImageImpl final : public ::libs::events_base::runtime::interf::interfaces::ICorrectImage
@@ -34,10 +35,11 @@ class CorrectImageImpl final : public ::libs::events_base::runtime::interf::inte
   U3_ADD_SUPER_CLASS (::libs::events_base::runtime::interf::interfaces::ICorrectImage)
 
   //  ::libs::events_base::runtime::interf::interfaces::ICorrectImage overrides
-  virtual auto change_state_int (bool) -> void override;
-  virtual auto update_correction_property_int (const syn::VideoCorrectProp::raw_ptr) -> void override;
-  virtual auto process_int (syn::IVideoBuf::raw_ptr, syn::IVideoBuf::raw_ptr, syn::IVideoBuf::raw_ptr) -> bool override;
+  auto change_state_int (bool) -> void override;
+  auto update_correction_property_int (const syn::VideoCorrectProp::raw_ptr) -> void override;
+  auto process_int (syn::IVideoBuf::raw_ptr, syn::IVideoBuf::raw_ptr, syn::IVideoBuf::raw_ptr) -> bool override;
 
+  // internal
   auto graduent_correct (syn::IVideoBuf&, const graduent_array_type&) -> void;
   auto bright_correct (syn::IVideoBuf&) -> void;
   auto sat2byte_correct (syn::IVideoBuf&) -> void;

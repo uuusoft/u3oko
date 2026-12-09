@@ -12,9 +12,9 @@ auto
 get_events_impl () -> ::libs::events::io::IEvents::raw_ptr
 {
   auto* events = ::libs::iproperties::helpers::cast_prop_demons ()->get_events_lockfree ();
-  ::libs::utility::checks::throw_ifn ((bool) events, "empty events");
+  ::libs::utility::checks::throw_if (false == (bool) events, "empty events");
   auto* impl = events->impl ();
-  ::libs::utility::checks::throw_ifn (impl, "empty events impl");
+  ::libs::utility::checks::throw_if (nullptr == impl, "empty events impl");
   return impl;
 }
 
@@ -24,7 +24,7 @@ get_pure_event_int (const ::libs::events::IEvent::hid_type& eid) -> ::libs::even
 {
   auto* impl = get_events_impl ();
   auto  res  = impl->get (eid);
-  ::libs::utility::checks::throw_ifn ((bool) res, U3_FORMAT ("get_pure_event_int {}", eid));
+  ::libs::utility::checks::throw_if (false == (bool) res, U3_FORMAT ("get_pure_event_int {}", eid));
   return res;
 }
 
@@ -98,9 +98,12 @@ event2xml (::libs::events::IEvent::ptr& src) -> std::string
     return "";
   }
 
-  auto*       impl = get_events_impl ();
+  auto* impl { get_events_impl () };
+
   std::string xml;
-  ::libs::utility::checks::throw_ifn (impl->event2xml (src, xml), U3_FORMAT ("event2xml {}", src->get_mid ()));
+  ::libs::utility::checks::throw_if (
+    false == impl->event2xml (src, xml),
+    U3_FORMAT ("event2xml {}", src->get_mid ()));
   return xml;
 }
 
@@ -121,11 +124,13 @@ xml2event (const char* xml, ::libs::events::IEvent::ptr& dst) -> bool
 }
 
 
-void
-event2bin (::libs::events::IEvent::ptr& src, std::ostream& bin)
+auto
+event2bin (::libs::events::IEvent::ptr& src, std::ostream& bin) -> void
 {
-  auto* impl = get_events_impl ();
-  ::libs::utility::checks::throw_ifn (impl->event2bin (src, bin), U3_FORMAT ("event2bin {}", src->get_mid ()));
+  auto* impl { get_events_impl () };
+  ::libs::utility::checks::throw_if (
+    false == impl->event2bin (src, bin),
+    U3_FORMAT ("event2bin {}", src->get_mid ()));
 }
 
 
@@ -138,10 +143,12 @@ bin2event (std::istream& bin, ::libs::events::IEvent::ptr& dst) -> bool
 #endif
 
 auto
-clone_event (const ::libs::events::IEvent::craw_ptr event, const ::libs::events::Deeps& type) -> ::libs::events::IEvent::ptr
+clone_event (
+  const ::libs::events::IEvent::craw_ptr event,
+  const ::libs::events::Deeps&           type) -> ::libs::events::IEvent::ptr
 {
-  ::libs::utility::checks::throw_ifn ((bool) event);
-  auto* impl = get_events_impl ();
+  ::libs::utility::checks::throw_if (false == (bool) event);
+  auto* impl { get_events_impl () };
   return impl->clone (event, type);
 }
 }   // namespace libs::iproperties::helpers

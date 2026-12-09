@@ -14,7 +14,7 @@ TestStorageImpl::get_seance_info (const seance_type& info) -> TestStorageImpl::i
   auto find = seances2infos_.find (info);
   if (seances2infos_.end () == find)
   {
-    auto& ret = seances2infos_[info];
+    auto& ret { seances2infos_[info] };
     ret.reset ();
     ret.state_.id_ = info;
     prepare_write_seance (info);
@@ -24,13 +24,13 @@ TestStorageImpl::get_seance_info (const seance_type& info) -> TestStorageImpl::i
 }
 
 
-void
-TestStorageImpl::prepare_write_seance (const seance_type& info)
+auto
+TestStorageImpl::prepare_write_seance (const seance_type& info) -> void
 {
-  auto full_path = ::libs::utility::files::make_path (root_path_, info);
+  auto full_path { ::libs::utility::files::make_path (root_path_, info) };
   U3_LOG_DATA_MARK ("prepare folder for write seance:{}", full_path);
   ::libs::utility::files::create_folder (full_path);
-  ::libs::utility::checks::throw_ifn (seances2infos_.end () != seances2infos_.find (info));
+  ::libs::utility::checks::throw_if (seances2infos_.end () == seances2infos_.find (info));
   ::libs::utility::checks::throw_exception ("TestStorageImpl::prepare_write_seance: unimplementated");
   // auto uinfo = seances2infos_[info];
   // helpers::store_seance (root_path_, uinfo);
@@ -45,15 +45,17 @@ TestStorageImpl::save_impl (
   const std::uint8_t* mem,
   const std::size_t   size_mem) -> TestStorageImpl::id_chunk_type
 {
-  auto& sinfo = get_seance_info (info);
+  auto& sinfo { get_seance_info (info) };
   get_next_write_id_by_seance (info, sinfo);
-  ::libs::utility::checks::throw_ifn (save_data (info, sinfo, mem, size_mem), "save data to file");
+  ::libs::utility::checks::throw_if (false == save_data (info, sinfo, mem, size_mem), "save data to file");
   return sinfo.cursor_;
 }
 
 
-void
-TestStorageImpl::get_next_write_id_by_seance (const seance_type& info, info_seance_type& sinfo)
+auto
+TestStorageImpl::get_next_write_id_by_seance (
+  const seance_type& info,
+  info_seance_type&  sinfo) -> void
 {
   if ((sinfo.index_state_.count_fragments_ >= consts::max_count_fragments_session_data_file) ||
       (sinfo.size_data_file_ >= consts::max_size_session_data_file))
@@ -69,10 +71,10 @@ TestStorageImpl::get_next_write_id_by_seance (const seance_type& info, info_sean
     sinfo.index_state_.count_fragments_ = 0;
     sinfo.index_state_.indx_data_file_  = sinfo.state_.count_data_files_ - 1;
 
-    const auto dir_path  = ::libs::utility::files::make_path (root_path_, sinfo.state_.id_);
-    const auto file_name = std::to_string (sinfo.index_state_.indx_data_file_) + "." + consts::name_ext_data_file;
-    const auto file_path = ::libs::utility::files::make_path (dir_path, file_name);
-    auto&      dfile     = sinfo.data_file_;
+    const auto dir_path { ::libs::utility::files::make_path (root_path_, sinfo.state_.id_) };
+    const auto file_name { std::to_string (sinfo.index_state_.indx_data_file_) + "." + consts::name_ext_data_file };
+    const auto file_path { ::libs::utility::files::make_path (dir_path, file_name) };
+    auto&      dfile { sinfo.data_file_ };
 
     if (dfile.is_open ())
     {
@@ -81,17 +83,17 @@ TestStorageImpl::get_next_write_id_by_seance (const seance_type& info, info_sean
     }
 
     dfile.open (file_path, std::ios::trunc | std::ios::binary | std::ios::out);
-    ::libs::utility::checks::throw_ifn (dfile.is_open (), U3_FORMAT ("open data file {}", file_path));
-    ::libs::utility::checks::throw_ifn (!dfile.bad (), "error state data file");
+    ::libs::utility::checks::throw_if (false == dfile.is_open (), U3_FORMAT ("open data file {}", file_path));
+    ::libs::utility::checks::throw_if (dfile.bad (), "error state data file");
   }
 
-  ::libs::utility::checks::throw_ifn (sinfo.index_state_.is_valid ());
+  ::libs::utility::checks::throw_if (false == sinfo.index_state_.is_valid ());
   sinfo.cursor_.reset ();
   sinfo.cursor_.id_file_     = sinfo.index_state_.indx_data_file_;
   sinfo.cursor_.id_fragment_ = sinfo.index_state_.count_fragments_;
 
-  ::libs::utility::checks::throw_ifn (sinfo.cursor_.is_valid ());
-  ::libs::utility::checks::throw_ifn (sinfo.data_file_.is_open ());
+  ::libs::utility::checks::throw_if (false == sinfo.cursor_.is_valid ());
+  ::libs::utility::checks::throw_if (false == sinfo.data_file_.is_open ());
 }
 
 
@@ -103,8 +105,8 @@ TestStorageImpl::save_data (
   const std::size_t   size_mem) -> bool
 {
   auto& file = sinfo.data_file_;
-  ::libs::utility::checks::throw_ifn (file.is_open ());
-  ::libs::utility::checks::throw_ifn (sinfo.index_state_.is_valid ());
+  ::libs::utility::checks::throw_if (false == file.is_open ());
+  ::libs::utility::checks::throw_if (false == sinfo.index_state_.is_valid ());
 
   ++sinfo.index_state_.count_fragments_;
   sinfo.index_state_.off_fragments_.emplace_back (sinfo.size_data_file_, size_mem);              //
@@ -115,27 +117,27 @@ TestStorageImpl::save_data (
     U3_LOG_DATA_ERROR ("write to data file error:{} {}", errno, strerror (errno));
     --sinfo.index_state_.count_fragments_;
     sinfo.index_state_.off_fragments_.pop_back ();
-    ::libs::utility::checks::throw_ifn (sinfo.index_state_.is_valid ());
+    ::libs::utility::checks::throw_if (false == sinfo.index_state_.is_valid ());
     return false;
   }
 
   sinfo.size_data_file_ += size_mem;
-  ::libs::utility::checks::throw_ifn (sinfo.index_state_.is_valid ());
+  ::libs::utility::checks::throw_if (false == sinfo.index_state_.is_valid ());
   return true;
 }
 
 
-void
-TestStorageImpl::update_path ()
+auto
+TestStorageImpl::update_path () -> void
 {
   if (!root_path_.empty ())
   {
     return;
   }
 
-  auto* osprops = ::libs::iproperties::helpers::get_shared_prop_os ();
-  auto  iappl   = osprops->get_paths_lockfree ();
-  auto  path    = iappl->get_path (::libs::iproperties::appl_paths::Paths::active_storage_module);
+  auto* osprops { ::libs::iproperties::helpers::get_shared_prop_os () };
+  auto  iappl { osprops->get_paths_lockfree () };
+  auto  path { iappl->get_path (::libs::iproperties::appl_paths::Paths::active_storage_module) };
 
   root_path_ = ::libs::utility::files::make_path (path, std::string ("test-storage"));
   root_path_ = ::libs::utility::files::make_path (root_path_, info_.path2data_);
@@ -144,8 +146,8 @@ TestStorageImpl::update_path ()
 }
 
 
-void
-TestStorageImpl::flush_seances ()
+auto
+TestStorageImpl::flush_seances () -> void
 {
   for (const auto& seance : seances2infos_)
   {

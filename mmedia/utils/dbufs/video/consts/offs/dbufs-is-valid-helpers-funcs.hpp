@@ -11,8 +11,8 @@ namespace utils::dbufs::video::consts::offs
 /// Функция проверки корректности типа-индекса буфера
 /// \param[in]  indx индекс буфера
 /// \return     true, если индекс корректен, иначе false
-inline bool
-is_valid (const off_buf_type indx)
+inline auto
+is_valid (const off_buf_type indx) -> bool
 {
   return invalid != indx ? true : false;
 }

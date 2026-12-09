@@ -35,8 +35,8 @@ BaseErrorEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::e
 }
 
 
-void
-BaseErrorEvent::copy_int (const IEvent::craw_ptr src)
+auto
+BaseErrorEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BaseErrorEvent > (src);
   super::copy_int (src);
@@ -45,8 +45,8 @@ BaseErrorEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-BaseErrorEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+BaseErrorEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoruntimeoRuntimeEvent", super);
   arh& BOOST_SERIALIZATION_NVP (info_);

@@ -46,7 +46,7 @@ auto
 WebSharedState::broadcast_send (send_data_type&& message) -> void
 {
   // Put the message in a shared pointer so we can re-use it for each client
-  const auto holdmessage = std::make_shared< send_data_type > (std::move (message));
+  const auto holdmessage { std::make_shared< send_data_type > (std::move (message)) };
 
   std::vector< std::weak_ptr< session_type > >     weakss;
   std::vector< std::weak_ptr< session_ssl_type > > ssl_weakss;
@@ -86,7 +86,7 @@ WebSharedState::broadcast_send (send_data_type&& message) -> void
 auto
 WebSharedState::get_size_pending_send () const -> std::int64_t
 {
-  std::int64_t                                     ret = 0;
+  std::int64_t                                     ret { 0 };
   std::vector< std::weak_ptr< session_ssl_type > > weakss;
 
   std::scoped_lock lock (mutex_);

@@ -16,9 +16,8 @@ class SharedPropertyStorageProxy final : protected ::libs::utility::proxy::MemPr
 
   U3_ADD_POINTERS_TO_SELF (SharedPropertyStorageProxy)
 
-  static SharedPropertyStorageProxy::raw_ptr instance ();
-
-  syn::ISharedPropertyStorage::raw_ptr impl ();
+  static auto instance () -> SharedPropertyStorageProxy::raw_ptr;
+  auto        impl () -> syn::ISharedPropertyStorage::raw_ptr;
 
   private:
   //  internal typess

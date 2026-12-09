@@ -26,18 +26,18 @@ class TestStorageImpl : public IStorageImpl
   using idlocks_type  = boost::unordered_flat_set< idlock_type >;
 
   //  IStorageImpl overrides
-  virtual auto set_info_int (const syn::PathInfo::craw_ptr) -> void override;
-  virtual auto change_state_int (const ImplRuns&) -> bool override;
-  virtual auto load_int (const seance_type&, const id_chunk_type&, syn::IBlockMem::raw_ptr) -> void override;
-  virtual auto save_int (const seance_type&, syn::IBlockMem::craw_ptr) -> id_chunk_type override;
-  virtual auto save_int (const seance_type&, const std::uint8_t*, const std::size_t) -> id_chunk_type override;
+  auto set_info_int (const syn::PathInfo::craw_ptr) -> void override;
+  auto change_state_int (const ImplRuns&) -> bool override;
+  auto load_int (const seance_type&, const id_chunk_type&, syn::IBlockMem::raw_ptr) -> void override;
+  auto save_int (const seance_type&, syn::IBlockMem::craw_ptr) -> id_chunk_type override;
+  auto save_int (const seance_type&, const std::uint8_t*, const std::size_t) -> id_chunk_type override;
 
-  info_seance_type& get_seance_info (const seance_type& info);
+  auto get_seance_info (const seance_type&) -> info_seance_type&;
 
   auto get_next_write_id_by_seance (const seance_type&, info_seance_type&) -> void;
-  auto prepare_write_seance (const seance_type& info) -> void;
-  auto save_impl (const seance_type& info, const std::uint8_t*, const std::size_t) -> id_chunk_type;
-  auto save_data (const seance_type& info, info_seance_type&, const std::uint8_t*, const std::size_t) -> bool;
+  auto prepare_write_seance (const seance_type&) -> void;
+  auto save_impl (const seance_type&, const std::uint8_t*, const std::size_t) -> id_chunk_type;
+  auto save_data (const seance_type&, info_seance_type&, const std::uint8_t*, const std::size_t) -> bool;
   auto flush_seances () -> void;
   auto update_path () -> void;
 

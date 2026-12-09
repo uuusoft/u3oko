@@ -37,7 +37,7 @@ get_event_int (const ::libs::events::IEvent::hid_type& id, Args... args) -> ::li
 {
   auto impl = get_events_impl ();
   auto res  = impl->get (id);
-  ::libs::utility::checks::throw_ifn ((bool) res, " get_event_int:: failed" + std::string { id });
+  ::libs::utility::checks::throw_if (false == (bool) res, " get_event_int:: failed" + std::string { id });
   auto* upres = ::libs::utility::casts::reinterpret_cast_helper< T* > (cast_event_int (res, id));
   upres->sync_event_props (args...);
   return res;
@@ -50,9 +50,9 @@ create_event (Args... args) -> std::pair< ::libs::events::IEvent::ptr, T* >
 {
   constexpr const auto event_id = T::gen_get_mid ();
   auto                 event    = get_event_int< T, Args... > (event_id, args...);
-  ::libs::utility::checks::throw_ifn ((bool) event);
+  ::libs::utility::checks::throw_if (false == (bool) event);
   auto event_prop = ::libs::utility::casts::reinterpret_cast_helper< T* > (cast_event_int (event, event_id));
-  ::libs::utility::checks::throw_ifn ((bool) event_prop);
+  ::libs::utility::checks::throw_if (false == (bool) event_prop);
   return { event, event_prop };
 }
 
@@ -128,8 +128,8 @@ template< typename TTEvent >
 auto
 dbg_check_copy_event (const ::libs::events::IEvent::craw_ptr src) -> const TTEvent*
 {
-  auto* res = ::libs::iproperties::helpers::cast_event< TTEvent > (src);
-  ::libs::utility::checks::throw_ifn (res, U3_FORMAT ("invalid event type"));
+  auto* res { ::libs::iproperties::helpers::cast_event< TTEvent > (src) };
+  ::libs::utility::checks::throw_if (nullptr == res, U3_FORMAT ("invalid event type"));
   return res;
 }
 }   // namespace libs::iproperties::helpers

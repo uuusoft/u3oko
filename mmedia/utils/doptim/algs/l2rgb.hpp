@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CL2RgbAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.convert.l_vs_rgb.l_to_rgb24";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.convert.l_vs_rgb.l_to_rgb24";
 
   CL2RgbAlg ()
   {

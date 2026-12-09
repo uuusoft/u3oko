@@ -22,8 +22,8 @@ class CVideoTextProp : virtual public events_base::Event
   bool enable_;
 
   protected:
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual void copy_int (const IEvent::ptr&) override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::ptr&) -> void override;
 
   private:
   U3_ADD_SUPER_CLASS (events_base::Event)
@@ -31,7 +31,7 @@ class CVideoTextProp : virtual public events_base::Event
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 #endif
 }   // namespace libs::events_base::props::videos::generics::text

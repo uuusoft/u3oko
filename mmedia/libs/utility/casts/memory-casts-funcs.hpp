@@ -17,9 +17,10 @@ static_cast_helper (From&& val) noexcept (noexcept (static_cast< To > (std::forw
 
 
 template< typename T >
-inline constexpr std::remove_const_t< T >*
+inline constexpr decltype (auto)
 const_cast_helper (T* val) noexcept
 {
+  // NOLINTNEXTLINE
   return const_cast< std::remove_const_t< T >* > (val);
 }
 
@@ -28,6 +29,7 @@ template< typename T >
 inline constexpr std::remove_const_t< T >&
 const_cast_helper (T& val) noexcept
 {
+  // NOLINTNEXTLINE
   return const_cast< std::remove_const_t< T >& > (val);
 }
 

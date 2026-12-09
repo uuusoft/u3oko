@@ -16,6 +16,7 @@ VideoCodecFlatProp::VideoCodecFlatProp (
   std::uint32_t                             max_period_kframe,
   float                                     percent_block,
   bool                                      nocolor) :
+
   format_ (format),
   type_ (type),
   quality_ (quality),
@@ -33,23 +34,23 @@ VideoCodecFlatProp::VideoCodecFlatProp (const VideoCodecFlatProp& op)
 }
 
 
-void
-VideoCodecFlatProp::correct ()
+auto
+VideoCodecFlatProp::correct () -> void
 {
   size_ = sizeof (VideoCodecFlatProp);
 
   ::libs::utility::utils::check_float (&max_percent_pframe_);
   ::libs::utility::utils::check_float (&percent_block_);
 
-  ::libs::utility::utils::check_bound (quality_, 0U, 100U);
-  ::libs::utility::utils::check_bound (max_percent_pframe_, 1.0F, 10.0F);
-  ::libs::utility::utils::check_bound (max_period_kframe_, 1U, 10 * 1024U);
-  ::libs::utility::utils::check_bound (percent_block_, 0.0F, 100.0F);
+  ::libs::utility::utils::check_bounds_inplace (quality_, 0U, 100U);
+  ::libs::utility::utils::check_bounds_inplace (max_percent_pframe_, 1.0F, 10.0F);
+  ::libs::utility::utils::check_bounds_inplace (max_period_kframe_, 1U, 10 * 1024U);
+  ::libs::utility::utils::check_bounds_inplace (percent_block_, 0.0F, 100.0F);
 }
 
 
-void
-VideoCodecFlatProp::reset ()
+auto
+VideoCodecFlatProp::reset () -> void
 {
   size_ = sizeof (VideoCodecFlatProp);
 
@@ -86,8 +87,11 @@ to_string (const VideoCodecFlatProp& info) -> std::string
 }
 
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const VideoCodecFlatProp& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value&     jvs,
+  const VideoCodecFlatProp& src) -> void
 {
   jvs = {
     { "size", src.size_ },
@@ -103,7 +107,9 @@ tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Vide
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< VideoCodecFlatProp >, const ::boost::json::value& jvs) -> VideoCodecFlatProp
+tag_invoke (
+  ::boost::json::value_to_tag< VideoCodecFlatProp >,
+  const ::boost::json::value& jvs) -> VideoCodecFlatProp
 {
   VideoCodecFlatProp ret;
 
@@ -120,7 +126,10 @@ tag_invoke (::boost::json::value_to_tag< VideoCodecFlatProp >, const ::boost::js
 
 
 auto
-to_bitrate_x264 (const VideoCodecFlatProp& info, std::uint32_t width, std::uint32_t height) -> std::uint32_t
+to_bitrate_x264 (
+  const VideoCodecFlatProp& info,
+  std::uint32_t             width,
+  std::uint32_t             height) -> std::uint32_t
 {
   // see openx264 ecoder_ext.cpp:3909 (pParam->iVideoWidth * pParam->iVideoHeight * 3) >> 2
   return (width * height * 3 * 8 / 2) * (info.quality_ + 1) / 101.0F;

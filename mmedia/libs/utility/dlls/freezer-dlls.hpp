@@ -17,7 +17,7 @@ class FreezerDlls final
   FreezerDlls ()  = default;
   ~FreezerDlls () = default;
 
-  void add (const std::string& name, const dll_type& lib);
+  auto add (const std::string&, const dll_type&) -> void;
 
   private:
   //  internal typess

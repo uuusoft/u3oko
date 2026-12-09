@@ -29,8 +29,8 @@ InterfCaptureImageEvent::get_interface () -> InterfCaptureImageEvent::impl_ptr_t
 }
 
 
-void
-InterfCaptureImageEvent::set_interface (const impl_ptr_type& impl)
+auto
+InterfCaptureImageEvent::set_interface (const impl_ptr_type& impl) -> void
 {
   impl_ = impl;
 }
@@ -43,8 +43,8 @@ InterfCaptureImageEvent::clone_int (const ::libs::events::Deeps& deep) const -> 
 }
 
 
-void
-InterfCaptureImageEvent::copy_int (const IEvent::craw_ptr src)
+auto
+InterfCaptureImageEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< InterfCaptureImageEvent > (src);
   super::copy_int (src);
@@ -53,8 +53,8 @@ InterfCaptureImageEvent::copy_int (const IEvent::craw_ptr src)
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 template< class Archive >
-void
-InterfCaptureImageEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+InterfCaptureImageEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP (super);
   arh& BOOST_SERIALIZATION_NVP (impl_);

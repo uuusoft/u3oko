@@ -7,7 +7,7 @@
 
 namespace libs::optim::convert::yuy2_y16
 {
-void get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** yuy2, ::libs::optim::io::ProxyBuf** y16);
+auto get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** yuy2, ::libs::optim::io::ProxyBuf** y16) -> void;
 }   // namespace libs::optim::convert::yuy2_y16
 
 #if !defined(YUY22Y16_PREFIX)

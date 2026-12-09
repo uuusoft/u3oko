@@ -26,16 +26,16 @@ class ProcessUserEvent : public BaseUserEvent
   U3_ADD_DELETE_MOVE_COPY (ProcessUserEvent)
 
   explicit ProcessUserEvent (
-    const Acessor&                    = Acessor (0),
-    const id_mem_type&         id     = "",
-    const number_mem_buf_type& number = 0);
+    const Acessor&             = Acessor (0),
+    const id_mem_type&         = "",
+    const number_mem_buf_type& = 0);
 
   virtual ~ProcessUserEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_user/events/process-user-event";
+    static constexpr const char*            chret { "libs/events_user/events/process-user-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -59,12 +59,12 @@ class ProcessUserEvent : public BaseUserEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_user::events
 

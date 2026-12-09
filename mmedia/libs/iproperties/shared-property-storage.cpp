@@ -19,7 +19,7 @@ auto
 SharedPropertyStorage::check (const syn::key_property_type key) const -> bool
 {
   lock_type lock (mtx_);
-  auto      find = props_.find (key);
+  auto      find { props_.find (key) };
   return find == props_.end () ? false : true;
 }
 
@@ -28,7 +28,7 @@ auto
 SharedPropertyStorage::get (const syn::key_property_type key) -> syn::ISharedProperty::raw_ptr
 {
   lock_type lock (mtx_);
-  auto      find = props_.find (key);
+  auto      find { props_.find (key) };
 
   if (find == props_.end ())
   {
@@ -40,13 +40,15 @@ SharedPropertyStorage::get (const syn::key_property_type key) -> syn::ISharedPro
 }
 
 
-void
-SharedPropertyStorage::set_prop (const syn::key_property_type key, const syn::ISharedProperty::ptr& ptr)
+auto
+SharedPropertyStorage::set_prop (
+  const syn::key_property_type     key,
+  const syn::ISharedProperty::ptr& ptr) -> void
 {
   lock_type lock (mtx_);
 
   {
-    auto checkit = props_.find (key);
+    auto checkit { props_.find (key) };
     if (props_.end () != checkit)
     {
       // перезапись допустима только для пустого значения.
@@ -62,8 +64,8 @@ SharedPropertyStorage::set_prop (const syn::key_property_type key, const syn::IS
 }
 
 
-void
-SharedPropertyStorage::reset_prop (const syn::key_property_type key)
+auto
+SharedPropertyStorage::reset_prop (const syn::key_property_type key) -> void
 {
   lock_type lock (mtx_);
   props_[key] = syn::ISharedProperty::ptr ();

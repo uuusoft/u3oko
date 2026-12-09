@@ -14,22 +14,22 @@ class InProcLoaderCode final : public ILoaderCodeImpl
   InProcLoaderCode ();
   ~InProcLoaderCode ();
 
-  void thread_func_impl (std::uint32_t);
-  void thread_postfunc_impl (std::uint32_t);
+  auto thread_func_impl (std::uint32_t) -> void;
+  auto thread_postfunc_impl (std::uint32_t) -> void;
 
   private:
   //  internal typess
   using iappl_uptr_type = std::unique_ptr< ::libs::link::appl::IApplicationProxy >;
 
   //  ILoaderCodeImpl overrides
-  virtual bool is_load_int () const override;
-  virtual bool unload_int (bool) override;
-  virtual void load_int (const syn::CreateInfo*, const std::string&, const std::string&) override;
+  auto is_load_int () const -> bool override;
+  auto unload_int (bool) -> bool override;
+  auto load_int (const syn::CreateInfo*, const std::string&, const std::string&) -> void override;
 
   /// Вспомогательная функция, для установки имени библиотеки с кодом
   /// Выделена в отдельный код для проверок
   /// \param[in]  name_lib имя библиотеки
-  void set_name_lib (const std::string& name_lib);
+  auto set_name_lib (const std::string&) -> void;
 
   const syn::CreateInfo* info_ { nullptr };   //< Информация, использовання при создании объекта типа
   std::thread            child_thread_;       //< Рабочий поток испольнения кода для текущего процесса

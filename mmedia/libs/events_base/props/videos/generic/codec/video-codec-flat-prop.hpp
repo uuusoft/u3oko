@@ -11,13 +11,13 @@ namespace libs::events_base::props::videos::generic::codec
 /// Может использоваться как POD тип, для бинарного сохранения/восстановления/передачи между различными платформами
 struct VideoCodecFlatProp final {
   explicit VideoCodecFlatProp (
-    const libs::utility::uids::minor::id_val& format             = libs::utility::uids::minor::id_val::unknown,
-    const CodecModes&                         type               = CodecModes::coder,
-    std::uint32_t                             quality            = 50,
-    float                                     max_percent_pframe = 8.0F,
-    std::uint32_t                             max_period_kframe  = 500,
-    float                                     percent_block      = 8.0F,
-    bool                                      nocolor            = false);
+    const libs::utility::uids::minor::id_val& = libs::utility::uids::minor::id_val::unknown,
+    const CodecModes&                         = CodecModes::coder,
+    std::uint32_t                             = 50,
+    float                                     = 8.0F,
+    std::uint32_t                             = 500,
+    float                                     = 8.0F,
+    bool                                      = false);
 
   VideoCodecFlatProp (const VideoCodecFlatProp& op);
   const VideoCodecFlatProp& operator= (const VideoCodecFlatProp& op);

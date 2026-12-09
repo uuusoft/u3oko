@@ -9,17 +9,16 @@
 
 namespace dnodes::detectors::detect_face
 {
-InfoFilter::InfoFilter ()
+InfoFilter::InfoFilter () :
+  rprops_ { ::libs::iproperties::helpers::create_event_in_list< syn::VideoDetectProp > (ef_props_) }
 {
   init ();
 }
 
 
-void
-InfoFilter::init ()
+auto
+InfoFilter::init () -> void
 {
-  rprops_ = ::libs::iproperties::helpers::create_event_in_list< syn::VideoDetectProp > (ef_props_);
-  // str2props_.insert ({ ef_props_.front ()->get_mid (), rprops_ });
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 
 #ifndef U3_EXTLIB_DLIB_FORCE_SKIP_USE

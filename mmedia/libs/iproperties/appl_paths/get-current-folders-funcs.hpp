@@ -7,6 +7,6 @@
 
 namespace libs::iproperties::appl_paths
 {
-std::string get_current_folder ();
-std::string get_current_lib_folder ();
+auto get_current_folder () -> std::string;
+auto get_current_lib_folder () -> std::string;
 }   // namespace libs::iproperties::appl_paths

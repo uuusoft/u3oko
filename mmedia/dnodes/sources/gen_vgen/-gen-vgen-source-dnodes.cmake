@@ -5,7 +5,7 @@
 
 u3_add_target_dylib(
     TARGET_NAME gen_vgen-vsd
-    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/sources/gen_vgen/source
+    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/sources/gen_vgen
     OUTPUT_NAME vsd_gen_vgen
     FORCE_TO_DYLIB FALSE
     USE_EXACTLY_SOURCE_FILES FALSE

@@ -7,5 +7,5 @@
 
 namespace libs::optim::convert::uyvy_rgb24
 {
-void alu (::libs::optim::io::MCallInfo& info);
+auto alu (::libs::optim::io::MCallInfo& info) -> void;
 }   // namespace libs::optim::convert::uyvy_rgb24

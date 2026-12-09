@@ -32,15 +32,15 @@ ISeqEvent::clone_int (const ::libs::events::Deeps& deep) const -> IEvent::ptr
 auto
 ISeqEvent::get_seq_id () const -> const ISeqEvent::id_type&
 {
-  ::libs::utility::checks::throw_ifn (!id_.empty ());
+  ::libs::utility::checks::throw_if (id_.empty ());
   return id_;
 }
 
 
-void
-ISeqEvent::set_seq_id (const id_type& id)
+auto
+ISeqEvent::set_seq_id (const id_type& id) -> void
 {
-  ::libs::utility::checks::throw_ifn (!id.empty ());
+  ::libs::utility::checks::throw_if (id.empty ());
   id_ = id;
 }
 
@@ -52,8 +52,8 @@ ISeqEvent::empty () const -> bool
 }
 
 
-void
-ISeqEvent::copy_int (const IEvent::craw_ptr src)
+auto
+ISeqEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ISeqEvent > (src);
   super::copy_int (src);
@@ -63,8 +63,8 @@ ISeqEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-ISeqEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+ISeqEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("IWrapBaseEvent", super);
   arh& BOOST_SERIALIZATION_NVP (id_);

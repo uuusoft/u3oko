@@ -17,8 +17,8 @@ class StateObject final
   StateObject ()          = default;
   virtual ~StateObject () = default;
 
-  bool
-  operator== (const StateObject& lv) const
+  auto
+  operator== (const StateObject& lv) const -> bool
   {
     return id_.val_ == lv.id_.val_;
   }
@@ -31,8 +31,8 @@ class StateObject final
 
 #if (U3_USE_BOOST_SERIALIZTION)
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */)
+  auto
+  serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
   {
     arh& BOOST_SERIALIZATION_NVP (id_);
     arh& BOOST_SERIALIZATION_NVP (streams_);

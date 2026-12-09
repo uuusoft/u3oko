@@ -111,7 +111,7 @@ bool create_folder (const std::string& path);
 
 /// Функция удаления директории
 /// \param[in]  path путь к удаляемой директории
-void delete_folder (const std::string& path);
+auto delete_folder (const std::string& path) -> void;
 
 /// Функция проверки существования директории
 /// \param[in]  path путь потенциальной директории

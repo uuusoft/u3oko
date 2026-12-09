@@ -28,21 +28,13 @@ IEvent::clone (const ::libs::events::Deeps& deep) const -> IEvent::ptr
 }
 
 
-void
-IEvent::copy (const IEvent::craw_ptr src)
+auto
+IEvent::copy (const IEvent::craw_ptr src) -> void
 {
   copy_int (src);
   self_correct ();
 }
 
-#if 0
-auto
-IEvent::get_mid () const -> IEvent::hid_type
-{
-  ::libs::utility::checks::throw_ifn (!property_name_.empty ());
-  return property_name_;
-}
-#endif
 
 auto
 IEvent::get_using_state () const -> const PropertyUsings&
@@ -51,8 +43,8 @@ IEvent::get_using_state () const -> const PropertyUsings&
 }
 
 
-void
-IEvent::load_json (const std::string& prop)
+auto
+IEvent::load_json (const std::string& prop) -> void
 {
   U3_CALL_TRACE_DBG;
   ::boost::json::parse_options opt;
@@ -63,15 +55,15 @@ IEvent::load_json (const std::string& prop)
   opt.allow_invalid_utf16   = true;
   // opt.allow_infinity_and_nan = false;
 
-  auto pr   = ::boost::json::parse (prop, {}, opt);
-  auto kind = pr.kind ();
+  auto pr { ::boost::json::parse (prop, {}, opt) };
+  auto kind { pr.kind () };
   if (::boost::json::kind::object != kind)
   {
     U3_XLOG_ERROR ("::boost::json::kind::object != kind");
     return;
   }
 
-  const ::boost::json::object& obj = pr.get_object ();
+  const ::boost::json::object& obj { pr.get_object () };
   if (obj.empty ())
   {
     U3_XLOG_ERROR ("obj.empty from prop");
@@ -101,8 +93,8 @@ IEvent::save_json () const -> std::string
 }
 
 
-void
-IEvent::copy_int (const IEvent::craw_ptr src)
+auto
+IEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   // IEvent::operator= (*src);
   // property_name_ = src->property_name_;
@@ -110,41 +102,41 @@ IEvent::copy_int (const IEvent::craw_ptr src)
 }
 
 
-void
-IEvent::self_correct ()
+auto
+IEvent::self_correct () -> void
 {
   self_correct_int ();
 }
 
 
-void
-IEvent::self_correct_int ()
+auto
+IEvent::self_correct_int () -> void
 {
 }
 
 
-void
-IEvent::sync_txt2val ()
+auto
+IEvent::sync_txt2val () -> void
 {
   sync_txt2val_int ();
 }
 
 
-void
-IEvent::sync_txt2val_int ()
+auto
+IEvent::sync_txt2val_int () -> void
 {
 }
 
 
-void
-IEvent::sync_val2txt ()
+auto
+IEvent::sync_val2txt () -> void
 {
   sync_val2txt_int ();
 }
 
 
-void
-IEvent::sync_val2txt_int ()
+auto
+IEvent::sync_val2txt_int () -> void
 {
 }
 
@@ -158,8 +150,8 @@ IEvent::is_failed_int () const -> bool
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-IEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+IEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   // arh& BOOST_SERIALIZATION_NVP (property_name_);
   arh& BOOST_SERIALIZATION_NVP (state_);

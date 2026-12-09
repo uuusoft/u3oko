@@ -20,7 +20,7 @@ class ChangeNodeDataEvent : public BaseNodesDataEvent
   public:
   //  ext types
   using id_graph_type      = std::string;
-  using id_node_graph_type = ::libs::core::graph::NodeID;
+  using id_node_graph_type = ::libs::core::graph::NodeId;
   using events_list_type   = std::list< IEvent::ptr >;
 
   U3_ADD_POINTERS_TO_SELF (ChangeNodeDataEvent)
@@ -33,18 +33,18 @@ class ChangeNodeDataEvent : public BaseNodesDataEvent
   /// \param[in]      id_node  идентфикатор узла в графе
   /// \param[in, out] events   события
   explicit ChangeNodeDataEvent (
-    const Acessor&            ph       = Acessor (0),
-    const GraphNodeActions&   action   = GraphNodeActions::get,
-    const id_graph_type&      id_graph = "",
-    const id_node_graph_type& id_node  = id_node_graph_type (),
-    events_list_type          events   = events_list_type ());
+    const Acessor&            = Acessor (0),
+    const GraphNodeActions&   = GraphNodeActions::get,
+    const id_graph_type&      = "",
+    const id_node_graph_type& = id_node_graph_type (),
+    events_list_type          = events_list_type ());
 
   virtual ~ChangeNodeDataEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_media/events/change-node-data-event";
+    static constexpr const char*            chret { "libs/events_media/events/change-node-data-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -61,21 +61,21 @@ class ChangeNodeDataEvent : public BaseNodesDataEvent
   // internal types
   U3_ADD_SUPER_CLASS (::libs::events_media::events::BaseNodesDataEvent)
 
-  id_node_graph_type id_node_;   //< Идентификатор узла графа
-  GraphNodeActions   action_;    //< Действие, которое требуется произвести со списком событий узлу Установить/Получить/etc
-  events_list_type   events_;    //< События-свойства узла графа Используется список например для быстрого получения всех свойств указанного узла
+  id_node_graph_type id_node_;                            //< Идентификатор узла графа
+  GraphNodeActions   action_ { GraphNodeActions::get };   //< Действие, которое требуется произвести со списком событий узлу Установить/Получить/etc
+  events_list_type   events_;                             //< События-свойства узла графа Используется список например для быстрого получения всех свойств указанного узла
 
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_media::events
 

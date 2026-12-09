@@ -12,7 +12,7 @@
 #include "mmedia/libs/events_base/-events-base-includes.hpp"
 #include "mmedia/libs/events_log/-libs-events-log-includes.hpp"
 #include "-libs-optims-optim-mcalls-includes.hpp"
-#include "helpers/buf_divide_funcs.hpp"
+#include "helpers/helpers-buf-funcs.hpp"
 #include "mmedia/libs/iproperties/-libs-iproperties-includes.hpp"
 #include "mmedia/modules/mlog/-module-log-includes.hpp"
 

@@ -38,15 +38,15 @@ BufsEvent::get_buf () -> ::libs::bufs::Bufs::ptr&
 }
 
 
-void
-BufsEvent::set_buf (::libs::bufs::Bufs::ptr& buf)
+auto
+BufsEvent::set_buf (::libs::bufs::Bufs::ptr& buf) -> void
 {
   buf_ = buf;
 }
 
 
-void
-BufsEvent::set_events (events_type* events)
+auto
+BufsEvent::set_events (events_type* events) -> void
 {
   events_ = events;
 }
@@ -66,8 +66,8 @@ BufsEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::events
 }
 
 
-void
-BufsEvent::copy_int (const IEvent::craw_ptr src)
+auto
+BufsEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BufsEvent > (src);
   super::copy_int (src);
@@ -76,8 +76,8 @@ BufsEvent::copy_int (const IEvent::craw_ptr src)
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 template< class Archive >
-void
-BufsEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+BufsEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP (super);
   arh& BOOST_SERIALIZATION_NVP (buf_);

@@ -2,6 +2,49 @@
 Открытая в базовой части кроссплатформенная децентрализованная масштабируемая система видеонаблюдения.<br>
 Поддерживаемые OS: Linux, Android, Windows, Darwin.
 
+#### Структура огранизации кода
+```
+mmedia/
+├──.assets
+├──.ci
+│   ├──.cmake
+
+│   ├──cmake
+│   ├──cmd-builds
+│   ├──cmd-prebuilds
+│   ├──utils
+│   ├──.clang-tidy
+│   ├──
+├──.docs
+├──appls
+├──defines
+├──dnodes
+├──includes
+├──libs
+├──modules
+├──utils
+
+
+
+├── src-tauri/
+│   └── src/
+│       ├── lib.rs          # app setup, window/plugin wiring, command registration
+│       ├── library.rs      # folder scanning, tagging, SQLite CRUD, playlist commands
+│       ├── watcher.rs       # notify-based incremental folder watching
+│       ├── skins.rs        # Skin Museum download/cache, favorites, active skin
+│       ├── media_keys.rs   # souvlaki (MPRemoteCommandCenter) + Now Playing
+│       └── state.rs        # generic key/value app-state persistence
+├── src/
+│   ├── main.ts             # Webamp init, window sizing/dragging, all the Rust<->JS wiring
+│   ├── library.ts          # folder picker, track loading helpers
+│   ├── skins.ts            # Skin Museum GraphQL client + download/favorite helpers
+│   ├── skins-main.ts       # Skin Museum browser window UI (search, infinite scroll)
+│   ├── mediaKeys.ts        # media-key event listeners, Now Playing metadata push
+│   └── persistence.ts      # playback/EQ/window-position snapshot & restore
+├── index.html / skins.html # two window entry points
+└── package.json
+```
+
 #### Подготовка к сборке
 Общие требования к машине сборке указаны ниже в зависимостях.<br>
 Готовые скрипты подготовки сборочной машины находятся в каталоге ```mmedia/.ci/cmd-prebuilds```<br>

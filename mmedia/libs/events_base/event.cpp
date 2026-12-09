@@ -68,8 +68,8 @@ Event::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::events::IE
 }
 
 
-void
-Event::load_json_int (const ::boost::json::object& obj)
+auto
+Event::load_json_int (const ::boost::json::object& obj) -> void
 {
   if (!obj.try_at ("genextprop_json"))
   {
@@ -79,15 +79,15 @@ Event::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-Event::save_json_int (::boost::json::object& obj) const
+auto
+Event::save_json_int (::boost::json::object& obj) const -> void
 {
   obj["genextprop_json"] = ::libs::utility::json::to_string (genextprop_json_);
 }
 
 
-void
-Event::copy_int (const IEvent::craw_ptr src)
+auto
+Event::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< Event > (src);
   super::copy_int (src);
@@ -96,8 +96,8 @@ Event::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-Event::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+Event::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoeventsoIEvent", ::libs::events::IEvent);
   arh& BOOST_SERIALIZATION_NVP (genextprop_json_);

@@ -5,7 +5,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 #include "enum-graph-states.hpp"
-#include "impl_as_frends.hpp"
+#include "forward-types-as-friends.hpp"
 #include "iinterf-graph-obj.hpp"
 #include "igraph-node.hpp"
 #include "node-id.hpp"

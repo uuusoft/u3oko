@@ -17,10 +17,10 @@ class LoaderAssetAndroidImpl final : public ILoaderImpl
 
   private:
   //  ILoaderImpl overrides
-  virtual bool is_exist_file_int (const std::string&, const appl_paths::Paths&) const override;
-  virtual bool is_exist_folder_int (const std::string&, const appl_paths::Paths&) const override;
-  virtual void get_enum_int (const appl_paths::Paths&, ::libs::utility::files::NodeEnumFiles&, const std::string&) override;
-  virtual bool get_int (const std::string&, const appl_paths::Paths&, ::libs::utility::mem::IBlockMem::ptr&) override;
+  bool is_exist_file_int (const std::string&, const appl_paths::Paths&) const override;
+  bool is_exist_folder_int (const std::string&, const appl_paths::Paths&) const override;
+  void get_enum_int (const appl_paths::Paths&, ::libs::utility::files::NodeEnumFiles&, const std::string&) override;
+  bool get_int (const std::string&, const appl_paths::Paths&, ::libs::utility::mem::IBlockMem::ptr&) override;
 
   // internals
   void enum_items_struct (const std::string&, const std::string&, ::libs::utility::files::NodeEnumFiles&);

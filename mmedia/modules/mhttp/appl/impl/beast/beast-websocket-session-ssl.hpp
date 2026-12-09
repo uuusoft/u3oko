@@ -54,7 +54,8 @@ class websocket_session_ssl final : public std::enable_shared_from_this< websock
 
 template< class Body, class Allocator >
 void
-websocket_session_ssl::run (appl::syn::http::request< Body, appl::syn::http::basic_fields< Allocator > > req)
+websocket_session_ssl::run (
+  appl::syn::http::request< Body, appl::syn::http::basic_fields< Allocator > > req)
 {
   //  Set suggested timeout settings for the websocket
   ws_.set_option (

@@ -12,7 +12,7 @@ struct TransformInfo;
 
 namespace libs::core::graph
 {
-class NodeID;
+class NodeId;
 }
 
 namespace libs::events_base::runtime::interf::interfaces::syn
@@ -25,7 +25,7 @@ using VideoCorrectProp         = ::libs::events_base::props::videos::generic::co
 using IBuf                     = ::utils::dbufs::IBuf;
 using IVideoBuf                = ::utils::dbufs::video::IVideoBuf;
 using TransformInfo            = ::libs::icore::impl::base::obj::dll::TransformInfo;
-using NodeID                   = ::libs::core::graph::NodeID;
+using NodeId                   = ::libs::core::graph::NodeId;
 using off_buf_type             = ::utils::dbufs::video::consts::offs::off_buf_type;
 using source_name_type         = ::libs::events_base::props::base_id::source_name_type;
 }   // namespace libs::events_base::runtime::interf::interfaces::syn

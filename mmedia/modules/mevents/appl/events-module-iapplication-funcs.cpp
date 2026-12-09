@@ -9,8 +9,8 @@
 
 namespace modules::mevents::appl
 {
-void
-EventsModule::init_appl_data_int ()
+auto
+EventsModule::init_appl_data_int () -> void
 {
   // ничего не делаем - данные должны быть инициализрованы один раз в основном модуле (u3oko/u3yduff/etc)
 }

@@ -7,6 +7,6 @@
 
 namespace libs::events_base::props::videos::generic::codec::consts
 {
-inline constexpr std::uint8_t max_count_entropy_coders   = 2;    //<
-inline constexpr std::uint8_t max_len_name_entropy_coder = 23;   //<
+inline constexpr std::uint8_t max_count_entropy_coders { 2 };      //<
+inline constexpr std::uint8_t max_len_name_entropy_coder { 23 };   //<
 }   // namespace libs::events_base::props::videos::generic::codec::consts

@@ -23,7 +23,7 @@ IEventsProxy::instance (const std::string& dll_path) -> IEventsProxy::raw_ptr
 auto
 IEventsProxy::impl () -> ::libs::events::io::IEvents::raw_ptr
 {
-  ::libs::utility::checks::throw_ifn ((bool) creator_);
+  ::libs::utility::checks::throw_if (false == (bool) creator_);
   ::libs::events::io::IEvents::raw_ptr ret = creator_ ();
   ::libs::utility::checks::throw_ifn (ret);
   return ret;
@@ -43,6 +43,6 @@ IEventsProxy::IEventsProxy (const std::string& dll_path)
   creator_ = ::boost::dll::import_symbol< create_func_type > (lib_, "create_impl_vdd_devents");
 
 #endif
-  ::libs::utility::checks::throw_ifn ((bool) creator_);
+  ::libs::utility::checks::throw_if (false == (bool) creator_);
 }
 }   // namespace libs::proxy

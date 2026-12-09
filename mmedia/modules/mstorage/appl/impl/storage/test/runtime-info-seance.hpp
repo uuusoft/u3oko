@@ -29,8 +29,8 @@ struct RuntimeInfoSeance final {
     std::swap (size_data_file_, rhv.size_data_file_);
   }
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     state_.reset ();
     cursor_.reset ();
@@ -39,10 +39,10 @@ struct RuntimeInfoSeance final {
     size_data_file_ = 0;
   }
 
-  StoredInfoSeance            state_;                //<
-  IStorageImpl::id_chunk_type cursor_;               //<
-  IndexDataFileState          index_state_;          //<
-  std::ofstream               data_file_;            //<
-  std::uint64_t               size_data_file_ = 0;   //<
+  StoredInfoSeance            state_;                  //<
+  IStorageImpl::id_chunk_type cursor_;                 //<
+  IndexDataFileState          index_state_;            //<
+  std::ofstream               data_file_;              //<
+  std::uint64_t               size_data_file_ { 0 };   //<
 };
 }   // namespace modules::mstorage::appl::impl::storage::test

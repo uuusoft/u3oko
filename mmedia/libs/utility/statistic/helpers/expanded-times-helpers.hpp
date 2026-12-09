@@ -12,7 +12,7 @@ class AddOpTime final
 {
   public:
   /// Рабочий конструктор
-  /// \param[in, out] obj  объект который будет хранит время работы по ключу
+  /// \param[in, out] объект который будет хранит время работы по ключу
   explicit AddOpTime (
     ExpandedTimes&,
     ExpandedTimes::key_storage_type,
@@ -20,41 +20,42 @@ class AddOpTime final
 
   ~AddOpTime ();
 
-  ///  Функция, помечает текущий измеренный интервал времени как ложный. Т.е. фактически это требование удалить результат работы данного объекта
-  void set_skip ();
+  /// Функция, помечает текущий измеренный интервал времени как ложный
+  /// Т.е. фактически это требование удалить результат работы данного объекта
+  auto mark_as_skip () -> void;
 
   private:
-  ExpandedTimes&                  obj_;          //< ссылка на объект, который хранит всю статитстику
-  bool                            skip_;         //< флаг, требование отбросить текущий сеанс работы объекта
-  ExpandedTimes::key_storage_type set_id_;       //<
-  ExpandedTimes::key_storage_type element_id_;   //<
+  ExpandedTimes&                  parent_;           //< ссылка на объект, который хранит всю статитстику
+  bool                            skip_ { false };   //< флаг, требование отбросить текущий сеанс работы объекта
+  ExpandedTimes::key_storage_type set_id_;           //<
+  ExpandedTimes::key_storage_type element_id_;       //<
 };
 
 /// Функция сброса статистики времени работы различных алгоритмов из указанного объекта
 /// \param[in]      obj    объект со статистикой
 /// \param[in, out] logger объект логирования
-void dump (ExpandedTimes&, ::libs::link::ILink::ptr&);
+auto dump (ExpandedTimes&, ::libs::link::ILink::ptr&) -> void;
 
 /// Вспомогательный функтор для сброса накопленной статистики у указанного объекта
-struct TStatReset final {
-  bool
-  operator() (ExpandedTimes& obj)
+struct FuncReset final {
+  auto
+  operator() (ExpandedTimes& obj) -> bool
   {
     return obj.clear ();
   }
 };
 
 /// Вспомогательный функтор для логирования накопленной статистики у указанного объекта
-struct TStatLogger final {
-  explicit TStatLogger (::libs::link::ILink::ptr& logger) :
+struct FuncLogger final {
+  explicit FuncLogger (::libs::link::ILink::ptr& logger) :
     logger_ (logger)
   {
   }
 
-  ~TStatLogger () = default;
+  ~FuncLogger () = default;
 
-  bool
-  operator() (ExpandedTimes& obj)
+  auto
+  operator() (ExpandedTimes& obj) -> bool
   {
     dump (obj, logger_);
     return true;

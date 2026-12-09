@@ -11,19 +11,19 @@ class DataGraphFolderInfoType final
 {
   public:
   explicit DataGraphFolderInfoType (
-    std::string                             name       = "",
-    const ::libs::core::graph::GraphStates& path_state = ::libs::core::graph::GraphStates::unknown);
+    std::string                             = "",
+    const ::libs::core::graph::GraphStates& = ::libs::core::graph::GraphStates::unknown);
 
   virtual ~DataGraphFolderInfoType () = default;
 
-  std::string                      folder_name_;   //<
-  ::libs::core::graph::GraphStates graph_state_;   //<
+  std::string                      folder_name_;                                                 //<
+  ::libs::core::graph::GraphStates graph_state_ { ::libs::core::graph::GraphStates::unknown };   //<
 
   private:
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 /// Событие содержит в себе список доступных xml файлов конфигурации графов обработки данных
@@ -51,7 +51,7 @@ class ListXmlFilesDataEvent : public BaseDataEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_media/events/list-xml-files-data-event";
+    static constexpr const char*            chret { "libs/events_media/events/list-xml-files-data-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -66,14 +66,14 @@ class ListXmlFilesDataEvent : public BaseDataEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   data_graph_infos_types data_graph_states_;   //< Список состояний графов обработки данных
 };

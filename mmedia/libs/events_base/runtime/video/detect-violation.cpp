@@ -21,15 +21,15 @@ DetectViolation::get_mid_int () const -> const ::libs::events::IEvent::hid_type&
 }
 
 
-void
-DetectViolation::sync_event_props (const DetectViolations& state)
+auto
+DetectViolation::sync_event_props (const DetectViolations& state) -> void
 {
   set_state (state);
 }
 
 
-void
-DetectViolation::set_state (const DetectViolations& state)
+auto
+DetectViolation::set_state (const DetectViolations& state) -> void
 {
   state_ = state;
 }
@@ -49,8 +49,8 @@ DetectViolation::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::
 }
 
 
-void
-DetectViolation::copy_int (const IEvent::craw_ptr src)
+auto
+DetectViolation::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< DetectViolation > (src);
   super::copy_int (src);
@@ -59,8 +59,8 @@ DetectViolation::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-DetectViolation::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+DetectViolation::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoruntimeoRuntimeEvent", super);
   arh& BOOST_SERIALIZATION_NVP (state_);

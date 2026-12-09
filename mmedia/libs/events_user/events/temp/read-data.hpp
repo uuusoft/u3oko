@@ -40,7 +40,7 @@ class ReadData : public BaseStorageEvent
   auto get_msg () const -> ::libs::events::IEvent::ptr;
 
   protected:
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+   auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -52,9 +52,9 @@ class ReadData : public BaseStorageEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+   auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 };
 }   // namespace libs::events_storage::events
 

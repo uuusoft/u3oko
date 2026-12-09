@@ -7,10 +7,10 @@
 
 namespace dnodes::codecs::bitgen::lossless::entropy::rle::u8::consts
 {
-const std::string   id_string             = "rle_after_select_u8";
-const std::uint32_t src_short_granularity = sizeof (std::uint8_t);
-const std::uint32_t src_granularity       = src_short_granularity;
-const std::uint32_t dst_granularity       = src_granularity;
+inline constexpr std::string_view id_string { "rle_after_select_u8" };
+inline constexpr std::uint32_t    src_short_granularity { sizeof (std::uint8_t) };
+inline constexpr std::uint32_t    src_granularity { src_short_granularity };
+inline constexpr std::uint32_t    dst_granularity { src_granularity };
 }   // namespace dnodes::codecs::bitgen::lossless::entropy::rle::u8::consts
 
 
@@ -26,14 +26,14 @@ class CObj : public IBitGen
   virtual ~CObj () = default;
 
   protected:
-  virtual void               forward_int (const void* src, const std::uint32_t count_byte_src, void* dst, std::uint32_t& count_byte_dst) override;
-  virtual void               backward_int (const void* src, const std::uint32_t count_byte_src, void* dst, std::uint32_t& count_byte_dst) override;
-  virtual std::uint32_t      get_granularity_int () const override;
-  virtual const std::string& get_id_int () const override;
-  virtual std::uint32_t      get_max_size_int (const std::uint32_t src_size) const override;
+  auto forward_int (const void*, const std::uint32_t, void*, std::uint32_t&) -> void override;
+  auto backward_int (const void*, const std::uint32_t, void*, std::uint32_t&) -> void override;
+  auto get_granularity_int () const -> std::uint32_t override;
+  auto get_id_int () const -> const std::string& override;
+  auto get_max_size_int (const std::uint32_t) const -> std::uint32_t override;
 
   private:
-  const std::string id_string_ = consts::id_string;   //<
-  impl_type         impl_;                            //<
+  const std::string id_string_ { consts::id_string };   //<
+  impl_type         impl_;                              //<
 };
 }   // namespace dnodes::codecs::bitgen::lossless::entropy::rle::u8

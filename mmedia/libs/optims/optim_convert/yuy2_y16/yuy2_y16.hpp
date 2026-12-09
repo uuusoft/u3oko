@@ -7,8 +7,8 @@
 
 namespace libs::optim::convert::yuy2_y16
 {
-void alu (::libs::optim::io::MCallInfo& info);
-void sse2 (::libs::optim::io::MCallInfo& info);
-void avx2 (::libs::optim::io::MCallInfo& info);
-void neon (::libs::optim::io::MCallInfo& info);
+auto alu (::libs::optim::io::MCallInfo& info) -> void;
+auto sse2 (::libs::optim::io::MCallInfo& info) -> void;
+auto avx2 (::libs::optim::io::MCallInfo& info) -> void;
+auto neon (::libs::optim::io::MCallInfo& info) -> void;
 }   // namespace libs::optim::convert::yuy2_y16

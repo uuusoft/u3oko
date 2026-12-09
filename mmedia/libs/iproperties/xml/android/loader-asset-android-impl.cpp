@@ -16,11 +16,11 @@ LoaderAssetAndroidImpl::LoaderAssetAndroidImpl (const InitLoaderInfo& info) :
   aroot_ (nullptr),
   common_impl_ (std::make_unique< xml::general::LoaderFileImpl > (info))
 {
-  auto*                           osinfo = ::libs::utility::casts::reinterpret_cast_helper< vers::system::SystemAndroidProperty* > (::libs::iproperties::helpers::get_spec_prop_os ());
+  auto*                           osinfo { ::libs::utility::casts::reinterpret_cast_helper< vers::system::SystemAndroidProperty* > (::libs::iproperties::helpers::get_spec_prop_os ()) };
   syn::ISharedProperty::lock_type lock (osinfo->get_sync ());
 
   asset_manager_ = osinfo->get_aappl_lockfree ()->activity->assetManager;
-  ::libs::utility::checks::throw_ifn (asset_manager_, "empty asset_manager_");
+  ::libs::utility::checks::throw_if (nullptr == asset_manager_, "empty asset_manager_");
 }
 
 
@@ -33,33 +33,33 @@ LoaderAssetAndroidImpl::~LoaderAssetAndroidImpl ()
   }
 }
 
-void
+auto
 LoaderAssetAndroidImpl::enum_items_struct (
   const std::string&                     root,
   const std::string&                     name,
-  ::libs::utility::files::NodeEnumFiles& enum_files)
+  ::libs::utility::files::NodeEnumFiles& enum_files) -> void
 {
   enum_files.clear ();
   enum_files.name_ = name;
 
-  const std::string cur_root   = ::libs::utility::files::make_path (root, name);
-  AAssetDir*        cur_folder = AAssetManager_openDir (asset_manager_, cur_root.c_str ());
+  const std::string cur_root { ::libs::utility::files::make_path (root, name) };
+  AAssetDir*        cur_folder { AAssetManager_openDir (asset_manager_, cur_root.c_str ()) };
 
-  ::libs::utility::checks::throw_ifn (cur_folder, "open asset folder " + cur_root);
+  ::libs::utility::checks::throw_if (nullptr == cur_folder, "open asset folder " + cur_root);
 
   AAssetDir_rewind (cur_folder);
   do
   {
-    const char* raw_name_item = AAssetDir_getNextFileName (cur_folder);
+    const char* raw_name_item { AAssetDir_getNextFileName (cur_folder) };
     if (!raw_name_item)
     {
       break;
     }
 
-    bool              it_folder       = false;
-    std::string       name_item       = raw_name_item;
-    const std::string sign_folder     = ".folder-mark";
-    std::size_t       off_sign_folder = name_item.find (sign_folder);
+    bool              it_folder { false };
+    std::string       name_item { raw_name_item };
+    const std::string sign_folder { ".folder-mark" };
+    std::size_t       off_sign_folder { name_item.find (sign_folder) };
 
     if (std::string::npos != off_sign_folder)
     {
@@ -67,13 +67,12 @@ LoaderAssetAndroidImpl::enum_items_struct (
       name_item.erase (name_item.length () - sign_folder.length (), std::string::npos);
     }
 
-    const std::string path_item = ::libs::utility::files::make_path (cur_root, name_item);
-    ::libs::utility::checks::throw_ifn (!name_item.empty ());
+    const std::string path_item { ::libs::utility::files::make_path (cur_root, name_item) };
+    ::libs::utility::checks::throw_if (name_item.empty ());
 
     if (it_folder)
     {
-      AAssetDir* check_folder = AAssetManager_openDir (asset_manager_, path_item.c_str ());
-
+      AAssetDir* check_folder { AAssetManager_openDir (asset_manager_, path_item.c_str ()) };
       if (check_folder)
       {
         AAssetDir_close (check_folder);
@@ -98,18 +97,18 @@ LoaderAssetAndroidImpl::enum_items_struct (
 }
 
 
-void
+auto
 LoaderAssetAndroidImpl::get_enum_int (
   const appl_paths::Paths&               path_type,
   ::libs::utility::files::NodeEnumFiles& enum_files,
-  const std::string&                     mask)
+  const std::string&                     mask) -> void
 {
   if (storage_not_in_asset (path_type))
   {
     return common_impl_->get_enum (path_type, enum_files, mask);
   }
 
-  const std::string root = iinfo_.paths_->get_path (path_type);
+  const std::string root { iinfo_.paths_->get_path (path_type) };
   enum_items_struct (root, "", enum_files);
 }
 
@@ -124,12 +123,12 @@ LoaderAssetAndroidImpl::is_exist_file_int (
     return common_impl_->is_exist_file (file_name, path_type);
   }
 
-  ::libs::utility::checks::throw_ifn (!file_name.empty ());
+  ::libs::utility::checks::throw_if (file_name.empty ());
 
-  const std::string root      = iinfo_.paths_->get_path (path_type);
-  const std::string file_path = ::libs::utility::files::make_path (root, file_name);
-  AAsset*           dbuf      = AAssetManager_open (asset_manager_, file_path.c_str (), AASSET_MODE_UNKNOWN);
-  const bool        ret       = dbuf ? true : false;
+  const std::string root { iinfo_.paths_->get_path (path_type) };
+  const std::string file_path { ::libs::utility::files::make_path (root, file_name) };
+  AAsset*           dbuf { AAssetManager_open (asset_manager_, file_path.c_str (), AASSET_MODE_UNKNOWN) };
+  const bool        ret { dbuf ? true : false };
 
   if (dbuf)
   {
@@ -153,7 +152,7 @@ LoaderAssetAndroidImpl::is_exist_folder_int (
   return is_exist_file_int (folder_name, path_type);
 
 #  ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-  ::libs::utility::checks::throw_ifn (!file_name.empty ());
+  ::libs::utility::checks::throw_if.n (!file_name.empty ());
   const std::string folder_name = file_name;   // + ".folder-mark";
   const std::string root        = iinfo_.paths_->get_path (path_type);
   const std::string file_path   = ::libs::utility::files::make_path (root, folder_name);
@@ -181,13 +180,13 @@ LoaderAssetAndroidImpl::get_int (
     return common_impl_->get (file_name, path_type, ret);
   }
 
-  ::libs::utility::checks::throw_ifn (!file_name.empty ());
-  ::libs::utility::checks::throw_ifn (!ret);
+  ::libs::utility::checks::throw_if (file_name.empty ());
+  ::libs::utility::checks::throw_if ((bool) ret);
   ret.reset ();
 
-  const std::string root      = iinfo_.paths_->get_path (path_type);
-  const std::string file_path = ::libs::utility::files::make_path (root, file_name);
-  AAsset*           dbuf      = AAssetManager_open (asset_manager_, file_path.c_str (), AASSET_MODE_UNKNOWN);
+  const std::string root { iinfo_.paths_->get_path (path_type) };
+  const std::string file_path { ::libs::utility::files::make_path (root, file_name) };
+  AAsset*           dbuf { AAssetManager_open (asset_manager_, file_path.c_str (), AASSET_MODE_UNKNOWN) };
 
   if (!dbuf)
   {
@@ -196,11 +195,11 @@ LoaderAssetAndroidImpl::get_int (
     return false;
   }
 
-  const off_t size = AAsset_getLength (dbuf);
+  const off_t size { AAsset_getLength (dbuf) };
 
   ret = ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree ()->impl ()->alloc (size + 1);
 
-  const std::int32_t bread = AAsset_read (dbuf, ret->get (), size);
+  const std::int32_t bread { AAsset_read (dbuf, ret->get (), size) };
   if (bread != size)
   {
     ::libs::utility::checks::throw_exception ("failed");

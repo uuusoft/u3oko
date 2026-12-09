@@ -12,21 +12,21 @@ struct StatisticStage final {
   StatisticStage ()  = default;
   ~StatisticStage () = default;
 
-  bool
-  self_test () const
+  auto
+  self_test () const -> bool
   {
     return true;
   }
 
-  void
-  update (std::uint64_t val)
+  auto
+  update (std::uint64_t val) -> void
   {
-    ::libs::utility::checks::throw_ifn (val > 0);
+    ::libs::utility::checks::throw_if (val <= 0);
     size_datas_[0] = std::min< std::uint64_t > (size_datas_[0], val);
     size_datas_[1] = std::max< std::uint64_t > (size_datas_[1], val);
     size_datas_[2] += val;
   }
 
-  std::array< std::uint64_t, 3 > size_datas_ = { 0xFFFFFFFFFFFFFFFFull, 0, 0 };   //< min, max, sum
+  std::array< std::uint64_t, 3 > size_datas_ { 0xFFFFFFFFFFFFFFFFull, 0, 0 };   //< min, max, sum
 };
 }   // namespace dnodes::codecs::codec_gen

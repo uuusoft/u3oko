@@ -15,29 +15,30 @@ class ICorrectImage : public IBaseRuntimeInterf
 
   virtual ~ICorrectImage () = default;
 
-  void
-  change_state (bool enable)
+  auto
+  change_state (bool enable) -> void
   {
     change_state_int (enable);
   }
 
-  void
-  update_correction_property (const syn::VideoCorrectProp::raw_ptr info)
+  auto
+  update_correction_property (const syn::VideoCorrectProp::raw_ptr info) -> void
   {
     update_correction_property_int (info);
   }
 
-  bool
+  auto
   process (
     syn::TransformInfo*     info,
-    const syn::NodeID&      id_node,
+    const syn::NodeId&      id_node,
     syn::IVideoBuf::raw_ptr h16_buf,
     syn::IVideoBuf::raw_ptr s16_buf,
-    syn::IVideoBuf::raw_ptr l16_buf)
+    syn::IVideoBuf::raw_ptr l16_buf) -> bool
   {
     transinfo_     = info;
     id_node_graph_ = &id_node;
-    const auto res = process_int (h16_buf, s16_buf, l16_buf);
+
+    const auto res { process_int (h16_buf, s16_buf, l16_buf) };
     transinfo_     = nullptr;
     id_node_graph_ = nullptr;
     return res;
@@ -47,7 +48,7 @@ class ICorrectImage : public IBaseRuntimeInterf
   ICorrectImage () = default;
 
   syn::TransformInfo* transinfo_ { nullptr };       //< Указатель на текущий параметр при вызове функции transform
-  const syn::NodeID*  id_node_graph_ { nullptr };   //<
+  const syn::NodeId*  id_node_graph_ { nullptr };   //<
 
   private:
   //  ICorrectImage interface

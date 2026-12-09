@@ -18,8 +18,8 @@ struct EventBufs : public ::libs::events::buf::E - ventBufsInfo {
   float koeff_ = 0.0F;
 
   protected:
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual void copy_int (const IEvent::ptr&) override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::ptr&) -> void override;
   virtual void
   load_int (const ::pugi::xml_named_node_iterator& node) override
   {
@@ -33,7 +33,7 @@ struct EventBufs : public ::libs::events::buf::E - ventBufsInfo {
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 
@@ -48,7 +48,7 @@ class CVideoSharperProp : virtual public events_base::Event
   std::vector< EventBufs > bufs_;
 
   protected:
-  // virtual void load_int (const ::pugi::xml_named_node_iterator& node) override;
+  // auto load_int (const ::pugi::xml_named_node_iterator& ) -> void override;
 
   private:
   U3_ADD_SUPER_CLASS (events_base::Event)
@@ -56,7 +56,7 @@ class CVideoSharperProp : virtual public events_base::Event
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 #endif
 }   // namespace libs::events_base::props::videos::generics::sharper

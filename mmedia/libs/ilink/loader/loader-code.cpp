@@ -17,13 +17,12 @@ LoaderCode::~LoaderCode ()
 }
 
 
-void
+auto
 LoaderCode::load (
   const syn::CodeRuns&   type,
   const syn::CreateInfo* info,
   const std::string&     name_proc,
-  const std::string&     name_lib)
-// const std::vector< std::string >& args)
+  const std::string&     name_lib) -> void
 {
   if (!impl_)
   {
@@ -39,7 +38,7 @@ LoaderCode::load (
     }
   }
 
-  ::libs::utility::checks::throw_ifn ((bool) impl_);
+  ::libs::utility::checks::throw_if (false == (bool) impl_);
   impl_->load (info, name_proc, name_lib);
 }
 

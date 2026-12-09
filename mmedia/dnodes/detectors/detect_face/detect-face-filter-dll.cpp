@@ -27,43 +27,47 @@ Filter::~Filter ()
 }
 
 
-void
-Filter::load_int (syn::FilterInfo* info, const ::pugi::xml_named_node_iterator& node)
+auto
+Filter::load_int (
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
 
-  auto ioptim = ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl ();
+  auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
   // count_if_ge_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCountIfGEAlg::val_key));
   fx16_x8_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CX16_X8Alg::val_key));
 
-  auto ibuf = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl ();
+  auto ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl () };
   temp_buf_ = ibuf->create (0);
 }
 
 
-void
-Filter::call_int (syn::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
 }
 
 
-void
-Filter::init_pts (syn::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
 
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);
 }
 
 
-void
-Filter::transform_int (syn::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
   if (::libs::events::PropertyUsings::disabled == finfo_.ef_props_.front ()->get_using_state ())
@@ -76,10 +80,10 @@ Filter::transform_int (syn::TransformInfo& info)
 }
 
 
-void
-Filter::itransform (syn::TransformInfo& info)
+auto
+Filter::itransform (syn::TransformInfo& info) -> void
 {
-  syn::IVideoBuf::raw_ptr psrc = (*pbuf_)[finfo_.rprops_->bufs_.indx_sbuf_];
+  syn::IVideoBuf::raw_ptr psrc { (*pbuf_)[finfo_.rprops_->bufs_.indx_sbuf_] };
   if (!psrc)
   {
     U3_XLOG_DBG ("FACE DETECTOR SKIP if (!psrc)")
@@ -127,16 +131,18 @@ Filter::itransform (syn::TransformInfo& info)
     U3_LOG_DATA_DEV ("Face index:{} from {} left:{} top:{} width:{} height:{}", i, faces.size (), face.left (), face.top (), face.width (), face.height ());
   }
 
-  auto [evnt, revnt]       = ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???<<<>>>???");
-  auto [fd_evnt, fd_revnt] = ::libs::iproperties::helpers::create_event< syn::FaceDetect > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???<<<>>>???") };
+  auto [fd_evnt, fd_revnt] { ::libs::iproperties::helpers::create_event< syn::FaceDetect > () };
   revnt->set_event (fd_evnt);
   info.frame_events_->emplace_back (evnt);
 #endif
 }
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-Filter::convert_buf2rgb24 (syn::IVideoBuf::craw_ptr psrc, syn::IVideoBuf::raw_ptr pdst)
+auto
+Filter::convert_buf2rgb24 (
+  syn::IVideoBuf::craw_ptr psrc,
+  syn::IVideoBuf::raw_ptr  pdst) -> void
 {
   // utils::dbufs::video::helpers::fill<short>( psrc, []( int indxx, int indxy, std::int16_t& val ) { val = rand() % 100 + 100;  return; } );
   // utils::dbufs::video::helpers::fill<short>( psrc, []( int indxx, int indxy, std::int16_t& val ) { val = counter % 100 + 100;  return; } );
@@ -160,14 +166,14 @@ Filter::convert_buf2rgb24 (syn::IVideoBuf::craw_ptr psrc, syn::IVideoBuf::raw_pt
 }
 #endif
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
+auto
 Filter::save_buf2file (
   const std::string&      file_name,
   std::int32_t            counter,
   std::int32_t            quality,
-  syn::IVideoBuf::raw_ptr psrc)
+  syn::IVideoBuf::raw_ptr psrc) -> void
 {
-  ::libs::utility::checks::throw_ifn (quality >= 0 && quality <= 100, "check quality");
+  ::libs::utility::checks::throw_if - n (quality >= 0 && quality <= 100, "check quality");
 
   const syn::ProxyBuf lsrc (temp_buf_.get (), "temp_buf dnodes::detectors::detect_face");
   const std::uint8_t* cur_buf    = utils::dbufs::video::helpers::get_const_data (temp_buf_.get ());

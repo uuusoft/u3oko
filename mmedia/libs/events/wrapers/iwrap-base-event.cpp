@@ -35,29 +35,29 @@ IWrapBaseEvent::get_msg () const -> IEvent::ptr
 }
 
 
-void
-IWrapBaseEvent::set_msg (IEvent::ptr& msg)
+auto
+IWrapBaseEvent::set_msg (IEvent::ptr& msg) -> void
 {
   int_ = msg;
 }
 
 
-void
-IWrapBaseEvent::load_json_int (const ::boost::json::object& obj)
+auto
+IWrapBaseEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   // super::load_json_int (obj);
 }
 
 
-void
-IWrapBaseEvent::save_json_int (::boost::json::object& obj) const
+auto
+IWrapBaseEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   // super::save_json_int (obj);
 }
 
 
-void
-IWrapBaseEvent::copy_int (const IEvent::craw_ptr src)
+auto
+IWrapBaseEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< IWrapBaseEvent > (src);
   super::copy_int (src);
@@ -67,8 +67,8 @@ IWrapBaseEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-IWrapBaseEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+IWrapBaseEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("IEvent", super);
   arh& BOOST_SERIALIZATION_NVP (int_);

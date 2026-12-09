@@ -7,11 +7,11 @@
 
 namespace libs::iproperties::xml::helpers
 {
-void
+auto
 enum_files_function (
   ::libs::utility::files::NodeEnumFiles& node,
   const std::string&                     add_root,
-  const func_enum_files_type&            funct)
+  const func_enum_files_type&            funct) -> void
 {
   funct (node, add_root);
   for (auto& folder : node.folders_)
@@ -22,15 +22,15 @@ enum_files_function (
 }
 
 
-void
+auto
 copy_files (
   Loader&                  loader,
   const appl_paths::Paths& path_type,
   const std::string&       source_folder,
-  const std::string&       dest)
+  const std::string&       dest) -> void
 {
   ::libs::utility::files::NodeEnumFiles root_node;
-  bool                                  find_source_folder = false;
+  bool                                  find_source_folder { false };
 
   ::libs::utility::files::create_folder (dest);
   loader.get_enum (path_type, root_node, "");
@@ -50,7 +50,7 @@ copy_files (
         {
           find_source_folder = true;
 
-          const std::string path_folder = ::libs::utility::files::make_path (prev_path, folder.name_);
+          const std::string path_folder { ::libs::utility::files::make_path (prev_path, folder.name_) };
           ::libs::utility::files::create_folder (path_folder);
         }
       }
@@ -62,8 +62,8 @@ copy_files (
 
       for (const auto& file : node.files_)
       {
-        const std::string                    src_path_file = ::libs::utility::files::make_path (add_root, file.name_);
-        const std::string                    dst_path_file = ::libs::utility::files::make_path (prev_path, file.name_);
+        const std::string                    src_path_file { ::libs::utility::files::make_path (add_root, file.name_) };
+        const std::string                    dst_path_file { ::libs::utility::files::make_path (prev_path, file.name_) };
         ::libs::utility::mem::IBlockMem::ptr file_data;
 
         loader.load (src_path_file, path_type, file_data);

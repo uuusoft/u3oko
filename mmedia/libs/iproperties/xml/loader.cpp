@@ -47,17 +47,17 @@ Loader::is_folder_exist (
 }
 
 
-void
+auto
 Loader::load (
   const std::string&       file_name,
   const appl_paths::Paths& path_type,
-  syn::IBlockMem::ptr&     bmem)
+  syn::IBlockMem::ptr&     bmem) -> void
 {
   try
   {
-    ::libs::utility::checks::throw_ifn (!file_name.empty ());
-    ::libs::utility::checks::throw_ifn (impl_->get (file_name, path_type, bmem), ("load file: " + file_name).c_str ());
-    // ::libs::utility::checks::throw_ifn( bmem->get() && bmem->get_size(), ("load file, empty bmem,"  + file_name ).c_str() );
+    ::libs::utility::checks::throw_if (file_name.empty ());
+    ::libs::utility::checks::throw_if (false == impl_->get (file_name, path_type, bmem), U3_FORMAT ("load file:{}", file_name));
+    // ::libs::utility::checks::throw_if.n( bmem->get() && bmem->get_size(), ("load file, empty bmem,"  + file_name ).c_str() );
   }
   catch (const std::exception& excpt)
   {
@@ -66,20 +66,20 @@ Loader::load (
 }
 
 
-void
+auto
 Loader::get_enum (
   const appl_paths::Paths& path_type,
   syn::NodeEnumFiles&      fenum,
-  const std::string&       mask)
+  const std::string&       mask) -> void
 {
   impl_->get_enum (path_type, fenum, mask);
-  if (iinfo_.disable_change_search_rule_)
+  if (iinfo_.disabled_change__)
   {
     return;
   }
 
-  bool disable_recursive = false;
-  bool disable_files     = false;
+  bool disable_recursive { false };
+  bool disable_files { false };
 
   switch (path_type)
   {
@@ -110,12 +110,14 @@ Loader::get_enum (
     break;
   }
 
-  std::size_t deep_recursive = 0;
+  std::size_t deep_recursive { 0 };
 
   xml::helpers::enum_files_function (
     fenum,
     "",
-    [&deep_recursive, &disable_recursive, &disable_files] (::libs::utility::files::NodeEnumFiles& node, const std::string& add_root) -> void {
+    [&deep_recursive, &disable_recursive, &disable_files] (
+      ::libs::utility::files::NodeEnumFiles& node,
+      const std::string&                     add_root) -> void {
       if (disable_files)
       {
         node.files_.clear ();

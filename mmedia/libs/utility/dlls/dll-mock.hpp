@@ -10,20 +10,20 @@ namespace libs::utility::dlls
 /// Количество расхода памяти при этом незначительно (несколько десятков мегабайт в худшем случае)
 /// И при этом мы избегаем сбоев при работе с объектами, порожденными различными модулями
 struct DllMock final {
-  bool
-  is_loaded () const
+  auto
+  is_loaded () const -> bool
   {
     return true;
   }
 
-  void
-  load (const std::string& path, int)
+  auto
+  load (const std::string& path, int) -> void
   {
     path_ = path;
   }
 
-  void
-  unload ()
+  auto
+  unload () -> void
   {
   }
 
@@ -32,14 +32,14 @@ struct DllMock final {
     return true;
   }
 
-  ::boost::filesystem::path
-  location () const
+  auto
+  location () const -> ::boost::filesystem::path
   {
     return ::boost::filesystem::path { path_ };
   }
 
   private:
-  std::string path_ = "DllMock::default_path";
+  std::string path_ { "DllMock::default_path" };
 };
 
 #if (U3_BUILD_AS_MONOLITH == 1)

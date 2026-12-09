@@ -19,7 +19,7 @@ to_string (const Calls& val) -> const std::string&
     { Calls::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
+  auto finger { vals.find (val) };
   if (vals.end () == finger)
   {
     finger = vals.find (Calls::unknown);
@@ -39,7 +39,7 @@ to_request (const std::string& val) -> Calls
     { "unknown", Calls::unknown }
   };
 
-  auto finger = vals.find (val);
+  auto finger { vals.find (val) };
   if (vals.end () == finger)
   {
     U3_XLOG_WARN ("unknown Calls:{}", val);

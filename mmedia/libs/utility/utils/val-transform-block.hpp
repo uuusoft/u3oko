@@ -32,6 +32,8 @@ class ValTransformBlock final
     end_func_ (value_);
   }
 
+  U3_ADD_DELETE_MOVE_COPY (ValTransformBlock);
+
   private:
   TType&             value_;      //<
   const begfunc_type beg_func_;   //<

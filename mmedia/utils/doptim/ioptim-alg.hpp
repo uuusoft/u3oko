@@ -22,15 +22,15 @@ class IOptimAlg
   IOptimAlg ()          = default;
   virtual ~IOptimAlg () = default;
 
-  syn::hioptim
-  get ()
+  auto
+  get () -> syn::hioptim
   {
-    ::libs::utility::checks::throw_ifn (sel_.self_test ());
+    ::libs::utility::checks::throw_if (false == sel_.self_test ());
     return sel_;
   }
 
-  void
-  sync_impl (const ::libs::optim::io::TInit& iinfo)
+  auto
+  sync_impl (const ::libs::optim::io::TInit& iinfo) -> void
   {
     try
     {
@@ -44,7 +44,7 @@ class IOptimAlg
 
   protected:
   //  IOptimAlg interface
-  virtual void sync_impl_int (const ::libs::optim::io::TInit& iinfo) = 0;
+  virtual auto sync_impl_int (const ::libs::optim::io::TInit&) -> void = 0;
 
   syn::hioptim::func_type func_;             //<
   syn::hioptim            sel_ { &func_ };   //<

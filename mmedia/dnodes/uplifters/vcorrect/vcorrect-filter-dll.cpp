@@ -18,18 +18,20 @@ Filter::Filter ()
 }
 
 
-void
-Filter::load_int (syn::FilterInfo* info, const ::pugi::xml_named_node_iterator& node)
+auto
+Filter::load_int (
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
-  ::libs::utility::checks::throw_ifn (!finfo_.active_impl_.expired ());
+  ::libs::utility::checks::throw_if (finfo_.active_impl_.expired ());
   finfo_.active_impl_.lock ()->update_correction_property (finfo_.rprops_);
 }
 
 
-void
-Filter::transform_int (syn::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
 
@@ -37,11 +39,11 @@ Filter::transform_int (syn::TransformInfo& info)
   {
     for (const auto& event : *info.frame_events_)
     {
-      auto* devent = ::libs::iproperties::helpers::cast_event< syn::InterfCorrectImageEvent > (event);
+      auto* devent { ::libs::iproperties::helpers::cast_event< syn::InterfCorrectImageEvent > (event) };
       if (devent)
       {
         U3_LOG_DATA_MARK ("recive syn::InterfCorrectImageEvent -> update properties:{}", devent->is_active ());
-        const auto enable_hardware = devent->is_active () && finfo_.rprops_ && (::libs::events_base::SelectorImpls::software != finfo_.rprops_->hint_correct_impl_);
+        const auto enable_hardware { devent->is_active () && finfo_.rprops_ && (::libs::events_base::SelectorImpls::software != finfo_.rprops_->hint_correct_impl_) };
 
         finfo_.hardware_impl_ = devent->get_interface ();
         finfo_.active_impl_   = enable_hardware ? finfo_.hardware_impl_ : finfo_.soft_impl_;
@@ -60,39 +62,46 @@ Filter::transform_int (syn::TransformInfo& info)
     return;
   }
 
-  syn::IVideoBuf::raw_ptr h16_buf = (*pbuf_)[utils::dbufs::video::consts::offs::hue];
-  syn::IVideoBuf::raw_ptr s16_buf = (*pbuf_)[utils::dbufs::video::consts::offs::sat];
-  syn::IVideoBuf::raw_ptr l16_buf = (*pbuf_)[utils::dbufs::video::consts::offs::lit];
+  syn::IVideoBuf::raw_ptr h16_buf { (*pbuf_)[utils::dbufs::video::consts::offs::hue] };
+  syn::IVideoBuf::raw_ptr s16_buf { (*pbuf_)[utils::dbufs::video::consts::offs::sat] };
+  syn::IVideoBuf::raw_ptr l16_buf { (*pbuf_)[utils::dbufs::video::consts::offs::lit] };
 
-  auto impl = finfo_.active_impl_.lock ();
+  auto impl { finfo_.active_impl_.lock () };
   if (impl)
   {
-    impl->process (transinfo_, id_obj_, h16_buf, s16_buf, l16_buf);
+    impl->process (
+      transinfo_,
+      id_obj_,
+      h16_buf,
+      s16_buf,
+      l16_buf);
   }
 }
 
 
-void
-Filter::call_int (syn::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
 }
 
 
-void
-Filter::stop_int ()
+auto
+Filter::stop_int () -> void
 {
   finfo_.active_impl_ = finfo_.soft_impl_;
   finfo_.hardware_impl_.reset ();
 }
 
 
-void
-Filter::init_pts (::libs::icore::impl::base::obj::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
 
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);

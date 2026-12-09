@@ -9,10 +9,10 @@
 // EAI-REFACT
 namespace libs::iproperties::xml::helpers
 {
-inline std::string
-get_node_name (const ::pugi::xml_named_node_iterator& param)
+inline auto
+get_node_name (const ::pugi::xml_named_node_iterator& param) -> std::string
 {
-  pugi::xml_attribute name_param = param->attribute ("name");
+  pugi::xml_attribute name_param { param->attribute ("name") };
   if (!name_param)
   {
     return "";
@@ -21,13 +21,13 @@ get_node_name (const ::pugi::xml_named_node_iterator& param)
 }
 
 
-inline bool
+inline auto
 load_generic (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  pugi::xml_attribute&                   val_param)
+  pugi::xml_attribute&                   val_param) -> bool
 {
-  const std::string name_node = get_node_name (param);
+  const std::string name_node { get_node_name (param) };
   if ("" == name_node)
   {
     return false;
@@ -49,19 +49,22 @@ load_generic (
 
 
 template< typename TTVal >
-bool
+auto
 load (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  TTVal&                                 val)
+  TTVal&                                 val) -> bool
 {
   ::libs::utility::checks::throw_exception ("try load bad type from xml");
 }
 
 
 template<>
-inline bool
-load< bool > (const ::pugi::xml_named_node_iterator& param, const std::string& id, bool& val)
+inline auto
+load< bool > (
+  const ::pugi::xml_named_node_iterator& param,
+  const std::string&                     id,
+  bool&                                  val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -75,11 +78,11 @@ load< bool > (const ::pugi::xml_named_node_iterator& param, const std::string& i
 
 
 template<>
-inline bool
+inline auto
 load< std::string > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  std::string&                           val)
+  std::string&                           val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -93,11 +96,11 @@ load< std::string > (
 
 
 template<>
-inline bool
+inline auto
 load< float > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  float&                                 val)
+  float&                                 val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -111,11 +114,11 @@ load< float > (
 
 
 template<>
-inline bool
+inline auto
 load< int > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  std::int32_t&                          val)
+  std::int32_t&                          val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -129,11 +132,11 @@ load< int > (
 
 
 template<>
-inline bool
+inline auto
 load< std::uint32_t > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  std::uint32_t&                         val)
+  std::uint32_t&                         val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -147,11 +150,11 @@ load< std::uint32_t > (
 
 
 template<>
-inline bool
+inline auto
 load< std::uint64_t > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  std::uint64_t&                         val)
+  std::uint64_t&                         val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -165,11 +168,11 @@ load< std::uint64_t > (
 
 
 template<>
-inline bool
+inline auto
 load< long long > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  long long&                             val)
+  long long&                             val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -183,11 +186,11 @@ load< long long > (
 
 
 template<>
-inline bool
+inline auto
 load< std::uint16_t > (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  std::uint16_t&                         val)
+  std::uint16_t&                         val) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))
@@ -201,11 +204,11 @@ load< std::uint16_t > (
 
 using loader_func_type = std::function< void (const std::string&) >;
 
-inline bool
+inline auto
 load (
   const ::pugi::xml_named_node_iterator& param,
   const std::string&                     id,
-  const loader_func_type&                loader)
+  const loader_func_type&                loader) -> bool
 {
   pugi::xml_attribute val_param;
   if (!load_generic (param, id, val_param))

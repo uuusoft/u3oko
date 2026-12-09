@@ -15,8 +15,8 @@ enum class ImplRuns : std::uint32_t
 };
 
 // EAI-REFACT
-inline std::string
-to_string (const ImplRuns& val)
+inline auto
+to_string (const ImplRuns& val) -> std::string
 {
   switch (val)
   {

@@ -22,13 +22,7 @@ inline constexpr std::uint64_t             size_shared_mem_bytes { 1024 * 1024 *
 inline constexpr std::chrono::milliseconds ms_wait_delay_recv_msg { 1 };
 inline constexpr std::chrono::milliseconds ms_wait_delay_special_msg_cycle { 1 };
 
-#elif defined(U3_OS_RASPBERRY)
-
-inline constexpr std::uint64_t             size_shared_mem_bytes { 256 * 1024 * 1024U };
-inline constexpr std::chrono::milliseconds ms_wait_delay_recv_msg { 1 };
-inline constexpr std::chrono::milliseconds ms_wait_delay_special_msg_cycle { 1 };
-
-#elif defined(U3_OS_ORANGE_PI)
+#elif defined(U3_OS_RASPBERRY) || defined(U3_OS_ORANGE_PI)
 
 inline constexpr std::uint64_t             size_shared_mem_bytes { 256 * 1024 * 1024U };
 inline constexpr std::chrono::milliseconds ms_wait_delay_recv_msg { 1 };

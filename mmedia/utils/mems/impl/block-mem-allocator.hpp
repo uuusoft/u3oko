@@ -13,8 +13,8 @@ class BlockMemAllocator final : public IBlockMemAllocator
 {
   public:
   //  IBlockMemAllocator overrides
-  virtual auto alloc (const size_type& size) -> syn::IBlockMem::ptr override;
-  virtual auto get_memory_status () -> std::string override;
+  auto alloc (const size_type& size) -> syn::IBlockMem::ptr override;
+  auto get_memory_status () -> std::string override;
 
   private:
   //  friends

@@ -36,22 +36,22 @@ class ValuesStorage final
 
   ~ValuesStorage () = default;
 
-  raw_value_type&
-  operator[] (const key_type& indx)
+  auto
+  operator[] (const key_type& indx) -> raw_value_type&
   {
     return raw_vals_[std::to_underlying (indx)];
   }
 
-  const raw_value_type&
-  operator[] (const key_type& indx) const
+  auto
+  operator[] (const key_type& indx) const -> const raw_value_type&
   {
     return raw_vals_[std::to_underlying (indx)];
   }
 
   /// Установка значений
   /// \param[in]  val  новое значение для всего контейнера
-  void
-  fill (const raw_value_type& val)
+  auto
+  fill (const raw_value_type& val) -> void
   {
     std::fill (raw_vals_.begin (), raw_vals_.end (), val);
   }

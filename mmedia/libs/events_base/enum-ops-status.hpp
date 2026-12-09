@@ -16,8 +16,8 @@ enum class OpsStatus : std::uint32_t
   unknown = 0xFFFF   //<
 };
 
-inline constexpr OpsStatus
-to_ops_status_type (std::uint32_t val)
+inline constexpr auto
+to_ops_status_type (std::uint32_t val) -> OpsStatus
 {
   return ::libs::utility::casts::static_cast_helper< OpsStatus > (val);
 }

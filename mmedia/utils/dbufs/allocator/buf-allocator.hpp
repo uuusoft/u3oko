@@ -18,8 +18,8 @@ class BufAllocator final : public IBufAllocator
   static IBufAllocator::raw_ptr instance ();
 
   //  IBufAllocator
-  virtual auto create (size_buf_type) -> utils::dbufs::video::IVideoBuf::ptr override;
-  virtual auto dump_bufs_state () -> std::string override;
+  auto create (size_buf_type) -> utils::dbufs::video::IVideoBuf::ptr override;
+  auto dump_bufs_state () -> std::string override;
 
   private:
   //  internal types

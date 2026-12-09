@@ -24,14 +24,14 @@ BaseIdInterf::get_base_property () const -> syn::BaseIdProp::craw_ptr
 }
 
 
-void
-BaseIdInterf::change_state_int (bool enable)
+auto
+BaseIdInterf::change_state_int (bool enable) -> void
 {
 }
 
 
-void
-BaseIdInterf::update_property_int (const syn::IEvent::craw_ptr info)
+auto
+BaseIdInterf::update_property_int (const syn::IEvent::craw_ptr info) -> void
 {
   props_.copy (info);
   update_ = true;

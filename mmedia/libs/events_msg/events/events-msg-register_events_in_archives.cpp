@@ -5,7 +5,7 @@
 */
 #include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
-#include "../events-msg-includes_int.hpp"
+#include "../-events-msg-includes-int.hpp"
 #include "events-msg-register_events_in_archives.hpp"
 
 namespace libs::events_msg::events

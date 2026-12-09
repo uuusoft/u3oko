@@ -5,7 +5,7 @@
 
 u3_add_target_dylib(
     TARGET_NAME vgen_motion-vgd
-    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/gens/vgen_motion/source
+    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/gens/vgen_motion
     OUTPUT_NAME vgd_vgen_motion
     FORCE_TO_DYLIB FALSE
     USE_EXACTLY_SOURCE_FILES FALSE

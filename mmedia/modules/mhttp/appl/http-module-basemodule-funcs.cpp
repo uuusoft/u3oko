@@ -23,7 +23,7 @@ auto
 HttpModule::init_links_int (const syn::InitApplication& appinfo) -> void
 {
   U3_CALL_TRACE_DBG;
-  auto lproxy    = ::libs::ilink::LinkCreatorProxy::instance ();
+  auto lproxy { ::libs::ilink::LinkCreatorProxy::instance () };
   auto temp_link = lproxy->impl ()->get_listen (
     ::libs::link::CreateInfo (
       { { std::string (::libs::link::consts::text::id_appl_name), std::string (libs::ilink::consts::id_module_dll_mhttp) },
@@ -36,15 +36,15 @@ HttpModule::init_links_int (const syn::InitApplication& appinfo) -> void
 
   //  Нужно установить свои связи в свойства разделяемые и спользовать их.
   {
-    auto* proplinks = ::libs::iproperties::helpers::get_prop_links ();
-    auto& links     = proplinks->update_links_lockfree ();
+    auto* proplinks { ::libs::iproperties::helpers::get_prop_links () };
+    auto& links { proplinks->update_links_lockfree () };
 
     links.set (syn::mids::http2appl, links_[syn::mids::http2appl]);
     logger_ = links_[syn::mids::http2appl];
   }
 
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
         ::libs::events_base::props::modules::log::LogLevels::info,
@@ -62,8 +62,8 @@ auto
 HttpModule::init_proxys_int () -> void
 {
   super::init_proxys_int ();
-  ::libs::utility::checks::throw_ifn (
-    ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (),
+  ::libs::utility::checks::throw_if (
+    nullptr == ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (),
     "check create block mem allocator");
 }
 
@@ -74,7 +74,7 @@ HttpModule::appl_deinit_int () -> bool
   U3_CALL_TRACE_DBG;
   if (links_[syn::mids::http2appl])
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
         ::libs::events_base::props::modules::log::LogLevels::info,
@@ -87,7 +87,7 @@ HttpModule::appl_deinit_int () -> bool
   }
 
   {
-    auto* links = ::libs::iproperties::helpers::get_prop_links ();
+    auto* links { ::libs::iproperties::helpers::get_prop_links () };
     links->update_links_lockfree ().reset_link (syn::mids::http2appl);
   }
 
@@ -106,8 +106,8 @@ HttpModule::update_catch_funcs_int () -> void
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_change_state_process (props);
       return syn::IEvent::ptr ();
     }
@@ -127,8 +127,8 @@ HttpModule::update_catch_funcs_int () -> void
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::ZipDataEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::ZipDataEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_zip_data_event (props);
       return syn::IEvent::ptr ();
     }
@@ -139,8 +139,8 @@ HttpModule::update_catch_funcs_int () -> void
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) {
       if (forward)
       {
-        auto* props = ::libs::iproperties::helpers::cast_event< syn::RuntimeEvent > (msg);
-        ::libs::utility::checks::throw_ifn (props);
+        auto* props { ::libs::iproperties::helpers::cast_event< syn::RuntimeEvent > (msg) };
+        ::libs::utility::checks::throw_if (nullptr == props);
         process_runtime (props);
         return syn::IEvent::ptr ();
       }
@@ -149,8 +149,8 @@ HttpModule::update_catch_funcs_int () -> void
 
   int_catch_funcs_[syn::MemResourceHttpEvent::gen_get_mid ()] =
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::MemResourceHttpEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::MemResourceHttpEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_mem_resource (props);
       return msg;
     };

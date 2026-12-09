@@ -25,11 +25,11 @@ LoaderFileImpl::LoaderFileImpl (InitLoaderInfo info) :
 }
 
 
-void
+auto
 LoaderFileImpl::get_enum_int (
   const appl_paths::Paths& path_type,
   syn::NodeEnumFiles&      enum_files,
-  const std::string&       mask)
+  const std::string&       mask) -> void
 {
   enum_files.clear ();
 
@@ -39,12 +39,12 @@ LoaderFileImpl::get_enum_int (
     return;
   }
 
-  const std::string root = iinfo_.paths_->get_path (path_type);
-  ::libs::utility::checks::throw_ifn (::libs::utility::files::is_folder (root), "root not folder:" + root);
+  const std::string root { iinfo_.paths_->get_path (path_type) };
+  ::libs::utility::checks::throw_if (false == ::libs::utility::files::is_folder (root), "root not folder:" + root);
 
-  constexpr auto sub_folders = ::libs::utility::files::IncludeSubFolders::enabled;
-  constexpr auto files       = ::libs::utility::files::IncludeFiles::enabled;
-  constexpr auto recur       = ::libs::utility::files::Recursives::enabled;
+  constexpr auto sub_folders { ::libs::utility::files::IncludeSubFolders::enabled };
+  constexpr auto files { ::libs::utility::files::IncludeFiles::enabled };
+  constexpr auto recur { ::libs::utility::files::Recursives::enabled };
 
   ::libs::utility::files::get_files (
     root,
@@ -72,8 +72,8 @@ LoaderFileImpl::is_exist_file_int (
     return false;
   }
 
-  const auto dir_path  = iinfo_.paths_->get_path (path_type);
-  const auto file_path = ::libs::utility::files::make_path (dir_path, file_name);
+  const auto dir_path { iinfo_.paths_->get_path (path_type) };
+  const auto file_path { ::libs::utility::files::make_path (dir_path, file_name) };
   return ::libs::utility::files::is_file_exist (file_path);
 }
 
@@ -93,8 +93,8 @@ LoaderFileImpl::get_int (
   const appl_paths::Paths& path_type,
   syn::IBlockMem::ptr&     ret) -> bool
 {
-  const auto dir_path  = iinfo_.paths_->get_path (path_type);
-  const auto file_path = ::libs::utility::files::make_path (dir_path, file_name);
+  const auto dir_path { iinfo_.paths_->get_path (path_type) };
+  const auto file_path { ::libs::utility::files::make_path (dir_path, file_name) };
   return ::libs::utility::files::load_file2mem (file_path, ret);
 }
 }   // namespace libs::iproperties::xml::general

@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CCountIfGEAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.statistics.count_if_ge";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.statistics.count_if_ge";
 
   CCountIfGEAlg ()
   {

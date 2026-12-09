@@ -8,19 +8,19 @@
 
 namespace dnodes::codecs::codec_gen
 {
-void
-CodecGeneric::init (const InfoGenCodec& info)
+auto
+CodecGeneric::init (const InfoGenCodec& info) -> void
 {
   init_int (info);
   pthreads_ = ::libs::iproperties::helpers::get_shared_prop_os ()->get_mcalls_lockfree ();
 }
 
 
-void
+auto
 CodecGeneric::code (
   const ::libs::bufs::Bufs*         src,
   ::libs::bufs::Bufs*               dst,
-  syn::TransformInfo::tevents_type* events)
+  syn::TransformInfo::tevents_type* events) -> void
 {
   if (code_int (src, dst, events))
   {
@@ -29,11 +29,11 @@ CodecGeneric::code (
 }
 
 
-void
+auto
 CodecGeneric::decode (
   const ::libs::bufs::Bufs*         src,
   ::libs::bufs::Bufs*               dst,
-  syn::TransformInfo::tevents_type* events)
+  syn::TransformInfo::tevents_type* events) -> void
 {
   if (decode_int (src, dst, events))
   {
@@ -42,8 +42,8 @@ CodecGeneric::decode (
 }
 
 
-void
-CodecGeneric::set_codec_info (const syn::VideoCodecProp* info)
+auto
+CodecGeneric::set_codec_info (const syn::VideoCodecProp* info) -> void
 {
   if (!info)
   {
@@ -53,8 +53,8 @@ CodecGeneric::set_codec_info (const syn::VideoCodecProp* info)
 }
 
 
-void
-CodecGeneric::get_codec_info (syn::VideoCodecProp* info)
+auto
+CodecGeneric::get_codec_info (syn::VideoCodecProp* info) -> void
 {
   if (!info)
   {
@@ -64,18 +64,18 @@ CodecGeneric::get_codec_info (syn::VideoCodecProp* info)
 }
 
 
-void
+auto
 CodecGeneric::set_transform_info (
-  const syn::NodeID*  id_node,
-  syn::TransformInfo* tranform_info)
+  const syn::NodeId*  id_node,
+  syn::TransformInfo* tranform_info) -> void
 {
   transinfo_     = tranform_info;
   id_node_graph_ = id_node;
 }
 
 
-void
-CodecGeneric::set_cpu (syn::CpuExts optim)
+auto
+CodecGeneric::set_cpu (syn::CpuExts optim) -> void
 {
   set_cpu_int (optim);
 }
@@ -88,8 +88,8 @@ CodecGeneric::get_statistic_info () const -> const StatisticInfo&
 }
 
 
-void
-CodecGeneric::reset_statistic_info ()
+auto
+CodecGeneric::reset_statistic_info () -> void
 {
   reset_statistic_info_int ();
 }

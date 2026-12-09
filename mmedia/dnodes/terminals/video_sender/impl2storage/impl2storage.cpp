@@ -15,21 +15,21 @@ Impl2Storage::~Impl2Storage ()
 }
 
 
-void
+auto
 Impl2Storage::send_int (
   const InfoFilter&                    finfo,
   const syn::TransformInfo&            info,
   const syn::Buff2ModuleInfo::craw_ptr minfo,
-  syn::IVideoBuf::raw_ptr              send_buf)
+  syn::IVideoBuf::raw_ptr              send_buf) -> void
 {
-  ::libs::utility::checks::throw_ifn (minfo);
+  ::libs::utility::checks::throw_if (nullptr == minfo);
   if (active_stream_.empty ())
   {
     open_stream ();
   }
 
-  auto [evnt, revnt]         = ::libs::iproperties::helpers::create_event< syn::WriteData > ();
-  auto [zip_evnt, zip_revnt] = ::libs::iproperties::helpers::create_event< syn::ZipDataEvent > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::WriteData > () };
+  auto [zip_evnt, zip_revnt] { ::libs::iproperties::helpers::create_event< syn::ZipDataEvent > () };
 
   revnt->set_msg (zip_evnt);
   revnt->set_stream_id (active_stream_);
@@ -41,15 +41,16 @@ Impl2Storage::send_int (
 }
 
 
-void
-Impl2Storage::open_stream ()
+auto
+Impl2Storage::open_stream () -> void
 {
   if (!active_stream_.empty ())
   {
     return;
   }
+
 #if 0
-  auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::UpdateStream > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::UpdateStream > ()};
 
   revnt->obj_id_.val_ = "unimplemented add name source";
   revnt->action_      = ::libs::events_storage::StreamUpdates::open;
@@ -60,20 +61,20 @@ Impl2Storage::open_stream ()
 
   auto us_evnt   = ::libs::iproperties::helpers::cast_event< syn::UpdateStream > (evnt);
   active_stream_ = us_evnt->stream_id_;
-  ::libs::utility::checks::throw_ifn (!active_stream_.empty (), "received null stread_id for write data");
+  ::libs::utility::checks::throw_if.n (!active_stream_.empty (), "received null stread_id for write data");
 #endif
 }
 
 
-void
-Impl2Storage::close_stream ()
+auto
+Impl2Storage::close_stream () -> void
 {
   if (active_stream_.empty ())
   {
     return;
   }
 
-  auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::UpdateStream > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::UpdateStream > () };
 
   revnt->action_    = ::libs::events_storage::StreamUpdates::close;
   revnt->direction_ = ::libs::events_storage::StreamDirections::unknown;
@@ -82,15 +83,15 @@ Impl2Storage::close_stream ()
 }
 
 
-void
+auto
 Impl2Storage::send_message (
   syn::IEvent::ptr&     rmsg,
   const syn::CallSyncs& sync,
-  const syn::Calls&     req)
+  const syn::Calls&     req) -> void
 {
-  auto* ilink     = ::libs::iproperties::helpers::get_prop_links ();
-  auto  data2appl = ilink->get_links_lockfree ()[syn::mids::mdata2appl].lock ();
-  ::libs::utility::checks::throw_ifn ((bool) data2appl);
+  auto* ilink { ::libs::iproperties::helpers::get_prop_links () };
+  auto  data2appl { ilink->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
+  ::libs::utility::checks::throw_if (false == (bool) data2appl);
   if (!data2appl)
   {
     U3_LOG_DATA_WRN ("skip send msg to storage");

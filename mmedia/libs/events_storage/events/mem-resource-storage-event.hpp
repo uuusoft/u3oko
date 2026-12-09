@@ -26,16 +26,16 @@ class MemResourceStorageEvent : public BaseStorageEvent
   U3_ADD_DELETE_MOVE_COPY (MemResourceStorageEvent)
 
   explicit MemResourceStorageEvent (
-    const Acessor&                    = Acessor (0),
-    id_mem_type                id     = "",
-    const number_mem_buf_type& number = 0);
+    const Acessor&             = Acessor (0),
+    id_mem_type                = "",
+    const number_mem_buf_type& = 0);
 
   virtual ~MemResourceStorageEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_storage/events/mem-resource-storage-event";
+    static constexpr const char*            chret { "libs/events_storage/events/mem-resource-storage-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -48,9 +48,9 @@ class MemResourceStorageEvent : public BaseStorageEvent
   auto set_request (bool request) -> void;
 
   protected:
-  id_mem_type         id_;                             //< Идентификатор ресурса. Например см. ZipDataEvent::id_buf_type
-  number_mem_buf_type number_;                         //< Порядковый номер ресурса
-  bool                request_for_transmit_ = false;   //< Флаг требование - пометить буфер для передачи. Т.е. http клиент обязуется забрать данный буфер
+  id_mem_type         id_;                               //< Идентификатор ресурса. Например см. ZipDataEvent::id_buf_type
+  number_mem_buf_type number_ { 0 };                     //< Порядковый номер ресурса
+  bool                request_for_transmit_ { false };   //< Флаг требование - пометить буфер для передачи. Т.е. http клиент обязуется забрать данный буфер
 
   private:
   // internal types
@@ -59,12 +59,12 @@ class MemResourceStorageEvent : public BaseStorageEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_storage::events
 

@@ -21,7 +21,7 @@ struct InfoFilter final : public ::libs::icore::impl::base::obj::dll::BaseInfoFi
   private:
   auto init () -> void;
 
-  // overrides ::libs::icore::impl::base::obj::dll::BaseInfoFilter
-  virtual auto sync_int (bool force) -> void override;
+  // BaseInfoFilter overrides
+  auto sync_int (bool) -> void override;
 };
 }   // namespace dnodes::detectors::detect_move

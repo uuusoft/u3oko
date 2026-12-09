@@ -10,8 +10,8 @@
 
 namespace dnodes::terminals::video_sender
 {
-void
-Filter::transform_int (syn::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
   process_events (info);
@@ -21,7 +21,7 @@ Filter::transform_int (syn::TransformInfo& info)
     return;
   }
 
-  auto impl = finfo_.active_impl_.lock ();
+  auto impl { finfo_.active_impl_.lock () };
   if (!impl)
   {
     return;
@@ -33,26 +33,28 @@ Filter::transform_int (syn::TransformInfo& info)
     send_info_msg (info);
   }
 
-  auto* linkprops = ::libs::iproperties::helpers::get_prop_links ();
-  auto  helper    = linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock ();
+  auto* linkprops { ::libs::iproperties::helpers::get_prop_links () };
+  auto  helper { linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
   if (!helper)
   {
     U3_LOG_DATA_ERROR ("empty sender helper, skip send msg");
     return;
   }
 
-  ::libs::utility::checks::throw_ifn ((bool) helper, "null helper");
-  ::libs::utility::checks::throw_ifn (info.ibuf_, "null ptr buf");
-  ::libs::utility::checks::throw_ifn ((bool) *info.ibuf_, "null buf");
+  ::libs::utility::checks::throw_if (false == (bool) helper, "null helper");
+  ::libs::utility::checks::throw_if (nullptr == info.ibuf_, "null ptr buf");
+  ::libs::utility::checks::throw_if (false == (bool) *info.ibuf_, "null buf");
 
-  auto& bufs = (*info.ibuf_);
+  auto& bufs { (*info.ibuf_) };
   if (bufs->get_flag (::libs::bufs::BufsFlags::empty))
   {
     return;
   }
 
   bufs->enum_bufs (
-    [this, &impl, &info] (const ::utils::dbufs::video::consts::offs::off_buf_type indx, const syn::IVideoBuf::cptr& buf) -> void {
+    [this, &impl, &info] (
+      const syn::offs::off_buf_type indx,
+      const syn::IVideoBuf::cptr&   buf) -> void {
       auto minfos = impl->get_module_infos (indx);
 
       if (minfos.empty ())
@@ -78,7 +80,7 @@ Filter::transform_int (syn::TransformInfo& info)
   {
     for (auto& frame_revent : *info.frame_events_)
     {
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::WrapperHttpEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::WrapperHttpEvent > () };
       revnt->set_msg (frame_revent);
       helper->send_msg (evnt);
     }
@@ -86,12 +88,12 @@ Filter::transform_int (syn::TransformInfo& info)
 }
 
 
-void
-Filter::send_info_msg (syn::TransformInfo& info)
+auto
+Filter::send_info_msg (syn::TransformInfo& info) -> void
 {
-  auto* linkprops    = ::libs::iproperties::helpers::get_prop_links ();
-  auto  idata        = linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock ();
-  auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::FrameDone > ();
+  auto* linkprops { ::libs::iproperties::helpers::get_prop_links () };
+  auto  idata { linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::FrameDone > () };
   idata->send_msg (evnt);
 }
 }   // namespace dnodes::terminals::video_sender

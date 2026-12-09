@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CYUY22Y16Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.convert.yuy2_y16";
+  inline static constexpr const char* val_key = "libs.optim.convert.yuy2_y16";
 
   CYUY22Y16Alg ()
   {

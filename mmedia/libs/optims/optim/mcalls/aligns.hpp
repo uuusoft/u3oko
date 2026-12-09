@@ -21,13 +21,13 @@ struct Aligns final {
   auto
   self_test () const -> void
   {
-    ::libs::utility::checks::throw_ifn (
-      ::libs::optim::mcalls::helpers::check_mcall_align (ax_),
-      U3_FORMAT ("x unaligned {}", ax_));
+    ::libs::utility::checks::throw_if (
+      false == helpers::check_align_mcall (ax_),
+      U3_FORMAT ("unaligned x:{}", ax_));
 
-    ::libs::utility::checks::throw_ifn (
-      ::libs::optim::mcalls::helpers::check_mcall_align (ay_),
-      U3_FORMAT ("y unaligned {}", ay_));
+    ::libs::utility::checks::throw_if (
+      false == helpers::check_align_mcall (ay_),
+      U3_FORMAT ("unaligned y:{}", ay_));
   }
 
   std::uint32_t ax_ { 16 };   //< Выравнивание  по горизонтали в пикселях для всех буферов

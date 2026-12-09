@@ -18,7 +18,11 @@ std::atomic< std::uint32_t > CallerImpl::impl_counter_ = 0;
 CallerImpl::CallerImpl ()
 {
   lock_type lock (mtx_);
-  ::libs::utility::checks::throw_ifn (impl_counter_ >= 0 && impl_counter_ <= 1, U3_FORMAT ("{}", impl_counter_.load ()));
+
+  ::libs::utility::checks::throw_ifn (
+    impl_counter_ >= 0 && impl_counter_ <= 1,
+    U3_FORMAT ("{}", impl_counter_.load ()));
+
   ++impl_counter_;
   max_threads_ = 1;
   create_threads ();
@@ -110,9 +114,9 @@ get_thread_per_height (
     }
   }
 
-  ::libs::utility::checks::throw_ifn (width_macro);
-  ::libs::utility::checks::throw_ifn (1 == width_macro);
-  ::libs::utility::checks::throw_ifn (find_fulled_buf);
+  ::libs::utility::checks::throw_if (0 == width_macro);
+  ::libs::utility::checks::throw_if (1 != width_macro);
+  ::libs::utility::checks::throw_if (false == find_fulled_buf);
 
   if (find_fulled_buf)
   {
@@ -123,8 +127,8 @@ get_thread_per_height (
     thread_per_height = 1;
   }
 
-  ::libs::utility::checks::throw_ifn (thread_per_height);
-  ::libs::utility::checks::throw_ifn (thread_per_height != std::numeric_limits< std::uint32_t >::max ());
+  ::libs::utility::checks::throw_if (0 == thread_per_height);
+  ::libs::utility::checks::throw_if (thread_per_height == std::numeric_limits< std::uint32_t >::max ());
 }
 
 
@@ -156,9 +160,9 @@ get_count_threads_func (
     }
   }
 
-  athreads = U3_CAST_UINT16 (::libs::utility::utils::ret_check_bound< std::uint32_t > (athreads, 1, min_src_height / func.src_align_.ay_));
-  athreads = U3_CAST_UINT16 (::libs::utility::utils::ret_check_bound< std::uint32_t > (athreads, 1, min_dst_height / func.dst_align_.ay_));
-  athreads = U3_CAST_UINT16 (::libs::utility::utils::ret_check_bound< std::uint32_t > (athreads, 1, max_threads));
+  athreads = U3_CAST_UINT16 (::libs::utility::utils::check_bounds< std::uint32_t > (athreads, 1, min_src_height / func.src_align_.ay_));
+  athreads = U3_CAST_UINT16 (::libs::utility::utils::check_bounds< std::uint32_t > (athreads, 1, min_dst_height / func.dst_align_.ay_));
+  athreads = U3_CAST_UINT16 (::libs::utility::utils::check_bounds< std::uint32_t > (athreads, 1, max_threads));
 }
 
 // EAI-REFACT
@@ -180,9 +184,9 @@ CallerImpl::mthreads_call_int (
   athreads = (0 == athreads) ? max_threads_ : athreads;            // вызывающий может явно установить количество потоков для обработки, иначе испольуем максимум
   athreads = std::min< std::uint16_t > (athreads, max_threads_);   // явно установленное значение не может быть больше максимального
 
-  ::libs::utility::checks::throw_ifn (max_threads_ > 0);
-  ::libs::utility::checks::throw_ifn (athreads <= max_threads_);
-  ::libs::utility::checks::throw_ifn (athreads > 0);
+  ::libs::utility::checks::throw_if (max_threads_ <= 0);
+  ::libs::utility::checks::throw_if (athreads > max_threads_);
+  ::libs::utility::checks::throw_if (athreads <= 0);
 
   //  Тестовый запуск потоков при пустой функции
   if (func.is_empty ())
@@ -412,8 +416,8 @@ CallerImpl::thread_func_impl (const std::uint32_t thread_indx) -> void
 
     try
     {
-      ::libs::utility::checks::throw_ifn (calls_.size () > thread_indx);
-      ::libs::utility::checks::throw_ifn (src_heights_.size () > thread_indx);
+      ::libs::utility::checks::throw_if (calls_.size () <= thread_indx);
+      ::libs::utility::checks::throw_if (src_heights_.size () <= thread_indx);
       thread_funcs_[thread_indx](calls_[thread_indx]);
     }
     catch (boost::exception& excpt)

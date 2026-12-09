@@ -8,7 +8,9 @@
 
 namespace libs::events
 {
-IAnswerEvent::IAnswerEvent (const Acessor& pha, IEvent::ptr val) :
+IAnswerEvent::IAnswerEvent (
+  const Acessor& pha,
+  IEvent::ptr    val) :
   IWrapBaseEvent (IWrapBaseEvent::Acessor (0), std::move (val))
 {
 }
@@ -28,8 +30,8 @@ IAnswerEvent::clone_int (const ::libs::events::Deeps& deep) const -> IEvent::ptr
 }
 
 
-void
-IAnswerEvent::copy_int (const IEvent::craw_ptr src)
+auto
+IAnswerEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   ::libs::iproperties::helpers::dbg_check_copy_event< IAnswerEvent > (src);
   super::copy_int (src);
@@ -38,8 +40,8 @@ IAnswerEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-IAnswerEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+IAnswerEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("IWrapBaseEvent", super);
 }

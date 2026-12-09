@@ -9,8 +9,8 @@
 
 namespace dnodes::sources::gen_lib
 {
-void
-ISourceImpl::init ()
+auto
+ISourceImpl::init () -> void
 {
   try
   {
@@ -23,8 +23,8 @@ ISourceImpl::init ()
 }
 
 
-void
-ISourceImpl::start ()
+auto
+ISourceImpl::start () -> void
 {
   try
   {
@@ -43,8 +43,8 @@ ISourceImpl::start ()
 }
 
 
-void
-ISourceImpl::stop ()
+auto
+ISourceImpl::stop () -> void
 {
   try
   {
@@ -64,8 +64,8 @@ ISourceImpl::stop ()
 }
 
 
-void
-ISourceImpl::get_sources (std::vector< syn::DataSourceInfo >& sources)
+auto
+ISourceImpl::get_sources (std::vector< syn::DataSourceInfo >& sources) -> void
 {
   try
   {
@@ -79,8 +79,10 @@ ISourceImpl::get_sources (std::vector< syn::DataSourceInfo >& sources)
 }
 
 
-void
-ISourceImpl::get_raw_data (syn::pkeys2bufs_type& bufs, syn::tevents_type* events)
+auto
+ISourceImpl::get_raw_data (
+  syn::pkeys2bufs_type& bufs,
+  syn::tevents_type*    events) -> void
 {
   try
   {
@@ -93,8 +95,8 @@ ISourceImpl::get_raw_data (syn::pkeys2bufs_type& bufs, syn::tevents_type* events
 }
 
 
-void
-ISourceImpl::set_cpu (syn::CpuExts cpu)
+auto
+ISourceImpl::set_cpu (syn::CpuExts cpu) -> void
 {
   try
   {
@@ -108,12 +110,12 @@ ISourceImpl::set_cpu (syn::CpuExts cpu)
 }
 
 
-void
-ISourceImpl::update_source_info (const SourceImplInfo& info)
+auto
+ISourceImpl::update_source_info (const SourceImplInfo& info) -> void
 {
   try
   {
-    const bool started = is_source_started ();
+    const bool started { is_source_started () };
     if (started)
     {
       stop ();

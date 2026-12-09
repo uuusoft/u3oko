@@ -4,7 +4,7 @@
 \date       01.11.2016
 */
 #include "../../../../-codec-funcs-includes-int.hpp"
-#include "../../../codec-funcs-bitgen-includes.hpp"
+#include "../../../-codec-funcs-bitgen-includes.hpp"
 // #include "range.hpp"
 /*
   rangecod.c     range encoding

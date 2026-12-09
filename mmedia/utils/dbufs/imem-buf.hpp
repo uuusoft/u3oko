@@ -47,13 +47,14 @@ class IMemBuf : public IBuf
   using mem_vars_type = ::libs::utility::utils::ValuesStorage< MemVars, mem_var_type, MemVars::max_bound, 0U >;
 
   //  IBuf overrides
-  virtual auto set_mem_var_int (const MemVars&, mem_var_type) -> void override;
-  virtual auto get_mem_var_int (const MemVars&) const -> mem_var_type override;
-  virtual auto clone_int (IBuf::craw_ptr, float) -> void override;
-  virtual auto swap_int (IBuf&) -> void override;
-  virtual auto get_buf_int () -> std::uint8_t* override;
-  virtual auto get_cbuf_int () const -> const std::uint8_t* override;
+  auto set_mem_var_int (const MemVars&, mem_var_type) -> void override;
+  auto get_mem_var_int (const MemVars&) const -> mem_var_type override;
+  auto clone_int (IBuf::craw_ptr, float) -> void override;
+  auto swap_int (IBuf&) -> void override;
+  auto get_buf_int () -> std::uint8_t* override;
+  auto get_cbuf_int () const -> const std::uint8_t* override;
 
+  // internal
   auto resize (const mem_var_type&) -> void;
   auto flush () -> void;
 

@@ -12,7 +12,7 @@ namespace libs::utility::sqlite
 /// \param[in]  pbase  sqlite
 /// \param[in]  cmd    sql
 /// \param[in]  info
-void call_exec (sqlite3*, const std::string&, const std::string& = std::string ());
+auto call_exec (sqlite3*, const std::string&, const std::string& = std::string ()) -> void;
 
 template< typename T >
 inline auto

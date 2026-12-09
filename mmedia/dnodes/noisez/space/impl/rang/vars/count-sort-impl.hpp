@@ -18,7 +18,7 @@ class CountSortAlg final
   CountSortAlg ()  = default;
   ~CountSortAlg () = default;
 
-  void
+  auto
   process (
     const std::int16_t* start_spx,
     std::uint32_t       indxx,
@@ -30,7 +30,7 @@ class CountSortAlg final
     std::uint32_t       sstride,
     const std::int32_t  rang,
     const std::int16_t* spx,
-    std::int16_t*       ipx)
+    std::int16_t*       ipx) -> void
   {
     start_spx = ::libs::utility::mem::move_cptr_back (start_spx, beg_cond_core);
 

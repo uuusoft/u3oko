@@ -17,8 +17,8 @@ struct BaseHeaderFrame final {
 
   ~BaseHeaderFrame () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     sinfo_.reset ();
 
@@ -29,8 +29,8 @@ struct BaseHeaderFrame final {
     guid_          = libs::utility::uids::minor::id_val::unknown;
   }
 
-  bool
-  check () const
+  auto
+  check () const -> bool
   {
     if (consts::id_frame != id_)
     {
@@ -58,8 +58,8 @@ struct BaseHeaderFrame final {
   FrameDims                          sinfo_;                                                  //< Геометрические размеры кадра, лежит в узком диапазоне значений
 };
 
-inline void
-dump (const BaseHeaderFrame& val)
+inline auto
+dump (const BaseHeaderFrame& val) -> void
 {
 }
 }   // namespace dnodes::codecs::codec_gen

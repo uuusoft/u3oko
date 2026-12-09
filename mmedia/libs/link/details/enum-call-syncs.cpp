@@ -17,7 +17,7 @@ to_string (const CallSyncs& val) -> const std::string&
     { CallSyncs::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
+  auto finger { vals.find (val) };
   if (vals.end () == finger)
   {
     finger = vals.find (CallSyncs::unknown);

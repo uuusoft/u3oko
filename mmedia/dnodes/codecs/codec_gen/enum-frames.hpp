@@ -21,8 +21,8 @@ enum class Frames : std::uint32_t
 /// Функция сброса поля в текстовый вид
 /// \param[in]  val указатель на поле
 /// \return     текстовое описание поля
-inline std::string
-to_string (const Frames& val)
+inline auto
+to_string (const Frames& val) -> std::string
 {
   switch (val)
   {

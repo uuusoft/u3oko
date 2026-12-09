@@ -15,12 +15,12 @@ class IImplSender
 
   virtual ~IImplSender () = default;
 
-  void
+  auto
   send (
     const InfoFilter&                    finfo,
     const syn::TransformInfo&            info,
     const syn::Buff2ModuleInfo::craw_ptr minfo,
-    syn::IVideoBuf::raw_ptr              send_buf)
+    syn::IVideoBuf::raw_ptr              send_buf) -> void
   {
     send_int (finfo, info, minfo, send_buf);
   }
@@ -30,10 +30,10 @@ class IImplSender
 
   private:
   //  IImplSender interface
-  virtual void send_int (
+  virtual auto send_int (
     const InfoFilter&,
     const syn::TransformInfo&,
     const syn::Buff2ModuleInfo::craw_ptr,
-    syn::IVideoBuf::raw_ptr) = 0;
+    syn::IVideoBuf::raw_ptr) -> void = 0;
 };
 }   // namespace dnodes::terminals::video_sender

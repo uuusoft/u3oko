@@ -24,24 +24,22 @@ class ILoaderCodeImpl
   /// \param[in]  info       общая информация о параметрах
   /// \param[in]  name_proc  имя процесса
   /// \param[in]  name_lib   имя библиотеки
-  /// \param[in]  args       аргументы
-  /// \param[in]  cntx
   auto
   load (const syn::CreateInfo* info,
         const std::string&     name_proc,
         const std::string&     name_lib) -> void
   {
-    load_int (info, name_proc, name_lib);   //, args);
+    load_int (info, name_proc, name_lib);
   }
 
-  bool
-  is_load () const
+  auto
+  is_load () const -> bool
   {
     return is_load_int ();
   }
 
-  bool
-  unload (bool force)
+  auto
+  unload (bool force) -> bool
   {
     return unload_int (force);
   }
@@ -53,9 +51,8 @@ class ILoaderCodeImpl
 
   private:
   //  ILoaderCodeImpl interface
-  // virtual void load_int (const ::libs::link::CreateInfo*, const std::string&, const std::string&, const args_type&) = 0;
-  virtual void load_int (const ::libs::link::CreateInfo*, const std::string&, const std::string&) = 0;
-  virtual bool is_load_int () const                                                               = 0;
-  virtual bool unload_int (bool)                                                                  = 0;
+  virtual auto load_int (const ::libs::link::CreateInfo*, const std::string&, const std::string&) -> void = 0;
+  virtual auto is_load_int () const -> bool                                                               = 0;
+  virtual auto unload_int (bool) -> bool                                                                  = 0;
 };
 }   // namespace libs::ilink::loader

@@ -16,6 +16,6 @@ enum class StreamActions : std::uint32_t
 };
 
 std::string   to_string (const StreamActions&);
-void          tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const StreamActions& src);
+auto          tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const StreamActions& src) -> void;
 StreamActions tag_invoke (::boost::json::value_to_tag< StreamActions >, const ::boost::json::value& jvs);
 }   // namespace libs::events_storage

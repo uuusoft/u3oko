@@ -73,8 +73,8 @@ BufAllocator::create (IBufAllocator::size_buf_type size) -> utils::dbufs::video:
 }
 
 
-void
-BufAllocator::clear ()
+auto
+BufAllocator::clear () -> void
 {
   lock_type lock (mtx_);
   U3_CALL_TRACE_INFO ("size:{}", bufs_.size ());
@@ -104,14 +104,14 @@ BufAllocator::dump_bufs_state () -> std::string
 auto
 BufAllocator::dump_state_int () -> std::string
 {
-  std::int64_t all_mem        = 0;
-  std::int64_t use_mem        = 0;
-  std::int64_t count_use_bufs = 0;
-  const auto   count_all_bufs = bufs_.size ();
+  std::int64_t all_mem { 0 };
+  std::int64_t use_mem { 0 };
+  std::int64_t count_use_bufs { 0 };
+  const auto   count_all_bufs { bufs_.size () };
 
   for (const utils::dbufs::video::IVideoBuf::ptr& buf : bufs_)
   {
-    auto mem_buf = (*buf)[::utils::dbufs::MemVars::size_buf];
+    auto mem_buf { (*buf)[::utils::dbufs::MemVars::size_buf] };
     if (buf.use_count () > 1)
     {
       use_mem += mem_buf;
@@ -120,8 +120,8 @@ BufAllocator::dump_state_int () -> std::string
     all_mem += mem_buf;
   }
 
-  return std::to_string (all_mem) + " bytes {" + std::to_string (count_all_bufs) + "}, use " +
-         std::to_string (use_mem) + " {" + std::to_string (count_use_bufs) + "} koeff " +
+  return std::to_string (all_mem) + "\tbytes {" + std::to_string (count_all_bufs) + "}\t" +
+         std::to_string (use_mem) + "\t{" + std::to_string (count_use_bufs) + "}\tkoeff " +
          std::to_string (U3_CAST_FLOAT (use_mem) / (all_mem ? all_mem : 1));
 }
 }   // namespace utils::dbufs::allocator

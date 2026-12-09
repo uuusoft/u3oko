@@ -18,4 +18,5 @@ using ConnectInfo             = ::libs::icore::impl::base::obj::ConnectInfo;
 using ProxyBuf                = ::libs::optim::io::ProxyBuf;
 using IEvent                  = ::libs::events::IEvent;
 using AddEvent2EventsMsg      = ::libs::events_msg::events::AddEvent2EventsMsg;
+using IVideoBuf               = ::utils::dbufs::video::IVideoBuf;
 }   // namespace dnodes::gens::vgen_mops::syn

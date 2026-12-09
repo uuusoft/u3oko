@@ -18,11 +18,11 @@ class IOptimProxy final
   U3_ADD_POINTERS_TO_SELF (IOptimProxy)
   U3_ADD_DELETE_MOVE_COPY (IOptimProxy)
 
-  static IOptimProxy::raw_ptr        instance (const std::string& dll_path);
-  ::libs::optim::io::IOptim::raw_ptr impl ();
+  static auto instance (const std::string&) -> IOptimProxy::raw_ptr;
+  auto        impl () -> ::libs::optim::io::IOptim::raw_ptr;
 
   private:
-  explicit IOptimProxy (const std::string& dll_path);
+  explicit IOptimProxy (const std::string&);
   ~IOptimProxy () = default;
 
   std::function< create_ioptim_func_type > creator_;   //<

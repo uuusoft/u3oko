@@ -7,10 +7,10 @@
 
 namespace dnodes::codecs::bitgen::lossless::test_copy_xx_to_xx::consts
 {
-const std::string              id_string             = "test_copy_xx_to_xx";
-inline constexpr std::uint32_t src_short_granularity = 1;
-inline constexpr std::uint32_t src_granularity       = src_short_granularity;
-inline constexpr std::uint32_t dst_granularity       = src_granularity;
+inline constexpr std::string_view id_string { "test_copy_xx_to_xx" };
+inline constexpr std::uint32_t    src_short_granularity { 1 };
+inline constexpr std::uint32_t    src_granularity { src_short_granularity };
+inline constexpr std::uint32_t    dst_granularity { src_granularity };
 }   // namespace dnodes::codecs::bitgen::lossless::test_copy_xx_to_xx::consts
 
 
@@ -23,12 +23,12 @@ class CObj : public IBitGen
   virtual ~CObj () = default;
 
   protected:
-  virtual void
+  virtual auto
   forward_int (
     const void*         src,
     const std::uint32_t count_byte_src,
     void*               dst,
-    std::uint32_t&      count_byte_dst) override
+    std::uint32_t&      count_byte_dst) -> void override
   {
     count_byte_dst = count_byte_src;
     ::libs::utility::mem::mem_copy_raw (src, dst, count_byte_src);
@@ -63,6 +63,6 @@ class CObj : public IBitGen
   }
 
   private:
-  const std::string id_string_ = consts::id_string;   //<
+  const std::string id_string_ { consts::id_string };   //<
 };
 }   // namespace dnodes::codecs::bitgen::lossless::test_copy_xx_to_xx

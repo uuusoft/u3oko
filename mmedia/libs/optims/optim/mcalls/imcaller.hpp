@@ -26,7 +26,12 @@ class IMCaller
 
   // EAI-REFACT
   /// Функция для вызова алгоритма, с использованием нескольких потоков исполнения одновременно
-  virtual auto mthreads_call (const ::libs::core::graph::NodeID&, const MTFuncInfo&, ::libs::optim::io::MCallInfo&, syn::ExpandedTimes&, const std::uint16_t = 0) -> void = 0;
+  virtual auto mthreads_call (
+    const ::libs::core::graph::NodeId&,
+    const MTFuncInfo&,
+    ::libs::optim::io::MCallInfo&,
+    syn::ExpandedTimes&,
+    const std::uint16_t = 0) -> void = 0;
 
   protected:
   IMCaller () = default;

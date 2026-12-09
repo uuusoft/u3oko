@@ -13,10 +13,11 @@ namespace libs::iproperties::appl_paths
 auto
 get_current_folder () -> std::string
 {
-  auto*                           orinfo = iproperties::helpers::get_shared_prop_os ();
+  auto*                           orinfo { iproperties::helpers::get_shared_prop_os () };
   syn::ISharedProperty::lock_type lock (orinfo->get_sync ());
-  const std::string               ret = orinfo->get_appl_path_lockfree ();
-  ::libs::utility::checks::throw_ifn (!ret.empty ());
+  const std::string               ret { orinfo->get_appl_path_lockfree () };
+
+  ::libs::utility::checks::throw_if (ret.empty ());
   return ret;
 }
 
@@ -24,8 +25,7 @@ get_current_folder () -> std::string
 auto
 get_current_lib_folder () -> std::string
 {
-  std::string ret = get_current_folder ();
-
+  std::string ret { get_current_folder () };
 #ifdef U3_OS_ANDROID
   ret = "";
   // ret += "/lib";

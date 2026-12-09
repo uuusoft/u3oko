@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CUYVY2RgbAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.convert.uyvy_rgb24";
+  inline static constexpr const char* val_key = "libs.optim.convert.uyvy_rgb24";
 
   CUYVY2RgbAlg ()
   {

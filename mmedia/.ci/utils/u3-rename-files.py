@@ -26,5 +26,5 @@ def rename_files_recursive(root_dir: str, target_name: str, new_name: str):
 if __name__ == "__main__":
     # Укажите путь к папке с вашими файлами
     target_folder = "./../../" 
-    rename_files_recursive(target_folder, 'U3_COMMERCIAL_PART.info', 'u3-folder-with-commercial-part.mark')
+    rename_files_recursive(target_folder, 'u3-folder-with-commercial-part.mark', '-u3-folder-with-commercial-part.mark')
     

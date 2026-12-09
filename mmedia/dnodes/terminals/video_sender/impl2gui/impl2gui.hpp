@@ -15,8 +15,13 @@ class Impl2Gui final : public IImplSender
 
   private:
   //  IImplSender overrides
-  virtual auto send_int (const InfoFilter&, const syn::TransformInfo&, const syn::Buff2ModuleInfo::craw_ptr, syn::IVideoBuf::raw_ptr) -> void override;
+  auto send_int (
+    const InfoFilter&,
+    const syn::TransformInfo&,
+    const syn::Buff2ModuleInfo::craw_ptr,
+    syn::IVideoBuf::raw_ptr) -> void override;
 
+  // internal
   auto fill_frame (const syn::TransformInfo&, void*) -> bool;
   auto send_frame (const InfoFilter&, const syn::TransformInfo&, const ::libs::link::ILink::ptr&) -> void;
   auto is_empty_frame (const void*) const -> bool;

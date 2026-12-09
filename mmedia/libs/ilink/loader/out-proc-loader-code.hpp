@@ -19,14 +19,14 @@ class OutProcLoaderCode final : public ILoaderCodeImpl
   using iappl_uptr_type = std::unique_ptr< ::libs::link::appl::IApplicationProxy >;
 
   //  ILoaderCodeImpl
-  virtual void load_int (const syn::CreateInfo*, const std::string&, const std::string&) override;
-  virtual bool is_load_int () const override;
-  virtual bool unload_int (bool force) override;
+  auto load_int (const syn::CreateInfo*, const std::string&, const std::string&) -> void override;
+  bool is_load_int () const override;
+  bool unload_int (bool force) override;
 
   /// Вспомогательная функция, для установки имени библиотеки с кодом
   /// Выделена в отдельный код для проверок
   /// \param[in]  name_lib имя библиотеки
-  void set_name_lib (const std::string& name_lib);
+  void set_name_lib (const std::string&);
 
   const syn::CreateInfo* info_ { nullptr };   //< Данные объекта при создании
   std::string            lib_name_;           //< Имя библиотеки с кодом объекта

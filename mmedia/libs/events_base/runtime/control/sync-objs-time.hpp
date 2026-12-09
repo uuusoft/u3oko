@@ -15,10 +15,10 @@ enum class SyncTimes : std::uint32_t
 };
 
 // EAI-REFACT
-std::string to_string (const SyncTimes&);
+auto to_string (const SyncTimes&) -> std::string;
 
-inline constexpr SyncTimes
-sync_objs_time_from_raw_val (std::uint32_t val)
+inline constexpr auto
+sync_objs_time_from_raw_val (std::uint32_t val) -> SyncTimes
 {
   return ::libs::utility::casts::static_cast_helper< SyncTimes > (val);
 }

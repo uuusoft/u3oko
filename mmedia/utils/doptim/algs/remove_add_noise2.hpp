@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CRemoveAddNoise2Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.filter.noise.var2";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.filter.noise.var2";
 
   CRemoveAddNoise2Alg ()
   {

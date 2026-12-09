@@ -10,7 +10,9 @@
 
 namespace libs::events_user::events
 {
-WrapperUserEvent::WrapperUserEvent (const Acessor& pha, ::libs::events::IEvent::ptr msg) :
+WrapperUserEvent::WrapperUserEvent (
+  const Acessor&              pha,
+  ::libs::events::IEvent::ptr msg) :
   int_ (msg)
 {
 }
@@ -23,31 +25,31 @@ WrapperUserEvent::get_mid_int () const -> const ::libs::events::IEvent::hid_type
 }
 
 
-::libs::events::IEvent::ptr
-WrapperUserEvent::get_msg () const
+auto
+WrapperUserEvent::get_msg () const -> ::libs::events::IEvent::ptr
 {
   return int_;
 }
 
 
-void
-WrapperUserEvent::set_msg (::libs::events::IEvent::ptr& msg)
+auto
+WrapperUserEvent::set_msg (::libs::events::IEvent::ptr& msg) -> void
 {
   int_ = msg;
 }
 
 
-::libs::events::IEvent::ptr
-WrapperUserEvent::clone_int (const ::libs::events::Deeps& deep) const
+auto
+WrapperUserEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::events::IEvent::ptr
 {
   return ::libs::events::deep_clone< WrapperUserEvent > (this, deep);
 }
 
 
-void
-WrapperUserEvent::copy_int (const IEvent::craw_ptr src)
+auto
+WrapperUserEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< WrapperUserEvent > (src);
+  const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< WrapperUserEvent > (src) };
   super::copy_int (src);
 
   int_ = dsrc->int_;

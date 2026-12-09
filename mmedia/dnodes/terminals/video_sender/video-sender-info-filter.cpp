@@ -9,7 +9,8 @@
 
 namespace dnodes::terminals::video_sender
 {
-InfoFilter::InfoFilter () : rprops_ (::libs::iproperties::helpers::create_event_in_list< syn::EndPointProp > (ef_props_))
+InfoFilter::InfoFilter () :
+  rprops_ (::libs::iproperties::helpers::create_event_in_list< syn::EndPointProp > (ef_props_))
 {
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 }

@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CCmpGTConstAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.bits.cmp.gt_const";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.bits.cmp.gt_const";
 
   CCmpGTConstAlg ()
   {

@@ -27,4 +27,5 @@ using Calls                  = ::libs::link::details::Calls;
 using ILinksProperty         = ::libs::properties::vers::links::ILinksProperty;
 
 namespace mids = libs::properties::vers::links::mids;
+namespace offs = ::utils::dbufs::video::consts::offs;
 }   // namespace dnodes::terminals::video_sender::syn

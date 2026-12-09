@@ -10,27 +10,27 @@
 
 namespace libs::ilink::appl::root
 {
-void
-dump_state ()
+auto
+dump_state () -> void
 {
-  const auto prop_demons  = ::libs::iproperties::helpers::cast_prop_demons ();
-  const auto memory_state = prop_demons->get_mem_lockfree ()->impl ()->get_memory_status ();
-  const auto bufs_state   = prop_demons->get_bufs_lockfree ()->impl ()->dump_bufs_state ();
+  const auto prop_demons { ::libs::iproperties::helpers::cast_prop_demons () };
+  const auto memory_state { prop_demons->get_mem_lockfree ()->impl ()->get_memory_status () };
+  const auto bufs_state { prop_demons->get_bufs_lockfree ()->impl ()->dump_bufs_state () };
 
-  U3_LOG_APPL_MARK ("memory status:{}", memory_state);
-  U3_LOG_APPL_MARK ("buf status:{}", bufs_state);
+  U3_LOG_APPL_MARK ("memory status: {}", memory_state);
+  U3_LOG_APPL_MARK ("buffer status: {}", bufs_state);
 }
 
 
-void
+auto
 change_module_state (
   const RootModule::links_type::link_ptr_type& link,
   const std::string&                           name_appl,
-  bool                                         state)
+  bool                                         state) -> void
 {
   if (link)
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateProcessEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateProcessEvent > () };
     revnt->set_start (state);
     link->send_msg (evnt);
   }
@@ -40,9 +40,7 @@ change_module_state (
 auto
 RootModule::appl_work_int () -> void
 {
-  ::libs::utility::thread::set_thread_priority (
-    std::this_thread::get_id (),
-    ::libs::utility::thread::Priorities::high);
+  ::libs::utility::thread::set_thread_priority (std::this_thread::get_id (), ::libs::utility::thread::Priorities::high);
 
   do
   {
@@ -72,7 +70,7 @@ RootModule::appl_work_int () -> void
 
         now_recv_msg = true;
 
-        auto last_msg = msg;
+        auto last_msg { msg };
 
         //  Сборка стека функций для обработки данного сообщения
         while (msg)
@@ -82,7 +80,7 @@ RootModule::appl_work_int () -> void
             { ::libs::iproperties::helpers::cast_event< events_base::runtime::RuntimeEvent > (msg), events_base::runtime::RuntimeEvent::gen_get_mid () }
           };
 
-          auto cffinger = catch_funcs_.end ();
+          auto cffinger { catch_funcs_.end () };
           for (const auto& cmsg : cmsgs)
           {
             if (!cmsg.first)
@@ -106,11 +104,11 @@ RootModule::appl_work_int () -> void
               // Если сообщение уже пришло с транзакцией, значит это ответ на нашу транзакцию
               if (current_seq_.recv_seq_)
               {
-                ::libs::utility::checks::throw_ifn ((bool) current_seq_.answer_);
+                ::libs::utility::checks::throw_if (false == (bool) current_seq_.answer_);
                 return syn::IEvent::ptr ();
               }
 
-              ::libs::utility::checks::throw_ifn (!current_seq_.dest_);
+              ::libs::utility::checks::throw_if ((bool) current_seq_.dest_);
               // Ищем модуль будет обрабатывать данное сообщение и, если модуль существует, помечаем сообщение для транзакции
               current_seq_.dest_ = get_dest_link (msg);
               if (current_seq_.dest_ && (current_seq_.sync_event_ || current_seq_.request_))
@@ -138,8 +136,8 @@ RootModule::appl_work_int () -> void
           last_msg = msg ? msg : last_msg;
         }
 
-        const bool seqs_exist   = current_seq_.recv_seq_ || current_seq_.make_seq_;
-        auto       src_complite = src;
+        const bool seqs_exist { current_seq_.recv_seq_ || current_seq_.make_seq_ };
+        auto       src_complite { src };
         // Если это не часть последовательности и ответ, то это ответ данному модулю на его же запрос -
         // ничего никуда не пересылаем - запрос уже обработан
         if (current_seq_.answer_ && !seqs_exist)
@@ -157,7 +155,7 @@ RootModule::appl_work_int () -> void
               current_seq_.source_ = src;
 
               auto seqfinger = seqs_.find (current_seq_);
-              ::libs::utility::checks::throw_ifn (seqfinger != seqs_.end ());
+              ::libs::utility::checks::throw_if (seqfinger == seqs_.end ());
               src_complite = seqfinger->source_;
               seqs_.erase (seqfinger);
             }
@@ -166,7 +164,7 @@ RootModule::appl_work_int () -> void
             // if (current_seq_.make_seq_)
             {
               current_seq_.source_ = src;
-              ::libs::utility::checks::throw_ifn (seqs_.find (current_seq_) == seqs_.end ());
+              ::libs::utility::checks::throw_if (seqs_.find (current_seq_) != seqs_.end ());
               seqs_.insert (current_seq_);
               src_complite.reset ();
             }
@@ -176,7 +174,7 @@ RootModule::appl_work_int () -> void
           {
             if (current_seq_.dest_)   //< ДЛЯ ОТЛАДКИ, надо правильно перенаправлять FrameDone!!!
             {
-              ::libs::utility::checks::throw_ifn ((bool) current_seq_.dest_);
+              ::libs::utility::checks::throw_if (false == (bool) current_seq_.dest_);
               src_complite.reset ();
             }
           }
@@ -191,7 +189,7 @@ RootModule::appl_work_int () -> void
           if (src_complite)
           {
             U3_XLOG_DBG ("complite event by source:{}", to_string (current_seq_.id_seq_));
-            ::libs::utility::checks::throw_ifn (!funcs.empty ());
+            ::libs::utility::checks::throw_if (funcs.empty ());
             src_complite->complite_msg (last_msg, current_seq_);
           }
           // Иначе,
@@ -200,7 +198,7 @@ RootModule::appl_work_int () -> void
           // 3. Передаем сообщение в найденный модуль
           else
           {
-            ::libs::utility::checks::throw_ifn ((bool) current_seq_.dest_);
+            ::libs::utility::checks::throw_if (false == (bool) current_seq_.dest_);
             if (seqs_exist)
             {
               auto seq_msg = ::libs::events::helpers::wrap_seq_msg (recv_msg, current_seq_.id_seq_);
@@ -252,8 +250,8 @@ auto
 RootModule::appl_deinit_int () -> bool
 {
   U3_CALL_TRACE_DBG;
-  bool ret         = false;
-  auto old_counter = deinit_stage_counter_;
+  bool ret { false };
+  auto old_counter { deinit_stage_counter_ };
 
   ++deinit_stage_counter_;
 
@@ -262,7 +260,7 @@ RootModule::appl_deinit_int () -> bool
   case DeInitStages::start_send_stop_msgs: {
     if (links_[syn::mids::appl2log])
     {
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
       revnt->change_appl_info (
         ::libs::events_log::AppllPartLogInfo (
           ::libs::events_base::props::modules::log::LogLevels::info,
@@ -276,7 +274,7 @@ RootModule::appl_deinit_int () -> bool
 
     if (links_[syn::mids::appl2gui])
     {
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< ::libs::events_gui::events::ExitApplEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events_gui::events::ExitApplEvent > () };
       links_[syn::mids::appl2gui]->send_msg (evnt);
     }
 
@@ -341,7 +339,7 @@ RootModule::appl_deinit_int () -> bool
   case DeInitStages::send_stop_msg2log_module: {
     if (links_[syn::mids::appl2log])
     {
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateProcessEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateProcessEvent > () };
       revnt->set_start (false);
       links_[syn::mids::appl2log]->send_msg (evnt);
     }
@@ -376,8 +374,8 @@ RootModule::appl_deinit_int () -> bool
 }
 
 
-void
-RootModule::update_catch_funcs_int ()
+auto
+RootModule::update_catch_funcs_int () -> void
 {
   super::update_catch_funcs_int ();
 
@@ -389,7 +387,7 @@ RootModule::update_catch_funcs_int ()
       auto* seq_ret = ::libs::iproperties::helpers::cast_event< ::libs::events::ISeqEvent > (msg);
       auto  ret     = seq_ret->get_msg ();
 
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       current_seq_.recv_seq_ = true;
       current_seq_.id_seq_   = seq_ret->get_seq_id ();
       return ret;
@@ -404,8 +402,8 @@ RootModule::update_catch_funcs_int ()
     {
       current_seq_.sync_event_ = true;
 
-      auto ret = ::libs::iproperties::helpers::cast_event< ::libs::events::ISyncEvent > (msg)->get_msg ();
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::ISyncEvent > (msg)->get_msg () };
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       return ret;
     }
 
@@ -422,12 +420,12 @@ RootModule::update_catch_funcs_int ()
     if (forward)
     {
       current_seq_.request_ = true;
-      auto ret              = ::libs::iproperties::helpers::cast_event< ::libs::events::IRequestEvent > (msg)->get_msg ();
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::IRequestEvent > (msg)->get_msg () };
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       return ret;
     }
     //  инверсия, на запрос идет ответ.
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< ::libs::events::IAnswerEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events::IAnswerEvent > () };
     revnt->set_msg (msg);
     return evnt;
   };
@@ -438,8 +436,8 @@ RootModule::update_catch_funcs_int ()
     if (forward)
     {
       current_seq_.answer_ = true;
-      auto ret             = ::libs::iproperties::helpers::cast_event< ::libs::events::IAnswerEvent > (msg)->get_msg ();
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::IAnswerEvent > (msg)->get_msg () };
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       return ret;
     }
     //  инверсия, пришел ответ модулю
@@ -450,7 +448,7 @@ RootModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* main_appl = ::libs::iproperties::helpers::cast_event< syn::ApplicationProp > (appl_event_props_.main_appl_properties_);
+      auto* main_appl { ::libs::iproperties::helpers::cast_event< syn::ApplicationProp > (appl_event_props_.main_appl_properties_) };
       msg->copy (main_appl);
       return {};
     }
@@ -461,7 +459,7 @@ RootModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* info_cpu = ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.info_cpu_);
+      auto* info_cpu { ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.info_cpu_) };
       if (process_state.request_)
       {
         msg->copy (info_cpu);
@@ -485,7 +483,7 @@ RootModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* info_log = ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (appl_event_props_.module_log_);
+      auto* info_log { ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (appl_event_props_.module_log_) };
       if (process_state.request_)
       {
         msg->copy (info_log);
@@ -536,7 +534,7 @@ RootModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto res = links_[syn::mids::appl2mdata]->send_msg (msg, { .sync_ = ilink::syn::CallSyncs::sync, .req_ = ilink::syn::Calls::set });
+      auto res { links_[syn::mids::appl2mdata]->send_msg (msg, { .sync_ = ilink::syn::CallSyncs::sync, .req_ = ilink::syn::Calls::set }) };
       return {};
     }
     return msg;
@@ -544,8 +542,8 @@ RootModule::update_catch_funcs_int ()
 }
 
 
-void
-RootModule::init_proxys_int ()
+auto
+RootModule::init_proxys_int () -> void
 {
   U3_CALL_TRACE_DBG;
   super::init_proxys_int ();
@@ -562,20 +560,23 @@ RootModule::init_proxys_int ()
   }
 
   appl_event_props_.init ();
-  ::libs::utility::checks::throw_ifn (::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (), "instance mem block allocator");
+  
+  ::libs::utility::checks::throw_if (
+    nullptr == ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (), 
+    "instance mem block allocator");
 #endif
 }
 
 
-void
-RootModule::init_links_int (const ::libs::link::appl::InitApplication& info)
+auto
+RootModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   U3_CALL_TRACE_DBG;
-  auto*      main_appl = ::libs::iproperties::helpers::cast_event< syn::ApplicationProp > (appl_event_props_.main_appl_properties_.get ());
-  const auto type_run  = main_appl->is_single_process () ? ::libs::link::details::CodeRuns::dll : ::libs::link::details::CodeRuns::appl;
-  auto       lproxy    = LinkCreatorProxy::instance ();
-  auto       iproxy    = lproxy->impl ();
-  auto       ipstorage = ::libs::iproperties::helpers::get_storage ();
+  auto*      main_appl { ::libs::iproperties::helpers::cast_event< syn::ApplicationProp > (appl_event_props_.main_appl_properties_.get ()) };
+  const auto type_run { main_appl->is_single_process () ? ::libs::link::details::CodeRuns::dll : ::libs::link::details::CodeRuns::appl };
+  auto       lproxy { LinkCreatorProxy::instance () };
+  auto       iproxy { lproxy->impl () };
+  auto       ipstorage { ::libs::iproperties::helpers::get_storage () };
 
   const std::tuple< std::string, std::string, ::libs::link::details::ModuleLinks, std::uint64_t, syn::mids::key_storage_type > create_vals[] = {
     { std::string (libs::ilink::consts::id_module_dll_mlog),
@@ -624,7 +625,7 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info)
     std::make_shared< syn::ILinksProperty > (syn::ILinksProperty::links_type {}));
 
   constexpr std::chrono::milliseconds dbg_delay_process { 100 };
-  std::uint32_t                       create_counter = 0;
+  std::uint32_t                       create_counter { 0 };
   for (const auto& [dll_name, subsys_name, subsys_id, buf_size, link_id] : create_vals)
   {
     U3_CALL_TRACE_INFO ("create counter:{} dll_name:{}", create_counter, dll_name);
@@ -646,8 +647,8 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info)
   //  Разделяем созданные интерфейсы между всей системой через объект "свойства"
   {
     // std::this_thread::sleep_for (dbg_delay_process);
-    auto* ilinks = ::libs::iproperties::helpers::get_prop_links ();
-    auto& links  = ilinks->update_links_lockfree ();
+    auto* ilinks { ::libs::iproperties::helpers::get_prop_links () };
+    auto& links { ilinks->update_links_lockfree () };
     for (const auto& [dll_name, subsys_name, subsys_id, buf_size, link_id] : create_vals)
     {
       links.set (link_id, links_[link_id]);
@@ -655,7 +656,7 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info)
   }
 
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
         ::libs::events_base::props::modules::log::LogLevels::info,
@@ -668,7 +669,7 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info)
   }
 
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::PropertyStorageModuleEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::PropertyStorageModuleEvent > () };
     links_[syn::mids::appl2storage]->send_msg (evnt);
   }
 
@@ -697,7 +698,7 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info)
   for (const auto& [link_id] : start_vals)
   {
     U3_XLOG_DBG ("start subsystem:{}", to_string (link_id));
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateProcessEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateProcessEvent > () };
     revnt->set_start (true);
     links_[link_id]->send_msg (evnt);
   }

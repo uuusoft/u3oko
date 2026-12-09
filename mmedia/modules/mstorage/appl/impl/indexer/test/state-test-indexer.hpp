@@ -30,7 +30,7 @@ class StateTestIndexer : public ::libs::events_storage::events::BaseStorageEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "modules/mstorage/appl/impl/indexer/test/state-test-indexer";
+    static constexpr const char*            chret { "modules/mstorage/appl/impl/indexer/test/state-test-indexer" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -38,7 +38,7 @@ class StateTestIndexer : public ::libs::events_storage::events::BaseStorageEvent
   objects_type objects_;   //<
 
   protected:
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -47,11 +47,11 @@ class StateTestIndexer : public ::libs::events_storage::events::BaseStorageEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 };
 }   // namespace modules::mstorage::appl::impl::indexer::test
 

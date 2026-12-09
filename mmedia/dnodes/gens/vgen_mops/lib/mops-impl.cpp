@@ -10,10 +10,10 @@
 
 namespace dnodes::gens::vgen_mops::lib
 {
-void
-MopsImpl::init ()
+auto
+MopsImpl::init () -> void
 {
-  auto ioptim = ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl ();
+  auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
   cmp_get_const_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCmpGTConstAlg::val_key));
   pthreads_      = ::libs::iproperties::helpers::get_shared_prop_os ()->get_mcalls_lockfree ();
@@ -22,40 +22,42 @@ MopsImpl::init ()
 }
 
 
-void
-MopsImpl::set_props (syn::VideoMorphologyProp::craw_ptr props)
+auto
+MopsImpl::set_props (syn::VideoMorphologyProp::craw_ptr props) -> void
 {
-  ::libs::utility::checks::throw_ifn (props);
+  ::libs::utility::checks::throw_if (nullptr == props);
   props_ = props;
 }
 
 
-void
-MopsImpl::set_transform_info (syn::TransformInfo* tranform_info)
+auto
+MopsImpl::set_transform_info (syn::TransformInfo* tranform_info) -> void
 {
   transinfo_ = tranform_info;
 }
 
 
-void
-MopsImpl::itransform (const syn::NodeID& id_node, ::libs::bufs::Bufs& bufs)
+auto
+MopsImpl::itransform (
+  const syn::NodeId&  id_node,
+  ::libs::bufs::Bufs& bufs) -> void
 {
   morph_helper_.set_transform_info (transinfo_);
 
   for (const auto& b2b : props_->diffs_)
   {
-    const auto&                               sindx = b2b.sindx_diff_;
-    const auto&                               dindx = b2b.bindx_diff_;
-    ::utils::dbufs::video::IVideoBuf::raw_ptr psrc  = bufs[sindx];
+    const auto&             sindx { b2b.sindx_diff_ };
+    const auto&             dindx { b2b.bindx_diff_ };
+    syn::IVideoBuf::raw_ptr psrc { bufs[sindx] };
 
     if (!psrc || psrc->get_flag (::utils::dbufs::BufFlags::empty))
     {
       continue;
     }
 
-    ::libs::bufs::alloc_buf_by_indx (&bufs, dindx, psrc);
+    ::libs::bufs::alloc_buf_at_indx (&bufs, dindx, psrc);
 
-    ::utils::dbufs::video::IVideoBuf::raw_ptr pdst = bufs[dindx];
+    ::utils::dbufs::video::IVideoBuf::raw_ptr pdst { bufs[dindx] };
     if (dindx != sindx)
     {
       pdst->clone (psrc, 100.0F);
@@ -82,13 +84,13 @@ MopsImpl::itransform (const syn::NodeID& id_node, ::libs::bufs::Bufs& bufs)
 }
 
 
-void
+auto
 MopsImpl::bin_buf (
-  const syn::NodeID&                id_node,
+  const syn::NodeId&                id_node,
   const syn::MorphBuffInfo&         b2b,
   const std::int16_t                bound,
   const std::int16_t                val,
-  ::utils::dbufs::video::IVideoBuf* pdst)
+  ::utils::dbufs::video::IVideoBuf* pdst) -> void
 {
   ::libs::optim::io::MCallInfo cinfo;
 

@@ -7,7 +7,7 @@
 #include "../-modules-includes-int.hpp"
 #include "-module-log-includes.hpp"
 
-#include "appl/-log-module-syn.hpp"
+#include "appl/-module-log-appl-syn.hpp"
 #include "appl/-module-log-const-vals.hpp"
 #include "appl/log-module.hpp"
 

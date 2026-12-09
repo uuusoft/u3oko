@@ -15,7 +15,7 @@ class StateProcessEventExt final : public ::libs::link::StateProcessEvent
   StateProcessEventExt ()          = default;
   virtual ~StateProcessEventExt () = default;
 
-  void reset ();
+  auto reset () -> void;
 
   ::libs::link::ILink::ptr source_;   //< Источник события Используется для завершения транзакции
   ::libs::link::ILink::ptr dest_;     //< Получатель события Используется для его обработки и формирования результат
@@ -27,5 +27,5 @@ class StateProcessEventExt final : public ::libs::link::StateProcessEvent
 
 /// Вспомогательная функция для преобразования структуры в строку
 /// Для трассировки
-std::string to_string (const StateProcessEventExt&);
+auto to_string (const StateProcessEventExt&) -> std::string;
 }   // namespace libs::ilink::appl

@@ -26,8 +26,7 @@ class TypeObjectId
   friend class boost::serialization::access;
 
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const TypeObjectId&) -> void;

@@ -27,8 +27,8 @@ class BufAllocatorProxy final
 
   /// Функция получения экземпляра заместителя
   /// \param[in]  dll_path путь к загружаемому коду реализации
-  static BufAllocatorProxy::raw_ptr
-  instance (const std::string& dll_path)
+  static auto
+  instance (const std::string& dll_path) -> BufAllocatorProxy::raw_ptr
   {
     static BufAllocatorProxy g_inst (dll_path);
     return &g_inst;
@@ -36,12 +36,12 @@ class BufAllocatorProxy final
 
   /// Функция получения реализации по управлению буферам (реализации является гарантированно одиночкой для всего процесса системы)
   /// \return   реализацию
-  IBufAllocator::raw_ptr
-  impl ()
+  auto
+  impl () -> IBufAllocator::raw_ptr
   {
-    ::libs::utility::checks::throw_ifn ((bool) creator_);
+    ::libs::utility::checks::throw_if (false == (bool) creator_);
     IBufAllocator::raw_ptr _ret = creator_ ();
-    ::libs::utility::checks::throw_ifn (_ret);
+    ::libs::utility::checks::throw_if (nullptr == _ret);
     return _ret;
   }
 
@@ -58,7 +58,7 @@ class BufAllocatorProxy final
     lib_.load (cpath.string (), boost::dll::load_mode::rtld_now | boost::dll::load_mode::search_system_folders);
     creator_ = boost::dll::import_symbol< raw_create_buf_func_type > (lib_, "create_dbufs_impl");
 #endif
-    ::libs::utility::checks::throw_ifn ((bool) creator_);
+    ::libs::utility::checks::throw_if (false == (bool) creator_);
   }
 
   ~BufAllocatorProxy () = default;

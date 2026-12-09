@@ -20,7 +20,7 @@ auto
 ISharedProperty::cast2top () -> void*
 {
   auto ret = cast2top_int ();
-  ::libs::utility::checks::throw_ifn (ret);
+  ::libs::utility::checks::throw_if (nullptr == ret);
   return ret;
 }
 

@@ -8,23 +8,26 @@
 namespace libs::utility::utils
 {
 /// Функция проверки значения формата плавающей точки одинарной точности на вырожденность
-inline void
-check_float (float* val, float def_val = 0.0F)
+inline auto
+check_float (float* val, float def_val = 0.0F) -> void
 {
   ::libs::utility::checks::throw_ifn (val);
-  const bool res = std::isnormal (*val);
-  //  if its SNAN, QNAN or denorm reset to 0.0F
+  const bool res { std::isnormal (*val) };
   if (!res)
   {
-    ::libs::utility::checks::throw_exception ("failed");
+    ::libs::utility::checks::test (false, U3_FORMAT ("reset to :{} denormal:{}", def_val, *val));
+    //  if its SNAN, QNAN or denorm reset to 0.0F
     *val = def_val;
   }
 }
 
 /// Функция безопасной коррекции значения в заданный диапазон
 template< typename TTVal >
-void
-check_bound (TTVal& val, const TTVal& min, const TTVal& max)
+auto
+check_bounds_inplace (
+  TTVal&       val,
+  const TTVal& min,
+  const TTVal& max) -> void
 {
   val = std::max< TTVal > (min, val);
   val = std::min< TTVal > (max, val);
@@ -32,11 +35,14 @@ check_bound (TTVal& val, const TTVal& min, const TTVal& max)
 
 /// Функция безпоасной коррекции значения в диапазон
 template< typename TTVal >
-TTVal
-ret_check_bound (const TTVal& val, const TTVal& min, const TTVal& max)
+auto
+check_bounds (
+  const TTVal& val,
+  const TTVal& min,
+  const TTVal& max) -> TTVal
 {
-  TTVal ret = val;
-  check_bound (ret, min, max);
+  TTVal ret { val };
+  check_bounds_inplace (ret, min, max);
   return ret;
 }
 }   // namespace libs::utility::utils

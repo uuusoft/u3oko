@@ -10,12 +10,15 @@
 
 namespace modules::mevents::appl
 {
-void
-free_error_callback (void* parg, int code, const char* msg)
+auto
+free_error_callback (
+  void*       parg,
+  int         code,
+  const char* msg) -> void
 {
   U3_CALL_TRACE;
-  auto*             parent     = ::libs::utility::casts::reinterpret_cast_helper< EventsModule* > (parg);
-  const std::string error_text = std::string (msg) + ", " + std::to_string (code);
+  auto*             parent { ::libs::utility::casts::reinterpret_cast_helper< EventsModule* > (parg) };
+  const std::string error_text { std::string (msg) + ", " + std::to_string (code) };
   parent->error_callback (error_text);
 }
 
@@ -24,6 +27,7 @@ EventsModule::EventsModule ()
 {
   U3_CALL_TRACE_DBG;
   module_id_ = ::libs::ilink::consts::id_events;
+
 #if (U3_COMMERCIAL_PART == 1)
   impl_ = std::make_unique< impls::sqlite::SqliteEventModuleImpl > ();
 #else
@@ -118,7 +122,7 @@ process_error (
   U3_CALL_TRACE;
   try
   {
-    auto* props = ::libs::iproperties::helpers::cast_event< syn::OpsStatusEvent > (msg);
+    auto* props { ::libs::iproperties::helpers::cast_event< syn::OpsStatusEvent > (msg) };
     ::libs::utility::checks::throw_ifn (props, U3_FORMAT ("failed cast to OpsStatusEvent:{}", info));
     props->set_ops_status (::libs::events_base::OpsStatus::failed);
     props->set_ops_info (std::string (info));

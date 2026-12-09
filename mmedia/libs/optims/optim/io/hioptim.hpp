@@ -18,6 +18,7 @@ class hioptim final
     func_type*    pfunct        = nullptr,
     std::uint32_t block_align_x = 1,
     std::uint32_t block_align_y = 1) :
+
     pfunc_ (pfunct),
     block_align_x_ (block_align_x),
     block_align_y_ (block_align_y)
@@ -35,29 +36,29 @@ class hioptim final
   auto
   get () const -> ::libs::optim::io::mtcall_func
   {
-    ::libs::utility::checks::throw_ifn (self_test ());
-    const ::libs::optim::io::mtcall_func ret = pfunc_->load ();
+    ::libs::utility::checks::throw_if (false == self_test ());
+    const ::libs::optim::io::mtcall_func ret { pfunc_->load () };
     return ret;
   }
 
   auto
   set (::libs::optim::io::mtcall_func pfunct) -> void
   {
-    ::libs::utility::checks::throw_ifn (self_test ());
+    ::libs::utility::checks::throw_if (false == self_test ());
     pfunc_->store (pfunct);
   }
 
   auto
   set_algoritm_name (const std::string& id) -> void
   {
-    ::libs::utility::checks::throw_ifn (!id.empty ());
+    ::libs::utility::checks::throw_if (id.empty ());
     id_func_ = id;
   }
 
   auto
   get_algoritm_name () const -> std::string
   {
-    ::libs::utility::checks::throw_ifn (!id_func_.empty ());
+    ::libs::utility::checks::throw_if (id_func_.empty ());
     return id_func_;
   }
 

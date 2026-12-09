@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CVec2Image1Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.gen.vec2image1";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.gen.vec2image1";
 
   CVec2Image1Alg ()
   {

@@ -23,23 +23,23 @@ class MouseButtonUpEvent : public BaseGUIEvent
   U3_ADD_DELETE_MOVE_COPY (MouseButtonUpEvent)
 
   explicit MouseButtonUpEvent (
-    const Acessor&              = Acessor (0),
-    const TypeMouseButton& type = TypeMouseButton (),
-    utils::IPos::ptr       pos  = utils::IPos::ptr ());
+    const Acessor&         = Acessor (0),
+    const TypeMouseButton& = TypeMouseButton (),
+    utils::IPos::ptr       = utils::IPos::ptr ());
 
   virtual ~MouseButtonUpEvent ();
 
-  virtual TypeEvents get_type () const override;
+  auto get_type () const -> TypeEvents override;
 
-  TypeMouseButton  get_type_button () const;
-  void             set_type_button (const TypeMouseButton&);
-  utils::IPos::ptr get_pos () const;
-  void             set_pos (const utils::IPos::ptr&);
+  auto get_type_button () const -> TypeMouseButton;
+  auto set_type_button (const TypeMouseButton&) -> void;
+  auto get_pos () const -> utils::IPos::ptr;
+  auto set_pos (const utils::IPos::ptr&) -> void;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_gui/events/props/mouse-button-up-event";
+    static constexpr const char*            chret { "libs/events_gui/events/props/mouse-button-up-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -53,12 +53,12 @@ class MouseButtonUpEvent : public BaseGUIEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_gui::events
 

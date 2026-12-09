@@ -22,17 +22,23 @@ class TestEventModuleImpl : public IEventModuleImpl
   }
 
   auto
-  add_event2base_impl (syn::IEvent::ptr&, syn::AddEvent2EventsMsg::raw_ptr) -> void override
+  add_event2base_impl (
+    syn::IEvent::ptr&,
+    syn::AddEvent2EventsMsg::raw_ptr) -> void override
   {
   }
 
   auto
-  get_data_graphs_impl (syn::IEvent::ptr&, syn::GetDataGraphsEventsMsg::raw_ptr) -> void override
+  get_data_graphs_impl (
+    syn::IEvent::ptr&,
+    syn::GetDataGraphsEventsMsg::raw_ptr) -> void override
   {
   }
 
   auto
-  get_events_from_base_impl (syn::IEvent::ptr&, syn::GetEventsFromBase::raw_ptr) -> void override
+  get_events_from_base_impl (
+    syn::IEvent::ptr&,
+    syn::GetEventsFromBase::raw_ptr) -> void override
   {
   }
 };

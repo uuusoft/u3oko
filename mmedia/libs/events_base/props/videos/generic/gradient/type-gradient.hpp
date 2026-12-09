@@ -21,6 +21,6 @@ enum class Gradients : std::uint32_t
   unknown          = 0xFF    //<
 };
 
-void      tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Gradients& src);
+auto      tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Gradients& src) -> void;
 Gradients tag_invoke (::boost::json::value_to_tag< Gradients >, const ::boost::json::value& jvs);
 }   // namespace libs::events_base::props::videos::generic::gradient

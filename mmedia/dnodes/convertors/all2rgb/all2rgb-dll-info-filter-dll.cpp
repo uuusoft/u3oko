@@ -15,11 +15,11 @@ InfoFilter::InfoFilter ()
 }
 
 
-void
-InfoFilter::init ()
+auto
+InfoFilter::init () -> void
 {
   rprops_ = ::libs::iproperties::helpers::create_event_in_list< syn::VideoConvertProp > (ef_props_);
-  // str2props_.insert ({ ef_props_.front ()->get_mid (), rprops_ });
+
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 }
 }   // namespace dnodes::convertors::all2rgb

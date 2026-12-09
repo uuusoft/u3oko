@@ -8,8 +8,7 @@
 
 namespace libs::events_base::runtime::interf
 {
-BaseInterfEvent::BaseInterfEvent (const Acessor& pha) :
-  active_ (false)
+BaseInterfEvent::BaseInterfEvent (const Acessor& pha)
 {
 }
 
@@ -21,8 +20,8 @@ BaseInterfEvent::get_mid_int () const -> const ::libs::events::IEvent::hid_type&
 }
 
 
-void
-BaseInterfEvent::set_active (bool active)
+auto
+BaseInterfEvent::set_active (bool active) -> void
 {
   active_ = active;
 }
@@ -35,8 +34,8 @@ BaseInterfEvent::is_active () const -> bool
 }
 
 
-void
-BaseInterfEvent::set_available (bool enable)
+auto
+BaseInterfEvent::set_available (bool enable) -> void
 {
   available_ = enable;
 }
@@ -56,8 +55,8 @@ BaseInterfEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::
 }
 
 
-void
-BaseInterfEvent::copy_int (const IEvent::craw_ptr src)
+auto
+BaseInterfEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BaseInterfEvent > (src);
   super::copy_int (src);
@@ -68,8 +67,8 @@ BaseInterfEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-BaseInterfEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+BaseInterfEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP (super);
   arh& BOOST_SERIALIZATION_NVP (impl_);

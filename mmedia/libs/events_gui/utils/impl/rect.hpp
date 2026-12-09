@@ -31,11 +31,11 @@ class Rect : public IRect
   {
   }
 
-  void
-  set (IPos::craw_ptr pos, ISize::craw_ptr size)
+  auto
+  set (IPos::craw_ptr pos, ISize::craw_ptr size) -> void
   {
-    ::libs::utility::checks::throw_ifn ((bool) pos);
-    ::libs::utility::checks::throw_ifn ((bool) size);
+    ::libs::utility::checks::throw_if (false == (bool) pos);
+    ::libs::utility::checks::throw_if (false == (bool) size);
     pos_.set (pos->get_x (), pos->get_y ());
     size_.set (size->get_width (), size->get_height ());
     return;

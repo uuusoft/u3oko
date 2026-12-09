@@ -27,27 +27,27 @@ class BaseNodesDataEvent : public BaseDataEvent
   U3_ADD_MAKE_SHARED_THIS (BaseNodesDataEvent)
   U3_ADD_DELETE_MOVE_COPY (BaseNodesDataEvent)
 
-  explicit BaseNodesDataEvent (const Acessor& = Acessor (0), id_graph_type id_graph = id_graph_type ());
+  explicit BaseNodesDataEvent (const Acessor& = Acessor (0), id_graph_type = id_graph_type ());
   virtual ~BaseNodesDataEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_media/events/base-nodes-data-event";
+    static constexpr const char*            chret { "libs/events_media/events/base-nodes-data-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
 
-  const id_graph_type& get_id_graph () const;
-  void                 set_id_graph (id_graph_type&& id);
-  bool                 check () const;
+  auto get_id_graph () const -> const id_graph_type&;
+  auto set_id_graph (id_graph_type&&) -> void;
+  auto check () const -> bool;
 
   protected:
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -58,9 +58,9 @@ class BaseNodesDataEvent : public BaseDataEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 };
 }   // namespace libs::events_media::events
 

@@ -6,16 +6,14 @@
 */
 
 #ifdef U3_COMPILER_MSC
-
 // #pragma warning(disable : 4996)
-
-#elif defined(U3_COMPILER_GNUC)
-
-#elif defined(U3_COMPILER_CLANG)
+#elifdef U3_COMPILER_GNUC
+//
+#elifdef U3_COMPILER_CLANG
 
 #  if __clang_major__ >= 21
 // boost serilization polymorph virtual destructor vs finall word
-#    pragma GCC diagnostic ignored "-Wunnecessary-virtual-specifier"
+// #    pragma GCC diagnostic ignored "-Wunnecessary-virtual-specifier"
 #  endif
 
 #endif

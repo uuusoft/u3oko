@@ -74,7 +74,7 @@ OutProcLoaderCode::unload_int (bool force) -> bool
 void
 OutProcLoaderCode::set_name_lib (const std::string& name_lib)
 {
-  ::libs::utility::checks::throw_ifn (!name_lib.empty ());
+  ::libs::utility::checks::throw_if (name_lib.empty ());
   lib_name_ = name_lib;
 }
 }   // namespace libs::ilink::loader

@@ -212,9 +212,11 @@ websocket_session_ssl::on_write (
   {
     size_pending_send_ -= U3_CAST_INT64 (send_queue_.front ()->size ());
 
-    ::libs::utility::checks::throw_ifn (
-      size_pending_send_ >= 0,
-      U3_FORMAT ("invalid pending data size {} {}", size_pending_send_.load (), bytes_transferred));
+    ::libs::utility::checks::throw_if (
+      size_pending_send_ < 0,
+      U3_FORMAT ("invalid pending data size :{} :{}",
+                 size_pending_send_.load (),
+                 bytes_transferred));
 
     send_queue_.erase (send_queue_.begin ());
   }

@@ -25,13 +25,14 @@ InProcLoaderCode::~InProcLoaderCode ()
 }
 
 
-void
+auto
 InProcLoaderCode::load_int (
   const syn::CreateInfo* info,
   const std::string&     name_proc,
-  const std::string&     name_lib)
+  const std::string&     name_lib) -> void
 {
   info_ = info;
+
   if (is_load_int ())
   {
     return;
@@ -75,18 +76,18 @@ InProcLoaderCode::unload_int (bool force) -> bool
 }
 
 
-void
-InProcLoaderCode::thread_func_impl (std::uint32_t indx_thread)
+auto
+InProcLoaderCode::thread_func_impl (std::uint32_t indx_thread) -> void
 {
   ::libs::utility::thread::set_thread_priority (std::this_thread::get_id (), ::libs::utility::thread::Priorities::high);
 
   boost::filesystem::path fullpath (::libs::iproperties::appl_paths::get_current_folder ());
-  const auto&             sfullpath = fullpath.string ();
+  const auto&             sfullpath { fullpath.string () };
 
   thread_appl_ = std::make_unique< ::libs::link::appl::IApplicationProxy > (sfullpath, lib_name_);
 
-  auto impl = thread_appl_->impl ();
-  ::libs::utility::checks::throw_ifn ((bool) impl, "empty thread impl");
+  auto impl { thread_appl_->impl () };
+  ::libs::utility::checks::throw_if (false == (bool) impl, "empty thread impl");
 
   ::libs::link::appl::InitApplication info;
 
@@ -100,19 +101,19 @@ InProcLoaderCode::thread_func_impl (std::uint32_t indx_thread)
 }
 
 
-void
-InProcLoaderCode::thread_postfunc_impl (std::uint32_t indx_thread)
+auto
+InProcLoaderCode::thread_postfunc_impl (std::uint32_t indx_thread) -> void
 {
   thread_done_.store (true);
-  ::libs::utility::checks::throw_ifn ((bool) thread_appl_);
-  ::libs::utility::checks::throw_ifn (thread_appl_->impl ());
+  ::libs::utility::checks::throw_if (false == (bool) thread_appl_);
+  ::libs::utility::checks::throw_if (nullptr == thread_appl_->impl ());
 }
 
 
-void
-InProcLoaderCode::set_name_lib (const std::string& name_lib)
+auto
+InProcLoaderCode::set_name_lib (const std::string& name_lib) -> void
 {
-  ::libs::utility::checks::throw_ifn (!name_lib.empty ());
+  ::libs::utility::checks::throw_if (name_lib.empty ());
   lib_name_ = name_lib;
 }
 }   // namespace libs::ilink::loader

@@ -5,7 +5,7 @@
 
 u3_add_target_dylib(
     TARGET_NAME fake_vgen-vss
-    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/sources/fake_vgen/source
+    SOURCE_PATH ${U3_PATH_ROOT}/dnodes/sources/fake_vgen
     OUTPUT_NAME vss_fake_vgen
     FORCE_TO_DYLIB FALSE
     USE_EXACTLY_SOURCE_FILES FALSE

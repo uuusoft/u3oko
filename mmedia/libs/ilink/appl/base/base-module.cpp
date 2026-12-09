@@ -8,6 +8,12 @@
 #include "../-libs-ilink-appl-includes-int.hpp"
 #include "base-module.hpp"
 
+namespace libs::ilink::appl::base::consts::placeholders
+{
+inline const std::string machine_name { "UUU_XML_ID__________MACHINE__________NAME__________ID__________PLACEHOLDER" };
+inline const std::string machine_guid { "UUU_XML_ID__________MACHINE__________GUID__________ID__________PLACEHOLDER" };
+}   // namespace libs::ilink::appl::base::consts::placeholders
+
 namespace libs::ilink::appl::base
 {
 BaseModule::BaseModule ()
@@ -26,8 +32,8 @@ BaseModule::~BaseModule ()
 }
 
 
-void
-register_events_for_module ()
+auto
+register_events_for_module () -> void
 {
   ::libs::events::register_events_in_archives ();
   ::libs::events_base::register_events_in_archives ();
@@ -41,25 +47,26 @@ register_events_for_module ()
 }
 
 
-void
-update_template_for_application (const std::string& path2folder, const std::string& name)
+auto
+update_template_for_application (
+  const std::string& path2folder,
+  const std::string& name) -> void
 {
-  const auto                          bcid = boost::uuids::random_generator () ();
+  const auto                          bcid { boost::uuids::random_generator () () };
   const ::libs::utility::utils::cuuid machine_cid (bcid);
 
   const ::libs::utility::strings::syn::replace_val_type tmps2vals[] = {
-    { "UUU_XML_ID__________MACHINE__________NAME__________ID__________PLACEHOLDER", ::libs::utility::utils::to_string (machine_cid) },
-    { "UUU_XML_ID__________MACHINE__________GUID__________ID__________PLACEHOLDER", ::boost::lexical_cast< std::string > (machine_cid.get_raw_uuid_vals ()) }
+    { consts::placeholders::machine_name, ::libs::utility::utils::to_string (machine_cid) },
+    { consts::placeholders::machine_guid, ::boost::lexical_cast< std::string > (machine_cid.get_raw_uuid_vals ()) }
   };
 
-  const auto counter_ops = ::libs::utility::files::replace_strings_in_files (
-    path2folder,
-    tmps2vals,
-    std::size (tmps2vals));
-
-  ::libs::utility::checks::test (
-    counter_ops > 0U,
-    U3_FORMAT ("failed, zero replace in templates {} {}", counter_ops, path2folder));
+  if (::libs::utility::files::replace_strings_in_files (
+        path2folder,
+        tmps2vals,
+        std::size (tmps2vals)) <= 0)
+  {
+    ::libs::utility::checks::test (false, U3_FORMAT ("failed, zero replace in templates {}", path2folder));
+  }
 }
 
 
@@ -69,12 +76,12 @@ BaseModule::load_events_props ()
   const std::string                        name ("sign-ready-init-appl.xml");
   ::libs::iproperties::xml::InitLoaderInfo helper_info (paths_);
   ::libs::iproperties::xml::Loader         helper_xml (helper_info);
-  const auto                               active_paths = paths_->get_path (::libs::iproperties::appl_paths::Paths::active_appl_module);
+  const auto                               active_paths { paths_->get_path (::libs::iproperties::appl_paths::Paths::active_appl_module) };
 
   if (!helper_xml.is_file_exist (name, ::libs::iproperties::appl_paths::Paths::active_appl_module))
   {
     U3_XLOG_MARK ("file {} not found -> create new application instance", name, active_paths);
-    const auto templates_paths = paths_->get_path (libs::iproperties::appl_paths::Paths::templates_appl_module);
+    const auto templates_paths { paths_->get_path (libs::iproperties::appl_paths::Paths::templates_appl_module) };
     U3_XLOG_MARK ("prepare assets {} to folder {}", templates_paths, active_paths);
 
     ::libs::iproperties::xml::helpers::copy_files (
@@ -99,25 +106,25 @@ BaseModule::load_events_props ()
   }
 
   {
-    auto* log_appl        = ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (appl_event_props_.module_log_);
+    auto* log_appl { ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (appl_event_props_.module_log_) };
     syn::log::g_log_level = ::libs::events_base::props::modules::log::from_raw_val (log_appl->get_val (syn::LogVals::log_level));
   }
 }
 
 
-void
-BaseModule::update_events_props ()
+auto
+BaseModule::update_events_props () -> void
 {
-  auto*                           orinfo = ::libs::iproperties::helpers::get_shared_prop_os ();
+  auto*                           orinfo { ::libs::iproperties::helpers::get_shared_prop_os () };
   syn::ISharedProperty::lock_type lock (orinfo->get_sync ());
   if (orinfo->get_appl_lockfree ())
   {
     return;
   }
 
-  auto* main_appl = ::libs::iproperties::helpers::cast_event< syn::ApplicationProp > (appl_event_props_.main_appl_properties_);
-  auto* log_appl  = ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (appl_event_props_.module_log_);
-  auto* info_cpu  = ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.info_cpu_);
+  auto* main_appl { ::libs::iproperties::helpers::cast_event< syn::ApplicationProp > (appl_event_props_.main_appl_properties_) };
+  auto* log_appl { ::libs::iproperties::helpers::cast_event< syn::PropertyLogModuleEvent > (appl_event_props_.module_log_) };
+  auto* info_cpu { ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.info_cpu_) };
   // auto* storage_appl = ::libs::iproperties::helpers::cast_event< ::libs::events_base::props::modules::storage::PropertyStorageModuleEvent > (appl_event_props_.storage_module_);
 
   orinfo->set_appl_lockfree (main_appl);
@@ -146,7 +153,7 @@ BaseModule::update_events_props ()
 auto
 BaseModule::get_recv_link () -> recv_links_type
 {
-  auto ret = get_recv_link_int ();
+  auto ret { get_recv_link_int () };
   ::libs::utility::checks::test (!ret.empty (), "BaseModule::get_recv_link empty ret");
   return ret;
 }

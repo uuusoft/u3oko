@@ -16,11 +16,11 @@ InfoFilter::InfoFilter ()
 }
 
 
-void
-InfoFilter::init ()
+auto
+InfoFilter::init () -> void
 {
   rprops_ = ::libs::iproperties::helpers::create_event_in_list< syn::VideoDetectProp > (ef_props_);
-  // str2props_.insert ({ ef_props_.front ()->get_mid (), rprops_ });
+
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 
   {
@@ -38,7 +38,7 @@ InfoFilter::init ()
   }
 
   {
-    auto morph_op = libs::events_base::props::videos::generic::morph::str2type_morph_op (rprops_->id_morph_op_);
+    auto morph_op { libs::events_base::props::videos::generic::morph::str2type_morph_op (rprops_->id_morph_op_) };
 
     syn::MorphOperationParams morph_param (
       morph_op,
@@ -59,8 +59,8 @@ InfoFilter::init ()
 }
 
 
-void
-InfoFilter::sync_int (bool force)
+auto
+InfoFilter::sync_int (bool force) -> void
 {
   if (synced_ && !force)
   {
@@ -81,10 +81,10 @@ InfoFilter::sync_int (bool force)
   }
 
   {
-    const auto                morph_op = libs::events_base::props::videos::generic::morph::str2type_morph_op (rprops_->id_morph_op_);
+    const auto                morph_op { libs::events_base::props::videos::generic::morph::str2type_morph_op (rprops_->id_morph_op_) };
     syn::MorphOperationParams morph_param (morph_op, rprops_->size_core_morph_op_, 0, 1);
-    auto&                     last    = mops_props_.diffs_.back ();
-    auto&                     last_op = last.morph_operations_.back ();
+    auto&                     last { mops_props_.diffs_.back () };
+    auto&                     last_op { last.morph_operations_.back () };
 
     last.sindx_diff_ = rprops_->bufs_.indx_dbuf_;
     last.bindx_diff_ = rprops_->bufs_.indx_dbuf_;

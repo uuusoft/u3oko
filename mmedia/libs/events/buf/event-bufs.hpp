@@ -15,7 +15,7 @@ using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_
 namespace libs::events::buf
 {
 /// Функция проверка валидности узла для загрузки буфера
-bool is_valid_node (const ::pugi::xml_named_node_iterator& node);
+auto is_valid_node (const ::pugi::xml_named_node_iterator&) -> bool;
 
 /// Сохранение параметров стандартного буфера для всех свойств
 struct EventBufs {
@@ -28,7 +28,7 @@ struct EventBufs {
 
   virtual ~EventBufs () = default;
 
-  void check (bool = true, bool = true);
+  auto check (bool = true, bool = true) -> void;
 
   syn::persistent_off_buf_type indx_sbuf_;   //< Индекс буфера-источника
   syn::persistent_off_buf_type indx_dbuf_;   //< Индекс буфера-назначения
@@ -41,7 +41,7 @@ struct EventBufs {
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const EventBufs&) -> void;

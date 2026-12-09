@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CAddConstAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.ops.add_const";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.ops.add_const";
 
   CAddConstAlg ()
   {

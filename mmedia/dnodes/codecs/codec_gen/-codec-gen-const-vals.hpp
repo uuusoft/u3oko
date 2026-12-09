@@ -7,5 +7,5 @@
 
 namespace dnodes::codecs::codec_gen::consts
 {
-inline constexpr std::uint64_t id_frame = 0x5555555F534F4654LL;   //< Идентификатор структуры, которая предворяет каждый сжатый кадр aka UUU_SOFT
+inline constexpr std::uint64_t id_frame { 0x5555555F534F4654LL };   //< Идентификатор структуры, которая предворяет каждый сжатый кадр aka UUU_SOFT
 }

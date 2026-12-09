@@ -32,13 +32,13 @@ class SourceImpl final : public ::dnodes::sources::gen_lib::ISourceImpl
   auto stop_capture () -> void;
 
   // ISourceImpl
-  virtual auto init_int () -> void override;
-  virtual auto start_int () -> void override;
-  virtual auto stop_int () -> void override;
-  virtual auto get_sources_int (std::vector< syn::DataSourceInfo >&) -> void override;
-  virtual auto get_raw_data_int (syn::pkeys2bufs_type&, syn::tevents_type*) -> void override;
-  virtual void set_cpu_int (::libs::utility::sys::cpu::CpuExts) override;
-  virtual void update_source_info_int (const ::dnodes::sources::gen_lib::SourceImplInfo&) override;
+  auto init_int () -> void override;
+  auto start_int () -> void override;
+  auto stop_int () -> void override;
+  auto get_sources_int (std::vector< syn::DataSourceInfo >&) -> void override;
+  auto get_raw_data_int (syn::pkeys2bufs_type&, syn::tevents_type*) -> void override;
+  auto set_cpu_int (::libs::utility::sys::cpu::CpuExts) -> void override;
+  auto update_source_info_int (const ::dnodes::sources::gen_lib::SourceImplInfo&) -> void override;
 
   camera_impl_type           v4l2_impl_;                                                          //<
   bool                       v4l2_init_ { false };                                                //< Флаг инициализации устройства v4l2

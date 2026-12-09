@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class I420ToRgb24Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.convert.i420_rgb24";
+  inline static constexpr const char* val_key = "libs.optim.convert.i420_rgb24";
 
   I420ToRgb24Alg ()
   {

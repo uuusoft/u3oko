@@ -5,7 +5,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // EAI-REFACT
-#include "mmedia/dnodes/codecs/vcodec_gen/source/funcs/dll-generic-codec-funcs.hpp"
+#include "mmedia/dnodes/codecs/vcodec_gen/funcs/dll-generic-codec-funcs.hpp"
 
 namespace libs::proxy::syn
 {

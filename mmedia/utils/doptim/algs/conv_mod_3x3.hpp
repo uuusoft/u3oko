@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CConvMod3x3Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.conv.base.mod_b3x3";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.conv.base.mod_b3x3";
 
   CConvMod3x3Alg ()
   {

@@ -60,11 +60,11 @@ namespace libs::properties::vers::links
 {
 struct pair_hash {
   template< class T1, class T2 >
-  std::size_t
-  operator() (const std::pair< T1, T2 >& p) const
+  auto
+  operator() (const std::pair< T1, T2 >& p) const -> std::size_t
   {
-    const auto h1 = std::hash< std::uint32_t > {}(U3_CAST_UINT32_FORCE (p.first));
-    const auto h2 = std::hash< std::uint32_t > {}(U3_CAST_UINT32_FORCE (p.second));
+    const auto h1 { std::hash< std::uint32_t > {}(U3_CAST_UINT32_FORCE (p.first)) };
+    const auto h2 { std::hash< std::uint32_t > {}(U3_CAST_UINT32_FORCE (p.second)) };
     return U3_CAST_UINT32_FORCE (h1) ^ (U3_CAST_UINT32_FORCE (h2) << 1);
   }
 };
@@ -87,10 +87,13 @@ struct LinksApplication final {
   }
 
   template< typename TTLinkPtrRsp >
-  void
-  copy_links (const LinksApplication< TTLinkPtrRsp >& rsh, bool debug = false)
+  auto
+  copy_links (
+    const LinksApplication< TTLinkPtrRsp >& rsh,
+    bool                                    debug = false) -> void
   {
     std::scoped_lock lock (threadsan_mtx_, rsh.threadsan_mtx_);
+
     module_links_.clear ();
     for (const auto& [key, val] : rsh.module_links_)
     {
@@ -102,25 +105,29 @@ struct LinksApplication final {
     }
   }
 
-  void
-  reset () noexcept
+  auto
+  reset () noexcept -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
     module_links_.clear ();
   }
 
-  bool
-  self_test () const
+  auto
+  self_test () const -> bool
   {
     return true;
   }
 
-  const TTLinkPtr
-  operator[] (const key_storage_type& key) const
+  auto
+  operator[] (const key_storage_type& key) const -> const TTLinkPtr
   {
     std::scoped_lock lock (threadsan_mtx_);
-    auto             finger = module_links_.find (key);
-    ::libs::utility::checks::test (finger != module_links_.end (), U3_FORMAT ("failed get link to module {}", to_string (key)));
+    auto             finger { module_links_.find (key) };
+
+    ::libs::utility::checks::test (
+      finger != module_links_.end (),
+      U3_FORMAT ("failed get link to module {}", to_string (key)));
+
     return finger != module_links_.end () ? finger->second : TTLinkPtr ();
   }
 
@@ -131,12 +138,16 @@ struct LinksApplication final {
     module_links_[key] = ptr;
   }
 
-  void
-  reset_link (const key_storage_type& key)
+  auto
+  reset_link (const key_storage_type& key) -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
-    auto             finger = module_links_.find (key);
-    ::libs::utility::checks::test (finger != module_links_.end (), U3_FORMAT ("failed get link to module {}", to_string (key)));
+    auto             finger { module_links_.find (key) };
+
+    ::libs::utility::checks::test (
+      finger != module_links_.end (),
+      U3_FORMAT ("failed get link to module {}", to_string (key)));
+
     if (finger != module_links_.end ())
     {
       finger->second.reset ();

@@ -15,19 +15,21 @@ get_name_state_file () -> std::string
 }
 }   // namespace modules::mstorage::appl::impl::indexer::test::details
 
+
 namespace modules::mstorage::appl::impl::indexer::test
 {
-void
-TestIndexerImpl::update_path ()
+auto
+TestIndexerImpl::update_path () -> void
 {
   if (!root_path_.empty ())
   {
     return;
   }
 
-  auto* osprops = ::libs::iproperties::helpers::get_shared_prop_os ();
-  auto  iappl   = osprops->get_paths_lockfree ();
-  root_path_    = info_.path2data_;
+  auto* osprops { ::libs::iproperties::helpers::get_shared_prop_os () };
+  auto  iappl { osprops->get_paths_lockfree () };
+
+  root_path_ = info_.path2data_;
 
   if (root_path_.empty ())
   {
@@ -38,11 +40,11 @@ TestIndexerImpl::update_path ()
 }
 
 
-void
-TestIndexerImpl::load_state ()
+auto
+TestIndexerImpl::load_state () -> void
 {
-  const auto    file_name = details::get_name_state_file ();
-  const auto    full_path = ::libs::utility::files::make_path (root_path_, file_name);
+  const auto    file_name { details::get_name_state_file () };
+  const auto    full_path { ::libs::utility::files::make_path (root_path_, file_name) };
   std::ifstream file (full_path, std::ios::binary);
 
   state_saved_ = false;
@@ -68,16 +70,16 @@ TestIndexerImpl::load_state ()
 }
 
 
-void
-TestIndexerImpl::save_state ()
+auto
+TestIndexerImpl::save_state () -> void
 {
   if (state_saved_)
   {
     return;
   }
 
-  const auto    file_name = details::get_name_state_file ();
-  const auto    full_path = ::libs::utility::files::make_path (root_path_, file_name);
+  const auto    file_name { details::get_name_state_file () };
+  const auto    full_path { ::libs::utility::files::make_path (root_path_, file_name) };
   std::ofstream file (full_path, std::ios::binary | std::ios::trunc);
 
   if (!file.is_open ())
@@ -105,24 +107,24 @@ TestIndexerImpl::save_state ()
 }
 
 
-void
-TestIndexerImpl::open_stream (syn::UpdateStream::raw_ptr info)
+auto
+TestIndexerImpl::open_stream (syn::UpdateStream::raw_ptr info) -> void
 {
-  ::libs::utility::checks::throw_ifn (info->stream_id_ == ::libs::events_storage::consts::empty_stream_id);
-  ::libs::utility::checks::throw_ifn (info->obj_id_.is_valid ());
+  ::libs::utility::checks::throw_if (info->stream_id_ != ::libs::events_storage::consts::empty_stream_id);
+  ::libs::utility::checks::throw_if (false == info->obj_id_.is_valid ());
 
   info->stream_id_ = boost::uuids::random_generator () ();
-  ::libs::utility::checks::throw_ifn (info->stream_id_ != ::libs::events_storage::consts::empty_stream_id);
-  auto& obj_state = state_->objects_[info->obj_id_];
+  ::libs::utility::checks::throw_if (info->stream_id_ == ::libs::events_storage::consts::empty_stream_id);
+  auto& obj_state { state_->objects_[info->obj_id_] };
 
   obj_state.streams_.emplace_back (info->stream_id_);
   state_saved_ = false;
 }
 
 
-void
-TestIndexerImpl::close_stream (syn::UpdateStream::raw_ptr info)
+auto
+TestIndexerImpl::close_stream (syn::UpdateStream::raw_ptr info) -> void
 {
-  ::libs::utility::checks::throw_ifn (info->stream_id_ != ::libs::events_storage::consts::empty_stream_id);
+  ::libs::utility::checks::throw_if (info->stream_id_ == ::libs::events_storage::consts::empty_stream_id);
 }
 }   // namespace modules::mstorage::appl::impl::indexer::test

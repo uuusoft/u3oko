@@ -46,8 +46,8 @@ struct EventBufsMotionEst final : public ::libs::events::buf::EventBufs {
   vectors_type  search_vecs_;                           //< Вычисленные по области поиска или предзагруженные вектора поиска, которые определяют порядок поиска
 
   protected:
-  virtual void check_int () override;
-  virtual void correct_int () override;
+  auto check_int () -> void override;
+  auto correct_int () -> void override;
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events::buf::EventBufs)
@@ -55,7 +55,7 @@ struct EventBufsMotionEst final : public ::libs::events::buf::EventBufs {
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const EventBufsMotionEst& src) -> void;

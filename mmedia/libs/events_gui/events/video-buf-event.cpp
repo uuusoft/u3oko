@@ -36,7 +36,7 @@ VideoBufEvent::get_type () const -> TypeEvents
 auto
 VideoBufEvent::get_buf () const -> const Bufs::ptr
 {
-  ::libs::utility::checks::throw_ifn ((bool) buf_);
+  ::libs::utility::checks::throw_if (false == (bool) buf_);
   return buf_;
 }
 

@@ -16,9 +16,9 @@ class AppPaths : public IAppPaths
   virtual ~AppPaths () = default;
 
   //  IAppPaths overrides
-  virtual auto get_path (const Paths&) const -> std::string override;
-  virtual auto get_path_suffix (const Paths&) const -> std::string override;
-  virtual auto load_paths (const ::libs::link::appl::InitApplication&) -> void override;
+  auto get_path (const Paths&) const -> std::string override;
+  auto get_path_suffix (const Paths&) const -> std::string override;
+  auto load_paths (const ::libs::link::appl::InitApplication&) -> void override;
 
   private:
   //  internal typess

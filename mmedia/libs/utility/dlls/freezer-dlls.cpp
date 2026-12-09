@@ -8,8 +8,8 @@
 
 namespace libs::utility::dlls
 {
-void
-FreezerDlls::add (const std::string& name, const dll_type& lib)
+auto
+FreezerDlls::add (const std::string& name, const dll_type& lib) -> void
 {
 #ifndef U3_CNTRL_DEBUG_DISABLE_FROZEN_DLL_IN_MEMORY
   if (!lib)
@@ -17,8 +17,8 @@ FreezerDlls::add (const std::string& name, const dll_type& lib)
     return;
   }
 
-  ::libs::utility::checks::throw_ifn (!name.empty ());
-  ::libs::utility::checks::throw_ifn (lib.is_loaded ());
+  ::libs::utility::checks::throw_if (name.empty ());
+  ::libs::utility::checks::throw_if (false == lib.is_loaded ());
   lock_type lock (mtx_);
   dnodes_.insert (dnodes_type::value_type (name, lib));
 #endif

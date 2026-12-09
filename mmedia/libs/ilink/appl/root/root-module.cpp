@@ -11,7 +11,10 @@
 namespace libs::ilink::appl::root
 {
 RootModule::RootModule () :
-  seqs_ ([] (const StateProcessEventExt& left, const StateProcessEventExt& right) -> bool { return left.id_seq_ < right.id_seq_; })
+  seqs_ (
+    [] (const StateProcessEventExt& left, const StateProcessEventExt& right) -> bool {
+      return left.id_seq_ < right.id_seq_;
+    })
 {
 }
 
@@ -19,7 +22,7 @@ RootModule::RootModule () :
 auto
 RootModule::get_dest_link (syn::IEvent::ptr& msg) -> ::libs::link::ILink::ptr
 {
-  ::libs::utility::checks::throw_ifn (!current_seq_.dest_);
+  ::libs::utility::checks::throw_if ((bool) current_seq_.dest_);
   //  Самые частые сообщения к основному модулю, т.к. фактически через него общаются друг с другом все другие модули.
   if (::libs::iproperties::helpers::cast_event< ::libs::events_media::events::BaseDataEvent > (msg))
   {

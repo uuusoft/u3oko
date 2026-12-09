@@ -45,8 +45,8 @@ websocket_session::on_accept (boost::beast::error_code ec)
 }
 
 
-void
-websocket_session::do_read ()
+auto
+websocket_session::do_read () -> void
 {
   // Read a message into our buf
   ws_.async_read (
@@ -57,10 +57,10 @@ websocket_session::do_read ()
 }
 
 
-void
+auto
 websocket_session::on_read (
   boost::beast::error_code ec,
-  std::size_t              bytes_transferred)
+  std::size_t              bytes_transferred) -> void
 {
   U3_CALL_TRACE_DBG;
   boost::ignore_unused (bytes_transferred);
@@ -88,8 +88,8 @@ websocket_session::on_read (
 }
 
 
-void
-websocket_session::send (const std::shared_ptr< const send_data_type >& ss)
+auto
+websocket_session::send (const std::shared_ptr< const send_data_type >& ss) -> void
 {
   // Post our work to the strand, this ensures
   // that the members of `this` will not be
@@ -105,8 +105,8 @@ websocket_session::send (const std::shared_ptr< const send_data_type >& ss)
 }
 
 
-void
-websocket_session::on_send (const std::shared_ptr< const send_data_type >& ss)
+auto
+websocket_session::on_send (const std::shared_ptr< const send_data_type >& ss) -> void
 {
   // Always add to queue
   send_queue_.push_back (ss);
@@ -127,10 +127,10 @@ websocket_session::on_send (const std::shared_ptr< const send_data_type >& ss)
 }
 
 
-void
+auto
 websocket_session::on_write (
   boost::beast::error_code ec,
-  std::size_t              bytes_transferred)
+  std::size_t              bytes_transferred) -> void
 {
   //  boost::ignore_unused (bytes_transferred);
   if (ec)
@@ -143,9 +143,11 @@ websocket_session::on_write (
   {
     size_pending_send_ -= U3_CAST_INT64 (send_queue_.front ()->size ());
 
-    ::libs::utility::checks::throw_ifn (
-      size_pending_send_ >= 0,
-      U3_FORMAT ("invalid pending data size {} {}", size_pending_send_.load (), bytes_transferred));
+    ::libs::utility::checks::throw_if (
+      size_pending_send_ < 0,
+      U3_FORMAT ("invalid pending data size :{} :{}",
+                 size_pending_send_.load (),
+                 bytes_transferred));
 
     send_queue_.erase (send_queue_.begin ());
   }

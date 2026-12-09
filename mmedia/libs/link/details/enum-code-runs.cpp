@@ -18,7 +18,7 @@ to_string (const CodeRuns& val) -> const std::string&
     { CodeRuns::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
+  auto finger { vals.find (val) };
   if (vals.end () == finger)
   {
     finger = vals.find (CodeRuns::unknown);

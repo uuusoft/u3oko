@@ -14,6 +14,6 @@ using TransformInfo           = ::libs::icore::impl::base::obj::dll::TransformIn
 using CallInterfInfo          = ::libs::icore::impl::base::obj::dll::CallInterfInfo;
 using FilterInfo              = ::libs::icore::impl::base::obj::FilterInfo;
 using ConnectInfo             = ::libs::icore::impl::base::obj::ConnectInfo;
-using NodeID                  = ::libs::core::graph::NodeID;
+using NodeId                  = ::libs::core::graph::NodeId;
 using IMCaller                = ::libs::optim::mcalls::IMCaller;
 }   // namespace dnodes::gens::vgen_diff::lib::syn

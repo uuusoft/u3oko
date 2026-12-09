@@ -22,10 +22,10 @@ class Filter final :
   U3_ADD_SUPER_CLASS (::libs::icore::impl::base::obj::dll::FilterImpl< InfoFilter >)
 
   // IFilter overrides
-  virtual auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
-  virtual auto transform_int (syn::TransformInfo&) -> void override;
-  virtual auto call_int (syn::CallInterfInfo&) -> void override;
-  virtual auto stop_int () -> void override;
+  auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
+  auto transform_int (syn::TransformInfo&) -> void override;
+  auto call_int (syn::CallInterfInfo&) -> void override;
+  auto stop_int () -> void override;
 
   auto init_pts (syn::ConnectInfo*) -> void;
   auto itransform () -> void;

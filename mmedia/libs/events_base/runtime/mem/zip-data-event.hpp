@@ -36,7 +36,7 @@ class ZipDataEvent : public RuntimeEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/runtime/mem/zip-data-event";
+    static constexpr const char*            chret { "libs/events_base/runtime/mem/zip-data-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -53,21 +53,20 @@ class ZipDataEvent : public RuntimeEvent
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::runtime::RuntimeEvent)
 
-  zip_buf_type    zip_buf_;              //< Буфер с данными, связанный с событием
-  std::size_t     size_zip_buf_ { 0 };   //< Размер буфера
-  id_buf_type     id_zip_buf_;           //< Опциональный идентификатор буфера
-  number_buf_type number_zip_buf_ {};    //< Опциональный порядковый номер буфера
+  zip_buf_type    zip_buf_;                //< Буфер с данными, связанный с событием
+  std::size_t     size_zip_buf_ { 0 };     //< Размер буфера
+  id_buf_type     id_zip_buf_;             //< Опциональный идентификатор буфера
+  number_buf_type number_zip_buf_ { 0 };   //< Опциональный порядковый номер буфера
 
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  // virtual void load_int( const ::pugi::xml_named_node_iterator& node ) override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_base::runtime::mem
 

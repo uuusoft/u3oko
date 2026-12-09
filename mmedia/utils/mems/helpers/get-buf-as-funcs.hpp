@@ -9,16 +9,16 @@
 namespace utils::mems::helpers
 {
 template< typename TType >
-TType*
-get_as (::libs::utility::mem::IBlockMem::raw_ptr obj)
+auto
+get_as (::libs::utility::mem::IBlockMem::raw_ptr obj) -> TType*
 {
   return ::libs::utility::casts::reinterpret_cast_helper< TType* > (obj->get ());
 }
 
 
 template< typename TType >
-const TType*
-get_as (::libs::utility::mem::IBlockMem::craw_ptr obj)
+auto
+get_as (::libs::utility::mem::IBlockMem::craw_ptr obj) -> const TType*
 {
   return ::libs::utility::casts::reinterpret_cast_helper< const TType* > (obj->get ());
 }

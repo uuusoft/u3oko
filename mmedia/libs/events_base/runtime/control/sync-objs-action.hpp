@@ -20,10 +20,10 @@ enum class SyncActions : std::uint32_t
 };
 
 // EAI-REFACT
-std::string to_string (const SyncActions&);
+auto to_string (const SyncActions&) -> std::string;
 
-inline constexpr SyncActions
-sync_objs_action_from_raw_val (std::uint32_t val)
+inline constexpr auto
+sync_objs_action_from_raw_val (std::uint32_t val) -> SyncActions
 {
   return ::libs::utility::casts::static_cast_helper< SyncActions > (val);
 }

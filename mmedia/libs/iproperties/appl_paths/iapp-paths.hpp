@@ -26,17 +26,17 @@ class IAppPaths
 
   /// Функция полного конструирования объекта
   /// \param[in]  appl_info
-  virtual void load_paths (const ::libs::link::appl::InitApplication&) = 0;
+  virtual auto load_paths (const ::libs::link::appl::InitApplication&) -> void = 0;
 
   /// Функция получения конечного подкаталога по типу пути
   /// \param[in]  type тип пути
   /// \return     строка полного пути
-  virtual std::string get_path (const appl_paths::Paths&) const = 0;
+  virtual auto get_path (const appl_paths::Paths&) const -> std::string = 0;
 
   /// Функция получения конечного подкаталога по типу пути
   /// \param[in]  type тип пути
   /// \return     строка конечного подкаталога
-  virtual std::string get_path_suffix (const appl_paths::Paths&) const = 0;
+  virtual auto get_path_suffix (const appl_paths::Paths&) const -> std::string = 0;
 
   protected:
   IAppPaths () = default;

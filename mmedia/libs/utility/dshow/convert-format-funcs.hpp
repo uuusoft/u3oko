@@ -9,8 +9,8 @@
 
 namespace libs::utility::dshow
 {
-void convert2format (const ::libs::utility::uids::minor::id_val&, const std::int32_t, const std::int32_t, const std::int32_t, VIDEOINFOHEADER*);
-void convert2format (const ::libs::utility::uids::minor::id_val&, const std::int32_t, const std::int32_t, const std::int32_t, VIDEOINFOHEADER2*);
+auto convert2format (const ::libs::utility::uids::minor::id_val&, const std::int32_t, const std::int32_t, const std::int32_t, VIDEOINFOHEADER*) -> void;
+auto convert2format (const ::libs::utility::uids::minor::id_val&, const std::int32_t, const std::int32_t, const std::int32_t, VIDEOINFOHEADER2*) -> void;
 
 #  ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 unsigned long guid2dword_compression (const utils::cuuid& guid);

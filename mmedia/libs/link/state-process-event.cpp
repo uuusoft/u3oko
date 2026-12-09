@@ -29,8 +29,8 @@ StateProcessEvent::is_failed () const -> bool
 }
 
 
-void
-StateProcessEvent::reset ()
+auto
+StateProcessEvent::reset () -> void
 {
   sync_event_ = false;
   request_    = false;
@@ -46,8 +46,8 @@ StateProcessEvent::reset ()
 }
 
 
-void
-StateProcessEvent::update (::libs::events::IEvent::ptr& msg)
+auto
+StateProcessEvent::update (::libs::events::IEvent::ptr& msg) -> void
 {
   msg_ = msg;
 }

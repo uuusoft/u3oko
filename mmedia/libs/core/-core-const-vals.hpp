@@ -7,5 +7,6 @@
 
 namespace libs::core::consts::folders
 {
-inline constexpr std::string_view internal_zero_funcs { "internal+info_functions+0" };   //<
+/// зарезервированное имя каталога с простейшим графом обработки данных для опроса устройств при запуске
+inline constexpr std::string_view startup_data_graph { "internal+info_functions+0" };
 }   // namespace libs::core::consts::folders

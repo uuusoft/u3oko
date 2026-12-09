@@ -29,79 +29,79 @@ class SystemAndroidProperty final : public ::libs::properties::ISharedProperty
 
   SystemAndroidProperty ()
   {
-    work_cycle_ = false;
   }
 
   virtual ~SystemAndroidProperty () = default;
 
-  android_app*
-  get_aappl_lockfree ()
+  auto
+  get_aappl_lockfree () -> android_app*
   {
     return pappl_;
   }
 
-  void
-  set_aappl_lockfree (android_app* pappl)
+  auto
+  set_aappl_lockfree (android_app* pappl) -> void
   {
     pappl_ = pappl;
   }
 
-  syn::VideoDriverCaptureProp::craw_ptr
-  get_capture_props_lockfree ()
+  auto
+  get_capture_props_lockfree () -> syn::VideoDriverCaptureProp::craw_ptr
   {
     return capture_props_;
   }
 
-  void
-  set_capture_props_lockfree (syn::VideoDriverCaptureProp::craw_ptr capture_props)
+  auto
+  set_capture_props_lockfree (syn::VideoDriverCaptureProp::craw_ptr capture_props) -> void
   {
     capture_props_ = capture_props;
   }
 
-  ::utils::dbufs::video::IVideoBuf::ptr
-  get_buf_lockfree ()
+  auto
+  get_buf_lockfree () -> ::utils::dbufs::video::IVideoBuf::ptr
   {
     return buf_java2cpp_;
   }
 
-  void
-  set_buf_lockfree (::utils::dbufs::video::IVideoBuf::ptr buf)
+  auto
+  set_buf_lockfree (::utils::dbufs::video::IVideoBuf::ptr buf) -> void
   {
     buf_java2cpp_ = buf;
   }
 
-  std::function< gui_func_type >
-  get_func_gui_lockfree ()
+  auto
+  get_func_gui_lockfree () -> std::function< gui_func_type >
   {
     return pfunc_gui_;
   }
 
-  void
-  set_func_gui_lockfree (std::function< gui_func_type > func)
+  auto
+  set_func_gui_lockfree (std::function< gui_func_type > func) -> void
   {
     pfunc_gui_ = func;
   }
 
-  std::atomic_bool work_cycle_;   //<
+  // EAI-REFACT
+  std::atomic_bool work_cycle_ { false };   //<
 
   private:
-  virtual bool
-  self_test_int () const override
+  auto
+  self_test_int () const -> bool override
   {
-    ::libs::utility::checks::throw_ifn (pappl_);
+    ::libs::utility::checks::throw_if (nullptr == pappl_);
     return !pappl_ ? false : true;
   }
 
-  virtual void*
-  cast2top_int () override
+  auto
+  cast2top_int () -> void* override
   {
     return this;
   }
 
-  std::atomic< android_app* >                          pappl_         = nullptr;   //<
-  std::atomic< syn::VideoDriverCaptureProp::craw_ptr > capture_props_ = nullptr;   //<
-  ::utils::dbufs::video::IVideoBuf::ptr                buf_java2cpp_;              //<
-  gui_functor_type                                     pfunc_gui_;                 //<
+  std::atomic< android_app* >                          pappl_ { nullptr };           //<
+  std::atomic< syn::VideoDriverCaptureProp::craw_ptr > capture_props_ { nullptr };   //<
+  ::utils::dbufs::video::IVideoBuf::ptr                buf_java2cpp_;                //<
+  gui_functor_type                                     pfunc_gui_;                   //<
 };
 }   // namespace libs::iproperties::vers::system
 

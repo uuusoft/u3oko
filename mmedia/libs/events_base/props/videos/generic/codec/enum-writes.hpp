@@ -15,6 +15,6 @@ enum class Writes : std::uint32_t
   unknown            = 0xFF    //<
 };
 
-void   tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Writes& src);
-Writes tag_invoke (::boost::json::value_to_tag< Writes >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const Writes&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< Writes >, const ::boost::json::value&) -> Writes;
 }   // namespace libs::events_base::props::videos::generic::codec

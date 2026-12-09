@@ -26,10 +26,10 @@ struct MorphBuffInfo final {
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-void          tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const MorphBuffInfo& src);
+auto          tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const MorphBuffInfo& src) -> void;
 MorphBuffInfo tag_invoke (::boost::json::value_to_tag< MorphBuffInfo >, const ::boost::json::value& jvs);
 }   // namespace libs::events_base::props::videos::generic::morph
 

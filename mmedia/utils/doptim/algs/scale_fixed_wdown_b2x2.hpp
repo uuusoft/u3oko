@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CScaleFixedDown2x2Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.scale.fixed.wdown.b2x2";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.scale.fixed.wdown.b2x2";
 
   CScaleFixedDown2x2Alg ()
   {

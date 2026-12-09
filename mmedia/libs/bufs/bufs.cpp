@@ -16,8 +16,8 @@ Bufs::Bufs ()
 }
 
 
-void
-Bufs::set_base_index (const syn::off_buf_type indx)
+auto
+Bufs::set_base_index (const syn::off_buf_type indx) -> void
 {
   base_buf_index_ = indx;
 }
@@ -30,8 +30,8 @@ Bufs::get_base_index () const -> syn::off_buf_type
 }
 
 
-void
-Bufs::reset (bool only_indxs)
+auto
+Bufs::reset (bool only_indxs) -> void
 {
   if (!only_indxs)
   {
@@ -84,8 +84,8 @@ Bufs::operator[] (const syn::off_buf_type indx) const -> syn::IVideoBuf::craw_pt
 }
 
 
-void
-Bufs::swap (Bufs& src) noexcept
+auto
+Bufs::swap (Bufs& src) noexcept -> void
 {
   if (this == &src)
   {
@@ -100,8 +100,8 @@ Bufs::swap (Bufs& src) noexcept
 }
 
 
-void
-Bufs::clone (const Bufs& src)
+auto
+Bufs::clone (const Bufs& src) -> void
 {
   if (&src == this)
   {
@@ -131,15 +131,15 @@ Bufs::clone (const Bufs& src)
 }
 
 
-void
-Bufs::set_buf (const syn::off_buf_type indx, syn::IVideoBuf::ptr& buf)
+auto
+Bufs::set_buf (const syn::off_buf_type indx, syn::IVideoBuf::ptr& buf) -> void
 {
   childs_[syn::persistent_off_buf_type { indx }] = buf;
 }
 
 
-void
-Bufs::set_flag (const BufsFlags& key, bool val)
+auto
+Bufs::set_flag (const BufsFlags& key, bool val) -> void
 {
   if (BufsFlags::empty != key)
   {
@@ -174,8 +174,8 @@ Bufs::get_flag (const BufsFlags& key) const -> bool
 }
 
 
-void
-Bufs::enum_bufs (const enum_bufs_func_type& funct) const
+auto
+Bufs::enum_bufs (const enum_bufs_func_type& funct) const -> void
 {
   for (const auto& el : childs_)
   {

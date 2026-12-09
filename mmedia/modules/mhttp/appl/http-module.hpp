@@ -39,19 +39,19 @@ class HttpModule final : public ::libs::ilink::appl::leaf::LeafModule
   using lock_type = std::scoped_lock< sync_type >;
 
   //  IApplication overrides
-  virtual auto init_appl_data_int () -> void override;
+  auto init_appl_data_int () -> void override;
 
   //  BaseModule overrides
-  virtual auto appl_init_int (const syn::InitApplication&) -> void override;
-  virtual auto init_links_int (const syn::InitApplication&) -> void override;
-  virtual auto init_proxys_int () -> void override;
-  virtual auto appl_deinit_int () -> bool override;
-  virtual auto update_catch_funcs_int () -> void override;
-  virtual auto get_recv_link_int () -> recv_links_type override;
+  auto appl_init_int (const syn::InitApplication&) -> void override;
+  auto init_links_int (const syn::InitApplication&) -> void override;
+  auto init_proxys_int () -> void override;
+  auto appl_deinit_int () -> bool override;
+  auto update_catch_funcs_int () -> void override;
+  auto get_recv_link_int () -> recv_links_type override;
 
   //  LeafModule overrides
-  virtual auto catch_event_int (syn::IEvent::ptr&) -> bool override;
-  virtual auto is_now_thread_to_sleep_int (bool) -> bool override;
+  auto catch_event_int (syn::IEvent::ptr&) -> bool override;
+  auto is_now_thread_to_sleep_int (bool) -> bool override;
 
   // internal
   auto check_process () -> void;

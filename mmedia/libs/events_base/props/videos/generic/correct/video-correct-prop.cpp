@@ -116,16 +116,16 @@ VideoCorrectProp::serialize (Archive& arh, const std::uint32_t /* file_version *
 void
 VideoCorrectProp::self_correct_int ()
 {
-  ::libs::utility::utils::check_bound< float > (saturation_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (bright_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (contrast_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (sharp_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (hue_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (gamma_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (white_balance_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (backlight_compensation_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (gain_.first, consts::min, consts::max);
-  ::libs::utility::utils::check_bound< float > (exposure_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (saturation_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (bright_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (contrast_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (sharp_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (hue_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (gamma_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (white_balance_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (backlight_compensation_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (gain_.first, consts::min, consts::max);
+  ::libs::utility::utils::check_bounds_inplace< float > (exposure_.first, consts::min, consts::max);
 }
 }   // namespace libs::events_base::props::videos::generic::correct
 

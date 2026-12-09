@@ -8,8 +8,8 @@
 
 namespace libs::events_base
 {
-void
-register_events_in_archives ()
+auto
+register_events_in_archives () -> void
 {
   ::libs::iproperties::helpers::make_stub_obj< ::libs::events_base::TimedEvent > ();
   ::libs::iproperties::helpers::make_stub_obj< ::libs::events_base::Event > ();

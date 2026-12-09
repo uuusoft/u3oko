@@ -1,0 +1,43 @@
+#pragma once
+/**
+\file       icapture-image-null-impl.hpp
+\author     Erashov Anton erashov2026@proton.me
+\date       17.08.2018
+*/
+
+namespace dnodes::sources::gen_vgen
+{
+class ICaptureImageNullImpl final : public ::libs::events_base::runtime::interf::interfaces::ICaptureImage
+{
+  public:
+  //  ext types
+  U3_ADD_POINTERS_TO_SELF (ICaptureImageNullImpl)
+
+  ICaptureImageNullImpl ()          = default;
+  virtual ~ICaptureImageNullImpl () = default;
+
+  private:
+  auto
+  change_state_int (bool) -> void override
+  {
+  }
+
+  auto
+  update_capture_property_int (const syn::VideoDriverCaptureProp::raw_ptr) -> void override
+  {
+    U3_LOG_DATA_DEV ("skip update_capture_property_int - VideoDriverCaptureProp");
+  }
+
+  auto
+  update_driver_property_int (const syn::VideoDriverProp::raw_ptr) -> void override
+  {
+    U3_LOG_DATA_DEV ("skip update_driver_property_int - VideoDriverProp");
+  }
+
+  auto
+  update_system_specific_property_int (const syn::SystemSpecificDriverProp::raw_ptr) -> void override
+  {
+    U3_LOG_DATA_DEV ("skip update_system_specific_property_int - SystemSpecificDriverProp");
+  }
+};
+}   // namespace dnodes::sources::gen_vgen

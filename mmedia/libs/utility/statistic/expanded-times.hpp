@@ -31,10 +31,11 @@ class ExpandedTimes final
   ~ExpandedTimes ();
 
   /// Основная рабочая функция со статистикой
-  void visit_with (const std::function< void (const storages_type& vals) >&);
+  auto visit_with (const std::function< auto(const storages_type& vals)->void >&) -> void;
 
-  /// Функция сброса накопленой информации Например, для нового цикла измерений
-  bool clear ();
+  /// Функция сброса накопленой информации
+  /// Например, для нового цикла измерений
+  auto clear () -> bool;
 
   private:
   //  internal typess
@@ -42,23 +43,19 @@ class ExpandedTimes final
   using time_ops_storage_type = std::list< ::libs::utility::statistic::time_type >;
 
   /// Функция начала подсчета времени работы
-  void begin (const key_storage_type&, const key_storage_type&);
-
+  auto begin (const key_storage_type&, const key_storage_type&) -> void;
   /// Функция завершения подсчета времени работы
-  bool end ();
-
+  auto end () -> bool;
   /// Функция завершения с отменой текущего результата измерения времени работы
-  void end_skip ();
-
-  /// Функция меняет идентификатор последнего измерения времени
-  // void change_last_name (const key_storage_type& id_set, const key_storage_type& id_element);
-  ExpandedTimes::storages_type::iterator find_time (const key_storage_type&);
+  auto end_skip () -> void;
+  ///
+  auto find_time (const key_storage_type&) -> ExpandedTimes::storages_type::iterator;
 
   storages_type         vals_;    //< cеансы по текстовым ключам
   ops_storage_type      ops_;     //< cписок выполняемых операций, т.к операции могут быть вложенными
   time_ops_storage_type times_;   //< cписок времен выполняемых операций
 };
 
-void merge (const ExpandedTimes::storage_type&, ExpandedTimes::storage_type&);
-void merge (const ExpandedTimes::storages_type&, ExpandedTimes::storages_type&);
+auto merge (const ExpandedTimes::storage_type&, ExpandedTimes::storage_type&) -> void;
+auto merges (const ExpandedTimes::storages_type&, ExpandedTimes::storages_type&) -> void;
 }   // namespace libs::utility::statistic

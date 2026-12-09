@@ -60,8 +60,8 @@ UserIdEvent::get_user_session_id () const -> const user_session_id_type&
 }
 
 
-void
-UserIdEvent::copy_int (const IEvent::craw_ptr src)
+auto
+UserIdEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< UserIdEvent > (src);
   super::copy_int (src);
@@ -70,8 +70,8 @@ UserIdEvent::copy_int (const IEvent::craw_ptr src)
 }
 
 #if 0
-void
-UserIdEvent::load_json_int (const ::boost::json::object& obj)
+auto
+UserIdEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -80,8 +80,8 @@ UserIdEvent::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-UserIdEvent::save_json_int (::boost::json::object& obj) const
+auto
+UserIdEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -92,8 +92,8 @@ UserIdEvent::save_json_int (::boost::json::object& obj) const
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-UserIdEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+UserIdEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", ::libs::events_base::Event);
   arh& BOOST_SERIALIZATION_NVP (user_id_);

@@ -39,7 +39,7 @@ class InfoCPUEvent : virtual public events_base::Event
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/props/hardware/info-cpu-event";
+    static constexpr const char*            chret { "libs/events_base/props/hardware/info-cpu-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -51,13 +51,13 @@ class InfoCPUEvent : virtual public events_base::Event
 
   protected:
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual void sync_txt2val_int () override;
-  virtual void sync_val2txt_int () override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  void sync_txt2val_int () override;
+  void sync_val2txt_int () override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -66,11 +66,11 @@ class InfoCPUEvent : virtual public events_base::Event
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
-  std::string   text_simd_;                         //< Текстовое представление simd
-  syn::CpuExts  simd_      = syn::CpuExts::usual;   //< Тип simd, который будет использоваться
-  std::uint32_t count_cpu_ = 0;                     //< Количество потоков, которое будет использовано в пуле для обработки данных
+  std::string   text_simd_;                      //< Текстовое представление simd
+  syn::CpuExts  simd_ { syn::CpuExts::usual };   //< Тип simd, который будет использоваться
+  std::uint32_t count_cpu_ { 0 };                //< Количество потоков, которое будет использовано в пуле для обработки данных
 };
 }   // namespace libs::events_base::props::hardware
 

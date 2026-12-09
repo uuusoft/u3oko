@@ -28,16 +28,16 @@ EventBufsVec2Image1::EventBufsVec2Image1 (const ::libs::events::buf::EventBufs& 
 }
 
 
-void
-EventBufsVec2Image1::check_int ()
+auto
+EventBufsVec2Image1::check_int () -> void
 {
   ::libs::utility::checks::throw_ifn (8 == size_block_ || 16 == size_block_ || 32 == size_block_, "size block invalid");
-  ::libs::utility::checks::throw_ifn (mul_koeff_vec_ > 0, "mul koeff less 0");
+  ::libs::utility::checks::throw_if (mul_koeff_vec_ <= 0, "mul koeff less 0");
 }
 
 
-void
-EventBufsVec2Image1::correct_int ()
+auto
+EventBufsVec2Image1::correct_int () -> void
 {
   if (size_block_ != 8 && size_block_ != 16 && size_block_ != 32)
   {

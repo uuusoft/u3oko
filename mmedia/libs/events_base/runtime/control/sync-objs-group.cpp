@@ -10,8 +10,8 @@ namespace libs::events_base::runtime::control
 {
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-SyncObjsGroup::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+SyncObjsGroup::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& BOOST_SERIALIZATION_NVP (time_);
   // arh& BOOST_SERIALIZATION_NVP (time_point_);
@@ -19,8 +19,8 @@ SyncObjsGroup::serialize (Archive& arh, const std::uint32_t /* file_version */)
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const SyncObjsGroup& src)
+auto
+tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const SyncObjsGroup& src) -> void
 {
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   jvs = {
@@ -33,7 +33,9 @@ tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sync
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< SyncObjsGroup >, const ::boost::json::value& jvs) -> SyncObjsGroup
+tag_invoke (
+  ::boost::json::value_to_tag< SyncObjsGroup >,
+  const ::boost::json::value& jvs) -> SyncObjsGroup
 {
   SyncObjsGroup ret;
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY

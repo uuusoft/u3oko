@@ -15,27 +15,26 @@ InfoFilter::InfoFilter ()
 }
 
 
-void
-InfoFilter::init ()
+auto
+InfoFilter::init () -> void
 {
   synced_ = false;
   rprops_ = ::libs::iproperties::helpers::create_event_in_list< syn::VideoCorrectProp > (ef_props_);
 
-  // str2props_.insert ({ ef_props_.front ()->get_mid (), rprops_ });
   str2props_[ef_props_.front ()->get_mid ()] = rprops_;
 }
 
 
-void
-InfoFilter::sync_int (bool force)
+auto
+InfoFilter::sync_int (bool force) -> void
 {
   if (synced_ && !force)
   {
     return;
   }
 
-  const auto use_hardware = ::libs::events_base::SelectorImpls::software != rprops_->hint_correct_impl_ && !hardware_impl_.expired ();
-  active_impl_            = use_hardware ? hardware_impl_ : soft_impl_;
+  const auto use_hardware { ::libs::events_base::SelectorImpls::software != rprops_->hint_correct_impl_ && !hardware_impl_.expired () };
+  active_impl_ = use_hardware ? hardware_impl_ : soft_impl_;
 
   syn::ICorrectImage::weak_ptr impls[] = {
     hardware_impl_,

@@ -17,20 +17,20 @@ class MjpegImpl final : public ::dnodes::codecs::codec_gen::CodecGeneric
 
   protected:
   //  CodecGeneric overrides
-  virtual auto init_int (const codec_gen::InfoGenCodec &) -> void override;
-  virtual auto code_int (const ::libs::bufs::Bufs *, ::libs::bufs::Bufs *, syn::TransformInfo::tevents_type *) -> bool override;
-  virtual auto decode_int (const ::libs::bufs::Bufs *, ::libs::bufs::Bufs *, syn::TransformInfo::tevents_type *) -> bool override;
-  virtual auto set_codec_info_int (const syn::VideoCodecProp *) -> void override;
-  virtual auto get_codec_info_int (syn::VideoCodecProp *) -> void override;
-  virtual auto set_cpu_int (::libs::utility::sys::cpu::CpuExts) -> void override;
-  virtual auto reset_statistic_info_int () -> void override;
-  virtual auto get_statistic_info_int () const -> const syn::StatisticInfo & override;
+  auto init_int (const codec_gen::InfoGenCodec &) -> void override;
+  auto code_int (const ::libs::bufs::Bufs *, ::libs::bufs::Bufs *, syn::TransformInfo::tevents_type *) -> bool override;
+  auto decode_int (const ::libs::bufs::Bufs *, ::libs::bufs::Bufs *, syn::TransformInfo::tevents_type *) -> bool override;
+  auto set_codec_info_int (const syn::VideoCodecProp *) -> void override;
+  auto get_codec_info_int (syn::VideoCodecProp *) -> void override;
+  auto set_cpu_int (::libs::utility::sys::cpu::CpuExts) -> void override;
+  auto reset_statistic_info_int () -> void override;
+  auto get_statistic_info_int () const -> const syn::StatisticInfo & override;
 
   private:
-  bool comp_iframe (bool, ::libs::optim::io::ProxyBuf &, int &);
-  bool decomp_iframe (const syn::HeaderIFrame *, const ::libs::optim::io::ProxyBuf &, const std::int32_t);
-  void update_coder (const unsigned long max_size);
-  void update_decoder ();
+  auto comp_iframe (bool, ::libs::optim::io::ProxyBuf &, int &) -> bool;
+  auto decomp_iframe (const syn::HeaderIFrame *, const ::libs::optim::io::ProxyBuf &, const std::int32_t) -> bool;
+  auto update_coder (const unsigned long) -> void;
+  auto update_decoder () -> void;
 
   syn::VideoCodecProp        props_;                  //< Свойства сжатия для кодека
   ::libs::optim::io::hioptim fx16_x8_;                //< Указатель на реализацию по преобразованию формата кадра из X16 в X8

@@ -9,27 +9,24 @@
 namespace libs::bufs
 {
 auto
-alloc_buf_by_indx (
+alloc_buf_at_indx (
   Bufs::raw_ptr           bufs,
   const syn::off_buf_type indx,
   syn::IVideoBuf::raw_ptr src) -> void
 {
-  ::libs::utility::checks::throw_ifn (bufs);
-  syn::IVideoBuf::raw_ptr nbuf = (*bufs)[indx];
-  ::libs::utility::checks::throw_ifn (nbuf);
-
   if (!src || src->get_flag (::utils::dbufs::BufFlags::empty))
   {
-    U3_XLOG_WARN ("try alloc buf from empty buf:{}", indx);
+    U3_XLOG_WARN ("try alloc buf from null at indx:{}", indx);
     return;
   }
-  if (nbuf == src)
+
+  syn::IVideoBuf::raw_ptr res { bufs ? (*bufs)[indx] : nullptr };
+  ::libs::utility::checks::throw_if (nullptr == bufs || nullptr == res);
+  if (utils::dbufs::video::helpers::buf_dimension_equal (*res, *src))
   {
     return;
   }
-  if (!utils::dbufs::video::helpers::buf_dimension_equal (*nbuf, *src))
-  {
-    nbuf->clone (src, 0.0F);
-  }
+  // только размеры копируем
+  res->clone (src, 0.0F);
 }
 }   // namespace libs::bufs

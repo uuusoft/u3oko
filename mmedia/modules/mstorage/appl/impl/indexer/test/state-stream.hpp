@@ -25,25 +25,23 @@ class StateStream
   stream_id_type id_ { ::libs::events_storage::consts::empty_stream_id };   //<
   records_type   records_;                                                  //<
 
-  const time_stream_type*
-  get_start () const
+  auto
+  get_start () const -> const time_stream_type*
   {
     if (records_.empty ())
     {
       return nullptr;
     }
-
     return &records_.front ().start_;
   }
 
-  const time_stream_type*
-  get_stop () const
+  auto
+  get_stop () const -> const time_stream_type*
   {
     if (records_.empty ())
     {
       return nullptr;
     }
-
     return &records_.back ().stop_;
   }
 
@@ -52,8 +50,8 @@ class StateStream
 
 #if (U3_USE_BOOST_SERIALIZTION)
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */)
+  auto
+  serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
   {
     arh& BOOST_SERIALIZATION_NVP (records_);
     arh& BOOST_SERIALIZATION_NVP (id_);

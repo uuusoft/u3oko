@@ -32,7 +32,9 @@ class SupressorLogMsgs final
   ~SupressorLogMsgs () = default;
 
   auto
-  process (const TTNode& val, to_string_function_type to_string_func) -> bool
+  process (
+    const TTNode&           val,
+    to_string_function_type to_string_func) -> bool
   {
     if (disable_)
     {
@@ -41,9 +43,9 @@ class SupressorLogMsgs final
 
     std::scoped_lock lock (mtx_);
 
-    const auto now    = std::chrono::system_clock::now ();
-    const auto strval = to_string_func (val);
-    auto       finger = vals_.find (strval);
+    const auto now { std::chrono::system_clock::now () };
+    const auto strval { to_string_func (val) };
+    auto       finger { vals_.find (strval) };
 
     ::libs::utility::checks::throw_ifn (!strval.empty ());
     if (finger == vals_.end ())
@@ -52,9 +54,9 @@ class SupressorLogMsgs final
       return true;
     }
 
-    const auto old_time             = std::get< 3 > (finger->second).get_time ();
-    const auto old_counter          = std::get< 1 > (finger->second);
-    const auto old_counter_suppress = std::get< 2 > (finger->second);
+    const auto old_time { std::get< 3 > (finger->second).get_time () };
+    const auto old_counter { std::get< 1 > (finger->second) };
+    const auto old_counter_suppress { std::get< 2 > (finger->second) };
 
     std::get< 1 > (finger->second) = old_counter + 1;
     std::get< 3 > (finger->second).set_time (now);
@@ -76,7 +78,7 @@ class SupressorLogMsgs final
     std::scoped_lock lock (mtx_);
     for (const auto& val : vals_)
     {
-      const auto counter_suppress = std::get< 2 > (val->second);
+      const auto counter_suppress { std::get< 2 > (val->second) };
       if (0 == counter_suppress && !force)
       {
         continue;

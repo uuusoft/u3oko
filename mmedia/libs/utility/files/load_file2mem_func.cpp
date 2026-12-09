@@ -19,7 +19,7 @@ load_file2mem (
   ret.reset ();
 
   std::ifstream file (file_path, std::ios::binary | std::ios::in);
-  auto          mem_allocator = ::utils::mems::impl::BlockMemAllocatorProxy::instance ()->impl ();
+  auto          mem_allocator { ::utils::mems::impl::BlockMemAllocatorProxy::instance ()->impl () };
 
   if (!mem_allocator)
   {

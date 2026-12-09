@@ -17,27 +17,35 @@ struct IndexDataFileState final {
   IndexDataFileState ()  = default;
   ~IndexDataFileState () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     indx_data_file_  = invalid_indx;
     count_fragments_ = 0;
     off_fragments_.clear ();
     off_fragments_.reserve (consts::max_count_fragments_session_data_file);
-    ::libs::utility::checks::throw_ifn (!is_valid ());
+    ::libs::utility::checks::throw_if (is_valid ());
   }
 
-  bool
-  is_valid () const
+  auto
+  is_valid () const -> bool
   {
     if (invalid_indx == indx_data_file_)
     {
       return false;
     }
 
-    ::libs::utility::checks::throw_ifn (indx_data_file_ <= consts::max_count_session_data_files, U3_FORMAT ("{}", indx_data_file_));
-    ::libs::utility::checks::throw_ifn (count_fragments_ <= consts::max_count_fragments_session_data_file, U3_FORMAT ("{}", count_fragments_));
-    ::libs::utility::checks::throw_ifn (count_fragments_ <= off_fragments_.size (), U3_FORMAT ("{}", count_fragments_));
+    ::libs::utility::checks::throw_if (
+      indx_data_file_ > consts::max_count_session_data_files,
+      U3_FORMAT (":{}", indx_data_file_));
+
+    ::libs::utility::checks::throw_if (
+      count_fragments_ > consts::max_count_fragments_session_data_file,
+      U3_FORMAT (":{}", count_fragments_));
+
+    ::libs::utility::checks::throw_if (
+      count_fragments_ > off_fragments_.size (),
+      U3_FORMAT (":{}", count_fragments_));
     return true;
   }
 

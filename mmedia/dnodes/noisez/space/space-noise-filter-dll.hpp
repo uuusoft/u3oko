@@ -22,17 +22,16 @@ class Filter final :
   U3_ADD_SUPER_CLASS (::libs::icore::impl::base::obj::dll::FilterImpl< InfoFilter >)
 
   // IFilter overrides
-  virtual void load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) override;
-  virtual void transform_int (syn::TransformInfo&) override;
-  virtual void call_int (syn::CallInterfInfo&) override;
+  auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
+  auto transform_int (syn::TransformInfo&) -> void override;
+  auto call_int (syn::CallInterfInfo&) -> void override;
 
   // internal
-  void init_pts (syn::ConnectInfo*);
+  auto init_pts (syn::ConnectInfo*) -> void;
   auto itransform () -> void;
-
   /// Вспомогательная функция для обновления текущей реализации фильтрации
   /// Выбор делается на основе свойства, загруженного из xml
-  void update_impl ();
+  auto update_impl () -> void;
 
   IFilterImpl::uniq_ptr impl_;   //< Поле реализация фильтрации, выбирается на основе параметра из xml файла конфигурации
 };

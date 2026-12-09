@@ -10,8 +10,8 @@
 
 namespace libs::ilink::appl::leaf
 {
-void
-LeafModule::update_catch_funcs_int ()
+auto
+LeafModule::update_catch_funcs_int () -> void
 {
   super::update_catch_funcs_int ();
 
@@ -22,16 +22,16 @@ LeafModule::update_catch_funcs_int ()
       auto* seq_ret = ::libs::iproperties::helpers::cast_event< ::libs::events::ISeqEvent > (msg);
       auto  ret     = seq_ret->get_msg ();
 
-      ::libs::utility::checks::throw_ifn ((bool) ret);
-      ::libs::utility::checks::throw_ifn (!seq_ret->get_seq_id ().empty ());
+      ::libs::utility::checks::throw_if (false == (bool) ret);
+      ::libs::utility::checks::throw_if (seq_ret->get_seq_id ().empty ());
 
       current_seq_.recv_seq_ = true;
       current_seq_.id_seq_   = seq_ret->get_seq_id ();
       return ret;
     }
 
-    ::libs::utility::checks::throw_ifn ((bool) current_seq_.request_);   //  это должен быть запрос, иначе быссмысленно.
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< ::libs::events::ISeqEvent > ();
+    ::libs::utility::checks::throw_if (false == (bool) current_seq_.request_);   //  это должен быть запрос, иначе быссмысленно.
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events::ISeqEvent > () };
     // для конечного модуля, если пришло сообщение  с идентификатором, используем его для ответа
     // И изначальное сообщение должно быть запросом
     revnt->set_msg (msg);
@@ -44,8 +44,8 @@ LeafModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto ret = ::libs::iproperties::helpers::cast_event< ::libs::events::ISyncEvent > (msg)->get_msg ();
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::ISyncEvent > (msg)->get_msg () };
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       return ret;
     }
     if (::libs::iproperties::helpers::cast_event< ::libs::events::IAnswerEvent > (msg))
@@ -60,13 +60,13 @@ LeafModule::update_catch_funcs_int ()
     if (forward)
     {
       current_seq_.request_ = true;
-      auto ret              = ::libs::iproperties::helpers::cast_event< ::libs::events::IRequestEvent > (msg)->get_msg ();
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::IRequestEvent > (msg)->get_msg () };
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       return ret;
     }
 
     //  инверсия, на запрос идет ответ.
-    auto [evnt, revnt] = libs::iproperties::helpers::create_event< ::libs::events::IAnswerEvent > ();
+    auto [evnt, revnt] { libs::iproperties::helpers::create_event< ::libs::events::IAnswerEvent > () };
     revnt->set_msg (msg);
     return evnt;
   };
@@ -76,8 +76,8 @@ LeafModule::update_catch_funcs_int ()
     if (forward)
     {
       current_seq_.answer_ = true;
-      auto ret             = ::libs::iproperties::helpers::cast_event< ::libs::events::IAnswerEvent > (msg)->get_msg ();
-      ::libs::utility::checks::throw_ifn ((bool) ret);
+      auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::IAnswerEvent > (msg)->get_msg () };
+      ::libs::utility::checks::throw_if (false == (bool) ret);
       return ret;
     }
     //  инверсия, пришел ответ модулю
@@ -88,7 +88,7 @@ LeafModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* state_cmd = ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg);
+      auto* state_cmd { ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg) };
       if (!state_cmd->is_start ())
       {
         stop_module_ = true;
@@ -99,17 +99,17 @@ LeafModule::update_catch_funcs_int ()
   };
 }
 
-// EAI-REFACT
-void
-LeafModule::appl_work_int ()
+// EAI-REFACT function
+auto
+LeafModule::appl_work_int () -> void
 {
   do
   {
     try
     {
       list_catch_msg_func_type funcs;
-      recv_links_type          srss     = get_recv_link ();
-      bool                     recv_msg = false;
+      recv_links_type          srss { get_recv_link () };
+      bool                     recv_msg { false };
 
       for (auto& src : srss)
       {
@@ -117,7 +117,8 @@ LeafModule::appl_work_int ()
         {
           continue;
         }
-        auto msg = src->received_msg ();
+
+        auto msg { src->received_msg () };
         if (!msg)
         {
           continue;
@@ -181,8 +182,8 @@ LeafModule::appl_work_int ()
         {
         }
 
-        ::libs::utility::checks::throw_ifn (!funcs.empty ());
-        const auto& src_complite = src;
+        ::libs::utility::checks::throw_if (funcs.empty ());
+        const auto& src_complite { src };
 
         try
         {

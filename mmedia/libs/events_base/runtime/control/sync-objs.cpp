@@ -104,8 +104,8 @@ SyncObjs::update_client_id () -> std::string&
   return client_id_;
 }
 
-void
-SyncObjs::load_json_int (const ::boost::json::object& obj)
+auto
+SyncObjs::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
@@ -116,8 +116,8 @@ SyncObjs::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-SyncObjs::save_json_int (::boost::json::object& obj) const
+auto
+SyncObjs::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
@@ -135,8 +135,8 @@ SyncObjs::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::events:
 }
 
 
-void
-SyncObjs::copy_int (const IEvent::craw_ptr src)
+auto
+SyncObjs::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< SyncObjs > (src);
   super::copy_int (src);
@@ -147,8 +147,8 @@ SyncObjs::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-SyncObjs::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+SyncObjs::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoruntimeoRuntimeEvent", super);
   arh& BOOST_SERIALIZATION_NVP (client_id_);

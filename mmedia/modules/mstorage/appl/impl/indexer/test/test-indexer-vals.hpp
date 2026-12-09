@@ -7,6 +7,6 @@
 
 namespace modules::mstorage::appl::impl::indexer::test
 {
-inline constexpr std::size_t max_count_records_per_seance = 100 * 1024;   //<
-inline constexpr std::size_t max_count_seances_per_object = 1 * 256;      //<
+inline constexpr std::size_t max_count_records_per_seance { 100 * 1024 };   //<
+inline constexpr std::size_t max_count_seances_per_object { 1 * 256 };      //<
 }   // namespace modules::mstorage::appl::impl::indexer::test

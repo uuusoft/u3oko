@@ -12,8 +12,8 @@ TestStorageImpl::TestStorageImpl (const std::string& path)
 {
 }
 
-void
-TestStorageImpl::set_info_int (const syn::PathInfo::craw_ptr info)
+auto
+TestStorageImpl::set_info_int (const syn::PathInfo::craw_ptr info) -> void
 {
   if (info)
   {
@@ -43,17 +43,22 @@ TestStorageImpl::change_state_int (const ImplRuns& state) -> bool
 }
 
 
-void
-TestStorageImpl::load_int (const seance_type& info, const id_chunk_type& id, syn::IBlockMem::raw_ptr mem)
+auto
+TestStorageImpl::load_int (
+  const seance_type&      info,
+  const id_chunk_type&    id,
+  syn::IBlockMem::raw_ptr mem) -> void
 {
   U3_LOG_DATA_ERROR ("unimplementated");
 }
 
 
 auto
-TestStorageImpl::save_int (const seance_type& info, syn::IBlockMem::craw_ptr mem) -> TestStorageImpl::id_chunk_type
+TestStorageImpl::save_int (
+  const seance_type&       info,
+  syn::IBlockMem::craw_ptr mem) -> TestStorageImpl::id_chunk_type
 {
-  ::libs::utility::checks::throw_ifn (mem->get_size (), "try save empty data");
+  ::libs::utility::checks::throw_if (0 == mem->get_size (), "try save empty data");
   return save_impl (info, mem->get (), mem->get_size ());
 }
 
@@ -64,8 +69,8 @@ TestStorageImpl::save_int (
   const std::uint8_t* mem,
   const std::size_t   size_mem) -> TestStorageImpl::id_chunk_type
 {
-  ::libs::utility::checks::throw_ifn (mem, "try save empty data");
-  ::libs::utility::checks::throw_ifn (size_mem, "try save null data");
+  ::libs::utility::checks::throw_if (nullptr == mem, "try save empty data");
+  ::libs::utility::checks::throw_if (0 == size_mem, "try save null data");
   return save_impl (info, mem, size_mem);
 }
 
@@ -99,16 +104,16 @@ TestStorageImpl::get_all_ids_int (ids_chunk_type& ids)
 }
 #endif
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-TestStorageImpl::remove_ids_int (const idlock_type& lid)
+auto
+TestStorageImpl::remove_ids_int (const idlock_type& lid) -> void
 {
   U3_XLOG_ERROR ("unimplementated");
   ::libs::utility::checks::throw_exception (false);
 }
 
 
-void
-TestStorageImpl::get_info_ids_int (const idlock_type& lid)
+auto
+TestStorageImpl::get_info_ids_int (const idlock_type& lid) -> void
 {
   U3_XLOG_ERROR ("unimplementated");
   ::libs::utility::checks::throw_exception (false);
@@ -124,8 +129,8 @@ TestStorageImpl::lock_ids_int (const ids_chunk_type& ids)
 }
 
 
-void
-TestStorageImpl::unlock_ids_int (const idlock_type& lid)
+auto
+TestStorageImpl::unlock_ids_int (const idlock_type& lid) -> void
 {
   U3_XLOG_ERROR ("unimplementated");
   ::libs::utility::checks::throw_exception (false);

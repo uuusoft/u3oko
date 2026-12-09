@@ -55,7 +55,7 @@ BuffVideoConvolutionProp::check_int ()
 void
 BuffVideoConvolutionProp::correct_int ()
 {
-  core_size_ = ::libs::utility::utils::ret_check_bound< std::int16_t > (core_size_, 3, 11);
+  core_size_ = ::libs::utility::utils::check_bounds< std::int16_t > (core_size_, 3, 11);
 
   const auto req_vsize = U3_CAST_SIZE_T (core_size_ * core_size_);
   if (core_vals_.size () != req_vsize)

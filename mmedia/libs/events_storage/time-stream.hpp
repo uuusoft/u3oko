@@ -61,15 +61,14 @@ class TimeStream final
   friend class boost::serialization::access;
 
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };   // namespace events_storage
 
 bool operator< (const TimeStream& left, const TimeStream& right);
 
-std::string to_string (const TimeStream&);
-void        tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const TimeStream& src);
-TimeStream  tag_invoke (::boost::json::value_to_tag< TimeStream >, const ::boost::json::value& jvs);
+auto       to_string (const TimeStream&) -> std::string;
+auto       tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const TimeStream& src) -> void;
+TimeStream tag_invoke (::boost::json::value_to_tag< TimeStream >, const ::boost::json::value& jvs);
 }   // namespace libs::events_storage
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_storage::TimeStream);

@@ -35,11 +35,10 @@ struct Buff2ModuleInfo final {
   friend class boost::serialization::access;
 
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-void            tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Buff2ModuleInfo& src);
+auto            tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Buff2ModuleInfo& src) -> void;
 Buff2ModuleInfo tag_invoke (::boost::json::value_to_tag< Buff2ModuleInfo >, const ::boost::json::value& jvs);
 }   // namespace libs::events_base::props::base_id
 

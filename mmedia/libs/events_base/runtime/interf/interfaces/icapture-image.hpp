@@ -15,26 +15,26 @@ class ICaptureImage : public IBaseRuntimeInterf
 
   virtual ~ICaptureImage () = default;
 
-  void
-  change_state (bool enable)
+  auto
+  change_state (bool enable) -> void
   {
     change_state_int (enable);
   }
 
-  void
-  update_capture_property (const syn::VideoDriverCaptureProp::raw_ptr info)
+  auto
+  update_capture_property (const syn::VideoDriverCaptureProp::raw_ptr info) -> void
   {
     update_capture_property_int (info);
   }
 
-  void
-  update_driver_property (const syn::VideoDriverProp::raw_ptr info)
+  auto
+  update_driver_property (const syn::VideoDriverProp::raw_ptr info) -> void
   {
     update_driver_property_int (info);
   }
 
-  void
-  update_system_specific_property (const syn::SystemSpecificDriverProp::raw_ptr info)
+  auto
+  update_system_specific_property (const syn::SystemSpecificDriverProp::raw_ptr info) -> void
   {
     update_system_specific_property_int (info);
   }

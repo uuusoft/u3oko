@@ -71,7 +71,7 @@ PropertyEventsModuleEvent::correct ()
   for (const auto& id : ids)
   {
     auto val = vals_.get (id.first);
-    val      = ::libs::utility::utils::ret_check_bound< PropertyEventsModuleEvent::value_type > (val, id.second->first, id.second->second);
+    val      = ::libs::utility::utils::check_bounds< PropertyEventsModuleEvent::value_type > (val, id.second->first, id.second->second);
     vals_.set (id.first, val);
   }
 }

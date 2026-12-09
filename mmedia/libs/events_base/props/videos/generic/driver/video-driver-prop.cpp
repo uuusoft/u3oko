@@ -29,8 +29,8 @@ VideoDriverProp::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::
 }
 
 
-void
-VideoDriverProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoDriverProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -49,8 +49,8 @@ VideoDriverProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-VideoDriverProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoDriverProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -66,8 +66,8 @@ VideoDriverProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-VideoDriverProp::sync_data ()
+auto
+VideoDriverProp::sync_data () -> void
 {
   if (name_impl_dll_.empty ())
   {
@@ -90,8 +90,8 @@ VideoDriverProp::sync_data ()
 }
 
 
-void
-VideoDriverProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoDriverProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoDriverProp > (src);
   super::copy_int (src);

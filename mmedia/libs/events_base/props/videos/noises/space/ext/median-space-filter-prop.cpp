@@ -71,11 +71,11 @@ MedianSpaceFilterProp::get_mid_int () const -> const ::libs::events::IEvent::hid
 void
 MedianSpaceFilterProp::self_correct_int ()
 {
-  size_core_      = ::libs::utility::utils::ret_check_bound (size_core_, consts::min_size_core, consts::max_size_core);
-  dim_core_       = ::libs::utility::utils::ret_check_bound (dim_core_, consts::min_dim_core, consts::max_dim_core);
-  rang_           = ::libs::utility::utils::ret_check_bound (rang_, 0, U3_CAST_INT32 (std::pow (size_core_, dim_core_)) - 1);
-  size_cond_core_ = ::libs::utility::utils::ret_check_bound (size_cond_core_, 0, consts::max_size_core);
-  cond_rang_      = size_cond_core_ ? ::libs::utility::utils::ret_check_bound (cond_rang_, 0, U3_CAST_INT32 (std::pow (size_cond_core_, dim_core_)) - 1) : 0;
+  size_core_      = ::libs::utility::utils::check_bounds (size_core_, consts::min_size_core, consts::max_size_core);
+  dim_core_       = ::libs::utility::utils::check_bounds (dim_core_, consts::min_dim_core, consts::max_dim_core);
+  rang_           = ::libs::utility::utils::check_bounds (rang_, 0, U3_CAST_INT32 (std::pow (size_core_, dim_core_)) - 1);
+  size_cond_core_ = ::libs::utility::utils::check_bounds (size_cond_core_, 0, consts::max_size_core);
+  cond_rang_      = size_cond_core_ ? ::libs::utility::utils::check_bounds (cond_rang_, 0, U3_CAST_INT32 (std::pow (size_cond_core_, dim_core_)) - 1) : 0;
 }
 
 

@@ -20,16 +20,16 @@ class Filter final :
   U3_ADD_SUPER_CLASS (::libs::icore::impl::base::obj::dll::FilterImpl< InfoFilter >)
 
   // IFilter overrides
-  virtual auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
-  virtual auto transform_int (syn::TransformInfo&) -> void override;
-  virtual auto call_int (syn::CallInterfInfo&) -> void override;
+  auto load_int (syn::FilterInfo*, const ::pugi::xml_named_node_iterator&) -> void override;
+  auto transform_int (syn::TransformInfo&) -> void override;
+  auto call_int (syn::CallInterfInfo&) -> void override;
 
   auto init_pts (syn::ConnectInfo*) -> void;
   auto itransform () -> void;
   auto alloc_temp_bufs () -> void;
   auto convert_bufs () -> void;
 
-  auto get_func_for_format (const syn::id_val&) -> ::libs::optim::io::hioptim*;
+  auto get_convert_func (const syn::id_val&) -> ::libs::optim::io::hioptim*;
   auto get_out_format_from_format (const syn::id_val&) -> syn::id_val;
   auto is_result_mono (const syn::id_val&) const -> bool;
 

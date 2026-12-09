@@ -10,15 +10,15 @@ namespace modules::mstorage::appl::impl::storage::test
 struct StoredInfoSeance final {
   StoredInfoSeance () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     count_data_files_ = 0;
     id_.clear ();
   }
 
-  IStorageImpl::seance_type id_;                     //<
-  std::uint64_t             count_data_files_ = 0;   //<
+  IStorageImpl::seance_type id_;                       //<
+  std::uint64_t             count_data_files_ { 0 };   //<
 
   private:
   friend class boost::serialization::access;

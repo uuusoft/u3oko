@@ -9,30 +9,32 @@
 
 namespace modules::mstorage::appl
 {
-void
-StorageModule::appl_init_int (const ::libs::link::appl::InitApplication& info)
+auto
+StorageModule::appl_init_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   super::appl_init_int (info);
 }
 
 
-void
-StorageModule::init_proxys_int ()
+auto
+StorageModule::init_proxys_int () -> void
 {
   super::init_proxys_int ();
-  ::libs::utility::checks::throw_ifn (::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (), "alloc mem proxy");
+  ::libs::utility::checks::throw_if (
+    nullptr == ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (),
+    "alloc mem proxy");
 }
 
 
-void
-StorageModule::init_done_int ()
+auto
+StorageModule::init_done_int () -> void
 {
   super::init_done_int ();
 }
 
 
-void
-StorageModule::init_links_int (const ::libs::link::appl::InitApplication& info)
+auto
+StorageModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   U3_CALL_TRACE_DBG;
   auto                lproxy    = ::libs::ilink::LinkCreatorProxy::instance ();
@@ -59,7 +61,7 @@ StorageModule::init_links_int (const ::libs::link::appl::InitApplication& info)
   }
 
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
 
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
@@ -80,7 +82,7 @@ StorageModule::appl_deinit_int () -> bool
   U3_CALL_TRACE;
   if (links_[syn::mids::storage2appl])
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
 
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
@@ -104,8 +106,8 @@ StorageModule::appl_deinit_int () -> bool
 }
 
 
-void
-StorageModule::update_catch_funcs_int ()
+auto
+StorageModule::update_catch_funcs_int () -> void
 {
   super::update_catch_funcs_int ();
 
@@ -129,7 +131,7 @@ StorageModule::update_catch_funcs_int ()
     if (forward)
     {
       auto* props = ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_change_state_process (props);
       return {};
     }
@@ -152,7 +154,7 @@ StorageModule::update_catch_funcs_int ()
     if (forward)
     {
       auto* props = ::libs::iproperties::helpers::cast_event< syn::GetRuntimeInfo > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_get_runtime_info (props);
       return {};
     }
@@ -164,7 +166,7 @@ StorageModule::update_catch_funcs_int ()
     if (forward)
     {
       auto* props = ::libs::iproperties::helpers::cast_event< syn::GetObjects > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      ::libs::utility::checks::throw_if (nullptr == props);
       indexer_impl_->get_objects (props->objs_);
       return {};
     }
@@ -177,7 +179,7 @@ StorageModule::update_catch_funcs_int ()
     {
       ::libs::utility::checks::throw_exception ("unimplemented");
       auto* props = ::libs::iproperties::helpers::cast_event< syn::GetStatisticInfo > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_get_statistic_info (props);
       return {};
     }
@@ -200,7 +202,7 @@ StorageModule::update_catch_funcs_int ()
     if (forward)
     {
       auto* props = ::libs::iproperties::helpers::cast_event< syn::WriteData > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      ::libs::utility::checks::throw_if (nullptr == props);
       // debug - stop write
       // process_write_data (props);
       return {};
@@ -213,7 +215,7 @@ StorageModule::update_catch_funcs_int ()
     if (forward)
     {
       auto* props = ::libs::iproperties::helpers::cast_event< syn::UpdateStream > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_update_stream (props);
       return {};
     }

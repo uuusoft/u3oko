@@ -9,15 +9,15 @@ namespace libs::iproperties::xml::helpers
 {
 using func_enum_files_type = std::function< void (syn::NodeEnumFiles&, const std::string& add_root) >;   //<
 
-void
+auto
 enum_files_function (
-  syn::NodeEnumFiles&         node,
-  const std::string&          add_root,
-  const func_enum_files_type& funct);
+  syn::NodeEnumFiles&,
+  const std::string&,
+  const func_enum_files_type&) -> void;
 
-void copy_files (
-  Loader&                  loader,
-  const appl_paths::Paths& path_type,
-  const std::string&       source_folder,
-  const std::string&       dest);
+auto copy_files (
+  Loader&,
+  const appl_paths::Paths&,
+  const std::string&,
+  const std::string&) -> void;
 }   // namespace libs::iproperties::xml::helpers

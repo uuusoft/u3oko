@@ -9,7 +9,7 @@
 namespace libs::core::graph
 {
 /// Тип для функции-параметра, передающимся при посылки события в граф
-using send_func_type = std::function< bool (const NodeID& obj_info, IGraphNode::craw_ptr) >;
+using send_func_type = std::function< bool (const NodeId& obj_info, IGraphNode::craw_ptr) >;
 
 /// Интерфейс графа обработки данных. Все функции интерфейса потокобезопасны
 class IGraph
@@ -18,37 +18,37 @@ class IGraph
 
   public:
   //  ext types
-  using node_ids_type = std::set< NodeID >;   //< EAI-REFACT unordered_set
+  using node_ids_type = std::set< NodeId >;   //< EAI-REFACT unordered_set
 
   U3_ADD_POINTERS_TO_SELF (IGraph)
   U3_ADD_DELETE_MOVE_COPY (IGraph)
 
   /// Функция конструирования графа из xml файла
-  void
-  load (const std::string& file)
+  auto
+  load (const std::string& file) -> void
   {
     load_int (file);
   }
 
   /// Функция получения идентификаторов всех объектов в графе
-  const node_ids_type&
-  get_objs ()
+  auto
+  get_objs () -> const node_ids_type&
   {
     return get_objs_int ();
   }
 
   /// Функция посылки события в граф его объектам
-  void
-  send_event2obj (const NodeID& id_obj, events::IEvent::ptr& evnt)
+  auto
+  send_event2obj (const NodeId& id_obj, events::IEvent::ptr& evnt) -> void
   {
     send_event2obj_int (id_obj, evnt);
   }
 
   /// Функция установки интерфейса для отправки сообщений в лог системы
-  void
-  set_logger (::libs::link::ILink::weak_ptr ptr)
+  auto
+  set_logger (::libs::link::ILink::weak_ptr ptr) -> void
   {
-    ::libs::utility::checks::throw_ifn ((bool) ptr.lock ());
+    ::libs::utility::checks::throw_if (false == (bool) ptr.lock ());
     set_logger_int (ptr);
   }
 
@@ -63,7 +63,7 @@ class IGraph
   //  IGraph interface
   virtual auto load_int (const std::string&) -> void                            = 0;
   virtual auto get_objs_int () -> const node_ids_type&                          = 0;
-  virtual auto send_event2obj_int (const NodeID&, events::IEvent::ptr&) -> void = 0;
+  virtual auto send_event2obj_int (const NodeId&, events::IEvent::ptr&) -> void = 0;
   virtual auto set_logger_int (::libs::link::ILink::weak_ptr) -> void           = 0;
 };
 }   // namespace libs::core::graph

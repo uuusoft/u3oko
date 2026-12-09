@@ -28,9 +28,9 @@ class CVideoMatrixProp : virtual public events_base::Event
   std::string folder_;
 
   protected:
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual void load_int (const ::pugi::xml_named_node_iterator& node) override;
-  virtual void copy_int (const IEvent::ptr&) override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto load_int (const ::pugi::xml_named_node_iterator&) -> void override;
+  auto copy_int (const IEvent::ptr&) -> void override;
 
   private:
   U3_ADD_SUPER_CLASS (events_base::Event)

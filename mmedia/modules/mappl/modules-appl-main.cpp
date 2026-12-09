@@ -17,35 +17,41 @@
 #include "-module-appl-includes-int.hpp"
 #include "modules-appl.hpp"
 
-
-auto
-signal_stop_process (int signal) -> void
-{
-  static std::atomic< std::uint32_t > stop_counter = 0;
-  if (::modules::mappl::g_module_appl && ::modules::mappl::g_module_appl->impl () && 0 == stop_counter)
-  {
-    U3_XLOG_MARK ("start stoping process, signal:{}", signal);
-    ::modules::mappl::g_module_appl->impl ()->appl_force_stop ();   // Без затей и блокировок, просто выставляем флаг.
-  }
-  if (stop_counter > 32)
-  {
-    std::abort ();   // debug
-  }
-  ++stop_counter;
-}
-
-
 auto
 signal_abort_process (int signal) -> void
 {
-  static std::atomic< std::uint32_t > abort_counter = 0;
-  if (0 == abort_counter % 32)
+  constexpr std::uint32_t             abort_cycle { 128 };
+  static std::atomic< std::uint32_t > abort_counter { 0 };
+  if (0 == abort_counter % abort_cycle)
   {
-    U3_XLOG_WARN ("signal_abort_process num:{} counter:{}", signal, abort_counter.load ());
+    U3_XLOG_WARN ("START abort process signal:{} abort_counter:{} abort_cycle:{}", signal, abort_counter.load (), abort_cycle);
     // std::abort ();   // debug
     std::exit (signal);
   }
   ++abort_counter;
+}
+
+
+auto
+signal_stop_process (int signal) -> void
+{
+  constexpr std::uint32_t             stop_cycle { 128 };
+  static std::atomic< std::uint32_t > stop_counter { 0 };
+  if (::modules::mappl::g_module_appl && ::modules::mappl::g_module_appl->impl () && 0 == stop_counter)
+  {
+    U3_XLOG_MARK ("START stop process signal:{} stop_counter:{} stop_cycle:{}", signal, stop_counter.load (), stop_cycle);
+    ::modules::mappl::g_module_appl->impl ()->appl_force_stop ();   // Без затей и блокировок, просто выставляем флаг.
+  }
+  else
+  {
+    U3_XLOG_MARK ("WAIT stop process signal:{} stop_counter:{} stop_cycle:{}", signal, stop_counter.load (), stop_cycle);
+    if (stop_counter > stop_cycle)
+    {
+      // std::abort ();   // debug
+      signal_abort_process (signal);
+    }
+  }
+  ++stop_counter;
 }
 
 
@@ -89,7 +95,7 @@ init_process (int argc, char* argv[]) -> void
   const std::string curfolder = ::libs::iproperties::appl_paths::get_current_folder ();
   U3_CALL_TRACE_INFO ("argc:{} curfolder{}", argc, curfolder);
   ::modules::mappl::up_links (curfolder, argc, argv);
-  ::libs::utility::checks::throw_ifn (::modules::mappl::check_process (), "call check_process");
+  ::libs::utility::checks::throw_if (false == ::modules::mappl::check_process (), "call check_process");
 
   ::modules::mappl::g_module_appl = std::make_shared< ::libs::link::appl::IApplicationProxy > (curfolder, ::modules::mappl::g_init_appl.lib_name_);
   ::modules::mappl::g_module_appl->impl ()->appl_init (::modules::mappl::g_init_appl);
@@ -108,7 +114,7 @@ deinit_impl_application () -> void
 {
   U3_CALL_TRACE;
   auto applimpl = ::modules::mappl::g_module_appl->impl ();
-  ::libs::utility::checks::throw_ifn (applimpl);
+  ::libs::utility::checks::throw_if (nullptr == applimpl);
   applimpl->appl_deinit ();
 }
 
@@ -118,7 +124,7 @@ deinit_properties () -> void
 {
   U3_CALL_TRACE;
   const auto& istorage = ::libs::iproperties::helpers::get_storage ();
-  ::libs::utility::checks::throw_ifn (istorage);
+  ::libs::utility::checks::throw_if (nullptr == istorage);
   istorage->reset_prop (::libs::properties::consts::keys::shared_os_property);
   // istorage->reset_prop ( ::libs::properties::consts::keys::demons_property );
 }
@@ -150,10 +156,14 @@ setup_signals_catch () -> void
   U3_CALL_TRACE;
   std::signal (SIGINT, signal_stop_process);
   std::signal (SIGTERM, signal_stop_process);
-  std::signal (SIGILL, signal_abort_process);
-  std::signal (SIGFPE, signal_abort_process);
-  std::signal (SIGSEGV, signal_abort_process);
-  std::signal (SIGABRT, signal_abort_process);
+  std::signal (SIGILL, signal_stop_process);
+  std::signal (SIGFPE, signal_stop_process);
+  std::signal (SIGSEGV, signal_stop_process);
+  std::signal (SIGABRT, signal_stop_process);
+  // std::signal (SIGILL, signal_abort_process);
+  // std::signal (SIGFPE, signal_abort_process);
+  // std::signal (SIGSEGV, signal_abort_process);
+  // std::signal (SIGABRT, signal_abort_process);
 }
 
 

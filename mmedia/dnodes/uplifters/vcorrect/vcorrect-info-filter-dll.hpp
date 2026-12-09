@@ -25,7 +25,7 @@ struct InfoFilter final : public ::libs::icore::impl::base::obj::dll::BaseInfoFi
   U3_ADD_SUPER_CLASS (::libs::icore::impl::base::obj::dll::BaseInfoFilter)
 
   //  BaseInfoFilter overrides
-  virtual auto load_int (const ::pugi::xml_named_node_iterator&) -> bool override;
-  virtual auto sync_int (bool force) -> void override;
+  auto load_int (const ::pugi::xml_named_node_iterator&) -> bool override;
+  auto sync_int (bool) -> void override;
 };
 }   // namespace dnodes::uplifters::vcorrect

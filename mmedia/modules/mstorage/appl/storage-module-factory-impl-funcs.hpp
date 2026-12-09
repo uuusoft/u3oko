@@ -7,14 +7,14 @@
 
 namespace modules::mstorage::appl
 {
-inline impl::IStorageImpl::ptr
-get_storage_impl ()
+inline auto
+get_storage_impl () -> impl::IStorageImpl::ptr
 {
   return std::make_shared< impl::storage::test::TestStorageImpl > ("test path2data");
 }
 
-inline impl::IIndexerImpl::ptr
-get_indexer_impl ()
+inline auto
+get_indexer_impl () -> impl::IIndexerImpl::ptr
 {
 #if (U3_COMMERCIAL_PART == 1)
   return std::make_shared< impl::indexer::sqlite::SqliteIndexerImpl > ();

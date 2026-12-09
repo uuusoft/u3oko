@@ -30,15 +30,20 @@ to_string (const OpsStatus& val) -> const std::string&
 }
 
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const OpsStatus& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value& jvs,
+  const OpsStatus&      src) -> void
 {
   jvs = U3_CAST_UINT32_FORCE (src);
 }
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< OpsStatus >, const ::boost::json::value& jvs) -> OpsStatus
+tag_invoke (
+  ::boost::json::value_to_tag< OpsStatus >,
+  const ::boost::json::value& jvs) -> OpsStatus
 {
   return ::libs::utility::casts::static_cast_helper< OpsStatus > (::libs::utility::json::get_uint32 (jvs));
 }

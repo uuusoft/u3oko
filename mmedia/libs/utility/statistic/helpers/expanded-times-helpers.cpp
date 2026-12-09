@@ -12,16 +12,16 @@
 namespace libs::utility::statistic::helpers::functors
 {
 AddOpTime::AddOpTime (
-  ExpandedTimes&                  obj,
+  ExpandedTimes&                  parent,
   ExpandedTimes::key_storage_type set_id,
   ExpandedTimes::key_storage_type element_id) :
 
-  obj_ (obj),
+  parent_ (parent),
   skip_ (false),
   set_id_ (std::move (set_id)),
   element_id_ (std::move (element_id))
 {
-  obj_.begin (set_id_, element_id_);
+  parent_.begin (set_id_, element_id_);
 }
 
 
@@ -29,36 +29,28 @@ AddOpTime::~AddOpTime ()
 {
   if (skip_)
   {
-    obj_.end_skip ();
+    parent_.end_skip ();
   }
   else
   {
-    obj_.end ();
+    parent_.end ();
   }
 }
 
 
-void
-AddOpTime::set_skip ()
+auto
+AddOpTime::mark_as_skip () -> void
 {
   skip_ = true;
 }
 
 
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-change_last_name (const std::string& name)
-{
-  obj_.change_last_name (name);
-}
-#endif
-
-void
-dump (ExpandedTimes& obj, ::libs::link::ILink::ptr& logger)
+auto
+dump (ExpandedTimes& parent, ::libs::link::ILink::ptr& logger) -> void
 {
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   ExpandedTimes::infos_type infos;
-  obj.get (infos);
+  parent.get (infos);
   for (const std::string& info : infos)
   {
     U ~3_MSG2LOGGER(logger, info, "statxx", ::libs::events_base::props::modules::log::LogLevels::info);

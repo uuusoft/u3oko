@@ -16,8 +16,8 @@ struct HeaderIFrameHSL final {
 
   ~HeaderIFrameHSL () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     base_part_.reset ();
 
@@ -30,8 +30,8 @@ struct HeaderIFrameHSL final {
     std::fill (size_lhs_ + 0, size_lhs_ + std::size (size_lhs_), 0);
   }
 
-  bool
-  check () const
+  auto
+  check () const -> bool
   {
     if (!base_part_.check ())
     {

@@ -31,13 +31,13 @@ class InterfCodecImageEvent : public BaseInterfEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/runtime/interf/interf-codec-image-event";
+    static constexpr const char*            chret { "libs/events_base/runtime/interf/interf-codec-image-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
 
-  impl_ptr_type get_interface ();
-  void          set_interface (const impl_ptr_type&);
+  auto get_interface () -> impl_ptr_type;
+  auto set_interface (const impl_ptr_type&) -> void;
 
   private:
   // internal types
@@ -46,10 +46,9 @@ class InterfCodecImageEvent : public BaseInterfEvent
   impl_ptr_type impl_;   //<
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  // virtual void load_int( const ::pugi::xml_named_node_iterator& node ) override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_base::runtime::interf
 

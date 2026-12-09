@@ -6,7 +6,7 @@
 */
 namespace libs::optim::convert::yuy2_rgb24
 {
-void get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** yuy2, ::libs::optim::io::ProxyBuf** rgb24);
+auto get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** yuy2, ::libs::optim::io::ProxyBuf** rgb24) -> void;
 }   // namespace libs::optim::convert::yuy2_rgb24
 
 #if !defined(YUY22RGB24_PREFIX)

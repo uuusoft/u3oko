@@ -20,19 +20,19 @@ class BlockMemAllocatorProxy final
   U3_ADD_POINTERS_TO_SELF (BlockMemAllocatorProxy)
   U3_ADD_DELETE_MOVE_COPY (BlockMemAllocatorProxy)
 
-  static BlockMemAllocatorProxy::raw_ptr
-  instance (const std::string& dll_path = std::string (""))
+  static auto
+  instance (const std::string& dll_path = std::string ("")) -> BlockMemAllocatorProxy::raw_ptr
   {
     static BlockMemAllocatorProxy g_inst (dll_path);
     return &g_inst;
   }
 
-  IBlockMemAllocator::raw_ptr
-  impl ()
+  auto
+  impl () -> IBlockMemAllocator::raw_ptr
   {
-    ::libs::utility::checks::throw_ifn ((bool) creator_);
+    ::libs::utility::checks::throw_if (false == (bool) creator_);
     IBlockMemAllocator::raw_ptr _ret = creator_ ();
-    ::libs::utility::checks::throw_ifn (_ret);
+    ::libs::utility::checks::throw_if (nullptr == _ret);
     return _ret;
   }
 
@@ -48,7 +48,7 @@ class BlockMemAllocatorProxy final
     lib_.load (_cpath, boost::dll::load_mode::rtld_now | boost::dll::load_mode::search_system_folders);
     creator_ = ::boost::dll::import_symbol< create_func_type > (_cpath, "create_mem_impl");
 #endif
-    ::libs::utility::checks::throw_ifn ((bool) creator_);
+    ::libs::utility::checks::throw_if (false == (bool) creator_);
   }
 
   ~BlockMemAllocatorProxy () = default;

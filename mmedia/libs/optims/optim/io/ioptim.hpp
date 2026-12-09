@@ -14,7 +14,7 @@ struct TInit final {
   {
   }
 
-  syn::CpuExts ext_ = syn::CpuExts::usual;
+  syn::CpuExts ext_ { syn::CpuExts::usual };
 };
 
 /// Интерфейс для управления всеми доступными в системе оптимизированными алгоритмами
@@ -25,10 +25,10 @@ class IOptim
   U3_ADD_POINTERS_TO_SELF (IOptim)
 
   /// Функция возвращает по запросу реализацию оптимизированного алгоритма
-  virtual hioptim get (const qoptim& info) = 0;
+  virtual auto get (const qoptim&) -> hioptim = 0;
 
   /// Функция обновляет реализацию оптимизированного алгоритма
-  virtual void sync_impl (const TInit& iinfo) = 0;
+  virtual auto sync_impl (const TInit&) -> void = 0;
 
   protected:
   IOptim ()          = default;

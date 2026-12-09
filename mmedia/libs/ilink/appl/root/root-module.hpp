@@ -25,11 +25,11 @@ class RootModule : public base::BaseModule
   using seq2process_type     = std::set< StateProcessEventExt, compare_process_type >;                             //< U3-REFACT to unordered_set
 
   //  base::BaseModule impl
-  virtual auto init_links_int (const ::libs::link::appl::InitApplication&) -> void override;
-  virtual auto init_proxys_int () -> void override;
-  virtual auto appl_work_int () -> void override;
-  virtual auto appl_deinit_int () -> bool override;
-  virtual auto update_catch_funcs_int () -> void override;
+  auto init_links_int (const ::libs::link::appl::InitApplication&) -> void override;
+  auto init_proxys_int () -> void override;
+  auto appl_work_int () -> void override;
+  auto appl_deinit_int () -> bool override;
+  auto update_catch_funcs_int () -> void override;
 
   seq2process_type seqs_;   //< Запросы в процессе обработки
 

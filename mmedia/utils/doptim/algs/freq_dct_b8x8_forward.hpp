@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CFreqDCT8x8ForwardAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.freq.dct.b8x8.forward";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.freq.dct.b8x8.forward";
 
   CFreqDCT8x8ForwardAlg ()
   {

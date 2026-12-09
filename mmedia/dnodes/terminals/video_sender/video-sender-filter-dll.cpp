@@ -20,36 +20,38 @@ Filter::Filter ()
 }
 
 
-void
-Filter::init_send_funcs ()
+auto
+Filter::init_send_funcs () -> void
 {
 }
 
 
-void
-Filter::load_int (syn::FilterInfo* info, const ::pugi::xml_named_node_iterator& node)
+auto
+Filter::load_int (
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
 }
 
 
-void
-Filter::call_int (syn::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
 }
 
 
-void
-Filter::run_int ()
+auto
+Filter::run_int () -> void
 {
 }
 
 
-void
-Filter::stop_int ()
+auto
+Filter::stop_int () -> void
 {
   if (!finfo_.active_impl_.expired ())
   {
@@ -58,19 +60,22 @@ Filter::stop_int ()
 }
 
 
-void
-Filter::init_pts (syn::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
-  ::libs::utility::checks::throw_ifn (info);
+  ::libs::utility::checks::throw_if (nullptr == info);
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
+
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);
 }
 
 
-void
-Filter::process_events (syn::TransformInfo& info)
+auto
+Filter::process_events (syn::TransformInfo& info) -> void
 {
   if (!info.frame_events_)
   {
@@ -89,25 +94,26 @@ Filter::process_events (syn::TransformInfo& info)
 }
 
 
-void
+auto
 Filter::default_send_func (
   syn::TransformInfo&                  info,
   const syn::Buff2ModuleInfo::craw_ptr minfo,
-  const syn::persisent_id_link_type&   id)
+  const syn::persisent_id_link_type&   id) -> void
 {
   ::libs::utility::checks::throw_ifn (minfo);
-  auto*                   linkprops = ::libs::iproperties::helpers::get_prop_links ();
-  auto                    helper    = linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock ();
-  auto&                   bufs      = (**info.ibuf_);
-  const auto&             indx_buf  = minfo->indx_buf_;
-  syn::IVideoBuf::raw_ptr send_buf  = bufs[indx_buf];
+
+  auto*                   linkprops { ::libs::iproperties::helpers::get_prop_links () };
+  auto                    helper { linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
+  auto&                   bufs { (**info.ibuf_) };
+  const auto&             indx_buf { minfo->indx_buf_ };
+  syn::IVideoBuf::raw_ptr send_buf { bufs[indx_buf] };
 
   if (!send_buf || (*send_buf)[::utils::dbufs::MemVars::size_data] <= 0)
   {
     return;
   }
 
-  auto impl = senders_.find (id);
+  auto impl { senders_.find (id) };
   if (impl == senders_.end ())
   {
     U3_LOG_DATA_ERROR ("unknown type senders, skip send for {}", id);

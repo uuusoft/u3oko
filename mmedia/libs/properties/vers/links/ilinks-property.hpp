@@ -24,8 +24,8 @@ class ILinksProperty : public ISharedProperty
 
   private:
   // ISharedProperty overrides
-  virtual bool  self_test_int () const override;
-  virtual void* cast2top_int () override;
+  auto self_test_int () const -> bool override;
+  auto cast2top_int () -> void* override;
 
   links_type links_;   //< Слабые связи модулей в данном процессе
 };

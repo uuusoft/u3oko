@@ -25,13 +25,13 @@ class BaseModule : public ::libs::link::appl::IApplication
   using id_msg2func_type         = boost::unordered_flat_map< ::libs::events::IEvent::persistent_hid_type, catch_msg_func_type, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
   // IApplication overrides
-  virtual auto appl_init_int (const ::libs::link::appl::InitApplication&) -> void override;
-  virtual auto init_appl_folders_int () -> void override;
-  virtual auto init_proxys_int () -> void override;
-  virtual auto init_appl_data_int () -> void override;
-  virtual auto init_done_int () -> void override;
-  virtual auto update_catch_funcs_int () -> void override;
-  virtual auto appl_force_stop_int () -> void override;
+  auto appl_init_int (const ::libs::link::appl::InitApplication&) -> void override;
+  auto init_appl_folders_int () -> void override;
+  auto init_proxys_int () -> void override;
+  auto init_appl_data_int () -> void override;
+  auto init_done_int () -> void override;
+  auto update_catch_funcs_int () -> void override;
+  auto appl_force_stop_int () -> void override;
 
   // BaseModule interface
   /// Функция получения списка связей для входящих событий

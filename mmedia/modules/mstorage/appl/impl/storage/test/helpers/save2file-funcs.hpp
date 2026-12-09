@@ -7,8 +7,10 @@
 
 namespace modules::mstorage::appl::impl::storage::test::helpers
 {
-inline std::string
-get_seance_folder (const std::string& root_path, const TestStorageImpl::info_seance_type& info)
+inline auto
+get_seance_folder (
+  const std::string&                       root_path,
+  const TestStorageImpl::info_seance_type& info) -> std::string
 {
   ::libs::utility::checks::throw_ifn (!root_path.empty ());
   auto ret = ::libs::utility::files::make_path (root_path, info.state_.id_);
@@ -18,8 +20,10 @@ get_seance_folder (const std::string& root_path, const TestStorageImpl::info_sea
 
 
 template< typename ObjType >
-bool
-save_obj (const ObjType& obj, const std::string& path2file)
+auto
+save_obj (
+  const ObjType&     obj,
+  const std::string& path2file) -> bool
 {
   ::libs::utility::checks::throw_ifn (!path2file.empty ());
   std::ofstream file (path2file, std::ios::binary | std::ios::trunc);
@@ -49,28 +53,34 @@ save_obj (const ObjType& obj, const std::string& path2file)
 }
 
 
-inline void
-store_seance (const std::string& root_path, const TestStorageImpl::info_seance_type& info)
+inline auto
+store_seance (
+  const std::string&                       root_path,
+  const TestStorageImpl::info_seance_type& info) -> void
 {
-  const auto full_dir_path = get_seance_folder (root_path, info);
-  const auto full_path     = ::libs::utility::files::make_path (full_dir_path, consts::name_seance_info_file);
+  const auto full_dir_path { get_seance_folder (root_path, info) };
+  const auto full_path { ::libs::utility::files::make_path (full_dir_path, consts::name_seance_info_file) };
   save_obj< StoredInfoSeance > (info.state_, full_path);
 }
 
 
-inline void
-store_index_file (const std::string& root_path, const TestStorageImpl::info_seance_type& info)
+inline auto
+store_index_file (
+  const std::string&                       root_path,
+  const TestStorageImpl::info_seance_type& info) -> void
 {
-  const auto full_dir_path = get_seance_folder (root_path, info);
-  const auto full_path     = ::libs::utility::files::make_path (full_dir_path, std::to_string (info.index_state_.indx_data_file_)) + "." + consts::name_ext_index_data_file;
+  const auto full_dir_path { get_seance_folder (root_path, info) };
+  const auto full_path { ::libs::utility::files::make_path (full_dir_path, std::to_string (info.index_state_.indx_data_file_)) + "." + consts::name_ext_index_data_file };
   save_obj< IndexDataFileState > (info.index_state_, full_path);
 }
 
 
-inline void
-store_data_file (const std::string& root_path, const TestStorageImpl::info_seance_type& info)
+inline auto
+store_data_file (
+  const std::string&                       root_path,
+  const TestStorageImpl::info_seance_type& info) -> void
 {
-  const auto full_dir_path = get_seance_folder (root_path, info);
+  const auto full_dir_path { get_seance_folder (root_path, info) };
   // const auto full_path     = ::libs::utility::files::make_path (full_dir_path, consts::name_index_data_file);
   // save_obj<IndexDataFileState> (info.index_state_, full_path);
 }

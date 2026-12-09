@@ -24,6 +24,18 @@ idval2fourcc (const libs::utility::uids::minor::id_val& par) -> std::uint32_t
     { libs::utility::uids::minor::id_val::yuyv, consts::fourcc::YUYV },
     { libs::utility::uids::minor::id_val::nv21, consts::fourcc::NV21 },
     { libs::utility::uids::minor::id_val::y16, consts::fourcc::Y16 },
+    { libs::utility::uids::minor::id_val::rgba_fp16, consts::fourcc::RGBA_FP16 },
+    { libs::utility::uids::minor::id_val::raw16, consts::fourcc::RAW16 },
+    { libs::utility::uids::minor::id_val::depth16, consts::fourcc::DEPTH16 },
+    //{ libs::utility::uids::minor::id_val::rgba_fp16, consts::fourcc::rgba_fp16 },
+    //{ libs::utility::uids::minor::id_val::raw16, consts::fourcc::raw16 },
+    //{ libs::utility::uids::minor::id_val::raw_private, consts::fourcc::raw_private },
+    //{ libs::utility::uids::minor::id_val::raw10, consts::fourcc::raw10 },
+    //{ libs::utility::uids::minor::id_val::raw12, consts::fourcc::raw12 },
+    //{ libs::utility::uids::minor::id_val::depth16, consts::fourcc::depth16 },
+    //{ libs::utility::uids::minor::id_val::depth_point_cloud, consts::fourcc::depth_point_cloud },
+    //{ libs::utility::uids::minor::id_val::depth_jpeg, consts::fourcc::depth_jpeg },
+    //{ libs::utility::uids::minor::id_val::heic, consts::fourcc::heic },
     //{ libs::utility::uids::minor::id_val::ycb, consts::fourcc::YVYU },
     //{ libs::utility::uids::minor::id_val::yvyu, consts::fourcc::YVYU },
     { libs::utility::uids::minor::id_val::device_specific, consts::fourcc::RAW }
@@ -49,7 +61,10 @@ fourcc2idval (std::uint32_t par) -> libs::utility::uids::minor::id_val
     { consts::fourcc::I420, libs::utility::uids::minor::id_val::i420 },
     { consts::fourcc::YUY2, libs::utility::uids::minor::id_val::yuy2 },
     { consts::fourcc::VYUY, libs::utility::uids::minor::id_val::iyuv },
-    { consts::fourcc::YUYV, libs::utility::uids::minor::id_val::yuyv }
+    { consts::fourcc::YUYV, libs::utility::uids::minor::id_val::yuyv },
+    { consts::fourcc::RGBA_FP16, libs::utility::uids::minor::id_val::rgba_fp16 },
+    { consts::fourcc::RAW16, libs::utility::uids::minor::id_val::raw16 },
+    { consts::fourcc::DEPTH16, libs::utility::uids::minor::id_val::depth16 }
   };
 
   auto find = fourccs2ids.find (par);
@@ -89,15 +104,25 @@ get_count_bytes_format (const libs::utility::uids::minor::id_val& format) -> std
     { minor::id_val::rgb8, 1 },
     { minor::id_val::y8, 1 },
     { minor::id_val::nv21, 1 },
-    { minor::id_val::i420, 1 }
+    { minor::id_val::i420, 1 },
+    { minor::id_val::rgba_fp16, 4 },
+    { minor::id_val::raw16, 2 },
+    //{ minor::id_val::raw_private, "raw_private" },
+    { minor::id_val::raw10, 2 },
+    { minor::id_val::raw12, 2 },
+    { minor::id_val::depth16, 2 }
+    //{ minor::id_val::depth_point_cloud, "depth_point_cloud" },
+    //{ minor::id_val::depth_jpeg, "depth_jpeg" },
+    //{ minor::id_val::heic, "heic" },
   };
 
   auto finger = vals.find (format);
   if (vals.end () == finger)
   {
-    U3_XLOG_WARN ("get_count_bytes_format: unknown id_val format {}", to_string (format));
+    constexpr std::uint32_t def_val = 8U;
+    U3_XLOG_WARN ("unknown format :{} set default :{}", to_string (format), def_val);
     // по умолчанию определяем максимальное количество байт на пиксель (т.е. std::int16_t RGBA = 4x2=8 байт)
-    return 8;
+    return def_val;
   }
   return finger->second;
 }
@@ -114,10 +139,12 @@ get_count_bytes_format (const ::libs::utility::utils::cuuid& par) -> std::uint32
 auto
 get_hkoeff_format (const libs::utility::uids::minor::id_val& format) -> std::uint32_t
 {
-  if (minor::id_val::nv21 == format || minor::id_val::i420 == format)
+  if (minor::id_val::nv21 == format ||
+      minor::id_val::i420 == format)
   {
     return 2;
   }
+
   if (format == minor::id_val::yuy2 ||
       format == minor::id_val::yuyv ||
       format == minor::id_val::yuyv ||
@@ -135,6 +162,7 @@ get_hkoeff_format (const libs::utility::uids::minor::id_val& format) -> std::uin
   {
     return 1;
   }
+
   if (minor::id_val::unknown == format)
   {
     return 1;
@@ -143,7 +171,7 @@ get_hkoeff_format (const libs::utility::uids::minor::id_val& format) -> std::uin
   {
     return 1;
   }
-  U3_XLOG_WARN ("get_hkoeff_format: unacceptable guid format name");
+  U3_XLOG_WARN ("unknown guid:{}", to_string (format));
   return 1;
 }
 
@@ -192,6 +220,15 @@ get_readable_name (const libs::utility::uids::minor::id_val& format) -> const st
     { minor::id_val::y211, "Y211" },
     { minor::id_val::if09, "If09" },
     { minor::id_val::nv21, "NV21" },
+    { minor::id_val::rgba_fp16, "rgba_fp16" },
+    { minor::id_val::raw16, "raw16" },
+    { minor::id_val::raw_private, "raw_private" },
+    { minor::id_val::raw10, "raw10" },
+    { minor::id_val::raw12, "raw12" },
+    { minor::id_val::depth16, "depth16" },
+    { minor::id_val::depth_point_cloud, "depth_point_cloud" },
+    { minor::id_val::depth_jpeg, "depth_jpeg" },
+    { minor::id_val::heic, "HEIC" },
     { minor::id_val::mjpg, "MJPG" },
     { minor::id_val::x264, "X264" },
     { minor::id_val::x265, "X265" },
@@ -206,6 +243,7 @@ get_readable_name (const libs::utility::uids::minor::id_val& format) -> const st
   auto finger = known_ids2names.find (format);
   if (finger == known_ids2names.end ())
   {
+    U3_XLOG_WARN ("unknown format :{}", U3_CAST_UINT32_FORCE (format));
     finger = known_ids2names.find (minor::id_val::unknown);
   }
   return finger->second;
@@ -242,6 +280,15 @@ is_raw_format (const libs::utility::uids::minor::id_val& format) -> bool
     { minor::id_val::y211, true },
     { minor::id_val::if09, true },
     { minor::id_val::nv21, true },
+    { minor::id_val::rgba_fp16, true },
+    { minor::id_val::raw16, true },
+    { minor::id_val::raw_private, true },
+    { minor::id_val::raw10, true },
+    { minor::id_val::raw12, true },
+    { minor::id_val::depth16, true },
+    { minor::id_val::depth_point_cloud, true },
+    { minor::id_val::depth_jpeg, false },
+    { minor::id_val::heic, false },
     { minor::id_val::device_specific, true },
 
     { minor::id_val::compressed, false },
@@ -254,7 +301,7 @@ is_raw_format (const libs::utility::uids::minor::id_val& format) -> bool
   auto find = raw_guids.find (format);
   if (raw_guids.end () == find)
   {
-    U3_XLOG_WARN ("try check raw unknown format name");
+    U3_XLOG_WARN ("raw unknown format name :{}", to_string (format));
     return false;
   }
 

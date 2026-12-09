@@ -12,8 +12,8 @@ namespace libs::link::helpers
 auto
 make_arg (const std::string& id, const std::string& val) -> std::string
 {
-  ::libs::utility::checks::throw_ifn (!id.empty ());
-  ::libs::utility::checks::throw_ifn (!val.empty ());
+  ::libs::utility::checks::throw_if (id.empty ());
+  ::libs::utility::checks::throw_if (val.empty ());
   const std::string ret (std::string ("--") + id + std::string ("=") + val);
   return ret;
 }
@@ -60,21 +60,21 @@ CreateInfo::CreateInfo (const vals_type& vals) :
     link_params_.insert_or_assign (key, val);
   }
 
-  const std::string sync_init_event = get_prefix () + ".sync_init_event";
+  const std::string sync_init_event { get_prefix () + ".sync_init_event" };
   link_params_.insert_or_assign (consts::text::id_sync_init_event, sync_init_event);
 
-  const std::string msg2dest        = get_prefix () + ".msgs";
-  const std::string name_shared_mem = get_prefix () + ".shared_mem";
+  const std::string msg2dest { get_prefix () + ".msgs" };
+  const std::string name_shared_mem { get_prefix () + ".shared_mem" };
 
   link_params_.insert_or_assign (consts::text::id_name_queue2dest, msg2dest);
   link_params_.insert_or_assign (consts::text::id_name_shared_mem, name_shared_mem);
 }
 
 
-void
-CreateInfo::check () const
+auto
+CreateInfo::check () const -> void
 {
-  // ::libs::utility::checks::throw_ifn (!args_.empty (), "check args");
+  // ::libs::utility::checks::throw_if.n (!args_.empty (), "check args");
 }
 
 

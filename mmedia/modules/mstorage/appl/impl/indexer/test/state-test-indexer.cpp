@@ -30,7 +30,7 @@ StateTestIndexer::clone_int (const ::libs::events::Deeps& deep) const -> ::libs:
 void
 StateTestIndexer::copy_int (const IEvent::craw_ptr src)
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< StateTestIndexer > (src);
+  const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< StateTestIndexer > (src) };
   super::copy_int (src);
 
   objects_ = dsrc->objects_;
@@ -38,8 +38,8 @@ StateTestIndexer::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-StateTestIndexer::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+StateTestIndexer::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_storageoeventsoBaseStorageEvent", super);
   arh& BOOST_SERIALIZATION_NVP (objects_);

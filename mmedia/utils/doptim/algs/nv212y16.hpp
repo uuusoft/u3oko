@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CNV212Y16Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.convert.nv21_y16";
+  inline static constexpr const char* val_key = "libs.optim.convert.nv21_y16";
 
   CNV212Y16Alg ()
   {

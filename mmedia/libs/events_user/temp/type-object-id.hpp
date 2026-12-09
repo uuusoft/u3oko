@@ -28,12 +28,11 @@ class TypeObjectId
   friend class boost::serialization::access;
 
   template< class Archive >
-  void
-  serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-void         tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const TypeObjectId& src);
-TypeObjectId tag_invoke (::boost::json::value_to_tag< TypeObjectId >, const ::boost::json::value& jvs);
+auto         tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const TypeObjectId&) -> void;
+TypeObjectId tag_invoke (::boost::json::value_to_tag< TypeObjectId >, const ::boost::json::value&);
 }   // namespace libs::events_user
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_user::TypeObjectId);

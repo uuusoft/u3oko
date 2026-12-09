@@ -51,8 +51,8 @@ class CallTrace final
     "|\t\t\t\t\t\t\t\t\t\t\t\t\t\t"
   };
 
-  std::int32_t
-  get_deep (std::int32_t deep) const
+  auto
+  get_deep (std::int32_t deep) const -> std::int32_t
   {
     return deep2off.size () > deep && deep > 0 ? deep : deep2off.size () - 1;
   }

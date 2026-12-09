@@ -16,7 +16,7 @@
 #include "logger.h"
 
 #include "mmedia/dnodes/codecs/codec_funcs/-codec-funcs-includes.hpp"
-#include "mmedia/dnodes/codecs/codec_funcs/bitgen/codec-funcs-bitgen-includes.hpp"
+#include "mmedia/dnodes/codecs/codec_funcs/bitgen/-codec-funcs-bitgen-includes.hpp"
 #include "mmedia/dnodes/codecs/codec_gen/-codec-gen-includes.hpp"
 
 #include "-v4l2-vgen-syn.hpp"

@@ -16,23 +16,19 @@ class MopsImpl final
   ~MopsImpl () = default;
 
   auto init () -> void;
-  void set_props (syn::VideoMorphologyProp::craw_ptr info);
-  void set_transform_info (syn::TransformInfo*);
-  void itransform (const syn::NodeID& id_node, ::libs::bufs::Bufs& pbufs);
-  void alloc_bufs ();
+  auto set_props (syn::VideoMorphologyProp::craw_ptr) -> void;
+  auto set_transform_info (syn::TransformInfo*) -> void;
+  auto itransform (const syn::NodeId&, ::libs::bufs::Bufs&) -> void;
+  auto alloc_bufs () -> void;
 
   /// Реализация впомогательной функции бинаризации изображения
   /// Не является МО, но требуется для реализации МО через свертку
-  /// \param[in]        b2b    параметры буфера
-  /// \param[in]        bound  граница для пикселя
-  /// \param[in]        val    значение, которое приобретает пиксель, если его начальное значение меньше bound
-  /// \param[in, out ]  pdst буфер
-  void bin_buf (
-    const syn::NodeID&                id_node,
-    const syn::MorphBuffInfo&         b2b,
-    const std::int16_t                bound,
-    const std::int16_t                val,
-    ::utils::dbufs::video::IVideoBuf* pdst);
+  auto bin_buf (
+    const syn::NodeId&,
+    const syn::MorphBuffInfo&,
+    const std::int16_t,
+    const std::int16_t,
+    syn::IVideoBuf*) -> void;
 
   private:
   syn::VideoMorphologyProp::craw_ptr   props_ { nullptr };       //< Свойства морфологических операций, загруженных из xml

@@ -19,8 +19,8 @@ enum class Styles : std::uint32_t
 /// Функция сброса поля в текстовый вид
 /// \param[in]  val указатель на поле
 /// \return     текстовое описание поля
-inline std::string
-to_string (const Styles& val)
+inline auto
+to_string (const Styles& val) -> std::string
 {
   std::string ret;
 

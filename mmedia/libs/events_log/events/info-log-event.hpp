@@ -23,16 +23,16 @@ class InfoLogEvent : public BaseLogEvent
   U3_ADD_DELETE_MOVE_COPY (InfoLogEvent)
 
   explicit InfoLogEvent (
-    const Acessor&          ph   = Acessor (0),
-    const AppllPartLogInfo& appl = AppllPartLogInfo (::libs::events_base::props::modules::log::LogLevels::info, "xilex", "xilex"),
-    std::string             info = "xxxxxx");
+    const Acessor&          = Acessor (0),
+    const AppllPartLogInfo& = AppllPartLogInfo (::libs::events_base::props::modules::log::LogLevels::info, "xilex", "xilex"),
+    std::string             = "xxxxxx");
 
   virtual ~InfoLogEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_log/events/info-log-event";
+    static constexpr const char*            chret { "libs/events_log/events/info-log-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -41,14 +41,14 @@ class InfoLogEvent : public BaseLogEvent
   auto change_appl_info (const AppllPartLogInfo&, const std::string&) -> void;
 
   // BaseLogEvent
-  virtual std::string text (const LogTexts& type) const override;
+  std::string text (const LogTexts&) const override;
 
   protected:
   AppllPartLogInfo         appl_;   //< Информация о точки логирования
   std::string              info_;   //< Собственно сообщение для логрования
   boost::posix_time::ptime time_;   //< Время генерации сообщения
 
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   struct Acessor {
     explicit Acessor (int) {};
@@ -58,13 +58,13 @@ class InfoLogEvent : public BaseLogEvent
   U3_ADD_SUPER_CLASS (::libs::events_log::events::BaseLogEvent)
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 };
 }   // namespace libs::events_log::events
 

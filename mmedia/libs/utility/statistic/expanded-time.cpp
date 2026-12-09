@@ -20,8 +20,8 @@ ExpandedTime::operator+= (const ExpandedTime& val) -> ExpandedTime&
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-ExpandedTime::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+ExpandedTime::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& BOOST_SERIALIZATION_NVP (min_);
   arh& BOOST_SERIALIZATION_NVP (max_);
@@ -29,83 +29,12 @@ ExpandedTime::serialize (Archive& arh, const std::uint32_t /* file_version */)
   arh& BOOST_SERIALIZATION_NVP (count_);
 }
 #endif
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const NodeID& src)
-{
-  jvs = {
-    { "id_node_name", ::boost::json::value_from (src.get_name ()) },
-    { "id_node_name_dll", ::boost::json::value_from (src.get_name_dll ()) }
-  };
-}
 
-
-NodeID
-tag_invoke (::boost::json::value_to_tag< NodeID >, const ::boost::json::value& jvs)
-{
-  NodeID                       ret;
-  const ::boost::json::object& obj = jvs.as_object ();
-  ::libs::utility::json::extract (obj, ret.update_name (), "id_node_name");
-  ::libs::utility::json::extract (obj, ret.update_name_dll (), "id_node_name_dll");
-  return ret;
-}
-
-
-void
-tag_invoke (
-  ::boost::json::value_from_tag,
-  ::boost::json::value& jvs,
-  const EventBufs&      src)
-{
-  jvs = {
-    { "indx_sbuf", src.indx_sbuf_ },
-    { "indx_dbuf", src.indx_dbuf_ }
-  };
-}
-
-
-EventBufs
-tag_invoke (
-  ::boost::json::value_to_tag< EventBufs >,
-  const ::boost::json::value& jvs)
-{
-  EventBufs                    ret;
-  const ::boost::json::object& obj = jvs.as_object ();
-
-  ret.indx_sbuf_ = obj.at ("indx_sbuf").as_string ();
-  ret.indx_dbuf_ = obj.at ("indx_dbuf").as_string ();
-  return ret;
-}
-
-void
-tag_invoke (
-  ::boost::json::value_from_tag,
-  ::boost::json::value& jvs,
-  const TimePoint&      src)
-{
-  jvs = { "time", std::chrono::system_clock::to_time_t (src.get_time ()) };
-}
-
-
-TimePoint
-tag_invoke (
-  ::boost::json::value_to_tag< TimePoint >,
-  const ::boost::json::value& jvs)
-{
-  const auto      raw_time = ::libs::utility::json::get_int64 (jvs.at ("time"));
-  const TimePoint ret (::std::chrono::system_clock::from_time_t (raw_time));
-  return ret;
-}
-
-// return ::libs::utility::casts::static_cast_helper< ExpandedTime > (::libs::utility::json::get_uint32 (jvs));
-
-#endif
-
-void
+auto
 tag_invoke (
   ::boost::json::value_from_tag,
   ::boost::json::value& jsn,
-  const ExpandedTime&   src)
+  const ExpandedTime&   src) -> void
 {
   jsn = {
     { "min", ::boost::posix_time::to_simple_string (src.min_) },
@@ -127,6 +56,13 @@ tag_invoke (
   ret.sum_   = ::boost::posix_time::duration_from_string (libs::utility::json::get_string (jsn.at ("sum")));
   ret.count_ = libs::utility::json::get_uint64 (jsn.at ("count"));
   return ret;
+}
+
+
+auto
+get_current_time () -> time_type
+{
+  return clock_type::universal_time ();
 }
 }   // namespace libs::utility::statistic
 

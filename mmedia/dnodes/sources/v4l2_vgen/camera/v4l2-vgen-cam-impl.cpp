@@ -17,28 +17,40 @@
 
 namespace dnodes::sources::v4l2_vgen::camera
 {
-void
-CamImpl::sync_runtime_props (const syn::VideoDriverCaptureProp &capprops)
+auto
+CamImpl::sync_runtime_props (const syn::VideoDriverCaptureProp &capprops) -> void
 {
-  const auto fourcc = ::libs::utility::uids::helpers::idval2fourcc (capprops.capi_.px_format_);
+  const auto fourcc { ::libs::utility::uids::helpers::idval2fourcc (capprops.capi_.px_format_) };
 
-  ::libs::utility::checks::throw_ifn (
-    (bool) v4l2capture_,
-    U3_FORMAT ("before sync runtime props {} {} {} {}", capprops.capi_.width_, capprops.capi_.height_, capprops.capi_.fps_, fourcc));
+  ::libs::utility::checks::throw_if (
+    false == (bool) v4l2capture_,
+    U3_FORMAT ("before sync runtime props {} {} {} {}",
+               capprops.capi_.width_,
+               capprops.capi_.height_,
+               capprops.capi_.fps_,
+               fourcc));
 
   capparams_ = capprops.capi_;
 
-  const auto runtime_width         = v4l2capture_->getWidth ();
-  const auto runtime_height        = v4l2capture_->getHeight ();
-  const auto runtime_fourcc_format = v4l2capture_->getFormat ();
-  const auto runtime_format        = ::libs::utility::uids::helpers::fourcc2idval (runtime_fourcc_format);
+  const auto runtime_width { v4l2capture_->getWidth () };
+  const auto runtime_height { v4l2capture_->getHeight () };
+  const auto runtime_fourcc_format { v4l2capture_->getFormat () };
+  const auto runtime_format { ::libs::utility::uids::helpers::fourcc2idval (runtime_fourcc_format) };
 
   if (capparams_.width_ != runtime_width ||
       capparams_.height_ != runtime_height ||
       capparams_.px_format_ != runtime_format)
   {
-    U3_LOG_DATA_WRN ("failed set format to v4l2: runtime_width:{} runtime_height:{}", runtime_width, runtime_height);
-    U3_LOG_DATA_WRN ("failed set format to v4l2:{} {}", libs::utility::uids::helpers::get_readable_name (runtime_format), runtime_fourcc_format);
+    U3_LOG_DATA_WRN (
+      "failed set format to v4l2: runtime_width:{} runtime_height:{}",
+      runtime_width,
+      runtime_height);
+
+    U3_LOG_DATA_WRN (
+      "failed set format to v4l2:{} {}",
+      libs::utility::uids::helpers::get_readable_name (runtime_format),
+      runtime_fourcc_format);
+
     capparams_.width_     = runtime_width;
     capparams_.height_    = runtime_height;
     capparams_.px_format_ = runtime_format;
@@ -49,9 +61,9 @@ CamImpl::sync_runtime_props (const syn::VideoDriverCaptureProp &capprops)
 CamImpl::CamImpl (const gen_lib::SourceImplInfo &props_info) :
   srcparams_ (props_info)
 {
-  const auto &capprops    = *srcparams_.capture_props_;
-  const auto  device_name = std::string (v4l2_vgen::consts::dev_path) + srcparams_.props_->device_name_;
-  const auto  fourcc      = libs::utility::uids::helpers::idval2fourcc (capprops.capi_.px_format_);
+  const auto &capprops { *srcparams_.capture_props_ };
+  const auto  device_name { std::string (v4l2_vgen::consts::dev_path) + srcparams_.props_->device_name_ };
+  const auto  fourcc { libs::utility::uids::helpers::idval2fourcc (capprops.capi_.px_format_) };
 
   LogLevel = EMERG;   // FATAL;
   // setLogLevel (0);
@@ -81,18 +93,18 @@ CamImpl::get_buf () -> syn::IVideoBuf::ptr
 {
   std::scoped_lock lock (sync_);
 
-  timeval       tv       = { .tv_sec = 0, .tv_usec = 100 };
-  const int32_t read_res = v4l2capture_ ? v4l2capture_->isReadable (&tv) : -1;
+  timeval       tv { .tv_sec = 0, .tv_usec = 100 };
+  const int32_t read_res { v4l2capture_ ? v4l2capture_->isReadable (&tv) : -1 };
   if (1 != read_res)
   {
     return {};
   }
 
-  auto       ibuf         = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl ();
-  auto       new_buf      = ibuf->create (0);
-  const auto bpp          = ::libs::utility::uids::helpers::get_count_bytes_format (capparams_.px_format_);
-  const auto stride       = capparams_.width_ * bpp;
-  const auto align_stride = ::libs::utility::mem::align_value (stride, 64U, true);
+  auto       ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl () };
+  auto       new_buf { ibuf->create (0) };
+  const auto bpp { ::libs::utility::uids::helpers::get_count_bytes_format (capparams_.px_format_) };
+  const auto stride { capparams_.width_ * bpp };
+  const auto align_stride { ::libs::utility::mem::align_value (stride, 64U, true) };
 
   new_buf->buf_alloc (
     ::utils::dbufs::video::AllocParams (
@@ -101,8 +113,8 @@ CamImpl::get_buf () -> syn::IVideoBuf::ptr
       capparams_.px_format_,
       align_stride * capparams_.height_));
 
-  U3_MARK_UNUSED const auto req_buf_size  = v4l2capture_->getBufferSize ();
-  U3_MARK_UNUSED const auto temp_buf_size = (*new_buf)[utils::dbufs::MemVars::size_buf];
+  U3_MARK_UNUSED const auto req_buf_size { v4l2capture_->getBufferSize () };
+  U3_MARK_UNUSED const auto temp_buf_size { (*new_buf)[utils::dbufs::MemVars::size_buf] };
 
   U3_MARK_UNUSED const auto size_res = v4l2capture_->read (
     utils::dbufs::video::helpers::get_buf_as< char * > (new_buf.get ()),
@@ -114,8 +126,8 @@ CamImpl::get_buf () -> syn::IVideoBuf::ptr
 }
 
 
-void
-CamImpl::sync_correct_props (syn::VideoCorrectProp::craw_ptr correctprops)
+auto
+CamImpl::sync_correct_props (syn::VideoCorrectProp::craw_ptr correctprops) -> void
 {
   if (::libs::events_base::SelectorImpls::software == correctprops->hint_correct_impl_)
   {
@@ -141,7 +153,7 @@ CamImpl::sync_correct_props (syn::VideoCorrectProp::craw_ptr correctprops)
     return queryctrl.default_value;
   };
 
-  const auto enable_correct = correctprops->get_using_state () != ::libs::events::PropertyUsings::disabled;
+  const auto enable_correct { correctprops->get_using_state () != ::libs::events::PropertyUsings::disabled };
 
   const std::pair< int32_t, float > cids2koeffs[] = {
     { V4L2_CID_BRIGHTNESS, correctprops->bright_.first },
@@ -153,7 +165,7 @@ CamImpl::sync_correct_props (syn::VideoCorrectProp::craw_ptr correctprops)
     { V4L2_CID_EXPOSURE, correctprops->exposure_.first }
   };
 
-  auto fd = v4l2capture_->getFd ();
+  auto fd { v4l2capture_->getFd () };
   for (const auto &cid2koeff : cids2koeffs)
   {
     v4l2_queryctrl queryctrl {};

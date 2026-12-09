@@ -36,12 +36,12 @@ class cuuid final
   auto get_raw_uuid_vals () const -> const ::boost::uuids::uuid&;
 
   private:
-  ::boost::uuids::uuid id_ { boost::uuids::nil_uuid () };   //< Поле, которые мы функционально расширяем
+  ::boost::uuids::uuid id_ { boost::uuids::nil_uuid () };   //<
 
   friend class ::boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 

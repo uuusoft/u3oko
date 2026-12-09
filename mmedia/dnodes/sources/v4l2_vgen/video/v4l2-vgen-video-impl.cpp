@@ -52,7 +52,7 @@ create_video_component (DriverState* state)
     break;
   }
 
-  auto props = state->video_->get_codec_interf ()->get_codec_property ();
+  auto props { state->video_->get_codec_interf ()->get_codec_property () };
 
   {
     video_output->buf_size = video_output->buf_size < video_output->buf_size_min ? video_output->buf_size_min : video_output->buf_size;
@@ -190,7 +190,7 @@ VideoImpl::~VideoImpl ()
 IEvent::ptr
 VideoImpl::get_interface_event ()
 {
-  auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< ::libs::events_base::runtime::interf::InterfCodecImageEvent > ();
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< ::libs::events_base::runtime::interf::InterfCodecImageEvent > () };
   revnt->set_active (true);
   return evnt;
 }
@@ -333,9 +333,9 @@ VideoImpl::buf_callback_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
 
     if (0 == video_frame_size_)
     {
-      time_type  end        = U3_GET_CURRENT_TIME;
-      auto       diff_time  = end - video_beg_time_;
-      const auto req_stride = width * ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32);
+      time_type  end { U3_GET_CURRENT_TIME };
+      auto       diff_time { end - video_beg_time_ };
+      const auto req_stride { width * ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32) };
 
       buf->buf_alloc (::utils::dbufs::video::AllocParams (width, height, req_stride, ::libs::utility::uids::minor::id_val::y8));
 
@@ -536,7 +536,7 @@ VideoImpl::update_codec_props_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
   */
   // VideoCodecProp::craw_ptr props = video_codec_interf_->get_codec_property ();
   //
-  // const std::uint32_t val = ::libs::utility::utils::ret_check_bound<uint3-2_t> (U3_CAST_UINT32 (props->plane_.quality_), 1, 100);
+  // const std::uint32_t val = ::libs::utility::utils::check_bounds<uint3-2_t> (U3_CAST_UINT32 (props->plane_.quality_), 1, 100);
   // CHECK_STATUS ( mmal_port_parameter_set_uint32 ( video_output, MMAL_PARAMETER_JPEG_Q_FACTOR, val), "update video quality");
   // CHECK_STATUS ( mmal_port_format_commit (video_output), "Unable to update format on video output port");
 

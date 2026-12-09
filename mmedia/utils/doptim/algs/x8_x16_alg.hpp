@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CX8_X16Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.convert.x8_x16";
+  inline static constexpr const char* val_key = "libs.optim.convert.x8_x16";
 
   CX8_X16Alg ()
   {

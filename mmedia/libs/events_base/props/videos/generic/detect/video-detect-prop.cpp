@@ -95,12 +95,12 @@ VideoDetectProp::copy_int (const IEvent::craw_ptr src)
 void
 VideoDetectProp::self_correct_int ()
 {
-  ::libs::utility::utils::check_bound< std::int32_t > (bound_, 1, 255);
-  ::libs::utility::utils::check_bound< std::int32_t > (size_core_morph_op_, 3, 11);
-  ::libs::utility::utils::check_bound< std::int32_t > (counter_morph_op_, 0, 5);
-  ::libs::utility::utils::check_bound< std::int32_t > (min_size_spot_, 0, 100);
-  ::libs::utility::utils::check_bound< std::int32_t > (max_size_spot_, 0, 1000);
-  ::libs::utility::utils::check_bound< std::int32_t > (time_after_last_move_, 1, 60);
+  ::libs::utility::utils::check_bounds_inplace< std::int32_t > (bound_, 1, 255);
+  ::libs::utility::utils::check_bounds_inplace< std::int32_t > (size_core_morph_op_, 3, 11);
+  ::libs::utility::utils::check_bounds_inplace< std::int32_t > (counter_morph_op_, 0, 5);
+  ::libs::utility::utils::check_bounds_inplace< std::int32_t > (min_size_spot_, 0, 100);
+  ::libs::utility::utils::check_bounds_inplace< std::int32_t > (max_size_spot_, 0, 1000);
+  ::libs::utility::utils::check_bounds_inplace< std::int32_t > (time_after_last_move_, 1, 60);
 }
 
 #if (U3_USE_BOOST_SERIALIZTION)

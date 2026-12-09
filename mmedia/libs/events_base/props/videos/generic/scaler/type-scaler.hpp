@@ -16,8 +16,8 @@ enum class Scalers : std::uint32_t
   unknown     = 0xFF    //<
 };
 
-Scalers     str2scaler_type (const std::string& str);
-std::string to_string (const Scalers&);
-void        tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Scalers& src);
-Scalers     tag_invoke (::boost::json::value_to_tag< Scalers >, const ::boost::json::value& jvs);
+Scalers str2scaler_type (const std::string& str);
+auto    to_string (const Scalers&) -> std::string;
+auto    tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Scalers& src) -> void;
+Scalers tag_invoke (::boost::json::value_to_tag< Scalers >, const ::boost::json::value& jvs);
 }   // namespace libs::events_base::props::videos::generic::scaler

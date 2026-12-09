@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CMulRShiftAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.ops.mul_rshift";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.ops.mul_rshift";
 
   CMulRShiftAlg ()
   {

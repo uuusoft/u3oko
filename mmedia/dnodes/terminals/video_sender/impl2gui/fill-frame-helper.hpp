@@ -20,15 +20,15 @@ class FillFrameHelper : public ::libs::link::mem::IHandlerMem
 
   virtual ~FillFrameHelper () = default;
 
-  virtual bool
-  update (void* pmem) const override
+  virtual auto
+  update (void* pmem) const -> bool override
   {
     return obj_->fill_frame (info_, pmem);
   }
 
   private:
-  mutable Filter*     obj_ = nullptr;   //<
-  syn::TransformInfo& info_;            //<
+  mutable Filter*     obj_ { nullptr };   //<
+  syn::TransformInfo& info_;              //<
 };
 #endif
 }   // namespace dnodes::terminals::video_sender::impl2gui

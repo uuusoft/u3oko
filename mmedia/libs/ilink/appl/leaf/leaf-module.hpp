@@ -16,8 +16,8 @@ class LeafModule : public ::libs::ilink::appl::base::BaseModule
 
   protected:
   //  ::libs::ilink::appl::base::BaseModule impl
-  virtual auto appl_work_int () -> void override;
-  virtual auto update_catch_funcs_int () -> void override;
+  auto appl_work_int () -> void override;
+  auto update_catch_funcs_int () -> void override;
 
   /// Функция обработки сообщения
   /// \param[in]  evnt сообщение

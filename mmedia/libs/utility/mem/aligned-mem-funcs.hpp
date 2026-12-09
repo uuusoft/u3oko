@@ -41,11 +41,11 @@ template< typename TType >
 inline constexpr void
 align2 (TType& val, bool expand = true)
 {
-  ::libs::utility::checks::throw_ifn (sizeof (TType) <= sizeof (std::size_t));
+  ::libs::utility::checks::throw_if (sizeof (TType) > sizeof (std::size_t));
   if (!check_align2 (val))
   {
     val = ::libs::utility::casts::static_cast_helper< TType > ((U3_CAST_SIZE_T (val) + (expand ? 7 : 0)) & consts::align_ptr2);
-    ::libs::utility::checks::throw_ifn (check_align2 (val));
+    ::libs::utility::checks::throw_if (false == check_align2 (val));
   }
 }
 
@@ -82,11 +82,11 @@ template< typename TType >
 inline constexpr void
 align8 (TType& val, bool expand = true)
 {
-  ::libs::utility::checks::throw_ifn (sizeof (TType) <= sizeof (std::size_t));
+  ::libs::utility::checks::throw_if (sizeof (TType) > sizeof (std::size_t));
   if (!check_align8 (val))
   {
     val = ::libs::utility::casts::static_cast_helper< TType > ((U3_CAST_SIZE_T (val) + (expand ? 7 : 0)) & consts::align_ptr8);
-    ::libs::utility::checks::throw_ifn (check_align8 (val));
+    ::libs::utility::checks::throw_if (false == check_align8 (val));
   }
 }
 
@@ -123,11 +123,11 @@ template< typename TType >
 inline constexpr void
 align16 (TType& val, bool expand = true)
 {
-  ::libs::utility::checks::throw_ifn (sizeof (TType) <= sizeof (std::size_t));
+  ::libs::utility::checks::throw_if (sizeof (TType) > sizeof (std::size_t));
   if (!check_align16 (val))
   {
     val = ::libs::utility::casts::static_cast_helper< TType > ((U3_CAST_SIZE_T (val) + (expand ? 15 : 0)) & consts::align_ptr16);
-    ::libs::utility::checks::throw_ifn (check_align16 (val));
+    ::libs::utility::checks::throw_if (false == check_align16 (val));
   }
 }
 
@@ -137,7 +137,7 @@ template< typename TType >
 inline constexpr TType
 get_align16 (const TType& val, bool expand = true)
 {
-  TType ret = val;
+  TType ret { val };
   align16< TType > (ret, expand);
   return ret;
 }
@@ -164,11 +164,11 @@ template< typename TType >
 inline constexpr void
 align32 (TType& val, bool expand = true)
 {
-  ::libs::utility::checks::throw_ifn (sizeof (TType) <= sizeof (std::size_t));
+  ::libs::utility::checks::throw_if (sizeof (TType) > sizeof (std::size_t));
   if (!check_align32 (val))
   {
     val = ::libs::utility::casts::static_cast_helper< TType > ((U3_CAST_SIZE_T (val) + (expand ? 31 : 0)) & consts::align_ptr32);
-    ::libs::utility::checks::throw_ifn (check_align32 (val));
+    ::libs::utility::checks::throw_if (false == check_align32 (val));
   }
 }
 
@@ -178,7 +178,7 @@ template< typename TType >
 inline constexpr TType
 get_align32 (const TType& val, bool expand = true)
 {
-  TType ret = val;
+  TType ret { val };
   align32< TType > (ret, expand);
   return ret;
 }
@@ -205,11 +205,11 @@ template< typename TType >
 inline constexpr void
 align64 (TType& val, bool expand = true)
 {
-  ::libs::utility::checks::throw_ifn (sizeof (TType) <= sizeof (std::size_t));
+  ::libs::utility::checks::throw_if (sizeof (TType) > sizeof (std::size_t));
   if (!check_align64 (val))
   {
     val = ::libs::utility::casts::static_cast_helper< TType > ((U3_CAST_SIZE_T (val) + (expand ? 63 : 0)) & consts::align_ptr64);
-    ::libs::utility::checks::throw_ifn (check_align64 (val));
+    ::libs::utility::checks::throw_if (false == check_align64 (val));
   }
 }
 
@@ -219,7 +219,7 @@ template< typename TType >
 inline constexpr TType
 get_align64 (const TType& val, bool expand = true)
 {
-  TType ret = val;
+  TType ret { val };
   align64< TType > (ret, expand);
   return ret;
 }
@@ -230,7 +230,7 @@ template< typename TType >
 inline constexpr TType
 align_value (const TType& val, const TType& align, const bool expand = true)
 {
-  TType ret = val;
+  TType ret { val };
   switch (align)
   {
   case 1:

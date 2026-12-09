@@ -37,36 +37,38 @@ ExpandTimesEvent::get_stat (const key_storage_type& key) const -> const ExpandTi
 }
 
 
-void
-ExpandTimesEvent::set_stat (const key_storage_type& key, const storages_type& infos)
+auto
+ExpandTimesEvent::set_stat (
+  const key_storage_type& key,
+  const storages_type&    infos) -> void
 {
   infos_[key] = infos;
 }
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-const ::libs::utility::statistic::ExpandedTimes::infos_type&
-ExpandTimesEvent::get_stat () const
+auto
+ExpandTimesEvent::get_stat () const -> const ::libs::utility::statistic::ExpandedTimes::infos_type&
 {
   return infos_;
 }
 
 
-void
-ExpandTimesEvent::set_stat (const ::libs::utility::statistic::ExpandedTimes::infos_type& infos)
+auto
+ExpandTimesEvent::set_stat (const ::libs::utility::statistic::ExpandedTimes::infos_type& infos) -> void
 {
   infos_ = infos;
 }
 
 
-const StatSources&
-ExpandTimesEvent::get_source () const
+auto
+ExpandTimesEvent::get_source () const -> const StatSources&
 {
   return source_;
 }
 
 
-void
-ExpandTimesEvent::set_source (const StatSources& source)
+auto
+ExpandTimesEvent::set_source (const StatSources& source) -> void
 {
   source_ = source;
 }
@@ -79,23 +81,23 @@ ExpandTimesEvent::get_action () const -> const Actions&
 }
 
 
-void
-ExpandTimesEvent::set_action (const Actions& action)
+auto
+ExpandTimesEvent::set_action (const Actions& action) -> void
 {
   action_ = action;
 }
 
 
-void
-ExpandTimesEvent::load_json_int (const ::boost::json::object& obj)
+auto
+ExpandTimesEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
   ::libs::utility::checks::assert_soft (0, "ExpandTimesEvent::load_json_int: not implemented");
 }
 
 
-void
-ExpandTimesEvent::save_json_int (::boost::json::object& jsn) const
+auto
+ExpandTimesEvent::save_json_int (::boost::json::object& jsn) const -> void
 {
   super::save_json_int (jsn);
 
@@ -131,8 +133,8 @@ ExpandTimesEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs:
 }
 
 
-void
-ExpandTimesEvent::copy_int (const IEvent::craw_ptr src)
+auto
+ExpandTimesEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ExpandTimesEvent > (src);
   super::copy_int (src);
@@ -144,8 +146,8 @@ ExpandTimesEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-ExpandTimesEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+ExpandTimesEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoruntimeoRuntimeEvent", super);
   arh& BOOST_SERIALIZATION_NVP (action_);

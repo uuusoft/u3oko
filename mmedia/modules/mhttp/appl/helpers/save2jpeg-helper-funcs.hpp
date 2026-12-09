@@ -7,12 +7,12 @@
 
 namespace modules::mhttp::appl::helpers
 {
-inline std::int32_t
-get_offset_iframe (const std::uint8_t* buf)
+inline auto
+get_offset_iframe (const std::uint8_t* buf) -> std::int32_t
 {
-  ::libs::utility::checks::throw_ifn (buf);
-  const auto* head = ::libs::utility::casts::reinterpret_cast_helper< const ::dnodes::codecs::codec_gen::HeaderIFrame* > (buf);
-  ::libs::utility::checks::throw_ifn (head->check ());
+  ::libs::utility::checks::throw_if (nullptr == buf);
+  const auto* head { ::libs::utility::casts::reinterpret_cast_helper< const ::dnodes::codecs::codec_gen::HeaderIFrame* > (buf) };
+  ::libs::utility::checks::throw_if (false == head->check ());
   return head->base_part_.size_;
 }
 
@@ -20,28 +20,28 @@ get_offset_iframe (const std::uint8_t* buf)
 /// \param[in]  root       путь к файлу
 /// \param[in]  name_file  имя выходного файла
 /// \param[in]  image      сообственно сообщение с буфером
-inline void
+inline auto
 save_jpeg2file (
   const std::string&         root,
   const std::string&         name_file,
-  syn::ZipDataEvent::raw_ptr image)
+  syn::ZipDataEvent::raw_ptr image) -> void
 {
-  ::libs::utility::checks::throw_ifn (!root.empty ());
-  ::libs::utility::checks::throw_ifn (!name_file.empty ());
-  ::libs::utility::checks::throw_ifn (image);
+  ::libs::utility::checks::throw_if (root.empty ());
+  ::libs::utility::checks::throw_if (name_file.empty ());
+  ::libs::utility::checks::throw_if (nullptr == image);
 
-  auto*       osprops     = ::libs::iproperties::helpers::get_shared_prop_os ();
-  auto        iappl       = osprops->get_paths_lockfree ();
-  const auto  file_folder = root;
-  const auto  file_path   = ::libs::utility::files::make_path (file_folder, name_file);
-  const auto* head        = ::libs::utility::casts::reinterpret_cast_helper< const ::dnodes::codecs::codec_gen::HeaderIFrame* > (&image->get_zip ()[0]);
+  auto*       osprops { ::libs::iproperties::helpers::get_shared_prop_os () };
+  auto        iappl { osprops->get_paths_lockfree () };
+  const auto  file_folder { root };
+  const auto  file_path { ::libs::utility::files::make_path (file_folder, name_file) };
+  const auto* head { ::libs::utility::casts::reinterpret_cast_helper< const ::dnodes::codecs::codec_gen::HeaderIFrame* > (&image->get_zip ()[0]) };
 
-  ::libs::utility::checks::throw_ifn (head->check ());
+  ::libs::utility::checks::throw_if (false == head->check ());
 
-  const std::uint8_t* beg          = &image->get_zip ()[0];
-  const std::uint8_t* sdata        = beg + head->base_part_.size_;
-  const std::uint8_t* cdata        = sdata + head->coff_;
-  std::uint32_t       src_size_res = head->csize_;
+  const std::uint8_t* beg { &image->get_zip ()[0] };
+  const std::uint8_t* sdata { beg + head->base_part_.size_ };
+  const std::uint8_t* cdata { sdata + head->coff_ };
+  std::uint32_t       src_size_res { head->csize_ };
 
   try
   {

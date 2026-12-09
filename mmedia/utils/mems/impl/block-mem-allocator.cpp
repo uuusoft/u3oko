@@ -29,7 +29,9 @@ BlockMemAllocator::BlockMemAllocator ()
 
 
 inline auto
-get_abs_diff (const std::size_t& size1, const std::size_t& size2) -> std::size_t
+get_abs_diff (
+  const std::size_t& size1,
+  const std::size_t& size2) -> std::size_t
 {
   return size1 > size2 ? size1 - size2 : size2 - size1;
 }
@@ -48,7 +50,7 @@ BlockMemAllocator::find_exist_block (const size_type& size) -> syn::IBlockMem::p
       continue;
     }
 
-    const auto block_size = block->get_capacity ();
+    const auto block_size { block->get_capacity () };
     if (block_size < size)
     {
       continue;
@@ -61,7 +63,7 @@ BlockMemAllocator::find_exist_block (const size_type& size) -> syn::IBlockMem::p
     }
     else
     {
-      auto this_difference = get_abs_diff (block_size, size);
+      auto this_difference { get_abs_diff (block_size, size) };
       if (this_difference < difference)
       {
         ret        = block;
@@ -80,10 +82,10 @@ BlockMemAllocator::find_exist_block (const size_type& size) -> syn::IBlockMem::p
 auto
 BlockMemAllocator::dump_status_int () -> std::string
 {
-  const auto   count_all_blocks = blocks_.size ();
-  auto         count_use_blocks = 0;
-  std::int64_t size_all_mem     = 0;
-  std::int64_t size_use_mem     = 0;
+  const auto   count_all_blocks { blocks_.size () };
+  auto         count_use_blocks { 0 };
+  std::int64_t size_all_mem { 0 };
+  std::int64_t size_use_mem { 0 };
 
   for (auto& _block : blocks_)
   {
@@ -96,8 +98,8 @@ BlockMemAllocator::dump_status_int () -> std::string
     size_all_mem += _mem_block;
   }
 
-  return std::to_string (size_all_mem) + " bytes {" + std::to_string (count_all_blocks) + "}, " +
-         std::to_string (size_use_mem) + " {" + std::to_string (count_use_blocks) + "} koeff " +
+  return std::to_string (size_all_mem) + "\tbytes {" + std::to_string (count_all_blocks) + "}\t" +
+         std::to_string (size_use_mem) + "\t{" + std::to_string (count_use_blocks) + "}\tkoeff " +
          std::to_string (U3_CAST_FLOAT (size_use_mem) / (size_all_mem ? size_all_mem : 1));
 }
 
@@ -106,16 +108,16 @@ auto
 BlockMemAllocator::alloc (const size_type& size) -> syn::IBlockMem::ptr
 {
   lock_type           lock (mtx_);
-  syn::IBlockMem::ptr exist = find_exist_block (size);
+  syn::IBlockMem::ptr exist { find_exist_block (size) };
   if (exist)
   {
     exist->resize (size);
     return exist;
   }
 
-  const std::size_t real_size = std::max< size_type > (size, consts::min_size_block);
+  const std::size_t real_size { std::max< size_type > (size, consts::min_size_block) };
   blocks_.emplace_back (std::make_shared< BlockMem > (real_size));
-  ::libs::utility::checks::throw_ifn (blocks_.size () < consts::max_count_block);
+  ::libs::utility::checks::throw_if (blocks_.size () >= consts::max_count_block);
   return blocks_.back ();
 }
 

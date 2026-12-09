@@ -14,7 +14,7 @@ class RandSortAlg final
   RandSortAlg ()  = default;
   ~RandSortAlg () = default;
 
-  void
+  auto
   process (
     const std::int16_t* start_spx,
     std::uint32_t       indxx,
@@ -26,13 +26,13 @@ class RandSortAlg final
     std::uint32_t       sstride,
     const std::int32_t  rang,
     const std::int16_t* spx,
-    std::int16_t*       ipx)
+    std::int16_t*       ipx) -> void
   {
     if (size_core)
     {
-      const std::int32_t  randx   = rand () % size_core;
-      const std::int32_t  randy   = rand () % size_core;
-      const std::int16_t* beg_spx = spx;
+      const std::int32_t  randx { rand () % size_core };
+      const std::int32_t  randy { rand () % size_core };
+      const std::int16_t* beg_spx { spx };
 
       beg_spx = ::libs::utility::mem::move_cptr_back (beg_spx, beg_cond_core);
       beg_spx = ::libs::utility::mem::move_cptr (beg_spx, sstride * randy + randx * sizeof (std::int16_t));

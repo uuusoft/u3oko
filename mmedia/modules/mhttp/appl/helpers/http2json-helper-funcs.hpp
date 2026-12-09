@@ -10,11 +10,11 @@ namespace modules::mhttp::appl::helpers
 /// Функция преобразования http запроса в json формат для boost::property_tree
 /// \param[in]  http строска запроса
 /// \param[out] json выходный формат
-inline void
-http2json (const std::string& http, std::string& json)
+inline auto
+http2json (const std::string& http, std::string& json) -> void
 {
-  std::size_t beg_pos    = 0;
-  std::size_t count_tags = 0;
+  std::size_t beg_pos { 0 };
+  std::size_t count_tags { 0 };
 
   json.clear ();
   json.reserve (http.length () * 2);
@@ -23,17 +23,19 @@ http2json (const std::string& http, std::string& json)
 
   do
   {
-    const auto beg_equal = http.find ('=', beg_pos);
-    const auto beg_amper = http.find ('&', beg_equal);
+    const auto beg_equal { http.find ('=', beg_pos) };
+    const auto beg_amper { http.find ('&', beg_equal) };
 
-    ::libs::utility::checks::throw_ifn (std::string::npos != beg_equal, "convert http 2 json, equal not found");
+    ::libs::utility::checks::throw_if (
+      std::string::npos == beg_equal,
+      "convert http 2 json, equal not found");
 
     json += count_tags ? ", " : "";
     json += "\"";
     json += http.substr (beg_pos, beg_equal - beg_pos);
     json += "\": ";
 
-    const std::size_t count_val = std::string::npos == beg_amper ? http.length () - beg_equal - 1 : beg_amper - beg_equal - 1;
+    const std::size_t count_val { std::string::npos == beg_amper ? http.length () - beg_equal - 1 : beg_amper - beg_equal - 1 };
 
     json += "\"";
     json += http.substr (beg_equal + 1, count_val);
@@ -52,8 +54,8 @@ http2json (const std::string& http, std::string& json)
 }
 
 
-inline std::string
-http2json (const std::string& http)
+inline auto
+http2json (const std::string& http) -> std::string
 {
   std::string ret;
   http2json (http, ret);

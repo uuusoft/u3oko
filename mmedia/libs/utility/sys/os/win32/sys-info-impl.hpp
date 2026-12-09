@@ -12,8 +12,8 @@ class SysInfoImpl final : public ISysInfo
   public:
   virtual ~SysInfoImpl ();
 
-  virtual std::string  get (const HardwareType&) const override;
-  virtual std::int16_t count_cpu () const override;
+  auto get (const HardwareType&) const -> std::string override;
+  auto count_cpu () const -> std::int16_t override;
 
   private:
   mutable cpu::CpuInfo helper_;   //<

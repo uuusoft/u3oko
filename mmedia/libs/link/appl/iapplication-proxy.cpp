@@ -18,10 +18,10 @@ IApplicationProxy::impl () -> IApplication::raw_ptr
   U3_CALL_TRACE_DBG;
   if (!impl_)
   {
-    ::libs::utility::checks::throw_ifn ((bool) creator_, "empty creator function");
+    ::libs::utility::checks::throw_if (false == (bool) creator_, "empty creator function");
     impl_ = creator_ ();
   }
-  ::libs::utility::checks::throw_ifn ((bool) impl_, "failed create impl module");
+  ::libs::utility::checks::throw_if (false == (bool) impl_, "failed create impl module");
   return impl_;
 }
 
@@ -30,8 +30,8 @@ IApplicationProxy::IApplicationProxy (
   const std::string& dll_path,
   const std::string& name_lib)
 {
-  ::libs::utility::checks::throw_ifn (!dll_path.empty ());
-  ::libs::utility::checks::throw_ifn (!name_lib.empty ());
+  ::libs::utility::checks::throw_if (dll_path.empty ());
+  ::libs::utility::checks::throw_if (name_lib.empty ());
 
 #ifdef U3_OS_ANDROID
   boost::filesystem::path cpath ("");
@@ -48,13 +48,10 @@ IApplicationProxy::IApplicationProxy (
 #else
 
   std::error_code load_error;
-  lib_.load (
-    cpath,
-    boost::dll::load_mode::rtld_now | boost::dll::load_mode::search_system_folders,
-    load_error);
+  lib_.load (cpath, boost::dll::load_mode::rtld_now | boost::dll::load_mode::search_system_folders, load_error);
   if (!lib_.is_loaded ())
   {
-    U3_XLOG_ERROR ("failed load dll:{} {}", name_lib, cpath.string ());
+    U3_XLOG_ERROR ("failed load dll:{} :{}", name_lib, cpath.string ());
     std::terminate ();
   }
 
@@ -70,11 +67,15 @@ IApplicationProxy::IApplicationProxy (
 
   ::libs::utility::checks::throw_ifn (
     (bool) creator_,
-    U3_FORMAT ("find create_impl from lib:{} {}", cpath.string (), ::libs::utility::dlls::make_func_name_lib (name_lib, "create_impl")));
+    U3_FORMAT ("find create_impl from lib:{} :{}",
+               cpath.string (),
+               ::libs::utility::dlls::make_func_name_lib (name_lib, "create_impl")));
 
   ::libs::utility::checks::throw_ifn (
     (bool) erasor_,
-    U3_FORMAT ("find delete_impl from lib:{} {}", cpath.string (), ::libs::utility::dlls::make_func_name_lib (name_lib, "delete_impl")));
+    U3_FORMAT ("find delete_impl from lib:{} :{}",
+               cpath.string (),
+               ::libs::utility::dlls::make_func_name_lib (name_lib, "delete_impl")));
 }
 
 IApplicationProxy::~IApplicationProxy ()

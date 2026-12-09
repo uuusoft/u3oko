@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CAbsDiffAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.ops.sub_abs_diff";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.ops.sub_abs_diff";
 
   CAbsDiffAlg ()
   {
@@ -21,8 +21,8 @@ class CAbsDiffAlg final : public IOptimAlg
   virtual ~CAbsDiffAlg () = default;
 
   protected:
-  virtual void
-  sync_impl_int (const ::libs::optim::io::TInit& iinfo) override
+  virtual auto
+  sync_impl_int (const ::libs::optim::io::TInit& iinfo) -> void override
   {
     switch (iinfo.ext_)
     {

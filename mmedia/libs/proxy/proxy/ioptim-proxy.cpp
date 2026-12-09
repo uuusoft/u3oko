@@ -23,9 +23,9 @@ IOptimProxy::instance (const std::string& dll_path) -> IOptimProxy::raw_ptr
 auto
 IOptimProxy::impl () -> ::libs::optim::io::IOptim::raw_ptr
 {
-  ::libs::utility::checks::throw_ifn ((bool) creator_);
+  ::libs::utility::checks::throw_if (false == (bool) creator_);
   ::libs::optim::io::IOptim::raw_ptr ret = creator_ ();
-  ::libs::utility::checks::throw_ifn (ret);
+  ::libs::utility::checks::throw_if (nullptr == ret);
   return ret;
 }
 
@@ -43,6 +43,6 @@ IOptimProxy::IOptimProxy (const std::string& dll_path)
   creator_ = ::boost::dll::import_symbol< create_ioptim_func_type > (cpath, "create_impl_vdd_doptim");
 
 #endif
-  ::libs::utility::checks::throw_ifn ((bool) creator_);
+  ::libs::utility::checks::throw_if (false == (bool) creator_);
 }
 }   // namespace libs::proxy

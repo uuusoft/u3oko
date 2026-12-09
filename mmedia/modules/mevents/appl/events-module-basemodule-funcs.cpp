@@ -10,8 +10,8 @@
 
 namespace modules::mevents::appl
 {
-void
-EventsModule::appl_init_int (const ::libs::link::appl::InitApplication& info)
+auto
+EventsModule::appl_init_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   U3_CALL_TRACE_DBG;
   super::appl_init_int (info);
@@ -19,8 +19,8 @@ EventsModule::appl_init_int (const ::libs::link::appl::InitApplication& info)
 }
 
 
-void
-EventsModule::init_proxys_int ()
+auto
+EventsModule::init_proxys_int () -> void
 {
   U3_CALL_TRACE_DBG;
   super::init_proxys_int ();
@@ -37,7 +37,7 @@ EventsModule::appl_deinit_int () -> bool
   U3_CALL_TRACE;
   if (links_[syn::mids::events2appl])
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
         ::libs::events_base::props::modules::log::LogLevels::info,
@@ -50,7 +50,7 @@ EventsModule::appl_deinit_int () -> bool
   }
 
   {
-    auto* links = ::libs::iproperties::helpers::get_prop_links ();
+    auto* links { ::libs::iproperties::helpers::get_prop_links () };
     links->update_links_lockfree ().reset_link (syn::mids::events2appl);
   }
 
@@ -60,12 +60,12 @@ EventsModule::appl_deinit_int () -> bool
 }
 
 
-void
-EventsModule::init_links_int (const ::libs::link::appl::InitApplication& info)
+auto
+EventsModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> void
 {
   U3_CALL_TRACE_DBG;
-  const std::string name_data = "";
-  auto              lproxy    = ::libs::ilink::LinkCreatorProxy::instance ();
+  const std::string name_data { "" };
+  auto              lproxy { ::libs::ilink::LinkCreatorProxy::instance () };
 
   auto temp_link = lproxy->impl ()->get_listen (
     ::libs::link::CreateInfo (
@@ -78,15 +78,15 @@ EventsModule::init_links_int (const ::libs::link::appl::InitApplication& info)
   links_.set (syn::mids::events2appl, temp_link);
 
   {
-    auto* proplinks = ::libs::iproperties::helpers::get_prop_links ();
-    auto& links     = proplinks->update_links_lockfree ();
+    auto* proplinks { ::libs::iproperties::helpers::get_prop_links () };
+    auto& links { proplinks->update_links_lockfree () };
 
     links.set (syn::mids::events2appl, links_[syn::mids::events2appl]);
     logger_ = links_[syn::mids::events2appl];
   }
 
   {
-    auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > ();
+    auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::ChangeStateSubSysLogEvent > () };
     revnt->change_appl_info (
       ::libs::events_log::AppllPartLogInfo (
         ::libs::events_base::props::modules::log::LogLevels::info,
@@ -100,8 +100,8 @@ EventsModule::init_links_int (const ::libs::link::appl::InitApplication& info)
 }   // namespace modules::mevents::appl
 
 
-void
-EventsModule::init_done_int ()
+auto
+EventsModule::init_done_int () -> void
 {
   U3_CALL_TRACE_DBG;
   super::init_done_int ();
@@ -109,8 +109,8 @@ EventsModule::init_done_int ()
 }
 
 
-void
-EventsModule::update_catch_funcs_int ()
+auto
+EventsModule::update_catch_funcs_int () -> void
 {
   U3_CALL_TRACE_DBG;
   super::update_catch_funcs_int ();
@@ -119,8 +119,8 @@ EventsModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::ChangeStateProcessEvent > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_change_state_process (msg, props);
       return {};
     }
@@ -141,8 +141,8 @@ EventsModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::AddEvent2EventsMsg > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::AddEvent2EventsMsg > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       impl_->add_event2base (msg, props);
       return {};
     }
@@ -153,8 +153,8 @@ EventsModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::GetDataGraphsEventsMsg > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::GetDataGraphsEventsMsg > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       impl_->get_data_graphs (msg, props);
       return {};
     }
@@ -165,8 +165,8 @@ EventsModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::UpdateListenerEventsMsg > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::UpdateListenerEventsMsg > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       process_update_listener (msg, props);
       return {};
     }
@@ -177,8 +177,8 @@ EventsModule::update_catch_funcs_int ()
     [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* props = ::libs::iproperties::helpers::cast_event< syn::GetEventsFromBase > (msg);
-      ::libs::utility::checks::throw_ifn (props);
+      auto* props { ::libs::iproperties::helpers::cast_event< syn::GetEventsFromBase > (msg) };
+      ::libs::utility::checks::throw_if (nullptr == props);
       impl_->get_events_from_base (msg, props);
       return {};
     }

@@ -19,32 +19,35 @@ class ICodecImage : public IBaseRuntimeInterf
 
   /// Функция возвращает индентификатор кодека, который поддерживается данной реализацией MPEG/x264/etc
   /// \return идентификатор формата из ::libs::utility::uids::codecs
-  const id_format_type&
-  get_id_format () const
+  auto
+  get_id_format () const -> const id_format_type&
   {
     const id_format_type& ret = get_id_format_int ();
     ::libs::utility::checks::throw_ifn (!ret.empty ());
     return ret;
   }
 
-  void
-  update_codec_property (const syn::VideoCodecProp::raw_ptr info)
+  auto
+  update_codec_property (const syn::VideoCodecProp::raw_ptr info) -> void
   {
     update_codec_property_int (info);
   }
 
-  void
-  code_image (::utils::dbufs::IBuf::raw_ptr buf)
+  auto
+  code_image (::utils::dbufs::IBuf::raw_ptr buf) -> void
   {
     code_image_int (buf);
   }
 
-  void
-  decode_image (const std::uint8_t* info, const std::int32_t size_info, syn::IBuf::raw_ptr buf)
+  auto
+  decode_image (
+    const std::uint8_t* info,
+    const std::int32_t  size_info,
+    syn::IBuf::raw_ptr  buf) -> void
   {
     ::libs::utility::checks::throw_ifn (info);
     ::libs::utility::checks::throw_ifn (size_info > 0);
-    ::libs::utility::checks::throw_ifn ((bool) buf);
+    ::libs::utility::checks::throw_if (false == (bool) buf);
     decode_image_int (info, size_info, buf);
   }
 

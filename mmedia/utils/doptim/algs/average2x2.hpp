@@ -11,7 +11,7 @@ namespace utils::doptim::impl::algs
 class CAverage2x2Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key;
+  inline static constexpr const char* val_key;
 
   CAverage2x2Alg ()
   {

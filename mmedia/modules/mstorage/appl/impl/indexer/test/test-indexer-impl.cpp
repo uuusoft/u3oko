@@ -33,8 +33,8 @@ TestIndexerImpl::change_state_int (const ImplRuns& state) -> bool
 }
 
 
-void
-TestIndexerImpl::set_info_int (const syn::PathInfo::craw_ptr info)
+auto
+TestIndexerImpl::set_info_int (const syn::PathInfo::craw_ptr info) -> void
 {
   if (info)
   {
@@ -47,8 +47,8 @@ TestIndexerImpl::set_info_int (const syn::PathInfo::craw_ptr info)
 }
 
 
-void
-TestIndexerImpl::update_stream_int (syn::UpdateStream::raw_ptr info)
+auto
+TestIndexerImpl::update_stream_int (syn::UpdateStream::raw_ptr info) -> void
 {
   switch (info->action_)
   {
@@ -59,10 +59,10 @@ TestIndexerImpl::update_stream_int (syn::UpdateStream::raw_ptr info)
     close_stream (info);
     break;
   case ::libs::events_storage::StreamUpdates::change:
-    ::libs::utility::checks::throw_ifn (info->stream_id_ != ::libs::events_storage::consts::empty_stream_id);
+    ::libs::utility::checks::throw_if (info->stream_id_ == ::libs::events_storage::consts::empty_stream_id);
     break;
   case ::libs::events_storage::StreamUpdates::check_and_get_info:
-    ::libs::utility::checks::throw_ifn (info->stream_id_ != ::libs::events_storage::consts::empty_stream_id);
+    ::libs::utility::checks::throw_if (info->stream_id_ == ::libs::events_storage::consts::empty_stream_id);
     break;
   default:
     ::libs::utility::checks::throw_exception ("find action " + to_string (info->action_));
@@ -73,8 +73,8 @@ TestIndexerImpl::update_stream_int (syn::UpdateStream::raw_ptr info)
 }
 
 
-void
-TestIndexerImpl::get_objects_int (std::vector< syn::TypeObjectId >& objs)
+auto
+TestIndexerImpl::get_objects_int (std::vector< syn::TypeObjectId >& objs) -> void
 {
   objs.clear ();
   objs.reserve (state_->objects_.size ());

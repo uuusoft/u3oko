@@ -55,8 +55,8 @@ void
 MedianTimeFilterProp::self_correct_int ()
 {
   count_bufs_ = count_bufs_ / 2 * 2 + 1;   // гарантируем нечетность.
-  count_bufs_ = ::libs::utility::utils::ret_check_bound (count_bufs_, consts::min_count_bufs, consts::max_count_bufs);
-  rang_       = ::libs::utility::utils::ret_check_bound (rang_, 0U, count_bufs_ - 1);
+  count_bufs_ = ::libs::utility::utils::check_bounds (count_bufs_, consts::min_count_bufs, consts::max_count_bufs);
+  rang_       = ::libs::utility::utils::check_bounds (rang_, 0U, count_bufs_ - 1);
 }
 
 

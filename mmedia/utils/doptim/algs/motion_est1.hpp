@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CMotionEst1Alg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.s16bit.motion.est1";
+  inline static constexpr const char* val_key = "libs.optim.s16bit.motion.est1";
 
   CMotionEst1Alg ()
   {

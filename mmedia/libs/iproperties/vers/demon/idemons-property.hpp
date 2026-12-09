@@ -35,8 +35,8 @@ class IDemonsProperty final : public ::libs::properties::ISharedProperty
 
   private:
   // ::libs::properties::ISharedProperty
-  virtual bool  self_test_int () const override;
-  virtual void* cast2top_int () override;
+  auto self_test_int () const -> bool override;
+  auto cast2top_int () -> void* override;
 
   std::atomic< syn::BlockMemAllocatorProxy::raw_ptr > all2mem_ { nullptr };       //< Интерфейс для работы с блочной памятью
   std::atomic< syn::BufAllocatorProxy::raw_ptr >      all2buf_ { nullptr };       //< Интерфейс для работы с буферами данных

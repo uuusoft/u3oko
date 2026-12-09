@@ -30,6 +30,15 @@ enum class id_val : std::uint32_t
   if09              = 18,
   nv21              = 19,
   mjpg              = 20,
+  rgba_fp16         = 21,   //< AIMAGE_FORMAT_RGBA_FP16
+  raw16             = 22,   //< AIMAGE_FORMAT_RAW16
+  raw_private       = 23,   //< AIMAGE_FORMAT_RAW_PRIVATE
+  raw10             = 24,   //< AIMAGE_FORMAT_RAW10
+  raw12             = 25,   //< AIMAGE_FORMAT_RAW12
+  depth16           = 26,   //< AIMAGE_FORMAT_DEPTH16
+  depth_point_cloud = 27,   //< AIMAGE_FORMAT_DEPTH_POINT_CLOUD
+  depth_jpeg        = 28,   //< AIMAGE_FORMAT_DEPTH_JPEG
+  heic              = 29,   //< AIMAGE_FORMAT_HEIC
   video             = 200,
   any_codec         = 201,
   mjpeg             = 202,
@@ -60,13 +69,8 @@ enum class id_val : std::uint32_t
   unknown           = 0xFFFFFFFF
 };
 
-auto get (const id_val& val) -> const ::libs::utility::utils::cuuid&;
+auto get (const id_val&) -> const ::libs::utility::utils::cuuid&;
 auto get (const ::libs::utility::utils::cuuid&) -> id_val;
 auto to_string (const id_val&) -> const std::string&;
-
-inline id_val
-from_raw_value (std::uint32_t val)
-{
-  return ::libs::utility::casts::static_cast_helper< id_val > (val);
-}
+auto from_raw_value (std::uint32_t val) -> id_val;
 }   // namespace libs::utility::uids::minor

@@ -24,10 +24,10 @@ void send (
 namespace libs::utility::platforms::win32
 {
 bool is_valid (HWND hwnd);
-void register_window_class (const WNDCLASSEX* lpwcx);
-void destroy_window (HWND hwnd);
-void reset_link (HWND hwnd);
-void add_link (HWND hwnd, const CREATESTRUCT* info);
+auto register_window_class (const WNDCLASSEX* lpwcx) -> void;
+auto destroy_window (HWND hwnd) -> void;
+auto reset_link (HWND hwnd) -> void;
+auto add_link (HWND hwnd, const CREATESTRUCT* info) -> void;
 
 HWND create_window (
   unsigned long dwExStyle,

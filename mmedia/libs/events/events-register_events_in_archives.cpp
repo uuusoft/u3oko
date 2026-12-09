@@ -8,8 +8,8 @@
 
 namespace libs::events
 {
-void
-register_events_in_archives ()
+auto
+register_events_in_archives () -> void
 {
   libs::iproperties::helpers::make_stub_obj< ::libs::events::IAnswerEvent > ();
   libs::iproperties::helpers::make_stub_obj< ::libs::events::IRequestEvent > ();

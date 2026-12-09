@@ -103,7 +103,7 @@ PropertyLogModuleEvent::correct ()
   for (const auto& id : ids)
   {
     auto val        = vals_[id.first];
-    val             = ::libs::utility::utils::ret_check_bound< PropertyLogModuleEvent::value_type > (val, id.second->first, id.second->second);
+    val             = ::libs::utility::utils::check_bounds< PropertyLogModuleEvent::value_type > (val, id.second->first, id.second->second);
     vals_[id.first] = val;
   }
 }

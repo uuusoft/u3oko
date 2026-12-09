@@ -16,55 +16,55 @@ class IHardwareCapture final : public syn::ICaptureImage
   IHardwareCapture ()          = default;
   virtual ~IHardwareCapture () = default;
 
-  bool
-  is_capture_property_update () const
+  auto
+  is_capture_property_update () const -> bool
   {
     return update_;
   }
 
-  syn::VideoDriverCaptureProp::craw_ptr
-  get_capture_property () const
+  auto
+  get_capture_property () const -> syn::VideoDriverCaptureProp::craw_ptr
   {
     update_ = false;
     return &capture_;
   }
 
-  syn::VideoDriverProp::craw_ptr
-  get_driver_property () const
+  auto
+  get_driver_property () const -> syn::VideoDriverProp::craw_ptr
   {
     update_ = false;
     return &vdriver_;
   }
 
-  syn::SystemSpecificDriverProp::craw_ptr
-  get_system_specific_property () const
+  auto
+  get_system_specific_property () const -> syn::SystemSpecificDriverProp::craw_ptr
   {
     update_ = false;
     return &system_specific_;
   }
 
   private:
-  virtual void
-  change_state_int (bool enable) override
+  auto
+  change_state_int (bool) -> void override
   {
   }
 
-  virtual void
-  update_capture_property_int (const syn::VideoDriverCaptureProp::raw_ptr info) override
+  auto
+  update_capture_property_int (const syn::VideoDriverCaptureProp::raw_ptr info) -> void override
   {
     capture_.copy (info);
     update_ = true;
   }
 
-  virtual void
-  update_driver_property_int (const syn::VideoDriverProp::raw_ptr info) override
+  auto
+  update_driver_property_int (const syn::VideoDriverProp::raw_ptr info) -> void override
   {
     vdriver_.copy (info);
     update_ = true;
   }
 
-  virtual void
-  update_system_specific_property_int (const syn::SystemSpecificDriverProp::raw_ptr info) override
+  auto
+  update_system_specific_property_int (const syn::SystemSpecificDriverProp::raw_ptr info) -> void override
   {
     system_specific_.copy (info);
     update_ = true;

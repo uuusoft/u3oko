@@ -42,7 +42,7 @@ file_ext2mime (const std::string& ext)
     { "", "application/text" }
   };
 
-  auto finger = ext2http_type.find (ext);
+  auto finger { ext2http_type.find (ext) };
   if (ext2http_type.end () == finger)
   {
     finger = ext2http_type.find ("");

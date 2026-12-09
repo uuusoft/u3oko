@@ -16,8 +16,8 @@ struct HeaderIFrame final {
 
   ~HeaderIFrame () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     base_part_.reset ();
     props_.reset ();
@@ -28,8 +28,8 @@ struct HeaderIFrame final {
     csize_            = 0;
   }
 
-  bool
-  check () const
+  auto
+  check () const -> bool
   {
     if (!base_part_.check ())
     {
@@ -54,8 +54,8 @@ struct HeaderIFrame final {
 /// Функция сброса поля в текстовый вид
 /// \param[in]  val указатель на поле
 /// \return текстовое описание поля
-inline void
-dump (const HeaderIFrame& val)
+inline auto
+dump (const HeaderIFrame& val) -> void
 {
   dump (val.base_part_);
 }

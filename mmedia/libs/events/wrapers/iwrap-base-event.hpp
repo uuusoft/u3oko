@@ -29,7 +29,7 @@ class IWrapBaseEvent : public IEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events/iwrap-base-event";
+    static constexpr const char*            chret { "libs/events/iwrap-base-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -41,11 +41,11 @@ class IWrapBaseEvent : public IEvent
   IEvent::ptr int_;   //< Событие, для которого производится синхронизация
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> IEvent::ptr override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> IEvent::ptr override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   U3_ADD_SUPER_CLASS (IEvent)
@@ -53,7 +53,7 @@ class IWrapBaseEvent : public IEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 }   // namespace libs::events
 

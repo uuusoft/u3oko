@@ -15,43 +15,43 @@ SourceImpl::~SourceImpl () noexcept
 }
 
 
-void
-SourceImpl::init_int ()
+auto
+SourceImpl::init_int () -> void
 {
 }
 
 
-void
-SourceImpl::start_int ()
+auto
+SourceImpl::start_int () -> void
 {
   frame_counter_ = 0;
-  ::libs::utility::checks::throw_ifn (v4l2_init_, "not init device, skip restart");
+  ::libs::utility::checks::throw_if (false == v4l2_init_, "not init device, skip restart");
   start_capture ();
 }
 
 
-void
-SourceImpl::start_capture ()
+auto
+SourceImpl::start_capture () -> void
 {
 }
 
 
-void
-SourceImpl::stop_capture ()
+auto
+SourceImpl::stop_capture () -> void
 {
 }
 
 
-void
-SourceImpl::stop_int ()
+auto
+SourceImpl::stop_int () -> void
 {
   stop_capture ();
   v4l2_impl_.reset ();
 }
 
 
-void
-SourceImpl::get_sources_int (std::vector< syn::DataSourceInfo > &sources)
+auto
+SourceImpl::get_sources_int (std::vector< syn::DataSourceInfo > &sources) -> void
 {
   static const std::array< ::libs::utility::uids::minor::id_val, 10 > support_formats = {
     ::libs::utility::uids::minor::id_val::rgb24,            // 0
@@ -125,9 +125,10 @@ SourceImpl::get_raw_data_int (
   syn::pkeys2bufs_type &bufs,
   syn::tevents_type    *events) -> void
 {
-  ::libs::utility::checks::throw_ifn ((bool) events);
+  ::libs::utility::checks::throw_if (false == (bool) events);
+
   {
-    const auto now = std::chrono::high_resolution_clock::now ();
+    const auto now { std::chrono::high_resolution_clock::now () };
     if (icapture_->is_capture_property_update ())
     {
       U3_CALL_TRACE_INFO ("capture_props:{}", U3_CAST_PTR2INT_FORCE (srcimpinfo_.capture_props_));
@@ -136,15 +137,20 @@ SourceImpl::get_raw_data_int (
       camera_error_              = 0xFF;
     }
 
-    const bool recreate_request             = camera_error_ || !v4l2_init_ ? true : false;
-    const auto diff_time_after_last_restart = now - last_time_restart_;
-    const bool recreate_request_now         = recreate_request && diff_time_after_last_restart >= consts::ms_timeout_recreate_device;
+    const bool recreate_request { camera_error_ || !v4l2_init_ ? true : false };
+    const auto diff_time_after_last_restart { now - last_time_restart_ };
+    const bool recreate_request_now { recreate_request && diff_time_after_last_restart >= consts::ms_timeout_recreate_device };
 
     if (recreate_request)
     {
       if (recreate_request_now)
       {
-        U3_LOG_DATA_MARK ("START recreate device {} error:{} fps:{}", v4l2_init_, camera_error_, srcimpinfo_.capture_props_->capi_.fps_);
+        U3_LOG_DATA_MARK (
+          "START recreate device {} error:{} fps:{}",
+          v4l2_init_,
+          camera_error_,
+          srcimpinfo_.capture_props_->capi_.fps_);
+
         stop_int ();
 
         last_time_restart_ = now;
@@ -169,13 +175,13 @@ SourceImpl::get_raw_data_int (
   {
     U3_LOG_DATA_DEV ("send interface:{}", send_interfaces_);
     {
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::InterfCorrectImageEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::InterfCorrectImageEvent > () };
       revnt->set_interface (icorrection_);
       revnt->set_active (true);
       events->push_back (evnt);
     }
     {
-      auto [evnt, revnt] = ::libs::iproperties::helpers::create_event< syn::InterfCaptureImageEvent > ();
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::InterfCaptureImageEvent > () };
       revnt->set_interface (icapture_);
       revnt->set_active (true);
       events->push_back (evnt);
@@ -189,12 +195,12 @@ SourceImpl::get_raw_data_int (
   }
 
   auto &buf = (*bufs)[::utils::dbufs::video::consts::offs::raw];
-  ::libs::utility::checks::throw_ifn ((bool) buf);
+  ::libs::utility::checks::throw_if (false == (bool) buf);
   buf->set_flag (::utils::dbufs::BufFlags::empty, true);
 
   if (v4l2_impl_)
   {
-    syn::IVideoBuf::ptr raw_buf = v4l2_impl_->get_buf ();
+    syn::IVideoBuf::ptr raw_buf { v4l2_impl_->get_buf () };
     if (!raw_buf)
     {
       if (!is_source_started ())
@@ -212,22 +218,22 @@ SourceImpl::get_raw_data_int (
 }
 
 
-void
-SourceImpl::set_cpu_int (::libs::utility::sys::cpu::CpuExts simd)
+auto
+SourceImpl::set_cpu_int (::libs::utility::sys::cpu::CpuExts simd) -> void
 {
 }
 
 
-void
-SourceImpl::free_device () noexcept
+auto
+SourceImpl::free_device () noexcept -> void
 {
   stop ();
   v4l2_impl_.reset ();
 }
 
 
-void
-SourceImpl::update_source_info_int (const ::dnodes::sources::gen_lib::SourceImplInfo &info)
+auto
+SourceImpl::update_source_info_int (const ::dnodes::sources::gen_lib::SourceImplInfo &info) -> void
 {
   deinit_device ();
   init_device (info);

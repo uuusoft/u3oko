@@ -29,16 +29,16 @@ struct DataSourceInfo final {
 
   virtual ~DataSourceInfo () = default;
 
-  std::string  name_;        //< Имя источника данных
-  DataSources  type_;        //< Тип источника данных
-  std::int32_t max_count_;   //< Максимальное количество источников данных с данным именем 0 - не ограниченно
-  std::int32_t number_;      //< Номер источника данных
+  std::string  name_;                            //< Имя источника данных
+  DataSources  type_ { DataSources::unknown };   //< Тип источника данных
+  std::int32_t max_count_ { 1 };                 //< Максимальное количество источников данных с данным именем 0 - не ограниченно
+  std::int32_t number_ { 1 };                    //< Номер источника данных
 
   private:
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
 /// Событие содержит в себе список устройств захвата данных в системе
@@ -63,16 +63,16 @@ class ListDevicesDataEvent : public BaseDataEvent
   U3_ADD_DELETE_MOVE_COPY (ListDevicesDataEvent)
 
   explicit ListDevicesDataEvent (
-    const Acessor&            = Acessor (0),
-    src_names_type    group   = src_names_type (),
-    src_devinfos_type devices = src_devinfos_type ());
+    const Acessor&    = Acessor (0),
+    src_names_type    = src_names_type (),
+    src_devinfos_type = src_devinfos_type ());
 
   virtual ~ListDevicesDataEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_media/events/list-devices-data-event";
+    static constexpr const char*            chret { "libs/events_media/events/list-devices-data-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -92,14 +92,14 @@ class ListDevicesDataEvent : public BaseDataEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_media::events
 

@@ -26,26 +26,26 @@ class ISeqEvent : public IWrapBaseEvent
   U3_ADD_MAKE_SHARED_THIS (ISeqEvent)
   U3_ADD_DELETE_MOVE_COPY (ISeqEvent)
 
-  explicit ISeqEvent (const Acessor& = Acessor (0), IEvent::ptr = IEvent::ptr (), const id_type& id = id_type ());
+  explicit ISeqEvent (const Acessor& = Acessor (0), IEvent::ptr = IEvent::ptr (), const id_type& = id_type ());
   virtual ~ISeqEvent () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events/iseq-event";
+    static constexpr const char*            chret { "libs/events/iseq-event" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
 
-  const id_type& get_seq_id () const;
-  void           set_seq_id (const id_type&);
-  bool           empty () const;
+  auto get_seq_id () const -> const id_type&;
+  auto set_seq_id (const id_type&) -> void;
+  auto empty () const -> bool;
 
   protected:
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps& deep) const -> IEvent::ptr override;
-  virtual void copy_int (const IEvent::craw_ptr) override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> IEvent::ptr override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -56,7 +56,7 @@ class ISeqEvent : public IWrapBaseEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 }   // namespace libs::events
 

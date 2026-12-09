@@ -9,20 +9,20 @@ namespace libs::utility::mem
 {
 template< typename TTSrc, typename TTDst >
   requires (std::is_pointer_v< TTSrc > && std::is_pointer_v< TTDst >)
-void
+auto
 mem_copy_restride (
   TTSrc               src,
   const std::uint32_t sheight,
   const std::uint32_t sstride,
   TTDst               dst,
   const std::uint32_t dheight,
-  const std::uint32_t dstride)
+  const std::uint32_t dstride) -> void
 {
-  ::libs::utility::checks::throw_ifn (src);
-  ::libs::utility::checks::throw_ifn (dst);
+  ::libs::utility::checks::throw_if (nullptr == src);
+  ::libs::utility::checks::throw_if (nullptr == dst);
 
-  const auto min_height = std::min< std::uint32_t > (sheight, dheight);
-  const auto min_stride = std::min< std::uint32_t > (sstride, dstride);
+  const auto min_height { std::min< std::uint32_t > (sheight, dheight) };
+  const auto min_stride { std::min< std::uint32_t > (sstride, dstride) };
 
   for (std::uint32_t indxy = 0; indxy < min_height; ++indxy)
   {

@@ -21,7 +21,7 @@ class websocket_session final : public std::enable_shared_from_this< websocket_s
 
   // Start the asynchronous accept operation
   template< class Body, class Allocator >
-  void do_accept (appl::syn::http::request< Body, appl::syn::http::basic_fields< Allocator > >);
+  auto do_accept (appl::syn::http::request< Body, appl::syn::http::basic_fields< Allocator > >) -> void;
 
   auto send (const std::shared_ptr< const send_data_type >&) -> void;
   auto get_size_pending_send () const -> std::int64_t;
@@ -43,8 +43,9 @@ class websocket_session final : public std::enable_shared_from_this< websocket_s
 
 // Start the asynchronous accept operation
 template< class Body, class Allocator >
-void
-websocket_session::do_accept (appl::syn::http::request< Body, appl::syn::http::basic_fields< Allocator > > req)
+auto
+websocket_session::do_accept (
+  appl::syn::http::request< Body, appl::syn::http::basic_fields< Allocator > > req) -> void
 {
   ws_.set_option (
     appl::syn::websocket::stream_base::timeout::suggested (

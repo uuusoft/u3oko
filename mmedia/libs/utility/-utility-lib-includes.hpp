@@ -13,7 +13,6 @@
 #include "checks/check-state-funcs.hpp"
 #include "checks/check-ptr-funcs.hpp"
 
-// #include "utils/int2type.hpp"
 #include "utils/cuuid.hpp"
 #include "utils/check-bounds-funcs.hpp"
 #include "utils/values-storage.hpp"
@@ -21,7 +20,7 @@
 #include "utils/unified-string-hash.hpp"
 
 #include "sys/isys-info.hpp"
-#include "sys/factory_about_sys.hpp"
+#include "sys/factory-sys-info.hpp"
 
 #include "sys/cpu/type-ext-cpu.hpp"
 #include "sys/cpu/type-minor-ext-cpu.hpp"

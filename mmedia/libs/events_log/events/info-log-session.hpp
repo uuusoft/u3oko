@@ -18,13 +18,13 @@ struct InfoLogSession final {
   virtual ~InfoLogSession () = default;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   id_session_type session_id_;          //<
   std::uint64_t   size_session_data_;   //<
 };
 
-void           tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoLogSession& src);
+auto           tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoLogSession& src) -> void;
 InfoLogSession tag_invoke (::boost::json::value_to_tag< InfoLogSession >, const ::boost::json::value& jvs);
 }   // namespace libs::events_log::events
 

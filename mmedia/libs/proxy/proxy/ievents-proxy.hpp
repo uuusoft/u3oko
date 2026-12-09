@@ -19,11 +19,11 @@ class IEventsProxy final
   U3_ADD_POINTERS_TO_SELF (IEventsProxy)
   U3_ADD_DELETE_MOVE_COPY (IEventsProxy)
 
-  static auto instance (const std::string& dll_path) -> IEventsProxy::raw_ptr;
+  static auto instance (const std::string&) -> IEventsProxy::raw_ptr;
   auto        impl () -> ::libs::events::io::IEvents::raw_ptr;
 
   private:
-  explicit IEventsProxy (const std::string& dll_path);
+  explicit IEventsProxy (const std::string&);
   ~IEventsProxy () = default;
 
   boost_create_func_type          creator_;   //< Функция создания релизации через dll

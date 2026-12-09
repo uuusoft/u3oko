@@ -21,21 +21,20 @@ class LoaderCode final
   /// \param[in]  name_lib   имя библиотеки
   /// \param[in]  args       аргументы
   /// \param[in]  cntx
-  void load (
-    const syn::CodeRuns&   type,
-    const syn::CreateInfo* info,
-    const std::string&     name_proc,
-    const std::string&     name_lib);
-  // const std::vector< std::string >& args);
+  auto load (
+    const syn::CodeRuns&,
+    const syn::CreateInfo*,
+    const std::string&,
+    const std::string&) -> void;
 
   /// Функция проверки успешности загруженности кода в процесс
   /// \return true, если загрузка прошла успешно
-  bool is_load () const;
+  auto is_load () const -> bool;
 
   /// Функция выгрузки кода из процесса
   /// \param[in]  force  флаг принудительной (безусловной) выгрузки кода
   /// \return true, если выгрузка прошла успешно
-  bool unload (bool force);
+  auto unload (bool) -> bool;
 
   private:
   ILoaderCodeImpl::uniq_ptr impl_;   //< Реализация, выбранная в зависимости от способа загрузки кода относительно процесса

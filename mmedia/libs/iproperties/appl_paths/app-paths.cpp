@@ -10,14 +10,19 @@
 
 namespace libs::iproperties::appl_paths
 {
-void
-AppPaths::load_paths (const ::libs::link::appl::InitApplication& appl_info)
+auto
+AppPaths::load_paths (const ::libs::link::appl::InitApplication& appl_info) -> void
 {
-  U3_XLOG_MARK ("update paths {} {} {}", appl_info.appl_name_, appl_info.company_name_, appl_info.service_name_);
-  ::libs::utility::checks::throw_ifn (appl_info.check (), "failed appl_info.check");
+  U3_XLOG_MARK (
+    "update paths :{} :{} :{}",
+    appl_info.appl_name_,
+    appl_info.company_name_,
+    appl_info.service_name_);
 
-  const auto appl_subfolder = ::libs::utility::files::make_path (appl_info.company_name_, appl_info.appl_name_);
-  const auto service_path   = ::libs::iproperties::appl_paths::helpers::get_data_folder (appl_subfolder, appl_info.service_name_);
+  ::libs::utility::checks::throw_if (false == appl_info.check (), "failed appl_info.check");
+
+  const auto appl_subfolder { ::libs::utility::files::make_path (appl_info.company_name_, appl_info.appl_name_) };
+  const auto service_path { ::libs::iproperties::appl_paths::helpers::get_data_folder (appl_subfolder, appl_info.service_name_) };
 
   paths_.clear ();
 

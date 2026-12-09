@@ -21,7 +21,7 @@
 #include "mmedia/libs/events_media/-events-media-includes.hpp"
 
 #include "mmedia/libs/events_http/-events-http-includes.hpp"
-#include "mmedia/libs/events_msg/events-msg-includes.hpp"
+#include "mmedia/libs/events_msg/-events-msg-includes.hpp"
 #include "mmedia/libs/events_storage/-events-storage-includes.hpp"
 #include "mmedia/libs/events_user/-events-user-includes.hpp"
 
@@ -36,8 +36,7 @@
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 
-#include "impl/-generics-devents-const-vals.hpp"
-#include "impl/-utils-devents-syn.hpp"
+#include "impl/-events-impl-syn.hpp"
 
 #undef U3_FILE_LOG_TAG
 #define U3_FILE_LOG_TAG "u3devents             "

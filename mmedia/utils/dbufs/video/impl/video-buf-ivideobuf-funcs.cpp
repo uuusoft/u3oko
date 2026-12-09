@@ -8,8 +8,10 @@
 
 namespace utils::dbufs::video::impl
 {
-void
-check_dims (const VideoBuf::dim_type width, const VideoBuf::dim_type height)
+auto
+check_dims (
+  const VideoBuf::dim_type width,
+  const VideoBuf::dim_type height) -> void
 {
   ::libs::utility::checks::throw_if (width < consts::min_width, U3_FORMAT ("width less {} {}", width, consts::min_width));
   ::libs::utility::checks::throw_if (width > consts::max_width, U3_FORMAT ("width large {} {}", width, consts::max_width));
@@ -18,8 +20,8 @@ check_dims (const VideoBuf::dim_type width, const VideoBuf::dim_type height)
 }
 
 
-void
-VideoBuf::set_format_int (const libs::utility::uids::minor::id_val& fid)
+auto
+VideoBuf::set_format_int (const libs::utility::uids::minor::id_val& fid) -> void
 {
   params_.minor_ = fid;
 }
@@ -32,8 +34,8 @@ VideoBuf::get_format_int () const -> libs::utility::uids::minor::id_val
 }
 
 
-void
-VideoBuf::flush_int ()
+auto
+VideoBuf::flush_int () -> void
 {
   IMemBuf::flush ();
 
@@ -45,14 +47,14 @@ VideoBuf::flush_int ()
 }
 
 
-void
-VideoBuf::set_dim_var_int (const Dims& dtype, dim_type dval)
+auto
+VideoBuf::set_dim_var_int (const Dims& dtype, dim_type dval) -> void
 {
   switch (dtype)
   {
   case Dims::stride:
-    ::libs::utility::checks::throw_ifn (dval > 0);
-    ::libs::utility::checks::throw_ifn (static_cast< syn::IBlockMem::size_type > (dval * get_dim_var_int (Dims::height)) <= get_block ()->get_capacity ());
+    ::libs::utility::checks::throw_if (dval <= 0);
+    ::libs::utility::checks::throw_if (static_cast< syn::IBlockMem::size_type > (dval * get_dim_var_int (Dims::height)) > get_block ()->get_capacity ());
     break;
   default:
     break;
@@ -85,7 +87,7 @@ VideoBuf::check_int (const check_func_type& obj) const -> bool
 
   for (dim_type indxy = 0; indxy < get_dim_var_int (Dims::height); ++indxy)
   {
-    const auto* bstr = helpers::get_line_const_data_as< const std::int16_t* > (this, indxy);
+    const auto* bstr { helpers::get_line_const_data_as< const std::int16_t* > (this, indxy) };
     for (dim_type indxx = 0; indxx < get_dim_var_int (Dims::width); ++indxx)
     {
       if (!obj (indxx, indxy, bstr[indxx]))
@@ -99,11 +101,10 @@ VideoBuf::check_int (const check_func_type& obj) const -> bool
 }
 
 
-void
-VideoBuf::set_flag_int (const BufFlags& ftype, bool fval)
+auto
+VideoBuf::set_flag_int (const BufFlags& ftype, bool fval) -> void
 {
-  ::libs::utility::checks::throw_ifn (ftype < BufFlags::max_bound);
-
+  ::libs::utility::checks::throw_if (ftype >= BufFlags::max_bound);
   switch (ftype)
   {
   case BufFlags::empty: {
@@ -128,7 +129,7 @@ VideoBuf::set_flag_int (const BufFlags& ftype, bool fval)
 auto
 VideoBuf::get_flag_int (const BufFlags& ftype) const -> bool
 {
-  ::libs::utility::checks::throw_ifn (ftype < BufFlags::max_bound);
+  ::libs::utility::checks::throw_if (ftype >= BufFlags::max_bound);
   switch (ftype)
   {
   case BufFlags::null: {
@@ -142,13 +143,13 @@ VideoBuf::get_flag_int (const BufFlags& ftype) const -> bool
     {
       return false;
     }
-    if ((*this)[MemVars::size_data] < static_cast< mem_var_type > (::libs::optim::s16bit::conv::consts::bufs::max_size_core_conv * get_dim_var_int (Dims::stride)))
+    if ((*this)[MemVars::size_data] < static_cast< mem_var_type > (::libs::optim::s16bit::conv::consts::bufs::max_core_size * get_dim_var_int (Dims::stride)))
     {
       return false;
     }
 
-    const dim_type yoffset    = ::libs::optim::s16bit::conv::consts::bufs::half_max_size_core_conv * get_dim_var_int (Dims::stride);
-    const dim_type min_offset = yoffset + ::libs::optim::s16bit::conv::consts::bufs::x_off_edge_conv;
+    const dim_type yoffset { ::libs::optim::s16bit::conv::consts::bufs::max_core_size_half * get_dim_var_int (Dims::stride) };
+    const dim_type min_offset { yoffset + ::libs::optim::s16bit::conv::consts::bufs::edge_offx };
 
     if ((*this)[MemVars::offset_data] < min_offset)
     {
@@ -167,8 +168,8 @@ VideoBuf::get_flag_int (const BufFlags& ftype) const -> bool
 }
 
 
-void
-VideoBuf::buf_alloc_int (const AllocParams& info)
+auto
+VideoBuf::buf_alloc_int (const AllocParams& info) -> void
 {
   if (DimChecks::enable == info.check_dims_)
   {
@@ -181,22 +182,21 @@ VideoBuf::buf_alloc_int (const AllocParams& info)
 
   set_mem_var_int (MemVars::offset_data, 0);
 
-  dim_type alloc_size  = info.force_size_;
-  dim_type offset_data = 0;
-  dim_type size_data   = 0;
-  dim_type stride      = alloc_size ? info.geom_dims_[Dims::width] : 0;   //  для явно заданного размера используем переданные параметры, в данном случае ширину.
-
-  const bool conv_support = (0 == alloc_size) && (info.flags_[BufFlags::convolution_support] || info.flags_[BufFlags::convolution_data]) ? true : false;
+  dim_type   alloc_size { info.force_size_ };
+  dim_type   offset_data { 0 };
+  dim_type   size_data { 0 };
+  dim_type   stride { alloc_size ? info.geom_dims_[Dims::width] : 0 };   //  для явно заданного размера используем переданные параметры, в данном случае ширину.
+  const bool conv_support { (0 == alloc_size) && (info.flags_[BufFlags::convolution_support] || info.flags_[BufFlags::convolution_data]) ? true : false };
 
   if (0 == alloc_size)
   {
-    const dim_type px_byte  = ::libs::utility::uids::helpers::get_count_bytes_format (params_.minor_);
-    const dim_type khresize = ::libs::utility::uids::helpers::get_hkoeff_format (params_.minor_);
+    const dim_type px_byte { ::libs::utility::uids::helpers::get_count_bytes_format (params_.minor_) };
+    const dim_type khresize { ::libs::utility::uids::helpers::get_hkoeff_format (params_.minor_) };
 
     if (conv_support)
     {
-      stride      = ::libs::utility::mem::align_value (U3_CAST_UINT32 (info.geom_dims_[Dims::width] * sizeof (std::int16_t) + ::libs::optim::s16bit::conv::consts::bufs::x_add_conv), 64U, true);
-      offset_data = (::libs::optim::s16bit::conv::consts::bufs::half_max_size_core_conv + 1) * stride + ::libs::optim::s16bit::conv::consts::bufs::x_off_edge_conv;
+      stride      = ::libs::utility::mem::align_value (U3_CAST_UINT32 (info.geom_dims_[Dims::width] * sizeof (std::int16_t) + ::libs::optim::s16bit::conv::consts::bufs::edge_addx), 64U, true);
+      offset_data = (::libs::optim::s16bit::conv::consts::bufs::max_core_size_half + 1) * stride + ::libs::optim::s16bit::conv::consts::bufs::edge_offx;
       alloc_size  = offset_data * 2 + info.geom_dims_[Dims::height] * khresize * stride;
     }
     else
@@ -208,10 +208,15 @@ VideoBuf::buf_alloc_int (const AllocParams& info)
   }
 
   // дополнительно всегда выделяем снизу несколько строк, чтобы гарантировать нормальную работу деления буфера на рабочие потоки
-  alloc_size += stride * ::libs::optim::s16bit::conv::consts::bufs::max_align_block_by_y_for_algs;
+  alloc_size += stride * ::libs::optim::s16bit::conv::consts::bufs::max_block_align;
 
-  ::libs::utility::checks::throw_ifn (alloc_size > 0, U3_FORMAT ("invalid size {}", alloc_size));
-  ::libs::utility::checks::throw_ifn (info.geom_dims_[Dims::stride] <= stride, U3_FORMAT ("stride too small {} {} {}", info.geom_dims_[Dims::stride], stride, conv_support));
+  ::libs::utility::checks::throw_if (
+    alloc_size <= 0,
+    U3_FORMAT ("invalid size {}", alloc_size));
+
+  ::libs::utility::checks::throw_if (
+    info.geom_dims_[Dims::stride] > stride,
+    U3_FORMAT ("stride too small {} {} {}", info.geom_dims_[Dims::stride], stride, conv_support));
 
   resize (alloc_size);
   set_mem_var_int (MemVars::size_data, size_data);
@@ -224,11 +229,11 @@ VideoBuf::buf_alloc_int (const AllocParams& info)
 }
 
 
-void
-VideoBuf::clone_int (IBuf::craw_ptr isrc, float percent)
+auto
+VideoBuf::clone_int (IBuf::craw_ptr isrc, float percent) -> void
 {
-  auto src = dynamic_cast< VideoBuf::craw_ptr > (isrc);
-  ::libs::utility::checks::throw_ifn (src);
+  auto src { dynamic_cast< VideoBuf::craw_ptr > (isrc) };
+  ::libs::utility::checks::throw_if (nullptr == src);
   if (this == src)
   {
     U3_XLOG_WARN ("try clone itself");
@@ -237,20 +242,26 @@ VideoBuf::clone_int (IBuf::craw_ptr isrc, float percent)
 
   IMemBuf::clone_int (isrc, percent);
 
-  // params_.minor_ = src->params_.minor_;
   params_ = src->params_;
 
-  if (!src->get_flag (BufFlags::empty) && (percent > 0.0F) && src->get_flag (BufFlags::convolution_data))
+  if (!src->get_flag (BufFlags::empty) &&
+      (percent > 0.0F) &&
+      src->get_flag (BufFlags::convolution_data))
   {
-    ::libs::utility::mem::mem_copy_raw (src->get_cbuf (), get_buf (), (*src)[MemVars::size_buf]);
+    ::libs::utility::mem::mem_copy_raw (
+      src->get_cbuf (),
+      get_buf (),
+      (*src)[MemVars::size_buf]);
+
+    set_flag_int (BufFlags::convolution_data, true);
   }
 }
 
 
-void
-VideoBuf::swap_int (IBuf& isrc)
+auto
+VideoBuf::swap_int (IBuf& isrc) -> void
 {
-  auto& src = dynamic_cast< VideoBuf& > (isrc);
+  auto& src { dynamic_cast< VideoBuf& > (isrc) };
   if (this == &src)
   {
     U3_XLOG_WARN ("try swap itself");

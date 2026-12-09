@@ -24,20 +24,20 @@ class StorageModule final : public ::libs::ilink::appl::leaf::LeafModule
   using access_rights_storage_type = boost::unordered_flat_map< syn::stream_id_type, syn::StreamActions >;
 
   //  IApplication overrides
-  virtual auto init_appl_data_int () -> void override;
+  auto init_appl_data_int () -> void override;
 
   //  BaseModule overrides
-  virtual auto appl_init_int (const ::libs::link::appl::InitApplication&) -> void override;
-  virtual auto init_links_int (const ::libs::link::appl::InitApplication&) -> void override;
-  virtual auto init_proxys_int () -> void override;
-  virtual auto init_done_int () -> void override;
-  virtual auto appl_deinit_int () -> bool override;
-  virtual auto update_catch_funcs_int () -> void override;
-  virtual auto get_recv_link_int () -> recv_links_type override;
+  auto appl_init_int (const ::libs::link::appl::InitApplication&) -> void override;
+  auto init_links_int (const ::libs::link::appl::InitApplication&) -> void override;
+  auto init_proxys_int () -> void override;
+  auto init_done_int () -> void override;
+  auto appl_deinit_int () -> bool override;
+  auto update_catch_funcs_int () -> void override;
+  auto get_recv_link_int () -> recv_links_type override;
 
   //  LeafModule overrides
-  virtual auto catch_event_int (::libs::events::IEvent::ptr& evnt) -> bool override;
-  virtual auto is_now_thread_to_sleep_int (bool) -> bool override;
+  auto catch_event_int (::libs::events::IEvent::ptr& evnt) -> bool override;
+  auto is_now_thread_to_sleep_int (bool) -> bool override;
 
   // int functions
   auto create_impls (syn::PropertyStorageModuleEvent::raw_ptr) -> void;

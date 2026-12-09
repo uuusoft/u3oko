@@ -25,14 +25,14 @@ class VideoImpl final
   explicit VideoImpl (DriverState* device_state);
   ~VideoImpl ();
 
-  bool                  init_device (const ::dnodes::sources::gen_lib::SourceImplInfo& info);
-  void                  deinit_device ();
-  IEvent::ptr           get_interface_event ();
-  VideoCodecInterf::ptr get_codec_interf ();
-  int                   get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type& bufs);
-  void                  update_source_info (const ::dnodes::sources::gen_lib::SourceImplInfo& info);
+  auto init_device (const ::dnodes::sources::gen_lib::SourceImplInfo&) -> bool;
+  auto deinit_device () -> void;
+  auto get_interface_event () -> IEvent::ptr;
+  auto get_codec_interf () -> VideoCodecInterf::ptr;
+  auto get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type&) -> int;
+  auto update_source_info (const ::dnodes::sources::gen_lib::SourceImplInfo&) -> void;
 
-  static void buf_callback (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf);
+  static auto buf_callback (MMAL_PORT_T*, MMAL_BUFFER_HEADER_T*) -> void;
 
   private:
   //  internal typess

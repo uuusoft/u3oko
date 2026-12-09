@@ -13,11 +13,11 @@ struct InfoGenCodec {
 
   InfoGenCodec () = default;
 
-  void
-  check () const
+  auto
+  check () const -> void
   {
   }
 
-  ::libs::icore::impl::base::obj::FilterInfo::raw_ptr codec_finfo_ = nullptr;   //<
+  syn::FilterInfo::raw_ptr codec_finfo_ { nullptr };   //<
 };
 }   // namespace dnodes::codecs::codec_gen

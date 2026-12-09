@@ -20,7 +20,7 @@ class IFilterImpl
 
   // EAI-REFACT
   // IFilterImpl interface
-  virtual void transform_int (const ::libs::core::graph::NodeID&, ::libs::icore::impl::base::obj::dll::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) = 0;
-  virtual void load_int ()                                                                                                                               = 0;
+  virtual auto transform_int (const ::libs::core::graph::NodeId&, ::libs::icore::impl::base::obj::dll::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) -> void = 0;
+  virtual auto load_int () -> void                                                                                                                               = 0;
 };
 }   // namespace dnodes::noisez::space

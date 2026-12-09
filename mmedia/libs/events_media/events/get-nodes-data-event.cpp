@@ -34,8 +34,8 @@ GetNodesDataEvent::get_nodes () const -> const GetNodesDataEvent::nodes_list_typ
 }
 
 
-void
-GetNodesDataEvent::set_nodes (GetNodesDataEvent::nodes_list_type& nodes)
+auto
+GetNodesDataEvent::set_nodes (GetNodesDataEvent::nodes_list_type& nodes) -> void
 {
   std::swap (nodes_, nodes);
 }
@@ -44,8 +44,8 @@ GetNodesDataEvent::set_nodes (GetNodesDataEvent::nodes_list_type& nodes)
 auto
 GetNodesDataEvent::check () const -> bool
 {
-  ::libs::utility::checks::throw_ifn (super::check ());
-  ::libs::utility::checks::throw_ifn (!nodes_.empty ());
+  ::libs::utility::checks::throw_if (false == super::check ());
+  ::libs::utility::checks::throw_if (nodes_.empty ());
 
   for (const auto& node : nodes_)
   {
@@ -67,8 +67,8 @@ GetNodesDataEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs
 }
 
 
-void
-GetNodesDataEvent::load_json_int (const ::boost::json::object& obj)
+auto
+GetNodesDataEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -77,8 +77,8 @@ GetNodesDataEvent::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-GetNodesDataEvent::save_json_int (::boost::json::object& obj) const
+auto
+GetNodesDataEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -86,8 +86,8 @@ GetNodesDataEvent::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-GetNodesDataEvent::copy_int (const IEvent::craw_ptr src)
+auto
+GetNodesDataEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< GetNodesDataEvent > (src);
   super::copy_int (src);

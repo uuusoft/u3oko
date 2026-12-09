@@ -25,15 +25,15 @@ class Vec2ImageProp final : public ::libs::events_base::Event
   U3_ADD_DELETE_MOVE_COPY (Vec2ImageProp)
 
   explicit Vec2ImageProp (
-    const Acessor&     = Acessor (0),
-    vec_bufs_type bufs = { EventBufsVec2Image1 (::utils::dbufs::video::consts::offs::temp1, ::utils::dbufs::video::consts::offs::lit) });
+    const Acessor& = Acessor (0),
+    vec_bufs_type  = { EventBufsVec2Image1 (::utils::dbufs::video::consts::offs::temp1, ::utils::dbufs::video::consts::offs::lit) });
 
   virtual ~Vec2ImageProp () = default;
 
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_base/props/videos/generic/vec2image/vec2image-prop";
+    static constexpr const char*            chret { "libs/events_base/props/videos/generic/vec2image/vec2image-prop" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -46,14 +46,14 @@ class Vec2ImageProp final : public ::libs::events_base::Event
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
-  virtual auto load_json_int (const ::boost::json::object&) -> void override;
-  virtual auto save_json_int (::boost::json::object&) const -> void override;
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto load_json_int (const ::boost::json::object&) -> void override;
+  auto save_json_int (::boost::json::object&) const -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 };
 }   // namespace libs::events_base::props::videos::generic::vec2image
 

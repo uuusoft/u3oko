@@ -7,10 +7,10 @@
 
 namespace libs::iproperties::appl_paths::helpers
 {
-inline std::string
-get_appl_folder (const std::string& name_appl)
+inline auto
+get_appl_folder (const std::string& name_appl) -> std::string
 {
-  ::libs::utility::checks::throw_ifn (!name_appl.empty (), "name_appl empty");
+  ::libs::utility::checks::throw_if (name_appl.empty (), "name_appl empty");
   std::string ret;
 
 #ifdef U3_OS_WIN32_DESKTOP
@@ -36,8 +36,10 @@ get_appl_folder (const std::string& name_appl)
 }
 
 
-inline std::string
-get_data_folder (const std::string& name_appl, const std::string& name_service)
+inline auto
+get_data_folder (
+  const std::string& name_appl,
+  const std::string& name_service) -> std::string
 {
   std::string ret;
 

@@ -27,45 +27,45 @@ class IBlockMem
 
   virtual ~IBlockMem () = default;
 
-  std::uint8_t*
-  get ()
+  auto
+  get () -> std::uint8_t*
   {
     const auto ret = get_int ();
     return ret;
   }
 
-  const std::uint8_t*
-  get () const
+  auto
+  get () const -> const std::uint8_t*
   {
     const auto ret = get_int ();
     return ret;
   }
 
-  IBlockMem::size_type
-  get_capacity () const
+  auto
+  get_capacity () const -> IBlockMem::size_type
   {
     auto ret = get_capacity_int ();
     ::libs::utility::checks::test (ret <= consts::max_block_size, U3_FORMAT ("unusual block size {} {}", ret, consts::max_block_size));
     return ret;
   }
 
-  IBlockMem::size_type
-  get_size () const
+  auto
+  get_size () const -> IBlockMem::size_type
   {
     const auto ret = get_size_int ();
     ::libs::utility::checks::throw_ifn (ret <= get_capacity_int (), U3_FORMAT ("invalid state memory {} {}", get_capacity_int (), ret));
     return ret;
   }
 
-  void
-  set_size (const size_type& size)
+  auto
+  set_size (const size_type& size) -> void
   {
     ::libs::utility::checks::throw_ifn (size <= get_capacity_int (), U3_FORMAT ("capacity too small {} {}", get_capacity_int (), size));
     set_size_int (size);
   }
 
-  void
-  resize (const size_type& size)
+  auto
+  resize (const size_type& size) -> void
   {
     resize_int (size);
     ::libs::utility::checks::throw_ifn (get_capacity () >= size, "resize failed");

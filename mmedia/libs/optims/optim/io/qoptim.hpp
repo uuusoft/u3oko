@@ -22,6 +22,6 @@ struct qoptim final {
     ::libs::utility::checks::throw_if (id_.empty (), "empty qoptim id");
   }
 
-  std::string id_ = {};   //<
+  std::string id_;   //<
 };
 }   // namespace libs::optim::io

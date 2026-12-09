@@ -35,8 +35,8 @@ TimedEvent::get_time () const -> const time_type&
 }
 
 
-void
-TimedEvent::copy_int (const IEvent::craw_ptr src)
+auto
+TimedEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< TimedEvent > (src);
   super::copy_int (src);
@@ -46,8 +46,8 @@ TimedEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_USE_BOOST_SERIALIZTION)
 template< class Archive >
-void
-TimedEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+TimedEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", ::libs::events_base::Event);
   arh& BOOST_SERIALIZATION_NVP (time_);

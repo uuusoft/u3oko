@@ -24,9 +24,9 @@ get_params (
 {
   iinfo.reset ();
 
-  ::libs::utility::checks::throw_ifn (3 == mcinfo.params_.evals_.size (), "invald size evals");
-  ::libs::utility::checks::throw_ifn (2 == mcinfo.srcs_.size (), "src not equal 2");
-  ::libs::utility::checks::throw_ifn (1 == mcinfo.dsts_.size (), "dsts not equal 1");
+  ::libs::utility::checks::throw_if (3 != mcinfo.params_.evals_.size (), "invald size evals");
+  ::libs::utility::checks::throw_if (2 != mcinfo.srcs_.size (), "src not equal 2");
+  ::libs::utility::checks::throw_if (1 != mcinfo.dsts_.size (), "dsts not equal 1");
 
   iinfo.sbuf_ = &mcinfo.srcs_[0];
   iinfo.dbuf_ = &mcinfo.srcs_[1];
@@ -37,8 +37,8 @@ get_params (
   iinfo.impl_info_ = impl_info;
   *ppimpls         = boost::any_cast< RangFilter::algs_storage_type* > (mcinfo.params_.evals_[2]);
 
-  ::libs::utility::checks::throw_ifn (*ppimpls, "empty impls");
-  ::libs::utility::checks::throw_ifn (iinfo.check (), "check params");
+  ::libs::utility::checks::throw_if (nullptr == *ppimpls, "empty impls");
+  ::libs::utility::checks::throw_if (false == iinfo.check (), "check params");
 }
 
 /// Вспомогательная функция для вызова реализации фильтрации в пуле потоков над частью изображения
@@ -53,10 +53,14 @@ ext_mcall (syn::MCallInfo& info) -> void
   get_params (info, icall_info, impl_info, &pimpls);
 
   auto& algs = (*pimpls)[impl_info->sort_type_];
+
   // проверяем на рассинхронизацию, если пользователь изменил параметры рабочих потоков
-  ::libs::utility::checks::throw_ifn (
-    info.thread_indx_ < algs.size (),
-    U3_FORMAT ("skip, parameters changed: {} {} {}", info.thread_indx_, algs.size (), to_string (impl_info->sort_type_)));
+  ::libs::utility::checks::throw_if (
+    info.thread_indx_ >= algs.size (),
+    U3_FORMAT ("skip, parameters changed: {} {} {}",
+               info.thread_indx_,
+               algs.size (),
+               to_string (impl_info->sort_type_)));
 
   algs.at (info.thread_indx_)->process (icall_info);
 }
@@ -71,18 +75,18 @@ RangFilter::RangFilter ()
 }
 
 
-void
-RangFilter::load_int ()
+auto
+RangFilter::load_int () -> void
 {
 }
 
 
-void
+auto
 RangFilter::transform_int (
-  const ::libs::core::graph::NodeID& id_node,
+  const ::libs::core::graph::NodeId& id_node,
   space::syn::TransformInfo&         transform_info,
   InfoFilter&                        finfo,
-  ::libs::bufs::Bufs*                pbuf)
+  ::libs::bufs::Bufs*                pbuf) -> void
 {
   if (!temp_src_buf_)
   {
@@ -92,7 +96,7 @@ RangFilter::transform_int (
   for (auto& bufs : finfo.rprops_->bufs_)
   {
     auto* impl_info = ::libs::iproperties::helpers::cast_event< syn::MedianSpaceFilterProp > (bufs.impl_info_);
-    ::libs::utility::checks::throw_ifn (impl_info, "empty syn::MedianSpaceFilterProp");
+    ::libs::utility::checks::throw_if (nullptr == impl_info, "empty syn::MedianSpaceFilterProp");
 
     if (libs::events_base::props::videos::noises::space::ext::Sortings::skip == impl_info->sort_type_)
     {
@@ -103,13 +107,14 @@ RangFilter::transform_int (
       U3_LOG_DATA_ERROR ("unvalid dest:{}", bufs.indx_sbuf_);
       continue;
     }
-    auto src = (*pbuf)[bufs.indx_sbuf_];
+
+    auto src { (*pbuf)[bufs.indx_sbuf_] };
     if (!src || src->get_flag (::utils::dbufs::BufFlags::empty))
     {
       continue;
     }
 
-    auto& algs = algs_[impl_info->sort_type_];
+    auto& algs { algs_[impl_info->sort_type_] };
     if (algs.size () != pthreads_->get_count_threads ())
     {
       algs.resize (pthreads_->get_count_threads ());
@@ -125,18 +130,18 @@ RangFilter::transform_int (
 
     ::libs::utility::statistic::helpers::functors::AddOpTime slock (
       finfo.expand_time_algs_,
-      ::libs::core::graph::get_ext_graph_node_id (id_node),
+      ::libs::core::graph::get_ext_node_id (id_node),
       "one full buf " + std::string (bufs.indx_sbuf_));
 
-    ::libs::bufs::alloc_buf_by_indx (pbuf, bufs.indx_dbuf_, src);
+    ::libs::bufs::alloc_buf_at_indx (pbuf, bufs.indx_dbuf_, src);
 
-    auto       dst          = (*pbuf)[bufs.indx_dbuf_];
-    const bool use_temp_buf = (bufs.indx_dbuf_ == bufs.indx_sbuf_) ? true : false;
-    auto       tbuf         = (*pbuf)[syn::offs::temp1];
+    auto       dst { (*pbuf)[bufs.indx_dbuf_] };
+    const bool use_temp_buf { (bufs.indx_dbuf_ == bufs.indx_sbuf_) ? true : false };
+    auto       tbuf { (*pbuf)[syn::offs::temp1] };
 
-    const auto dbuf_valid = syn::offs::is_valid (impl_info->indx_cond_buf_);
-    const auto indx_diff  = dbuf_valid ? impl_info->indx_cond_buf_ : syn::offs::temp2;
-    auto       cdiff      = (*pbuf)[indx_diff];
+    const auto dbuf_valid { syn::offs::is_valid (impl_info->indx_cond_buf_) };
+    const auto indx_diff { dbuf_valid ? impl_info->indx_cond_buf_ : syn::offs::temp2 };
+    auto       cdiff { (*pbuf)[indx_diff] };
 
     ::libs::utility::checks::throw_ifn (!impl_info->use_cond_buf_ || syn::offs::invalid != indx_diff, "invalid indx diff buf");
     ::libs::utility::checks::throw_ifn (!impl_info->use_cond_buf_ || cdiff, "invalid diff buf");

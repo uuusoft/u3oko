@@ -58,7 +58,7 @@ ChangeGraphsDataEvent::set_action (const GraphActions& action)
 auto
 ChangeGraphsDataEvent::check () const -> bool
 {
-  ::libs::utility::checks::throw_ifn (!folders_.empty ());
+  ::libs::utility::checks::throw_if (folders_.empty ());
   return !folders_.empty ();
 }
 

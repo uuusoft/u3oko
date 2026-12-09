@@ -22,8 +22,8 @@ class RangFilter final : public IFilterImpl
 
   private:
   // IFilterImpl overrides
-  virtual auto transform_int (const ::libs::core::graph::NodeID&, space::syn::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) -> void override;
-  virtual auto load_int () -> void override;
+  auto transform_int (const ::libs::core::graph::NodeId&, space::syn::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) -> void override;
+  auto load_int () -> void override;
 
   /// Функция выбора наиболее подходящего алгоритма сортировки Учитывается длина сортируемой последовательности и ранг числа
   /// \return реализация

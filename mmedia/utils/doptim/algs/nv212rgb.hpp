@@ -10,7 +10,7 @@ namespace utils::doptim::impl::algs
 class CNV212RgbAlg final : public IOptimAlg
 {
   public:
-  static constexpr const char* val_key = "libs.optim.convert.nv21_rgb24";
+  inline static constexpr const char* val_key = "libs.optim.convert.nv21_rgb24";
 
   CNV212RgbAlg ()
   {

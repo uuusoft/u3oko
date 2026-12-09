@@ -24,26 +24,26 @@ class IGraphNode
   /// Функция запроса поддержки интерфейса объектом
   /// \param[in]  id   идентификатор интерфейса
   /// \return     не 0, при успехе
-  IInterfGraphObj::raw_ptr
-  query (const ::libs::utility::utils::cuuid& id)
+  auto
+  query (const ::libs::utility::utils::cuuid& id) -> IInterfGraphObj::raw_ptr
   {
     return query_int (id);
   }
 
-  void
-  send_event2me (events::IEvent::ptr& evnt)
+  auto
+  send_event2me (events::IEvent::ptr& evnt) -> void
   {
     send_event2me_int (evnt);
   }
 
-  void
-  run ()
+  auto
+  run () -> void
   {
     run_int ();
   }
 
-  void
-  stop ()
+  auto
+  stop () -> void
   {
     stop_int ();
   }

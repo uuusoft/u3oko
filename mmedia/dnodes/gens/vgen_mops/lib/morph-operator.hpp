@@ -17,52 +17,52 @@ class MorphOperator final
   U3_ADD_DELETE_MOVE_COPY (MorphOperator)
 
   auto init () -> void;
-  void set_transform_info (syn::TransformInfo*);
+  auto set_transform_info (syn::TransformInfo*) -> void;
 
-  void applay_operation2buf (
-    const syn::NodeID&                id_node,
-    const syn::MorphOperationParams&  op,
-    ::libs::bufs::Bufs*               pbuf,
-    ::utils::dbufs::video::IVideoBuf* pdst);
+  auto applay_operation2buf (
+    const syn::NodeId&,
+    const syn::MorphOperationParams&,
+    ::libs::bufs::Bufs*,
+    ::utils::dbufs::video::IVideoBuf*) -> void;
 
   private:
   /// Функция реализации операции эрозии над буфером
   /// \param[in]  op параметры операции
   /// \param[in]  pbuf  буфер источник
   /// \param[out] pdst   буфер назначения
-  void erosion_buf (
-    const syn::NodeID&                id_node,
-    const syn::MorphOperationParams&  op,
-    ::libs::bufs::Bufs*               pbuf,
-    ::utils::dbufs::video::IVideoBuf* pdst);
+  auto erosion_buf (
+    const syn::NodeId&,
+    const syn::MorphOperationParams&,
+    ::libs::bufs::Bufs*,
+    ::utils::dbufs::video::IVideoBuf*) -> void;
 
   /// Функция подготовки параметров для МО erosion
   /// \param[in]    size_spot  размер пятна операции
   /// \param[out ]  cinfo      параметры функции
   /// \param[out ]  tfunc     возвращаемая функция
-  void fill_koeffs_for_erosion_operation (
-    const std::int16_t                 size_spot,
-    ::libs::optim::io::MCallInfo&      cinfo,
-    ::libs::optim::mcalls::MTFuncInfo& tfunc);
+  auto fill_koeffs_for_erosion_operation (
+    const std::int16_t,
+    ::libs::optim::io::MCallInfo&,
+    ::libs::optim::mcalls::MTFuncInfo&) -> void;
 
   /// Функция реализации операции дилатации над буфером
   /// \param[in]  op параметры операции
   /// \param[in]  pbuf  буфер источник
   /// \param[out] pdst   буфер назначения
-  void dilation_buf (
-    const syn::NodeID&                id_node,
-    const syn::MorphOperationParams&  op,
-    ::libs::bufs::Bufs*               pbuf,
-    ::utils::dbufs::video::IVideoBuf* pdst);
+  auto dilation_buf (
+    const syn::NodeId&,
+    const syn::MorphOperationParams&,
+    ::libs::bufs::Bufs*,
+    ::utils::dbufs::video::IVideoBuf*) -> void;
 
   /// Функция подготовки параметров для МО dilation
   /// \param[in]    size_spot  размер пятна операции
   /// \param[out ]  cinfo    параметры функции
   /// \param[out ]  tfunc   возвращаемая функция
-  void fill_koeffs_for_dilation_operation (
-    const std::int16_t                 size_spot,
-    ::libs::optim::io::MCallInfo&      cinfo,
-    ::libs::optim::mcalls::MTFuncInfo& tfunc);
+  auto fill_koeffs_for_dilation_operation (
+    const std::int16_t,
+    ::libs::optim::io::MCallInfo&,
+    ::libs::optim::mcalls::MTFuncInfo&) -> void;
 
   syn::IMCaller::ptr         pthreads_ { nullptr };    //< Указатель на пул потоков для вычисления МО
   ::libs::optim::io::hioptim conv_mod_3x3_;            //< Функция свертки 3х3

@@ -12,7 +12,19 @@ namespace utils::devents::impl
 EventsImpl::EventsImpl ()
 {
   lock_type lock (mtx_);
+  // enabled_event_trace_ = true; // debug
   make_event_funcs ();
+}
+
+
+EventsImpl::~EventsImpl ()
+{
+  U3_CALL_TRACE;
+  lock_type lock (mtx_);
+  if (enabled_event_trace_)
+  {
+    dbg_state_dump ();
+  }
 }
 
 
@@ -20,60 +32,49 @@ auto
 EventsImpl::get (const hid_type& eid) -> syn::IEvent::ptr
 {
   lock_type lock (mtx_);
-  auto      itf = gen_func_events_.find (id_event_type { eid });
+
+  auto itf { gen_func_events_.find (event_id_type { eid }) };
   if (gen_func_events_.end () == itf)
   {
     U3_XLOG_ERROR ("func for create event by id not found:{}", eid);
     return {};
   }
 
-  auto ret = itf->second ();
-  ::libs::utility::checks::throw_ifn ((bool) ret);
-  ++counter_create_events_[id_event_type { eid }];
+  auto ret { itf->second () };
+  ::libs::utility::checks::throw_if (false == (bool) ret);
+  auto& [ecreate, eclone] = counters_gen_events_[eid];
+  ++ecreate;
 
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-  // debug
-  if (counter_create_events_[id] >= 1024 && 0 == counter_create_events_[id] % 1024)
+  if (enabled_event_trace_)
   {
-    U3_XLOG_MARK ("dllevents {} counter:{}", id, counter_create_events_[id]);
+    if (ecreate >= 1024 && 0 == ecreate % 1024)
+    {
+      U3_XLOG_DEV ("eid:{} create:{} clone:{}", eid, ecreate, eclone);
+    }
   }
-#endif
   return ret;
 }
 
 
 auto
-EventsImpl::clone (const syn::IEvent::craw_ptr src, const ::libs::events::Deeps& type) -> syn::IEvent::ptr
+EventsImpl::clone (
+  const syn::IEvent::craw_ptr  src,
+  const ::libs::events::Deeps& type) -> syn::IEvent::ptr
 {
-  ++counter_clone_events_[id_event_type { src->gen_get_mid () }];
+  auto& [ecreate, eclone] = counters_gen_events_[src->gen_get_mid ()];
+  ++eclone;
   return src->clone (type);
 }
 
-#if 0
-void*
-EventsImpl::dcast (syn::IEvent::raw_ptr src, const hid_type& eid)
-{
-  lock_type lock (mtx_);
-
-  auto itf = cast_func_events_.find (id_event_type { eid });
-  if (cast_func_events_.end () == itf)
-  {
-    //U3_LOG_DATA_ERROR ("func for cast id event not found" + STO-=LOG (eid) + PTR_T=OLOG (this));
-    return nullptr;
-  }
-
-  auto ret = itf->second (src);
-  return ret;
-  // return const_cast< libs::events::IEvent* > (ret);
-}
-#endif
 
 auto
-EventsImpl::dcast (syn::IEvent::craw_ptr src, const hid_type& eid) -> const void*
+EventsImpl::dcast (
+  syn::IEvent::craw_ptr src,
+  const hid_type&       eid) -> const void*
 {
   lock_type lock (mtx_);
 
-  auto itf = cast_func_events_.find (id_event_type { eid });
+  auto itf = cast_func_events_.find (eid);
   if (cast_func_events_.end () == itf)
   {
     U3_LOG_DATA_ERROR ("func for cast id event {} not found", eid);
@@ -82,13 +83,14 @@ EventsImpl::dcast (syn::IEvent::craw_ptr src, const hid_type& eid) -> const void
 
   auto ret = itf->second (src);
   return ret;
-  // return const_cast< libs::events::IEvent* > (ret);
 }
 
 
 #if (U3_USE_BOOST_SERIALIZTION)
 auto
-EventsImpl::event2xml (syn::IEvent::ptr& src, std::string& xml) -> bool
+EventsImpl::event2xml (
+  syn::IEvent::ptr& src,
+  std::string&      xml) -> bool
 {
   ::libs::utility::checks::throw_ifn (src);
   try
@@ -175,15 +177,16 @@ EventsImpl::bin2event (
 auto
 EventsImpl::dbg_state_dump () -> void
 {
-  for (const auto& [eid, efunc] : cast_func_events_)
+  U3_CALL_TRACE;
+  for (const auto& [eid, ecnt] : counters_gen_events_)
   {
-    U3_XLOG_DEV ("{}", eid);
+    U3_XLOG_DEV ("eid:{} create:{} clone:{}", eid, ecnt.first, ecnt.second);
   }
 }
 
 
-void
-EventsImpl::make_event_funcs ()
+auto
+EventsImpl::make_event_funcs () -> void
 {
   ::libs::utility::checks::throw_ifn (gen_func_events_.empty ());
   ::libs::utility::checks::throw_ifn (cast_func_events_.empty ());
@@ -304,6 +307,9 @@ EventsImpl::make_event_funcs ()
   add_event< ::libs::events_user::events::GetUsersList > ();
   add_event< ::libs::events_user::events::WrapperUserEvent > ();
 
-  // dbg_state_dump ();
+  if (enabled_event_trace_)
+  {
+    dbg_state_dump ();
+  }
 }
 }   // namespace utils::devents::impl

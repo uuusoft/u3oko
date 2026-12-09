@@ -24,10 +24,10 @@ class SharedPropertyStorage : public ::libs::properties::ISharedPropertyStorage
   virtual ~SharedPropertyStorage ();
 
   // ISharedPropertyStorage overrides
-  virtual auto check (const syn::key_property_type) const -> bool override;
-  virtual auto get (const syn::key_property_type) -> syn::ISharedProperty::raw_ptr override;
-  virtual auto set_prop (const syn::key_property_type, const syn::ISharedProperty::ptr&) -> void override;
-  virtual auto reset_prop (const syn::key_property_type) -> void override;
+  auto check (const syn::key_property_type) const -> bool override;
+  auto get (const syn::key_property_type) -> syn::ISharedProperty::raw_ptr override;
+  auto set_prop (const syn::key_property_type, const syn::ISharedProperty::ptr&) -> void override;
+  auto reset_prop (const syn::key_property_type) -> void override;
 
   private:
   mutable sync_type mtx_;     //< Для синхронизации доступа к хранилищу

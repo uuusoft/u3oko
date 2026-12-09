@@ -28,7 +28,7 @@ class ReadData : public BaseStorageEvent
   static constexpr auto
   gen_get_mid () -> const IEvent::hid_type&
   {
-    static constexpr const char*            chret = "libs/events_storage/events/read-data";
+    static constexpr const char*            chret { "libs/events_storage/events/read-data" };
     static constexpr const IEvent::hid_type ret { chret };
     return ret;
   }
@@ -39,7 +39,7 @@ class ReadData : public BaseStorageEvent
   auto get_msg () const -> ::libs::events::IEvent::ptr;
 
   protected:
-  virtual auto copy_int (const IEvent::craw_ptr) -> void override;
+  auto copy_int (const IEvent::craw_ptr) -> void override;
 
   private:
   // internal types
@@ -51,11 +51,11 @@ class ReadData : public BaseStorageEvent
   friend class boost::serialization::access;
 
   template< class Archive >
-  void serialize (Archive& arh, const std::uint32_t /* file_version */);
+  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
   // IEvent overrides
-  virtual auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
-  virtual auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
+  auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
+  auto clone_int (const ::libs::events::Deeps&) const -> ::libs::events::IEvent::ptr override;
 };
 }   // namespace libs::events_storage::events
 

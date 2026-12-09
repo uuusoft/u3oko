@@ -15,16 +15,17 @@ class TestIndexerImpl final : public IIndexerImpl
 
   private:
   //  IIndexerImpl overrides
-  virtual void get_objects_int (std::vector< syn::TypeObjectId >& objs) override;
-  virtual void set_info_int (const syn::PathInfo::craw_ptr info) override;
-  virtual bool change_state_int (const ImplRuns& state) override;
-  virtual void update_stream_int (syn::UpdateStream::raw_ptr) override;
+  auto get_objects_int (std::vector< syn::TypeObjectId >&) -> void override;
+  auto set_info_int (const syn::PathInfo::craw_ptr) -> void override;
+  auto change_state_int (const ImplRuns&) -> bool override;
+  auto update_stream_int (syn::UpdateStream::raw_ptr) -> void override;
 
-  void update_path ();
-  void load_state ();
-  void save_state ();
-  void open_stream (syn::UpdateStream::raw_ptr);
-  void close_stream (syn::UpdateStream::raw_ptr);
+  // internal
+  auto update_path () -> void;
+  auto load_state () -> void;
+  auto save_state () -> void;
+  auto open_stream (syn::UpdateStream::raw_ptr) -> void;
+  auto close_stream (syn::UpdateStream::raw_ptr) -> void;
 
   StateTestIndexer::ptr state_ { std::make_shared< StateTestIndexer > () };   //<
   bool                  state_saved_ { true };                                //<

@@ -18,20 +18,20 @@ class CGenericObj
   CGenericObj ()  = default;
   ~CGenericObj () = default;
 
-  void
+  auto
   forward (
     const void*    src,
     std::uint32_t  count_byte_src,
     void*          dst,
-    std::uint32_t& count_byte_dst)
+    std::uint32_t& count_byte_dst) -> void
   {
-    ::libs::utility::checks::throw_ifn (0 == count_byte_dst);
+    ::libs::utility::checks::throw_if (count_byte_dst);
 
-    const auto* usrc    = ::libs::utility::casts::reinterpret_cast_helper< const value_type* > (src);
-    auto*       udst    = ::libs::utility::casts::reinterpret_cast_helper< value_type* > (dst);
-    value_type  counter = 0;
+    const auto* usrc { ::libs::utility::casts::reinterpret_cast_helper< const value_type* > (src) };
+    auto*       udst { ::libs::utility::casts::reinterpret_cast_helper< value_type* > (dst) };
+    value_type  counter { 0 };
 
-    ::libs::utility::checks::throw_ifn (count_byte_src / sizeof (value_type) * sizeof (value_type) == count_byte_src);
+    ::libs::utility::checks::throw_if (count_byte_src / sizeof (value_type) * sizeof (value_type) != count_byte_src);
 
     count_byte_src = count_byte_src / sizeof (value_type);
 
@@ -74,17 +74,17 @@ class CGenericObj
   }
 
 
-  void
+  auto
   backward (
     const void*    src,
     std::uint32_t  count_byte_src,
     void*          dst,
-    std::uint32_t& count_byte_dst)
+    std::uint32_t& count_byte_dst) -> void
   {
-    const auto* usrc = ::libs::utility::casts::reinterpret_cast_helper< const value_type* > (src);
-    auto*       udst = ::libs::utility::casts::reinterpret_cast_helper< value_type* > (dst);
+    const auto* usrc { ::libs::utility::casts::reinterpret_cast_helper< const value_type* > (src) };
+    auto*       udst { ::libs::utility::casts::reinterpret_cast_helper< value_type* > (dst) };
 
-    ::libs::utility::checks::throw_ifn (count_byte_src / sizeof (value_type) * sizeof (value_type) == count_byte_src);
+    ::libs::utility::checks::throw_if (count_byte_src / sizeof (value_type) * sizeof (value_type) != count_byte_src);
 
     count_byte_src = count_byte_src / sizeof (value_type);
 
@@ -93,7 +93,7 @@ class CGenericObj
       if (key_symbol_ == usrc[indx])
       {
         const value_type counter = usrc[indx + 1];
-        ::libs::utility::checks::throw_ifn (counter);
+        ::libs::utility::checks::throw_if (0 == counter);
 
         std::fill (
           udst + count_byte_dst,

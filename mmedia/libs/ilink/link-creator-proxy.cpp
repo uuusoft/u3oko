@@ -22,14 +22,14 @@ LinkCreatorProxy::LinkCreatorProxy () :
     return;
   }
 
-  auto*                           ipropos = ::libs::iproperties::helpers::get_shared_prop_os ();
+  auto*                           ipropos { ::libs::iproperties::helpers::get_shared_prop_os () };
   syn::ISharedProperty::lock_type lock (ipropos->get_sync ());
 
-  auto       mainappl = ipropos->get_appl_lockfree ();
-  const auto implname = mainappl->get_messenger_impl ();
-  const auto issingle = mainappl->is_single_process ();
+  auto       mainappl { ipropos->get_appl_lockfree () };
+  const auto implname { mainappl->get_messenger_impl () };
+  const auto issingle { mainappl->is_single_process () };
 
-  U3_XLOG_MARK ("init link proxy single:{} {}", issingle, implname);
+  U3_XLOG_MARK ("init link proxy single:{} name:{}", issingle, implname);
   if (issingle)
   {
     if ("fast" == implname)
@@ -51,7 +51,8 @@ LinkCreatorProxy::LinkCreatorProxy () :
       return;
     }
   }
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("unknown impl name for process {} {}", issingle, implname));
+
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("unknown impl name:{} for process:{}", implname, issingle));
 }
 
 

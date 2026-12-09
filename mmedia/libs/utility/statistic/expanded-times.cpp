@@ -17,29 +17,29 @@ ExpandedTimes::~ExpandedTimes ()
 auto
 ExpandedTimes::find_time (const key_storage_type& id_set) -> ExpandedTimes::storages_type::iterator
 {
-  auto find_set = vals_.find (id_set);
-  if (vals_.end () == find_set)
+  auto fng = vals_.find (id_set);
+  if (vals_.end () == fng)
   {
-    auto res = vals_.insert (storages_type::value_type (id_set, storage_type ()));
-    find_set = res.first;
+    auto res { vals_.insert (storages_type::value_type (id_set, storage_type ())) };
+    fng = res.first;
   }
-  return find_set;
+  return fng;
 }
 
 
-void
+auto
 ExpandedTimes::begin (
   const key_storage_type& id_set,
-  const key_storage_type& id_element)
+  const key_storage_type& id_element) -> void
 {
-  time_type ticks        = U3_GET_CURRENT_TIME;
-  auto      find_set     = find_time (id_set);
-  auto&     elements     = find_set->second;
-  auto      find_element = elements.find (id_element);
+  time_type ticks { get_current_time () };
+  auto      fng { find_time (id_set) };
+  auto&     elements { fng->second };
+  auto      find_element { elements.find (id_element) };
 
   if (elements.end () == find_element)
   {
-    auto res     = elements.insert (storage_type::value_type (id_element, ExpandedTime ()));
+    auto res { elements.insert (storage_type::value_type (id_element, ExpandedTime ())) };
     find_element = res.first;
   }
 
@@ -51,36 +51,35 @@ ExpandedTimes::begin (
 auto
 ExpandedTimes::end () -> bool
 {
-  time_type ticks = U3_GET_CURRENT_TIME;
-
+  time_type ticks { get_current_time () };
   if (ops_.empty () || times_.empty () || ops_.size () != times_.size ())
   {
     ::libs::utility::checks::mark ("failed");
     return false;
   }
 
-  const auto      name = ops_.back ();
-  const time_type time = times_.back ();
+  const auto      name { ops_.back () };
+  const time_type time { times_.back () };
 
   ops_.pop_back ();
   times_.pop_back ();
 
-  auto find_set = find_time (name.first);
-  if (vals_.end () == find_set)
+  auto fng { find_time (name.first) };
+  if (vals_.end () == fng)
   {
     ::libs::utility::checks::mark ("failed");
     return false;
   }
 
-  auto& elements     = find_set->second;
-  auto  find_element = elements.find (name.second);
+  auto& elements { fng->second };
+  auto  find_element { elements.find (name.second) };
   if (elements.end () == find_element)
   {
     ::libs::utility::checks::mark ("failed");
     return false;
   }
 
-  const duration_type diff = ticks - time;
+  const duration_type diff { ticks - time };
 
   find_element->second.max_ = std::max< duration_type > (diff, find_element->second.max_);
   find_element->second.min_ = ::libs::utility::statistic::count_time_type (0) == find_element->second.min_ ? diff : std::min< duration_type > (diff, find_element->second.min_);
@@ -91,8 +90,8 @@ ExpandedTimes::end () -> bool
 }
 
 
-void
-ExpandedTimes::end_skip ()
+auto
+ExpandedTimes::end_skip () -> void
 {
   if (ops_.empty () || times_.empty () || ops_.size () != times_.size ())
   {
@@ -103,67 +102,9 @@ ExpandedTimes::end_skip ()
   times_.pop_back ();
 }
 
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-ExpandedTimes::change_last_name (
-  const key_storage_type& id_set,
-  const key_storage_type& id_element)
-{
-  auto& update_element  = ops_.back ();
-  update_element.second = id_element;
 
-  auto find = vals_.find (name);
-  if (vals_.end () == find)
-  {
-    vals_.insert (storage_type::value_type (name, ExpandedTime ()));
-  }
-}
-#endif
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-ExpandedTimes::get (std::list< std::string >& info)
-{
-  info.clear ();
-
-  std::vector< std::string > beg_strings (vals_.size ());
-  int                        max_length = 0;
-  std::size_t                indx       = 0;
-
-  //  Генерируем строки до среднего времени и оцениваем максимальное размер среди всех них, чтобы позднее выровнять время по горизонтали.
-  for (storage_type::value_type& val : vals_)
-  {
-    std::size_t  spl = val.first.empty () ? 0 : val.first.find_last_of ('/');
-    std::string& add = beg_strings[indx++];
-
-    add        = val.first.empty () ? "???" : val.first.substr (std::string::npos == spl ? 0 : spl + 1, std::string::npos);
-    max_length = U3_CAST_INT32 (std::max< std::size_t > (max_length, add.length ()));
-  }
-
-  indx = 0;
-
-  for (storage_type::value_type& val : vals_)
-  {
-    std::string&       add        = beg_strings[indx++];
-    const std::int32_t add_spaces = max_length - U3_CAST_INT32 (add.length ()) + 2;
-
-    for (int indx_space = 0; indx_space < add_spaces; ++indx_space)
-    {
-      add += '.';
-    }
-
-    add += val.second.count_ ? std::to_string (val.second.sum_.total_microseconds () / val.second.count_ / 1000.0F) : "x";
-    add += " ms";
-    add += " (";
-    add += std::to_string (val.second.count_);
-    add += ")";
-
-    info.push_back (add);
-  }
-}
-#endif
-
-void
-ExpandedTimes::visit_with (const std::function< void (const storages_type& vals) >& funct)
+auto
+ExpandedTimes::visit_with (const std::function< auto(const storages_type& vals)->void >& funct) -> void
 {
   funct (vals_);
 }
@@ -172,7 +113,7 @@ ExpandedTimes::visit_with (const std::function< void (const storages_type& vals)
 auto
 ExpandedTimes::clear () -> bool
 {
-  bool res = true;
+  bool res { true };
   if (!ops_.empty ())
   {
     ::libs::utility::checks::mark ("failed");
@@ -188,8 +129,10 @@ ExpandedTimes::clear () -> bool
 }
 
 
-void
-merge (const ExpandedTimes::storage_type& source, ExpandedTimes::storage_type& dest)
+auto
+merge (
+  const ExpandedTimes::storage_type& source,
+  ExpandedTimes::storage_type&       dest) -> void
 {
   for (const auto& val : source)
   {
@@ -198,8 +141,10 @@ merge (const ExpandedTimes::storage_type& source, ExpandedTimes::storage_type& d
 }
 
 
-void
-merge (const ExpandedTimes::storages_type& source, ExpandedTimes::storages_type& dest)
+auto
+merges (
+  const ExpandedTimes::storages_type& source,
+  ExpandedTimes::storages_type&       dest) -> void
 {
   for (const auto& val : source)
   {

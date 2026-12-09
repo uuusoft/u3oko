@@ -6,7 +6,7 @@
 */
 namespace libs::optim::convert::nv21_y16
 {
-void get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** y8, ::libs::optim::io::ProxyBuf** y16);
+auto get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** y8, ::libs::optim::io::ProxyBuf** y16) -> void;
 }   // namespace libs::optim::convert::nv21_y16
 
 #if !defined(NV212Y16_PREFIX)

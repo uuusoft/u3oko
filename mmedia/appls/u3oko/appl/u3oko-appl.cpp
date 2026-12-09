@@ -16,15 +16,15 @@ U3OkoAppl::U3OkoAppl ()
 }
 
 
-void
-U3OkoAppl::appl_init_int (const syn::InitApplication& info)
+auto
+U3OkoAppl::appl_init_int (const syn::InitApplication& info) -> void
 {
   super::appl_init_int (info);
 }
 
 
-void
-U3OkoAppl::init_links_int (const syn::InitApplication& info)
+auto
+U3OkoAppl::init_links_int (const syn::InitApplication& info) -> void
 {
   U3_CALL_TRACE;
   super::init_links_int (info);
@@ -35,8 +35,8 @@ U3OkoAppl::init_links_int (const syn::InitApplication& info)
 }
 
 
-void
-U3OkoAppl::update_catch_funcs_int ()
+auto
+U3OkoAppl::update_catch_funcs_int () -> void
 {
   super::update_catch_funcs_int ();
 
@@ -60,7 +60,6 @@ U3OkoAppl::update_catch_funcs_int ()
       // U3_LOG_APPL( "received syn::FrameDone" );
       return {};
     }
-
     return msg;
   };
 }

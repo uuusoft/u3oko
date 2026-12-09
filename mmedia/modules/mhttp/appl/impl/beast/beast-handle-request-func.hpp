@@ -109,9 +109,12 @@ handle_request (
   return bad_request ("Unknown HTTP-method:2");
 }
 
+
 // Report a failure
-inline void
-u3beast_fail (boost::beast::error_code ec, char const* what)
+inline auto
+u3beast_fail (
+  boost::beast::error_code ec,
+  char const*              what) -> void
 {
   U3_XLOG_ERROR ("fail http server:{}", ec.message ());
 }

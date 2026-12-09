@@ -15,21 +15,21 @@ struct StatisticInfo final {
   StatisticInfo ()  = default;
   ~StatisticInfo () = default;
 
-  bool
-  self_test () const
+  auto
+  self_test () const -> bool
   {
-    ::libs::utility::checks::throw_ifn (!stages_.empty ());
+    ::libs::utility::checks::throw_if (stages_.empty ());
     return !stages_.empty ();
   }
 
-  void
-  update (const std::string& id, std::size_t val)
+  auto
+  update (const std::string& id, std::size_t val) -> void
   {
     stages_[id].update (val);
   }
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     stages_.clear ();
   }

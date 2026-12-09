@@ -18,18 +18,18 @@ class LinkCreatorProxy final : protected ::libs::utility::proxy::MemProxyBase
 
   U3_ADD_POINTERS_TO_SELF (LinkCreatorProxy)
 
-  static LinkCreatorProxy::raw_ptr
-  instance ()
+  static auto
+  instance () -> LinkCreatorProxy::raw_ptr
   {
     static LinkCreatorProxy g_inst;
     return &g_inst;
   }
 
-  ::libs::link::ILinkCreator::raw_ptr
-  impl ()
+  auto
+  impl () -> ::libs::link::ILinkCreator::raw_ptr
   {
-    ::libs::utility::checks::throw_ifn (pimpl_);
-    ::libs::utility::checks::throw_ifn ((bool) *pimpl_);
+    ::libs::utility::checks::throw_if (nullptr == pimpl_);
+    ::libs::utility::checks::throw_if (false == (bool) *pimpl_);
     return pimpl_->get ();
   }
 

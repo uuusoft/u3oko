@@ -61,3 +61,36 @@
 
 Ремарки:<br>
 Примеры:<br>
+
+### Расширения VisualCode
+Cpp Reference
+Kotlin IDE for Visual Studio Code
+ktlint
+Pylance
+Python extension for Visual Studio Code
+Python Debugger
+Python Environments
+vscode-pdf
+Bash beautify
+Clang-Format
+
+CLion CMake Format
+CMake For VisualStudio Code
+cmake-format
+
+
+Continue???
+
+
+#### Подготовка кода
+
+
+```
+
+u3-applay-clang-format-cpp.py
+u3-applay-clang-tidy.sh
+u3-applay-cmake-format.py
+
+
+
+```

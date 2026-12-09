@@ -16,35 +16,38 @@ class IHardwareCorrect final : public syn::ICorrectImage
   IHardwareCorrect ()          = default;
   virtual ~IHardwareCorrect () = default;
 
-  bool
-  is_correction_property_update () const
+  auto
+  is_correction_property_update () const -> bool
   {
     return update_;
   }
 
-  syn::VideoCorrectProp::craw_ptr
-  get_correction_property () const
+  auto
+  get_correction_property () const -> syn::VideoCorrectProp::craw_ptr
   {
     update_ = false;
     return &prop_;
   }
 
   private:
-  virtual void
-  change_state_int (bool enable) override
+  auto
+  change_state_int (bool) -> void override
   {
     //  Отключить нельзя, так как функционал напрямую связан с устройством захвата.
   }
 
-  virtual void
-  update_correction_property_int (const syn::VideoCorrectProp::raw_ptr info) override
+  auto
+  update_correction_property_int (const syn::VideoCorrectProp::raw_ptr info) -> void override
   {
     prop_.copy (info);
     update_ = true;
   }
 
-  virtual bool
-  process_int (syn::IVideoBuf::raw_ptr, syn::IVideoBuf::raw_ptr, syn::IVideoBuf::raw_ptr) override
+  auto
+  process_int (
+    syn::IVideoBuf::raw_ptr,
+    syn::IVideoBuf::raw_ptr,
+    syn::IVideoBuf::raw_ptr) -> bool override
   {
     // Вся работа идет аппаратно.
     return false;

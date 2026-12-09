@@ -10,8 +10,10 @@
 
 namespace dnodes::gens::vgen_diff
 {
-void
-Filter::load_int (::libs::icore::impl::base::obj::FilterInfo* info, const ::pugi::xml_named_node_iterator& node)
+auto
+Filter::load_int (
+  ::libs::icore::impl::base::obj::FilterInfo* info,
+  const ::pugi::xml_named_node_iterator&      node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
@@ -20,8 +22,8 @@ Filter::load_int (::libs::icore::impl::base::obj::FilterInfo* info, const ::pugi
 }
 
 
-void
-Filter::transform_int (::libs::icore::impl::base::obj::dll::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
   if (::libs::events::PropertyUsings::disabled == finfo_.ef_props_.front ()->get_using_state ())
@@ -35,19 +37,21 @@ Filter::transform_int (::libs::icore::impl::base::obj::dll::TransformInfo& info)
 }
 
 
-void
-Filter::call_int (::libs::icore::impl::base::obj::dll::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
 }
 
 
-void
-Filter::init_pts (::libs::icore::impl::base::obj::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
 
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);

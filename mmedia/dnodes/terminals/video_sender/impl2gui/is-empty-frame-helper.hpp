@@ -19,8 +19,8 @@ class IsEmptyFrameHelper : public ::libs::link::mem::IHandlerMem
 
   virtual ~IsEmptyFrameHelper () = default;
 
-  virtual bool
-  update (void* pmem) const override
+  virtual auto
+  update (void* pmem) const -> bool override
   {
     return obj_->is_empty_frame (pmem);
   }

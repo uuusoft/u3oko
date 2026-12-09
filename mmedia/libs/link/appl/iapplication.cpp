@@ -9,13 +9,13 @@
 
 namespace libs::link::appl
 {
-void
-IApplication::appl_init (const InitApplication& info)
+auto
+IApplication::appl_init (const InitApplication& info) -> void
 {
   try
   {
-    ::libs::utility::checks::throw_ifn (!init_);
-    ::libs::utility::checks::throw_ifn (info.check ());
+    ::libs::utility::checks::throw_if (init_);
+    ::libs::utility::checks::throw_if (false == info.check ());
 
     appl_info_ = info;
 
@@ -36,8 +36,8 @@ IApplication::appl_init (const InitApplication& info)
 }
 
 
-void
-IApplication::appl_work ()
+auto
+IApplication::appl_work () -> void
 {
   try
   {
@@ -65,8 +65,8 @@ IApplication::appl_deinit () -> bool
 }
 
 
-void
-IApplication::appl_force_stop ()
+auto
+IApplication::appl_force_stop () -> void
 {
   try
   {

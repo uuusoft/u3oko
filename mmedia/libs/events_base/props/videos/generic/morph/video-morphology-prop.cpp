@@ -23,17 +23,17 @@ load_op (const ::pugi::xml_named_node_iterator& prop, MorphOperationParams& info
 
   if (pugi::xml_attribute ext_name = prop->attribute ("bound_filling"))
   {
-    info.bound_filling_ = ::libs::utility::utils::ret_check_bound< std::int16_t > (ext_name.as_int (), U3_CAST_INT16 (0), U3_CAST_INT16 (255));
+    info.bound_filling_ = ::libs::utility::utils::check_bounds< std::int16_t > (ext_name.as_int (), U3_CAST_INT16 (0), U3_CAST_INT16 (255));
   }
 
   if (pugi::xml_attribute ext_name = prop->attribute ("val_filling"))
   {
-    info.val_filling_ = ::libs::utility::utils::ret_check_bound< std::int16_t > (ext_name.as_int (), U3_CAST_INT16 (0), U3_CAST_INT16 (255));
+    info.val_filling_ = ::libs::utility::utils::check_bounds< std::int16_t > (ext_name.as_int (), U3_CAST_INT16 (0), U3_CAST_INT16 (255));
   }
 
   if (pugi::xml_attribute ext_name = prop->attribute ("size_spot"))
   {
-    info.size_spot_ = ::libs::utility::utils::ret_check_bound< std::int16_t > (ext_name.as_int (), U3_CAST_INT16 (1), U3_CAST_INT16 (9));
+    info.size_spot_ = ::libs::utility::utils::check_bounds< std::int16_t > (ext_name.as_int (), U3_CAST_INT16 (1), U3_CAST_INT16 (9));
   }
 }
 

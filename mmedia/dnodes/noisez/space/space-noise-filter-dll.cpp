@@ -12,10 +12,10 @@
 
 namespace dnodes::noisez::space
 {
-void
+auto
 Filter::load_int (
   syn::FilterInfo*                       info,
-  const ::pugi::xml_named_node_iterator& node)
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
@@ -24,29 +24,31 @@ Filter::load_int (
 }
 
 
-void
-Filter::call_int (syn::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
 }
 
 
-void
-Filter::init_pts (syn::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
 
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);
 }
 
 
-void
-Filter::update_impl ()
+auto
+Filter::update_impl () -> void
 {
-  const auto& name = finfo_.rprops_->name_impl_;
+  const auto& name { finfo_.rprops_->name_impl_ };
   if ("rang" == name || "default" == name)
   {
     impl_ = std::make_unique< impl::rang::RangFilter > ();
@@ -58,8 +60,8 @@ Filter::update_impl ()
 }
 
 
-void
-Filter::transform_int (syn::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
   if (::libs::events::PropertyUsings::disabled != finfo_.ef_props_.front ()->get_using_state ())
@@ -69,9 +71,13 @@ Filter::transform_int (syn::TransformInfo& info)
 }
 
 
-void
-Filter::itransform ()
+auto
+Filter::itransform () -> void
 {
-  impl_->transform_int (id_obj_, *transinfo_, finfo_, pbuf_);
+  impl_->transform_int (
+    id_obj_,
+    *transinfo_,
+    finfo_,
+    pbuf_);
 }
 }   // namespace dnodes::noisez::space

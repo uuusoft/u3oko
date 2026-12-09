@@ -13,7 +13,7 @@ template< typename T, typename U >
 move_ptr (T ptr, U off)
 {
   auto* ret = casts::reinterpret_cast_helper< std::uint8_t* > (ptr);
-  ::libs::utility::checks::throw_ifn (ret);
+  ::libs::utility::checks::throw_if (nullptr == ret);
   ret += off;
   return casts::reinterpret_cast_helper< T > (ret);
 }
@@ -25,7 +25,7 @@ template< typename T, typename U >
 move_cptr (T ptr, U off)
 {
   const auto* ret = casts::reinterpret_cast_helper< const std::uint8_t* > (ptr);
-  ::libs::utility::checks::throw_ifn (ret);
+  ::libs::utility::checks::throw_if (nullptr == ret);
   ret += off;
   return casts::reinterpret_cast_helper< T > (ret);
 }

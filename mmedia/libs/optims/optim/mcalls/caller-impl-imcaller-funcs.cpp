@@ -12,20 +12,20 @@
 
 namespace libs::optim::mcalls
 {
-void
+auto
 CallerImpl::mthreads_call (
-  const ::libs::core::graph::NodeID& id_node,
+  const ::libs::core::graph::NodeId& id_node,
   const MTFuncInfo&                  funct,
   ::libs::optim::io::MCallInfo&      info,
   syn::ExpandedTimes&                expand_time_algs,
-  const std::uint16_t                athreads)
+  const std::uint16_t                athreads) -> void
 {
   try
   {
     lock_type      lock (mtx_);
-    const auto     ext_node_id = ::libs::core::graph::get_ext_graph_node_id (id_node);
-    const auto     alg_name    = funct.pfunc_->get_algoritm_name ();
-    syn::AddOpTime exp_stat (expand_time_algs, ext_node_id, alg_name);
+    const auto     ext_node_id { ::libs::core::graph::get_ext_node_id (id_node) };
+    const auto     alg_name { funct.pfunc_->get_algoritm_name () };
+    syn::AddOpTime exp_stat { expand_time_algs, ext_node_id, alg_name };
 
     mthreads_call_int (funct, info, athreads);
   }
@@ -40,12 +40,12 @@ CallerImpl::mthreads_call (
 }
 
 
-void
-CallerImpl::set_count_threads (std::uint16_t count)
+auto
+CallerImpl::set_count_threads (std::uint16_t count) -> void
 {
   U3_XLOG_MARK ("update the number of work threads {}", count);
   lock_type lock (mtx_);
-  ::libs::utility::utils::check_bound< std::uint16_t > (count, 1, consts::max_threads);
+  ::libs::utility::utils::check_bounds_inplace< std::uint16_t > (count, 1, consts::max_threads);
   stop_and_wait_threads ();
   max_threads_ = count;
   create_threads ();

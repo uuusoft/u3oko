@@ -10,8 +10,10 @@
 
 namespace dnodes::detectors::detect_move
 {
-void
-Filter::load_int (syn::FilterInfo* info, const ::pugi::xml_named_node_iterator& node)
+auto
+Filter::load_int (
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
   finfo_.load (node);
@@ -21,27 +23,29 @@ Filter::load_int (syn::FilterInfo* info, const ::pugi::xml_named_node_iterator& 
 }
 
 
-void
-Filter::call_int (syn::CallInterfInfo& info)
+auto
+Filter::call_int (syn::CallInterfInfo& info) -> void
 {
   super::prepare_call (info);
   super::call_gen (info);
 }
 
 
-void
-Filter::init_pts (syn::ConnectInfo* info)
+auto
+Filter::init_pts (syn::ConnectInfo* info) -> void
 {
   info->count_ins_ = 1;
-  info->ins_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled, ::libs::icore::impl::base::obj::Points::input);
+  info->ins_[0].set_info (
+    ::libs::icore::impl::base::obj::PointState::enabled,
+    ::libs::icore::impl::base::obj::Points::input);
 
   info->count_outs_ = 1;
   info->outs_[0].set_info (::libs::icore::impl::base::obj::PointState::enabled);
 }
 
 
-void
-Filter::transform_int (syn::TransformInfo& info)
+auto
+Filter::transform_int (syn::TransformInfo& info) -> void
 {
   prepare_transform (info);
   if (::libs::events::PropertyUsings::disabled == finfo_.ef_props_.front ()->get_using_state ())
@@ -65,8 +69,8 @@ Filter::get_move_count (syn::IVideoBuf::raw_ptr pdst) -> std::int32_t
   ::libs::optim::io::MCallInfo cinfo;
 
   std::vector< int > counters (pthreads_->get_count_threads (), 0);
-  const std::int16_t bound    = 1;   // finfo_.rprops_->bound_;
-  std::int32_t       sum_vals = 0;
+  const std::int16_t bound { 1 };
+  std::int32_t       sum_vals { 0 };
 
   cinfo.srcs_.emplace_back (pdst, "pdst dnodes::detectors::detect_move");
   cinfo.params_.evals_.emplace_back (boost::any_cast< std::vector< int >* > (&counters));
@@ -91,8 +95,8 @@ Filter::get_move_count (syn::IVideoBuf::raw_ptr pdst) -> std::int32_t
 }
 
 
-void
-Filter::itransform (syn::TransformInfo& info)
+auto
+Filter::itransform (syn::TransformInfo& info) -> void
 {
   syn::IVideoBuf::raw_ptr pdst = (*pbuf_)[finfo_.rprops_->bufs_.indx_dbuf_];
 
@@ -113,7 +117,7 @@ Filter::itransform (syn::TransformInfo& info)
     return;
   }
 
-  const auto       sum_vals = get_move_count (pdst);
+  const auto       sum_vals { get_move_count (pdst) };
   syn::IEvent::ptr rmsg;
 
   if (sum_vals)
@@ -123,8 +127,8 @@ Filter::itransform (syn::TransformInfo& info)
       U3_LOG_DATA_DEV ("signal video detect start sum_vals:{}", sum_vals);
       time_first_detect_ = boost::posix_time::microsec_clock::universal_time ();
 
-      auto [evnt, revnt]       = ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???????");
-      auto [dv_evnt, rdv_evnt] = ::libs::iproperties::helpers::create_event< syn::DetectViolation > (::libs::events_base::runtime::video::DetectViolations::start);
+      auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???????") };
+      auto [dv_evnt, rdv_evnt] { ::libs::iproperties::helpers::create_event< syn::DetectViolation > (::libs::events_base::runtime::video::DetectViolations::start) };
       revnt->set_event (dv_evnt);
     }
     ++count_detects_;
@@ -139,8 +143,8 @@ Filter::itransform (syn::TransformInfo& info)
         U3_LOG_DATA_DEV ("signal video detect stop");
         count_detects_ = 0;
 
-        auto [evnt, revnt]       = ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???????");
-        auto [dv_evnt, dv_revnt] = ::libs::iproperties::helpers::create_event< syn::DetectViolation > (::libs::events_base::runtime::video::DetectViolations::stop);
+        auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???????") };
+        auto [dv_evnt, dv_revnt] { ::libs::iproperties::helpers::create_event< syn::DetectViolation > (::libs::events_base::runtime::video::DetectViolations::stop) };
         revnt->set_event (dv_evnt);
       }
     }

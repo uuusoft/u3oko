@@ -11,14 +11,14 @@ namespace dnodes::uplifters::vcorrect::soft
 {
 CorrectImageImpl::CorrectImageImpl ()
 {
-  auto ioptim = ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl ();
+  auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
   pthreads_        = ::libs::iproperties::helpers::get_shared_prop_os ()->get_mcalls_lockfree ();
   mfunc_const_add_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CAddConstAlg::val_key));
   mfunc_sat2byte_  = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CSat2ByteAlg::val_key));
   mfunc_grad_func_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CGraduent1Alg::val_key));
 
-  std::int32_t cindx = 0;
+  std::int32_t cindx { 0 };
   std::ranges::generate (
     contrasts_,
     [&cindx] () -> std::int32_t { return cindx++; });
@@ -35,24 +35,25 @@ CorrectImageImpl::CorrectImageImpl ()
 }
 
 
-void
-CorrectImageImpl::change_state_int (bool enable)
+auto
+CorrectImageImpl::change_state_int (bool enable) -> void
 {
 }
 
 
-void
-CorrectImageImpl::update_correction_property_int (const syn::VideoCorrectProp::raw_ptr info)
+auto
+CorrectImageImpl::update_correction_property_int (const syn::VideoCorrectProp::raw_ptr info) -> void
 {
   props_ = info;
 
-  const float sval = ::libs::utility::utils::ret_check_bound (props_->saturation_.first, -1.0F, 1.0F);
+  const float sval { ::libs::utility::utils::check_bounds (props_->saturation_.first, -1.0F, 1.0F) };
   if (0.0F != sval)
   {
-    auto updatefunc = [sval] (std::int32_t i) -> std::int16_t {
+    auto updatefunc =
+      [sval] (std::int32_t i) -> std::int16_t {
       auto val = sval > 0.0F ? U3_CAST_INT16 (i + (consts::bound_gradient_val * sval) * ((consts::bound_gradient_val - i) / consts::bound_gradient_val)) :
                                U3_CAST_INT16 (i + (consts::bound_gradient_val * sval) * (i / consts::bound_gradient_val));
-      ::libs::utility::utils::check_bound< std::int16_t > (val, 0, consts::max_graduent_val);
+      ::libs::utility::utils::check_bounds_inplace< std::int16_t > (val, 0, consts::max_graduent_val);
       return val;
     };
 
@@ -62,18 +63,18 @@ CorrectImageImpl::update_correction_property_int (const syn::VideoCorrectProp::r
     }
   }
 
-  const auto cval = ::libs::utility::utils::ret_check_bound (props_->contrast_.first, -1.0F, 1.0F);
+  const auto cval { ::libs::utility::utils::check_bounds (props_->contrast_.first, -1.0F, 1.0F) };
   if (0.0F != cval)
   {
     for (std::int32_t i = 0; i < U3_CAST_INT32 (contrasts_.size ()); ++i)
     {
       auto val = U3_CAST_INT16 (i * std::pow (U3_CAST_FLOAT (i), props_->contrast_.first / 30.0F));
-      ::libs::utility::utils::check_bound< std::int16_t > (val, 0, consts::max_graduent_val);
+      ::libs::utility::utils::check_bounds_inplace< std::int16_t > (val, 0, consts::max_graduent_val);
       contrasts_[i] = val;
     }
   }
 
-  const auto hval = ::libs::utility::utils::ret_check_bound (props_->hue_.first, -1.0F, 1.0F);
+  const auto hval { ::libs::utility::utils::check_bounds (props_->hue_.first, -1.0F, 1.0F) };
   if (0.0F != hval)
   {
     const std::int16_t off_val = props_->hue_.first * 127;
@@ -81,7 +82,7 @@ CorrectImageImpl::update_correction_property_int (const syn::VideoCorrectProp::r
     {
       std::int16_t val = i + off_val;
       val              = val < 0 ? 255 + val : (val > 255 ? val - 255 : val);
-      ::libs::utility::utils::check_bound< std::int16_t > (val, 0, consts::max_graduent_val);
+      ::libs::utility::utils::check_bounds_inplace< std::int16_t > (val, 0, consts::max_graduent_val);
       hues_[i] = val;
     }
   }
@@ -141,12 +142,12 @@ CorrectImageImpl::process_int (
 }
 
 
-void
-CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s)
+auto
+CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s) -> void
 {
   //  Если нужно корректируем смещение освещености в соотвествии со средним значением в кадре
   //  т.е. если яркость отлична от заданное более чем на указанный парог изменяем коррекцию освещенности
-  auto bright = U3_CAST_INT16 (255 * props_->bright_.first);
+  auto bright { U3_CAST_INT16 (255 * props_->bright_.first) };
   if (0 == bright)
   {
     return;
@@ -163,7 +164,7 @@ CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s)
       // 21.09.2016 - add speed koeff
       const float loc_speed_change = 1.0F;
 
-      finfo->m_add_brights_now = ::libs::utility::utils::ret_check_bound (finfo->m_add_brights_now + (loc_speed_change * loc_diff_correction) / loc_abs_diff_correction, -255, 255);
+      finfo->m_add_brights_now = ::libs::utility::utils::check_bounds (finfo->m_add_brights_now + (loc_speed_change * loc_diff_correction) / loc_abs_diff_correction, -255, 255);
     }
 
     if (!finfo->m_temp_disabled_adaptive_correction)
@@ -195,10 +196,10 @@ CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s)
 }
 
 
-void
+auto
 CorrectImageImpl::graduent_correct (
   syn::IVideoBuf&            buf,
-  const graduent_array_type& vals2vals)
+  const graduent_array_type& vals2vals) -> void
 {
   ::libs::optim::io::MCallInfo cinfo;
 
@@ -217,8 +218,8 @@ CorrectImageImpl::graduent_correct (
 }
 
 
-void
-CorrectImageImpl::sat2byte_correct (syn::IVideoBuf& buf)
+auto
+CorrectImageImpl::sat2byte_correct (syn::IVideoBuf& buf) -> void
 {
   ::libs::optim::io::MCallInfo cinfo;
 

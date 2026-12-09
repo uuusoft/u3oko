@@ -12,10 +12,10 @@ namespace libs::utility::dshow
 std::string to_str_dword (const unsigned long val);
 std::string to_str_rect (const RECT* rect);
 std::string to_str_bi_compression (const unsigned long val);
-void        dump (const BITMAPINFOHEADER* info);
-void        dump (const VIDEOINFOHEADER* info);
-void        dump (const VIDEOINFOHEADER2* info);
-void        dump (const AM_MEDIA_TYPE* minfo);
+auto        dump (const BITMAPINFOHEADER* info) -> void;
+auto        dump (const VIDEOINFOHEADER* info) -> void;
+auto        dump (const VIDEOINFOHEADER2* info) -> void;
+auto        dump (const AM_MEDIA_TYPE* minfo) -> void;
 }   // namespace libs::utility::dshow
 
 #endif

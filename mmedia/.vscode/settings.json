@@ -88,5 +88,6 @@
     },
     "[kotlin-script]": {
         "editor.defaultFormatter": "rnoro.vscode-ktlint-formatter"
-    }
+    },
+    "chat.disableAIFeatures": true
 }
