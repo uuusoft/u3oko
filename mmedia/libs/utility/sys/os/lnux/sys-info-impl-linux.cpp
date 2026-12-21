@@ -15,7 +15,7 @@ inline auto
 get_os_info () -> std::string
 {
   std::string ret;
-  std::string type_os = "unknown";
+  std::string type_os { "unknown" };
   ::libs::utility::checks::throw_exception ("failed");
   return ret;
 }
@@ -40,28 +40,26 @@ get_display_info () -> std::string
 SysInfoImpl::~SysInfoImpl () = default;
 
 auto
-SysInfoImpl::get (const HardwareType& type) const -> std::string
+SysInfoImpl::get (const Hardwares& type) const -> std::string
 {
-  std::string ret ("???");
-
+  std::string ret;
   switch (type)
   {
-  case HardwareType::os:
+  case Hardwares::os:
     ret = get_os_info ();
     break;
-  case HardwareType::memory:
+  case Hardwares::memory:
     ret = get_mem_info ();
     break;
-  case HardwareType::display:
+  case Hardwares::display:
     ret = get_display_info ();
     break;
-  case HardwareType::cpu:
+  case Hardwares::cpu:
     helper_.full_text (ret);
     break;
 #  ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-  case HardwareType::cpu_speed:
+  case Hardwares::cpu_speed:
     // ret = helpers::sys::cpu::x86::get_speed();
-    ret = "???";
     break;
 #  endif
   default:
@@ -74,7 +72,7 @@ SysInfoImpl::get (const HardwareType& type) const -> std::string
 auto
 SysInfoImpl::count_cpu () const -> short
 {
-  auto ret = U3_CAST_INT16 (get_nprocs ());
+  auto ret { U3_CAST_INT16 (get_nprocs ()) };
   ::libs::utility::checks::throw_ifn (ret > 0);
   return ret;
 }

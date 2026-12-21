@@ -113,7 +113,7 @@ AddEvent2EventsMsg::copy_int (const IEvent::craw_ptr src)
   add_event_  = dsrc->add_event_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 AddEvent2EventsMsg::serialize (Archive& arh, const std::uint32_t /* file_version */)

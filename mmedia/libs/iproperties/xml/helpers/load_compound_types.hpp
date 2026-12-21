@@ -14,8 +14,8 @@ namespace libs::iproperties::xml::helpers
 /// \param[out]     xml_doc      выходной xml документ
 auto
 load_xml (
-  Loader::raw_ptr          loader,
-  const std::string&       file_name,
-  const appl_paths::Paths& storage_type,
-  pugi::xml_document&      xml_doc) -> bool;
+  Loader::raw_ptr,
+  const std::string&,
+  const appl_paths::Paths&,
+  pugi::xml_document&) -> bool;
 }   // namespace libs::iproperties::xml::helpers

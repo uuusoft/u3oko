@@ -15,7 +15,7 @@
 #endif
 
 #include "turbojpeg.h"   // debug
-#include "mmedia/utils/dbufs/-dbufs-includes.hpp"
+#include "mmedia/services/dbufs/-dbufs-includes.hpp"
 #include "-detect-face-syn.hpp"
 
 #ifndef U3_EXTLIB_DLIB_FORCE_SKIP_USE

@@ -39,7 +39,7 @@ GetRuntimeInfo::copy_int (const IEvent::craw_ptr src)
   stream_infos_ = dsrc->stream_infos_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 GetRuntimeInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)

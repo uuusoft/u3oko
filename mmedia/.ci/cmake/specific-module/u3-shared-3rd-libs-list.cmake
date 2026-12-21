@@ -16,6 +16,8 @@ include("./.ci/cmake/3rdlibs/boost/u3-boost-lib.cmake")
 include("./.ci/cmake/3rdlibs/turbojpeg/u3-turbojpeg-lib.cmake")
 include("./.ci/cmake/3rdlibs/pugixml/u3-pugixml-lib.cmake")
 include("./.ci/cmake/3rdlibs/openssl/u3-openssl-lib.cmake")
+# for vulkan-compute
+include("./.ci/cmake/3rdlibs/fmt/u3-fmt-lib.cmake")
 
 if (U3_BUILD_TESTING)
   include("./.ci/cmake/3rdlibs/googletest/u3-googletest-lib.cmake")
@@ -27,6 +29,25 @@ if (U3_PLATFORM_NAME STREQUAL U3_PLATFORM_NAME_LINUX OR
   set(U3_USE_WAYLAND_SCREENCAPTURE_LIB TRUE)
 else ()
   set(U3_USE_WAYLAND_SCREENCAPTURE_LIB FALSE)
+endif ()
+
+# EAI-REFACT
+if (U3_ENABLED_VULKAN_SUPPORT)
+  if (U3_PLATFORM_NAME STREQUAL U3_PLATFORM_NAME_ANDROID)
+    include("./.ci/cmake/3rdlibs/vulkan-hpp/u3-vulkan-hpp-lib.cmake")
+    #set(Vulkan_GLSLC_EXECUTABLE "${ANDROID_NDK}/shader-tools/linux-x86_64/glslc")
+    #set(Vulkan_GLSLANG_VALIDATOR_EXECUTABLE "${ANDROID_NDK}/shader-tools/linux-x86_64/glslangValidator")
+    #target_link_libraries(your_native_lib PRIVATE vulkan)
+    #set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} -lvulkan)
+    #find_package(Vulkan REQUIRED)
+    #set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} Vulkan::Vulkan)
+  endif ()
+
+  find_package(Vulkan REQUIRED)
+  set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} Vulkan::Vulkan)
+
+  #target_link_libraries(${PROJECT_NAME} PRIVATE Vulkan::Vulkan)
+  include("./.ci/cmake/3rdlibs/vulkan-kompute/u3-vulkan-kompute-lib.cmake")
 endif ()
 
 if (U3_DBG_COMPILE_AT_BEGIN_EXTLIBS)

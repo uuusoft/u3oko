@@ -12,8 +12,8 @@ class TextExtCpu final
   public:
   TextExtCpu ();
 
-  std::string get_text (const CpuExts& val) const;
-  CpuExts     get_val (const std::string& txt) const;
+  auto get_text (const CpuExts& val) const -> std::string;
+  auto get_val (const std::string& txt) const -> CpuExts;
 
   private:
   //  internal typess

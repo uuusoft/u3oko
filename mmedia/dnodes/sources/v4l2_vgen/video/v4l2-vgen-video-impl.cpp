@@ -206,20 +206,20 @@ VideoImpl::get_codec_interf ()
 int
 VideoImpl::get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type& bufs)
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   if (ready_video_bufs_.empty ())
   {
     return 0;
   }
 
-  auto& codec_buf = (*bufs)[::utils::dbufs::video::consts::offs::mjpg];
+  auto& codec_buf = (*bufs)[::services::dbufs::video::consts::offs::mjpg];
   ::libs::utility::checks::throw_ifn (codec_buf);
 
   auto source_buf = ready_video_bufs_.front ();
   ready_video_bufs_.pop_front ();
   codec_buf->swap (*source_buf);
-  source_buf->set_flag (::utils::dbufs::BufFlags::empty, true);
-  codec_buf->set_flag (::utils::dbufs::BufFlags::empty, false);
+  source_buf->set_flag (::services::dbufs::BufFlags::empty, true);
+  codec_buf->set_flag (::services::dbufs::BufFlags::empty, false);
   empty_video_bufs_.push_back (source_buf);
   return 1;
 }
@@ -227,7 +227,7 @@ VideoImpl::get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type& buf
 void
 VideoImpl::update_source_info (const ::dnodes::sources::gen_lib::SourceImplInfo& info)
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   auto      buf_alocator = info.links_props_.pdriver2buf_->impl ();
 
   std::copy (ready_video_bufs_.begin (), ready_video_bufs_.end (), std::back_inserter (empty_video_bufs_));
@@ -299,7 +299,7 @@ VideoImpl::deinit_device ()
     return;
   }
 
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   helpers::check_disable_port (devstate_->video_comp_->output[0]);
   destroy_video_component (devstate_);
   init_device_      = false;
@@ -335,12 +335,12 @@ VideoImpl::buf_callback_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
     {
       time_type  end { U3_GET_CURRENT_TIME };
       auto       diff_time { end - video_beg_time_ };
-      const auto req_stride { width * ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32) };
+      const auto req_stride { width * ::libs::utility::uids::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32) };
 
-      buf->buf_alloc (::utils::dbufs::video::AllocParams (width, height, req_stride, ::libs::utility::uids::minor::id_val::y8));
+      buf->buf_alloc (::services::dbufs::video::AllocParams (width, height, req_stride, ::libs::utility::uids::minor::id_val::y8));
 
       video_frame_size_ = sizeof (HeaderIFrame);
-      //::utils::dbufs::video::helpers::replace_buf_params (*buf, 0, video_frame_size_);
+      //::services::dbufs::video::helpers::replace_buf_params (*buf, 0, video_frame_size_);
       HeaderIFrame* head = ::libs::utility::casts::reinterpret_cast_helper< HeaderIFrame* > (buf->get_buf ());
 
       head->reset ();
@@ -361,8 +361,8 @@ VideoImpl::buf_callback_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
     mmal_buf_header_mem_unlock (buf);
 
     video_frame_size_ += bytes_to_write;
-    buf->set_flag (::utils::dbufs::BufFlags::empty, false);
-    buf->set_mem_var (::utils::dbufs::MemVars::size_data, video_frame_size_);
+    buf->set_flag (::services::dbufs::BufFlags::empty, false);
+    buf->set_mem_var (::services::dbufs::MemVars::size_data, video_frame_size_);
   }
 
   // Check end of frame or error

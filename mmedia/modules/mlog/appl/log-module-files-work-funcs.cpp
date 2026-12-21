@@ -139,10 +139,10 @@ flush_long_descr_event (
 auto
 LogModule::flush_event (syn::IEvent::ptr& evnt) -> void
 {
-  std::string   txt;
-  auto*         cevnt { ::libs::iproperties::helpers::cast_event< syn::InfoLogEvent > (evnt) };
-  std::uint64_t len { 0 };
-  std::uint64_t tabs { 0 };
+  std::string    txt;
+  auto*          cevnt { ::libs::iproperties::helpers::cast_event< syn::InfoLogEvent > (evnt) };
+  std::uint64_t  len { 0 };
+  U3_MARK_UNUSED std::uint64_t tabs { 0 };
 
   txt = boost::posix_time::to_simple_string (cevnt->get_time ());
   len += txt.length ();

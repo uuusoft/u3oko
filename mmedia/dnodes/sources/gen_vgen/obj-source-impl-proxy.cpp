@@ -54,8 +54,8 @@ ObjSourceImplProxy::init (const std::string& impl_name) -> void
 
 #endif
 
-  ::libs::utility::checks::throw_ifn (func_get_ && func_free_, "get funct");
-  ::libs::utility::checks::throw_ifn (func_get_ (&impl_), "create impl");
+  ::libs::utility::checks::throw_if (nullptr == func_get_ || nullptr == func_free_, "get-free-source-funcs not found");
+  ::libs::utility::checks::throw_if (false == func_get_ (&impl_), "failed create source impl");
   ::libs::utility::checks::throw_if (false == (bool) impl_, "create func return empty impl");
   impl_->init ();
 }

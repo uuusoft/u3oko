@@ -11,17 +11,17 @@ namespace libs::events
 auto
 to_string (const Deeps& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< Deeps, const std::string > valmap = {
+  static const boost::unordered_flat_map< Deeps, const std::string > vals {
     { Deeps::empty, "empty" },
     { Deeps::full, "full" },
     { Deeps::unknown, "unknown" }
   };
 
-  auto finger = valmap.find (val);
-  if (valmap.end () == finger)
+  auto finger { vals.find (val) };
+  if (vals.end () == finger)
   {
-    U3_XLOG_WARN ("unknown type Deeps:{}", U3_CAST_UINT32_FORCE (val));
-    finger = valmap.find (Deeps::unknown);
+    U3_XLOG_WARN ("unknown Deeps:{}", std::to_underlying (val));
+    finger = vals.find (Deeps::unknown);
   }
   return finger->second;
 }

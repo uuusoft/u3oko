@@ -6,6 +6,31 @@
 
 sudo apt update 
 
+echo cross-compile 
+sudo dpkg --add-architecture arm64
+
+# Vulkan SDK
+sudo apt update
+sudo apt install -y libxcb-xinput0 libxcb-xinerama0 libxcb-cursor-dev xz-utils
+
+# Configure APT sources to fetch arm64 packages from https://ubuntu.com (if your host is x86_64). 
+# Add [arch=amd64] to your existing entries in /etc/apt/sources.list (or /etc/apt/sources.list.d/ubuntu.sources on Ubuntu 24.04+), 
+# then add the ports repository for your Ubuntu release (e.g., noble or jammy):
+#deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble main universe
+#deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe
+sudo apt update
+sudo apt install opencl-headers ocl-icd-opencl-dev:arm64
+
+sudo apt update
+sudo apt install ocl-icd-libopencl1 ocl-icd-opencl-dev opencl-headers clinfo
+sudo apt install intel-opencl-icd
+#sudo apt install nvidia-driver-xxx
+sudo add-apt-repository universe
+sudo apt update
+sudo apt install rocm-opencl-runtime
+sudo usermod -aG render,video $USER
+sudo apt install pocl-opencl-icd
+
 echo "install clang 23.0"
 sudo apt install build-essential
 wget -qO- https://apt.llvm.org/llvm.sh | sudo bash -s -- 23

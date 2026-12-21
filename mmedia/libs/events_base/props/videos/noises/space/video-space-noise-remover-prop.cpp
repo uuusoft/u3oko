@@ -11,9 +11,9 @@ namespace libs::events_base::props::videos::noises::space
 VideoSpaceNoiseRemoverProp::VideoSpaceNoiseRemoverProp (const Acessor& pha)
 {
   bufs_.reserve (3);
-  bufs_.emplace_back (::utils::dbufs::video::consts::offs::lit, ::utils::dbufs::video::consts::offs::lit);
-  bufs_.emplace_back (::utils::dbufs::video::consts::offs::hue, ::utils::dbufs::video::consts::offs::hue);
-  bufs_.emplace_back (::utils::dbufs::video::consts::offs::sat, ::utils::dbufs::video::consts::offs::sat);
+  bufs_.emplace_back (::services::dbufs::video::consts::offs::lit, ::services::dbufs::video::consts::offs::lit);
+  bufs_.emplace_back (::services::dbufs::video::consts::offs::hue, ::services::dbufs::video::consts::offs::hue);
+  bufs_.emplace_back (::services::dbufs::video::consts::offs::sat, ::services::dbufs::video::consts::offs::sat);
 }
 
 
@@ -67,7 +67,7 @@ VideoSpaceNoiseRemoverProp::self_correct_int ()
 {
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoSpaceNoiseRemoverProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

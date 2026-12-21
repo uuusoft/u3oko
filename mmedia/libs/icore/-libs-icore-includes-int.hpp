@@ -28,6 +28,7 @@
 
 #include "mmedia/libs/utility/files/libs-helpers-files-includes.hpp"
 
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 

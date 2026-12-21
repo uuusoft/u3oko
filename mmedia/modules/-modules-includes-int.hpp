@@ -35,5 +35,6 @@
 
 #include "mmedia/libs/optims/-libs-optims-includes.hpp"
 
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"

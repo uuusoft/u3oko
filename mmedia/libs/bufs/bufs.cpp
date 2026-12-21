@@ -42,7 +42,7 @@ Bufs::reset (bool only_indxs) -> void
     }
   }
 
-  base_buf_index_ = utils::dbufs::video::consts::offs::raw;
+  base_buf_index_ = services::dbufs::video::consts::offs::raw;
   set_flag (BufsFlags::empty, true);
   flags_[BufsFlags::request2hsl] = true;
 }
@@ -51,16 +51,16 @@ Bufs::reset (bool only_indxs) -> void
 auto
 Bufs::operator[] (const syn::off_buf_type indx) -> syn::IVideoBuf::raw_ptr
 {
-  if (indx == ::utils::dbufs::video::consts::offs::invalid)
+  if (indx == ::services::dbufs::video::consts::offs::invalid)
   {
     return nullptr;
   }
 
-  auto& ret = childs_[syn::persistent_off_buf_type { indx }];
+  auto& ret { childs_[syn::persistent_off_buf_type { indx }] };
   if (!ret)
   {
-    auto ibuf = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ();
-    ret       = ibuf->impl ()->create (0);
+    auto ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree () };
+    ret = ibuf->impl ()->create (0);
   }
   return ret.get ();
 }
@@ -69,16 +69,16 @@ Bufs::operator[] (const syn::off_buf_type indx) -> syn::IVideoBuf::raw_ptr
 auto
 Bufs::operator[] (const syn::off_buf_type indx) const -> syn::IVideoBuf::craw_ptr
 {
-  if (indx == ::utils::dbufs::video::consts::offs::invalid)
+  if (indx == ::services::dbufs::video::consts::offs::invalid)
   {
     return nullptr;
   }
 
-  auto& ret = childs_[syn::persistent_off_buf_type { indx }];
+  auto& ret { childs_[syn::persistent_off_buf_type { indx }] };
   if (!ret)
   {
-    auto ibuf = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ();
-    ret       = ibuf->impl ()->create (0);
+    auto ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree () };
+    ret = ibuf->impl ()->create (0);
   }
   return ret.get ();
 }
@@ -94,7 +94,6 @@ Bufs::swap (Bufs& src) noexcept -> void
   }
 
   std::swap (childs_, src.childs_);
-  // std::swap( ichilds_, src.ichilds_ );
   std::swap (flags_, src.flags_);
   std::swap (base_buf_index_, src.base_buf_index_);
 }
@@ -109,13 +108,13 @@ Bufs::clone (const Bufs& src) -> void
     return;
   }
 
-  auto ibuf = ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ();
+  auto ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree () };
 
   childs_.clear ();
 
   for (auto& schild : src.childs_)
   {
-    auto& dchild = childs_[schild.first];
+    auto& dchild { childs_[schild.first] };
     if (!schild.second)
     {
       continue;
@@ -125,7 +124,6 @@ Bufs::clone (const Bufs& src) -> void
     dchild->clone (schild.second.get (), 100.0F);
   }
 
-  // ichilds_ = src.ichilds_;
   flags_          = src.flags_;
   base_buf_index_ = src.base_buf_index_;
 }
@@ -147,13 +145,13 @@ Bufs::set_flag (const BufsFlags& key, bool val) -> void
     return;
   }
 
-  auto base_buf = (*this)[get_base_index ()];
-  if (!base_buf)
+  auto base { (*this)[get_base_index ()] };
+  if (nullptr == base)
   {
     return;
   }
 
-  base_buf->set_flag (::utils::dbufs::BufFlags::empty, val);
+  base->set_flag (::services::dbufs::BufFlags::empty, val);
 }
 
 
@@ -165,21 +163,21 @@ Bufs::get_flag (const BufsFlags& key) const -> bool
     return flags_[key];
   }
 
-  auto base_buf = (*this)[get_base_index ()];
-  if (!base_buf)
+  auto base { (*this)[get_base_index ()] };
+  if (nullptr == base)
   {
     return true;
   }
-  return base_buf->get_flag (::utils::dbufs::BufFlags::empty);
+  return base->get_flag (::services::dbufs::BufFlags::empty);
 }
 
 
 auto
-Bufs::enum_bufs (const enum_bufs_func_type& funct) const -> void
+Bufs::enum_bufs (const enum_bufs_func_type& func) const -> void
 {
   for (const auto& el : childs_)
   {
-    funct (el.first, el.second);
+    func (el.first, el.second);
   }
 }
 }   // namespace libs::bufs

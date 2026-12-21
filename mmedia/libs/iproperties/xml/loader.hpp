@@ -11,15 +11,15 @@ namespace libs::iproperties::xml
 struct InitLoaderInfo final {
   explicit InitLoaderInfo (
     appl_paths::IAppPaths::cptr paths,
-    bool                        disabled_change_ = false) :
+    bool                        disabled_change = false) :
 
     paths_ (paths),
-    disabled_change__ (disabled_change_)
+    disabled_change_ (disabled_change)
   {
   }
 
-  appl_paths::IAppPaths::cptr paths_;                        //< Указатель на хранилище путей к различным ресурсам
-  bool                        disabled_change__ { false };   //< Флаг отключает изменение стандартного поведения при поиске файлов/каталогов (будут найдены все файлы/каталоги рекурсивным способом)
+  appl_paths::IAppPaths::cptr paths_;                       //< Указатель на хранилище путей к различным ресурсам
+  bool                        disabled_change_ { false };   //< Флаг отключает изменение стандартного поведения при поиске файлов/каталогов (будут найдены все файлы/каталоги рекурсивным способом)
 };
 
 

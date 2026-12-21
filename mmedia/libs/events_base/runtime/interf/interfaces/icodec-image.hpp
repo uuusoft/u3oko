@@ -34,7 +34,7 @@ class ICodecImage : public IBaseRuntimeInterf
   }
 
   auto
-  code_image (::utils::dbufs::IBuf::raw_ptr buf) -> void
+  code_image (::services::dbufs::IBuf::raw_ptr buf) -> void
   {
     code_image_int (buf);
   }

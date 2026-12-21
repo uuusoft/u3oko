@@ -103,7 +103,7 @@ VideoDetectProp::self_correct_int ()
   ::libs::utility::utils::check_bounds_inplace< std::int32_t > (time_after_last_move_, 1, 60);
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoDetectProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

@@ -58,7 +58,7 @@ class GenericImpl : public IAlgImpl
     {
       auto spx { sline };
       auto ipx { iline };
-      auto diff_px { diff_line };
+      // auto diff_px { diff_line };
 
       for (std::uint32_t indxx = 0; indxx < width; ++indxx)
       {
@@ -80,7 +80,7 @@ class GenericImpl : public IAlgImpl
           spx,
           ipx);
 
-        diff_px += 1;
+        // diff_px += 1;
         ipx += 1;
         spx += 1;
       }

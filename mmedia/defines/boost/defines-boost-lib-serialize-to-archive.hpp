@@ -6,13 +6,12 @@
 \brief      Макросы для сериализации boost
 */
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 
 #  ifndef U3_BOOST_SERIALIZE_MAKE_NVP
 #    define U3_BOOST_SERIALIZE_MAKE_NVP(u3def_xml_type, u3def_base) \
       boost::serialization::make_nvp (u3def_xml_type, boost::serialization::base_object< u3def_base > (*this));
 #  endif
-
 
 #  ifndef U3_BOOST_ADD_SERIALIZE_ARCH
 #    define U3_BOOST_ADD_SERIALIZE_ARCH(u3def_param)                                                                                    \
@@ -27,7 +26,7 @@
 #  endif
 
 #  ifndef U3_BOOST_CLASS_TRACKING
-#    define U3_BOOST_CLASS_TRACKING (u3def_param1, u3def_param2) BOOST_CLASS_TRACKING (u3def_param1, u3def_param2)
+#    define U3_BOOST_CLASS_TRACKING(u3def_param1, u3def_param2) BOOST_CLASS_TRACKING (u3def_param1, u3def_param2)
 #  endif
 
 #  ifndef U3_BOOST_CLASS_EXPORT_IMPLEMENT

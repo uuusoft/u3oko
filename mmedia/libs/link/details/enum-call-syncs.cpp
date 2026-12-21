@@ -11,7 +11,7 @@ namespace libs::link::details
 auto
 to_string (const CallSyncs& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< CallSyncs, const std::string > vals = {
+  static const boost::unordered_flat_map< CallSyncs, const std::string > vals {
     { CallSyncs::async, "async" },
     { CallSyncs::sync, "sync" },
     { CallSyncs::unknown, "unknown" }

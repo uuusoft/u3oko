@@ -28,7 +28,7 @@ struct RuntimeStreamInfo {
   private:
   friend class boost::serialization::access;
 
-#  if (U3_USE_BOOST_SERIALIZTION)
+#  if (U3_ENABLED_BOOST_SERIALIZTION)
   // REFACT
   template< class Archive >
   void

@@ -7,10 +7,9 @@
 
 namespace libs::events::buf::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events::buf::syn
-
 
 namespace libs::events::buf
 {
@@ -21,8 +20,8 @@ auto is_valid_node (const ::pugi::xml_named_node_iterator&) -> bool;
 struct EventBufs {
   public:
   explicit EventBufs (
-    syn::off_buf_type = utils::dbufs::video::consts::offs::invalid,
-    syn::off_buf_type = utils::dbufs::video::consts::offs::invalid);
+    syn::off_buf_type = services::dbufs::video::consts::offs::invalid,
+    syn::off_buf_type = services::dbufs::video::consts::offs::invalid);
 
   explicit EventBufs (syn::persistent_off_buf_type, syn::persistent_off_buf_type);
 

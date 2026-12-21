@@ -113,7 +113,7 @@ SourceImpl::get_sources_int (std::vector< syn::DataSourceInfo > &sources) -> voi
       }
       catch (...)
       {
-        U3_LOG_DATA_DBG ("unknown exception v4l2 device");
+        U3_LOG_DATA_DBG ("what:...");
       }
     }
   }
@@ -131,7 +131,6 @@ SourceImpl::get_raw_data_int (
     const auto now { std::chrono::high_resolution_clock::now () };
     if (icapture_->is_capture_property_update ())
     {
-      U3_CALL_TRACE_INFO ("capture_props:{}", U3_CAST_PTR2INT_FORCE (srcimpinfo_.capture_props_));
       srcimpinfo_.capture_props_ = icapture_->get_capture_property ();
       last_time_restart_         = now - consts::ms_timeout_recreate_device;
       camera_error_              = 0xFF;
@@ -194,9 +193,9 @@ SourceImpl::get_raw_data_int (
     return;
   }
 
-  auto &buf = (*bufs)[::utils::dbufs::video::consts::offs::raw];
+  auto &buf = (*bufs)[::services::dbufs::video::consts::offs::raw];
   ::libs::utility::checks::throw_if (false == (bool) buf);
-  buf->set_flag (::utils::dbufs::BufFlags::empty, true);
+  buf->set_flag (::services::dbufs::BufFlags::empty, true);
 
   if (v4l2_impl_)
   {
@@ -212,7 +211,7 @@ SourceImpl::get_raw_data_int (
     }
 
     buf->clone (raw_buf.get (), 100.0F);
-    raw_buf->set_flag (::utils::dbufs::BufFlags::empty, true);
+    raw_buf->set_flag (::services::dbufs::BufFlags::empty, true);
     ++frame_counter_;
   }
 }

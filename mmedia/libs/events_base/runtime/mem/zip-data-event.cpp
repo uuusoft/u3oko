@@ -20,15 +20,15 @@ ZipDataEvent::get_mid_int () const -> const ::libs::events::IEvent::hid_type&
 
 
 ZipDataEvent::ZipDataEvent (
-  ::utils::dbufs::video::IVideoBuf::raw_ptr buf,
-  const number_buf_type&                    number_buf,
-  id_buf_type                               id) :
+  ::services::dbufs::video::IVideoBuf::raw_ptr buf,
+  const number_buf_type&                       number_buf,
+  id_buf_type                                  id) :
 
   size_zip_buf_ (zip_buf_.size ()),
   id_zip_buf_ (std::move (id)),
   number_zip_buf_ (number_buf)
 {
-  utils::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
+  services::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
 }
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
@@ -89,9 +89,9 @@ ZipDataEvent::update_zip () -> ZipDataEvent::zip_buf_type&
 
 
 auto
-ZipDataEvent::update_zip (::utils::dbufs::video::IVideoBuf::raw_ptr& buf) -> void
+ZipDataEvent::update_zip (::services::dbufs::video::IVideoBuf::raw_ptr& buf) -> void
 {
-  utils::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
+  services::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
   size_zip_buf_ = zip_buf_.size ();
 }
 
@@ -151,7 +151,7 @@ ZipDataEvent::copy_int (const IEvent::craw_ptr src) -> void
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 ZipDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

@@ -9,7 +9,7 @@
 namespace libs::events_base::props::videos::generics::sharper
 {
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-#  if (U3_USE_BOOST_SERIALIZTION)
+#  if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 EventBufs::serialize (Archive& arh, const std::uint32_t /* file_version */)

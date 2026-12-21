@@ -1,5 +1,5 @@
 /**
-\file       ExitApplEvent.cpp
+\file       exit-appl-event.cpp
 \author     Erashov Anton erashov2026@proton.me
 \date       01.01.2017
 */
@@ -39,14 +39,14 @@ ExitApplEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::ev
 }
 
 
-void
-ExitApplEvent::copy_int (const IEvent::craw_ptr src)
+auto
+ExitApplEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ExitApplEvent > (src);
+  U3_MARK_UNUSED const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ExitApplEvent > (src);
   super::copy_int (src);
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 ExitApplEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

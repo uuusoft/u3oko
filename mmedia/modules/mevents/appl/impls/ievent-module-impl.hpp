@@ -10,6 +10,8 @@ namespace modules::mevents::appl::impls
 class IEventModuleImpl
 {
   public:
+  virtual ~IEventModuleImpl () = default;
+
   auto
   start () -> void
   {

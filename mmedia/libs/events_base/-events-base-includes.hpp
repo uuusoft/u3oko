@@ -50,7 +50,7 @@ file        -events-base-includes.hpp
 #include "props/videos/generic/vec2image/buf-event-vec2image1.hpp"
 #include "props/videos/generic/vec2image/vec2image-prop.hpp"
 
-#include "props/videos/generic/scaler/type-scaler.hpp"
+#include "props/videos/generic/scaler/enum-scalers.hpp"
 #include "props/videos/generic/scaler/buf-event-video-scaler.hpp"
 #include "props/videos/generic/scaler/video-scaler-prop.hpp"
 
@@ -69,40 +69,42 @@ file        -events-base-includes.hpp
 
 #include "props/videos/generic/correct/video-correct-prop.hpp"
 
-#include "props/videos/generic/gradient/type-gradient.hpp"
+#include "props/videos/generic/gradient/enum-gradients.hpp"
 #include "props/videos/generic/gradient/channel-gradient.hpp"
 #include "props/videos/generic/gradient/gradient-prop.hpp"
 
+#include "props/videos/generic/histogram/event-bufs-histogram.hpp"
 #include "props/videos/generic/histogram/video-histogram-prop.hpp"
 
 #include "props/videos/generic/text/CVideoTextProp.hpp"
 
 #include "props/videos/generic/matrix/CVideoMatrixProp.hpp"
 
-#include "props/videos/generic/driver/type-catch-rgn.hpp"
-#include "props/videos/generic/driver/camera-focus-type.hpp"
+#include "props/videos/generic/driver/enum-catch-rgns.hpp"
+#include "props/videos/generic/driver/enum-focus.hpp"
 #include "props/videos/generic/driver/video-driver-prop.hpp"
 #include "props/videos/generic/driver/links-video-driver-prop.hpp"
 #include "props/videos/generic/driver/video-driver-capture-prop.hpp"
 
-#include "props/videos/generic/codec/consts/video-codec-prop-const-vals.hpp"
+#include "props/videos/generic/codec/-video-codec-prop-syn.hpp"
+#include "props/videos/generic/codec/-video-codec-prop-const-vals.hpp"
 #include "props/videos/generic/codec/enum-writes.hpp"
 #include "props/videos/generic/codec/enum-codec-modes.hpp"
 #include "props/videos/generic/codec/video-codec-flat-prop.hpp"
 #include "props/videos/generic/codec/video-codec-prop.hpp"
 
-#include "props/modules/log/consts/events-modules-log-vals.hpp"
-#include "props/modules/log/log-levels-enum.hpp"
-#include "props/modules/log/log-vals-enum.hpp"
+#include "props/modules/log/-events-modules-log-const-vals.hpp"
+#include "props/modules/log/enum-log-levels.hpp"
+#include "props/modules/log/enum-log-vals.hpp"
 #include "props/modules/log/property-log-module-event.hpp"
 
-#include "props/modules/storage/path-usings-enum.hpp"
-#include "props/modules/storage/checkers-enum.hpp"
+#include "props/modules/storage/enum-path-usings.hpp"
+#include "props/modules/storage/enum-checkers.hpp"
 #include "props/modules/storage/path-info.hpp"
 #include "props/modules/storage/property-storage-module-event.hpp"
 
-#include "props/modules/events/consts/property-events-module-const-vals.hpp"
-#include "props/modules/events/events-vals-enum.hpp"
+#include "props/modules/events/-property-events-module-const-vals.hpp"
+#include "props/modules/events/enum-events-vals.hpp"
 #include "props/modules/events/property-events-module-event.hpp"
 
 #include "runtime/runtime-event.hpp"
@@ -134,8 +136,8 @@ file        -events-base-includes.hpp
 #include "runtime/state/change-state-event.hpp"
 #include "runtime/state/expand-times-event.hpp"
 
-#include "runtime/control/sync-objs-time.hpp"
-#include "runtime/control/sync-objs-action.hpp"
+#include "runtime/control/enum-sync-times.hpp"
+#include "runtime/control/enum-sync-actions.hpp"
 #include "runtime/control/sync-objs-group.hpp"
 #include "runtime/control/sync-objs.hpp"
 

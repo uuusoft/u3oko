@@ -5,6 +5,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 // EAI-REFACT
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 
 #include "-module-log-syn.hpp"

@@ -57,7 +57,6 @@ Loader::load (
   {
     ::libs::utility::checks::throw_if (file_name.empty ());
     ::libs::utility::checks::throw_if (false == impl_->get (file_name, path_type, bmem), U3_FORMAT ("load file:{}", file_name));
-    // ::libs::utility::checks::throw_if.n( bmem->get() && bmem->get_size(), ("load file, empty bmem,"  + file_name ).c_str() );
   }
   catch (const std::exception& excpt)
   {
@@ -73,7 +72,7 @@ Loader::get_enum (
   const std::string&       mask) -> void
 {
   impl_->get_enum (path_type, fenum, mask);
-  if (iinfo_.disabled_change__)
+  if (iinfo_.disabled_change_)
   {
     return;
   }

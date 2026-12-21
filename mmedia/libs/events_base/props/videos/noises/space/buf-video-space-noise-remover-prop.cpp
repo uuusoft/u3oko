@@ -23,14 +23,14 @@ BuffVideoSpaceNoiseRemoverProp::BuffVideoSpaceNoiseRemoverProp (
 }
 
 
-void
-BuffVideoSpaceNoiseRemoverProp::check_int ()
+auto
+BuffVideoSpaceNoiseRemoverProp::check_int () -> void
 {
 }
 
 
-void
-BuffVideoSpaceNoiseRemoverProp::correct_int ()
+auto
+BuffVideoSpaceNoiseRemoverProp::correct_int () -> void
 {
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   core_size_ = ::libs::utility::utils::check_bounds< std::int16_t > (core_size_, 3, 11);
@@ -54,7 +54,7 @@ BuffVideoSpaceNoiseRemoverProp::copy_int (const IEvent::craw_ptr src)
 }
 #endif
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 BuffVideoSpaceNoiseRemoverProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -64,8 +64,11 @@ BuffVideoSpaceNoiseRemoverProp::serialize (Archive& arh, const std::uint32_t /* 
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const BuffVideoSpaceNoiseRemoverProp& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag         tag,
+  ::boost::json::value&                 jvs,
+  const BuffVideoSpaceNoiseRemoverProp& src) -> void
 {
   ::boost::json::value pjv;
   ::libs::events::buf::tag_invoke (tag, pjv, ::libs::utility::casts::static_cast_helper< const ::libs::events::buf::EventBufs& > (src));
@@ -81,13 +84,15 @@ tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const 
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< BuffVideoSpaceNoiseRemoverProp >, const ::boost::json::value& jvs) -> BuffVideoSpaceNoiseRemoverProp
+tag_invoke (
+  ::boost::json::value_to_tag< BuffVideoSpaceNoiseRemoverProp >,
+  const ::boost::json::value& jvs) -> BuffVideoSpaceNoiseRemoverProp
 {
-  const auto&                    pobj = jvs.at ("parent").as_object ();
+  const auto&                    pobj { jvs.at ("parent").as_object () };
   BuffVideoSpaceNoiseRemoverProp ret (::libs::events::buf::tag_invoke (::boost::json::value_to_tag< ::libs::events::buf::EventBufs > (), pobj));
-  const auto&                    obj              = jvs.as_object ();
-  const std::string              raw_impl_info_id = obj.at ("impl_info-id").is_string () ? obj.at ("impl_info-id").as_string ().c_str () : "";
-  const auto                     impl_info_id     = raw_impl_info_id.empty () ? std::string { ext::MedianSpaceFilterProp::gen_get_mid () } : raw_impl_info_id;
+  const auto&                    obj { jvs.as_object () };
+  const std::string              raw_impl_info_id { obj.at ("impl_info-id").is_string () ? obj.at ("impl_info-id").as_string ().c_str () : "" };
+  const auto                     impl_info_id { raw_impl_info_id.empty () ? std::string { ext::MedianSpaceFilterProp::gen_get_mid () } : raw_impl_info_id };
 
   ret.impl_info_ = ::libs::iproperties::helpers::get_pure_event_int (impl_info_id.c_str ());
   if (ret.impl_info_)

@@ -10,8 +10,8 @@ namespace libs::events_base::props::base_id
 {
 BaseIdProp::BaseIdProp (const Acessor& pha)
 {
-  buf2modules_.emplace_back (0.0F, ::utils::dbufs::video::consts::offs::http, "u3m_http");
-  buf2modules_.emplace_back (0.0F, ::utils::dbufs::video::consts::offs::http, "u3m_store");
+  buf2modules_.emplace_back (0.0F, ::services::dbufs::video::consts::offs::http, "u3m_http");
+  buf2modules_.emplace_back (0.0F, ::services::dbufs::video::consts::offs::http, "u3m_store");
   state_ = events::PropertyUsings::enabled;
 }
 
@@ -30,8 +30,8 @@ BaseIdProp::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::event
 }
 
 
-void
-BaseIdProp::load_json_int (const ::boost::json::object& obj)
+auto
+BaseIdProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -40,8 +40,8 @@ BaseIdProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-BaseIdProp::save_json_int (::boost::json::object& obj) const
+auto
+BaseIdProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -50,8 +50,8 @@ BaseIdProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-BaseIdProp::load_buf2module (const ::pugi::xml_named_node_iterator& node, Buff2ModuleInfo* prop)
+auto
+BaseIdProp::load_buf2module (const ::pugi::xml_named_node_iterator& node, Buff2ModuleInfo* prop) -> void
 {
   ::libs::utility::checks::throw_if (nullptr == prop);
   pugi::xml_attribute nfps      = node->attribute ("fps");
@@ -64,14 +64,14 @@ BaseIdProp::load_buf2module (const ::pugi::xml_named_node_iterator& node, Buff2M
     return;
   }
 
-  prop->indx_buf_       = utils::dbufs::video::consts::offs::str2eoffbuf (nindx_buf.as_string ());
+  prop->indx_buf_       = services::dbufs::video::consts::offs::str2eoffbuf (nindx_buf.as_string ());
   prop->fps_            = nfps.as_float ();
   prop->dest_module_id_ = nmodule.as_string ();
 }
 
 
-void
-BaseIdProp::copy_int (const IEvent::craw_ptr src)
+auto
+BaseIdProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BaseIdProp > (src);
   super::copy_int (src);
@@ -81,7 +81,7 @@ BaseIdProp::copy_int (const IEvent::craw_ptr src)
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 BaseIdProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

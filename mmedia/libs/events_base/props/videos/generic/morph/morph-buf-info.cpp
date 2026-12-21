@@ -12,6 +12,7 @@ MorphBuffInfo::MorphBuffInfo (
   syn::off_buf_type     sindx_diff,
   syn::off_buf_type     bindx_diff,
   morph_operations_type ops) :
+
   sindx_diff_ (std::move (sindx_diff)),
   bindx_diff_ (std::move (bindx_diff)),
   morph_operations_ (std::move (ops))
@@ -19,7 +20,7 @@ MorphBuffInfo::MorphBuffInfo (
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 MorphBuffInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -30,8 +31,11 @@ MorphBuffInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const MorphBuffInfo& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value& jvs,
+  const MorphBuffInfo&  src) -> void
 {
   jvs = { { "sindx_diff", src.sindx_diff_ },
           { "bindx_diff", src.bindx_diff_ },
@@ -40,7 +44,9 @@ tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Morp
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< MorphBuffInfo >, const ::boost::json::value& jvs) -> MorphBuffInfo
+tag_invoke (
+  ::boost::json::value_to_tag< MorphBuffInfo >,
+  const ::boost::json::value& jvs) -> MorphBuffInfo
 {
   const ::boost::json::object& obj = jvs.as_object ();
   MorphBuffInfo                ret;

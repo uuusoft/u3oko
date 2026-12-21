@@ -24,20 +24,20 @@ BuffVideoTimeNoiseRemoverProp::BuffVideoTimeNoiseRemoverProp (
 }
 
 
-void
-BuffVideoTimeNoiseRemoverProp::check_int ()
+auto
+BuffVideoTimeNoiseRemoverProp::check_int () -> void
 {
 }
 
 
-void
-BuffVideoTimeNoiseRemoverProp::correct_int ()
+auto
+BuffVideoTimeNoiseRemoverProp::correct_int () -> void
 {
 }
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-void
-BuffVideoTimeNoiseRemoverProp::copy_int (const IEvent::craw_ptr src)
+auto
+BuffVideoTimeNoiseRemoverProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BuffVideoTimeNoiseRemoverProp > (src);
   super::copy_int (src);
@@ -45,7 +45,7 @@ BuffVideoTimeNoiseRemoverProp::copy_int (const IEvent::craw_ptr src)
   impl_info_ = ::libs::iproperties::helpers::clone_event (dsrc->impl_info_.get ());
 }
 #endif
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 BuffVideoTimeNoiseRemoverProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -55,8 +55,11 @@ BuffVideoTimeNoiseRemoverProp::serialize (Archive& arh, const std::uint32_t /* f
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const BuffVideoTimeNoiseRemoverProp& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag        tag,
+  ::boost::json::value&                jvs,
+  const BuffVideoTimeNoiseRemoverProp& src) -> void
 {
   ::boost::json::value pjv;
   ::libs::events::buf::tag_invoke (tag, pjv, ::libs::utility::casts::static_cast_helper< const ::libs::events::buf::EventBufs& > (src));
@@ -73,7 +76,9 @@ tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const 
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< BuffVideoTimeNoiseRemoverProp >, const ::boost::json::value& jvs) -> BuffVideoTimeNoiseRemoverProp
+tag_invoke (
+  ::boost::json::value_to_tag< BuffVideoTimeNoiseRemoverProp >,
+  const ::boost::json::value& jvs) -> BuffVideoTimeNoiseRemoverProp
 {
   const auto&                   pobj = jvs.at ("parent").as_object ();
   BuffVideoTimeNoiseRemoverProp ret (::libs::events::buf::tag_invoke (::boost::json::value_to_tag< ::libs::events::buf::EventBufs > (), pobj));

@@ -23,7 +23,7 @@ LinkCreatorProxy::LinkCreatorProxy () :
   }
 
   auto*                           ipropos { ::libs::iproperties::helpers::get_shared_prop_os () };
-  syn::ISharedProperty::lock_type lock (ipropos->get_sync ());
+  syn::ISharedProperty::lock_type lock { ipropos->get_sync () };
 
   auto       mainappl { ipropos->get_appl_lockfree () };
   const auto implname { mainappl->get_messenger_impl () };

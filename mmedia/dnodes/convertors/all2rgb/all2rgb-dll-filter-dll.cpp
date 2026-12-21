@@ -16,9 +16,9 @@ Filter::alloc_temp_bufs () -> void
   const auto          sbuf { (*pbuf_)[finfo_.rprops_->buf_.indx_sbuf_] };
   const auto          source_format { sbuf->get_format () };
   const auto          px_format { is_result_mono (source_format) ? syn::id_val::y16 : syn::id_val::rgb24 };
-  const std::uint32_t byte2px { ::libs::utility::uids::helpers::get_count_bytes_format (px_format) };
-  const auto          swidth { sbuf->get_dim_var (::utils::dbufs::video::Dims::width) };
-  const auto          sheight { sbuf->get_dim_var (::utils::dbufs::video::Dims::height) };
+  const std::uint32_t byte2px { ::libs::utility::uids::get_count_bytes_format (px_format) };
+  const auto          swidth { sbuf->get_dim_var (::services::dbufs::video::Dims::width) };
+  const auto          sheight { sbuf->get_dim_var (::services::dbufs::video::Dims::height) };
   const std::uint32_t req_stride { ::libs::utility::mem::align_value (swidth * byte2px, 64U, true) };
   const std::uint32_t req_size { req_stride * sheight };
 
@@ -34,24 +34,24 @@ Filter::alloc_temp_bufs () -> void
     {
       //  буфер Y16 напрямую используется далее, поэтому выделяем сразу со всеми отступами.
       //  U3-REFACT: compressed buf
-      auto alloc_info = ::utils::dbufs::video::AllocParams (
+      auto alloc_info = ::services::dbufs::video::AllocParams (
         swidth,
         sheight,
         0,
         syn::id_val::y16,
-        utils::dbufs::video::DimChecks::enable);
+        services::dbufs::video::DimChecks::enable);
 
-      alloc_info.flags_[::utils::dbufs::BufFlags::convolution_support] = true;
+      alloc_info.flags_[::services::dbufs::BufFlags::convolution_support] = true;
       tbuf->buf_alloc (alloc_info);
-      tbuf->set_mem_var (::utils::dbufs::MemVars::size_data, req_size);
+      tbuf->set_mem_var (::services::dbufs::MemVars::size_data, req_size);
     }
     else
     {
       tbuf->buf_alloc (
-        ::utils::dbufs::video::AllocParams (
+        ::services::dbufs::video::AllocParams (
           swidth, sheight, req_stride, px_format));
 
-      ::utils::dbufs::video::helpers::replace_buf_params (*tbuf, 0, req_size);
+      ::services::dbufs::video::helpers::replace_buf_params (*tbuf, 0, req_size);
     }
   }
 }

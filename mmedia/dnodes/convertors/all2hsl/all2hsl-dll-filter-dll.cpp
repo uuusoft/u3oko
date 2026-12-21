@@ -35,19 +35,19 @@ Filter::alloc_fake_frame (syn::TransformInfo& info) -> void
   auto               base_buf { (**info.ibuf_)[(*info.ibuf_)->get_base_index ()] };
 
   //  for all other format create null frame RGB24 320x240
-  base_buf->set_dim_var (::utils::dbufs::video::Dims::width, req_width);
-  base_buf->set_dim_var (::utils::dbufs::video::Dims::height, req_height);
+  base_buf->set_dim_var (::services::dbufs::video::Dims::width, req_width);
+  base_buf->set_dim_var (::services::dbufs::video::Dims::height, req_height);
 
   syn::IVideoBuf::raw_ptr raw_buf { (**info.ibuf_)[syn::offs::raw] };
 
   raw_buf->buf_alloc (
-    ::utils::dbufs::video::AllocParams (
+    ::services::dbufs::video::AllocParams (
       req_width,
       req_height,
       req_stride,
       syn::id_val::rgb24));
 
-  ::utils::dbufs::video::helpers::replace_buf_params (*raw_buf, 0, req_size);
+  ::services::dbufs::video::helpers::replace_buf_params (*raw_buf, 0, req_size);
 }
 
 
@@ -56,8 +56,8 @@ Filter::alloc_bufs () -> void
 {
   syn::IVideoBuf::raw_ptr braw { (*pbuf_)[syn::offs::raw] };
   auto                    base_buf { (*pbuf_)[pbuf_->get_base_index ()] };
-  const auto              width { base_buf->get_dim_var (::utils::dbufs::video::Dims::width) };
-  const auto              height { base_buf->get_dim_var (::utils::dbufs::video::Dims::height) };
+  const auto              width { base_buf->get_dim_var (::services::dbufs::video::Dims::width) };
+  const auto              height { base_buf->get_dim_var (::services::dbufs::video::Dims::height) };
 
   finfo_.strip_color_ = finfo_.rprops_->strip_color_ || (syn::id_val::rgb24 != braw->get_format ());
 
@@ -74,14 +74,14 @@ Filter::alloc_bufs () -> void
       continue;
     }
 
-    auto alloc_info = ::utils::dbufs::video::AllocParams (
+    auto alloc_info = ::services::dbufs::video::AllocParams (
       width,
       height,
       0,
       syn::id_val::y16,
-      utils::dbufs::video::DimChecks::enable);
+      services::dbufs::video::DimChecks::enable);
 
-    alloc_info.flags_[::utils::dbufs::BufFlags::convolution_support] = true;
+    alloc_info.flags_[::services::dbufs::BufFlags::convolution_support] = true;
     cbuf->buf_alloc (alloc_info);
   }
 }
@@ -159,7 +159,7 @@ Filter::convert_bufs_from_rgb () -> void
     }
 
     const auto req_size { cbuf->get_dim_var (syn::Dims::height) * cbuf->get_dim_var (syn::Dims::stride) };
-    cbuf->set_mem_var (syn::MemVars::size_data, static_cast< const syn::mem_var_type > (req_size));
+    cbuf->set_mem_var (syn::MemVars::size_data, static_cast< syn::mem_var_type > (req_size));
     // cbuf->fill( rand() % 255 );//debug
   }
 }
@@ -187,8 +187,8 @@ Filter::convert_bufs_from_y8 () -> void
   }
 
   const auto req_size { l->get_dim_var (syn::Dims::height) * l->get_dim_var (syn::Dims::stride) };
-  l->set_mem_var (syn::MemVars::size_data, static_cast< const syn::mem_var_type > (req_size));
-  // utils::dbufs::video::helpers::fill( l, rand() % 256 );//debug
+  l->set_mem_var (syn::MemVars::size_data, static_cast< syn::mem_var_type > (req_size));
+  // services::dbufs::video::helpers::fill( l, rand() % 256 );//debug
 }
 
 
@@ -200,9 +200,9 @@ Filter::convert_bufs_from_y16 () -> void
 
   l->clone (rcbuf, 100.0F);
   const auto req_size { l->get_dim_var (syn::Dims::height) * l->get_dim_var (syn::Dims::stride) };
-  l->set_mem_var (syn::MemVars::size_data, static_cast< const syn::mem_var_type > (req_size));
-  // U3_XLOG_DEV ("y16 convolution data l:{}", l->get_flag (::utils::dbufs::BufFlags::convolution_data));
-  // U3_XLOG_DEV ("y16 convolution data rcbuf:{}", rcbuf->get_flag (::utils::dbufs::BufFlags::convolution_data));
+  l->set_mem_var (syn::MemVars::size_data, static_cast< syn::mem_var_type > (req_size));
+  // U3_XLOG_DEV ("y16 convolution data l:{}", l->get_flag (::services::dbufs::BufFlags::convolution_data));
+  // U3_XLOG_DEV ("y16 convolution data rcbuf:{}", rcbuf->get_flag (::services::dbufs::BufFlags::convolution_data));
 }
 
 
@@ -277,7 +277,7 @@ Filter::itransform () -> void
 
   auto       rcbuf { (*pbuf_)[syn::offs::raw] };
   const auto format { rcbuf->get_format () };
-  if (rcbuf->get_flag (::utils::dbufs::BufFlags::empty))
+  if (rcbuf->get_flag (::services::dbufs::BufFlags::empty))
   {
     return;
   }
@@ -294,7 +294,7 @@ Filter::itransform () -> void
     convert_bufs_from_y16 ();
     break;
   default:
-    U3_LOG_DATA_ERROR ("unknown raw format, skip convert:{}", ::libs::utility::uids::helpers::get_readable_name (format));
+    U3_LOG_DATA_ERROR ("unknown raw format, skip convert:{}", ::libs::utility::uids::get_readable_name (format));
     return;
   }
 
@@ -309,10 +309,10 @@ Filter::itransform () -> void
   }
   else
   {
-    ::utils::dbufs::video::helpers::fill_edges ((*pbuf_)[syn::offs::hue]);
-    ::utils::dbufs::video::helpers::fill_edges ((*pbuf_)[syn::offs::sat]);
+    ::services::dbufs::video::helpers::fill_edges ((*pbuf_)[syn::offs::hue]);
+    ::services::dbufs::video::helpers::fill_edges ((*pbuf_)[syn::offs::sat]);
   }
 
-  ::utils::dbufs::video::helpers::fill_edges ((*pbuf_)[syn::offs::lit]);
+  ::services::dbufs::video::helpers::fill_edges ((*pbuf_)[syn::offs::lit]);
 }
 }   // namespace dnodes::convertors::all2hsl

@@ -23,7 +23,7 @@ to_string (const SelectorImpls& val) -> std::string
   case SelectorImpls::unknown:
     return "unknown";
   default:
-    U3_XLOG_ERROR ("unknown SelectorImpls:{}", U3_CAST_UINT32_FORCE (val));
+    U3_XLOG_ERROR ("unknown SelectorImpls:{}", std::to_underlying (val));
     return "unknown SelectorImpls";
   }
 }
@@ -35,7 +35,7 @@ tag_invoke (
   ::boost::json::value& jvs,
   const SelectorImpls&  src) -> void
 {
-  jvs = U3_CAST_UINT32_FORCE (src);
+  jvs = std::to_underlying (src);
 }
 
 

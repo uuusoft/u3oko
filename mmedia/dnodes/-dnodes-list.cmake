@@ -3,8 +3,8 @@
 # copyright   Erashov A.I.
 # file        -dnodes-list.cmake
 
-#include("${U3_PATH_ROOT}/utils/doptim/-utils-doptim.cmake")
-#include("${U3_PATH_ROOT}/dnodes/devents/--utils-devents.cmake")
+#include("${U3_PATH_ROOT}/services/doptim/-services-doptim.cmake")
+#include("${U3_PATH_ROOT}/dnodes/devents/--services-devents.cmake")
 include("${U3_PATH_ROOT}/dnodes/base_id/-generics-base-id.cmake")
 
 include("${U3_PATH_ROOT}/dnodes/convertors/all2rgb/-convertors-all2rgb.cmake")
@@ -62,6 +62,7 @@ include("${U3_PATH_ROOT}/dnodes/noisez/time/-filter-time-domain.cmake")
 include("${U3_PATH_ROOT}/dnodes/uplifters/vcorrect/-uplifterss-vcorrect.cmake")
 
 if (U3_COMMERCIAL_PART EQUAL 1)
+  include("${U3_PATH_ROOT}/dnodes/uplifters/vhistogram/-uplifterss-vhistogram.cmake")
   include("${U3_PATH_ROOT}/dnodes/uplifters/vgradient/-uplifterss-vgradient.cmake")
 
   include("${U3_PATH_ROOT}/dnodes/scales/flow/-scales-flow.cmake")

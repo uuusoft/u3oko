@@ -7,10 +7,11 @@
 
 namespace libs::events_base::props::videos::generic::correct::consts
 {
-inline constexpr std::int32_t min = -1;
-inline constexpr std::int32_t max = 1;
-inline constexpr std::int32_t def = 0;
+inline constexpr std::int32_t min { -1 };
+inline constexpr std::int32_t max { 1 };
+inline constexpr std::int32_t def { 0 };
 }   // namespace libs::events_base::props::videos::generic::correct::consts
+
 
 namespace libs::events_base::props::videos::generic::correct
 {
@@ -42,19 +43,19 @@ class VideoCorrectProp final : virtual public events_base::Event
     return ret;
   }
 
-  parameter_type saturation_ { consts::def, false };                                     //< [-1.0, +1.0]
-  parameter_type bright_ { consts::def, false };                                         //< [-1.0, +1.0]
-  parameter_type contrast_ { consts::def, false };                                       //< [-1.0, +1.0]
-  parameter_type sharp_ { consts::def, false };                                          //< [-1.0, +1.0]
-  parameter_type hue_ { consts::def, false };                                            //< [-1.0, +1.0]
-  parameter_type gamma_ { consts::def, false };                                          //< [-1.0, +1.0]
-  parameter_type white_balance_ { consts::def, false };                                  //< [-1.0, +1.0]
-  parameter_type backlight_compensation_ { consts::def, false };                         //<
-  parameter_type gain_ { consts::def, false };                                           //<
-  parameter_type exposure_ { consts::def, false };                                       //<
-  bool           adaptive_ { false };                                                    //<
-  bool           short2byte_ { true };                                                   //<
-  SelectorImpls  hint_correct_impl_ { ::libs::events_base::SelectorImpls::automatic };   //< "auto", "hard", "soft", etc
+  parameter_type saturation_ { consts::def, false };                //< [-1.0, +1.0]
+  parameter_type bright_ { consts::def, false };                    //< [-1.0, +1.0]
+  parameter_type contrast_ { consts::def, false };                  //< [-1.0, +1.0]
+  parameter_type sharp_ { consts::def, false };                     //< [-1.0, +1.0]
+  parameter_type hue_ { consts::def, false };                       //< [-1.0, +1.0]
+  parameter_type gamma_ { consts::def, false };                     //< [-1.0, +1.0]
+  parameter_type white_balance_ { consts::def, false };             //< [-1.0, +1.0]
+  parameter_type backlight_compensation_ { consts::def, false };    //<
+  parameter_type gain_ { consts::def, false };                      //<
+  parameter_type exposure_ { consts::def, false };                  //<
+  bool           adaptive_ { false };                               //<
+  bool           short2byte_ { true };                              //<
+  SelectorImpls  hint_correct_impl_ { SelectorImpls::automatic };   //< "auto", "hard", "soft", etc
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)

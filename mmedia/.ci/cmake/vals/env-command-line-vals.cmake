@@ -3,10 +3,13 @@
 # copyright   Erashov A.I.
 # file        env-command-line-vals.cmake
 
-set(U3_USE_COMMERCIAL_PART TRUE CACHE BOOL "use comercial parts")
+set(U3_COMMERCIAL_PART TRUE CACHE BOOL "use comercial parts")
 set(U3_CPP_STANDARD "c++23" CACHE STRING "type cpp stardard c++17, c++20, c++23, c++26")
 set(U3_SANITY_TYPE "none" CACHE STRING "type sanity build [none/memory/ub/thread/address/etc]")
-set(U3_USE_BOOST_SERIALIZTION FALSE CACHE BOOL "use boost serialization")
+set(U3_ENABLED_BOOST_SERIALIZTION FALSE CACHE BOOL "enable boost serialization")
+set(U3_ENABLED_OPENCL_SUPPORT FALSE CACHE BOOL "enable OpenCL support")
+set(U3_ENABLED_VULKAN_SUPPORT TRUE CACHE BOOL "enable Vulkan support")
+set(U3_ENABLED_CUDA_SUPPORT FALSE CACHE BOOL "enable CUDA support")
 
 set(U3_HOST_NAME "localhost" CACHE STRING "host name")
 set(U3_HOST_PORT "8011" CACHE STRING "host port")

@@ -37,7 +37,7 @@ to_string (const Frames& val) -> std::string
   case Frames::bframe:
     return "bframe";
   default:
-    return U3_FORMAT ("unknown Frames {}", U3_CAST_INT32_FORCE (val));
+    return U3_FORMAT ("unknown Frames:{}", std::to_underlying (val));
   }
 }
 }   // namespace dnodes::codecs::codec_gen

@@ -11,8 +11,6 @@
 #include "mmedia/modules/mappl/-module-appl-includes.hpp"
 #include "mmedia/appls/u3oko/-appls-u3oko-includes.hpp"
 
-// EAI-REFACT
-// #include "mmedia/modules/mlog/-module-log-includes.hpp"
 extern "C" BOOST_SYMBOL_EXPORT auto create_impl_mpl_mlog () -> ::libs::link::appl::IApplication*;
 extern "C" BOOST_SYMBOL_EXPORT auto delete_impl_mpl_mlog (::libs::link::appl::IApplication*) -> void;
 
@@ -93,7 +91,7 @@ get_create_module_func (const std::string& plib_id) -> syn::IApplicationProxy::c
     return create_impl_appl_u3oko;
   }
 
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("find create module funct {}", lib_id));
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("create-module func {} not found", lib_id));
 }
 
 
@@ -146,6 +144,6 @@ get_delete_module_func (const std::string& plib_id) -> syn::IApplicationProxy::d
     return delete_impl_appl_u3oko;
   }
 
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("find delete module funct {}", lib_id));
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("delete-module func {} not found", lib_id));
 }
 }   // namespace libs::proxy

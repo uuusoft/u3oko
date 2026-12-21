@@ -7,7 +7,7 @@
 
 namespace dnodes::gens::vgen_diff::syn
 {
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 using InfoBuffVideoDiffProp   = ::libs::events_base::props::videos::gens::diff::InfoBuffVideoDiffProp;
 using buf2info_type           = std::pair< persistent_off_buf_type, syn::InfoBuffVideoDiffProp >;
 using TransformInfo           = ::libs::icore::impl::base::obj::dll::TransformInfo;

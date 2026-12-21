@@ -265,7 +265,7 @@ HttpModule::process_request_event (
     {
       if (!event_data.empty ())
       {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
         if (xml_type_data)
         {
           ::libs::utility::checks::throw_if (
@@ -299,7 +299,7 @@ HttpModule::process_request_event (
       content.clear ();
       if (send_event)
       {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
         content = xml_type_data ? ::libs::iproperties::helpers::event2xml (send_event) : send_event->save_json ();
 #else
         ::libs::utility::checks::assert_soft (!xml_type_data, "boost serialization forbiden");
@@ -328,7 +328,7 @@ HttpModule::process_request_file (
   const std::string& req,
   const std::string& body) -> HttpModule::process_res_type
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
 
   impl::beast::handler_data_type::value_type mem;
   syn::http::status                          bstatus { syn::http::status::ok };

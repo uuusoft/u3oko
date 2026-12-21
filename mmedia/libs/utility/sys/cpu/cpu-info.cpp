@@ -4,8 +4,8 @@
 \date       01.01.2017
 */
 #include "../../-utility-lib-includes-int.hpp"
-#include "x86/x86_cpu.hpp"
-#include "arm/arm_cpu.hpp"
+#include "x86/x86-asm-funcs.hpp"
+#include "arm/arm-asm-funcs.hpp"
 
 namespace libs::utility::sys::cpu
 {
@@ -33,15 +33,19 @@ CpuInfo::CpuInfo ()
 
   all_ext_.reserve (128);
 
-  std::ranges::copy (std::ranges::reverse_view (ext_cpu_ranged_), back_inserter (all_ext_));
+  std::ranges::copy (
+    std::ranges::reverse_view (ext_cpu_ranged_),
+    back_inserter (all_ext_));
 
 #ifdef U3_CPU_X86
-  ::libs::utility::checks::throw_ifn (x86::get_all_info_cpu (exts_), "get info cpu");
+  const auto res { x86::get_all_info_cpu (exts_) };
 #elif defined(U3_CPU_ARM)
-  ::libs::utility::checks::throw_ifn (arm::get_all_info_cpu (exts_), "failde get info cpu");
+  const auto res { arm::get_all_info_cpu (exts_) };
 #else
 #  error "unknow cpu"
 #endif
+
+  ::libs::utility::checks::throw_if (false == res, "get info cpu");
 }
 
 
@@ -62,7 +66,7 @@ CpuInfo::get_max () const -> CpuExts
 auto
 CpuInfo::get_min () const -> CpuExts
 {
-  CpuExts ret = CpuExts::usual;
+  CpuExts ret { CpuExts::usual };
   for (const CpuExts& ext : ext_cpu_ranged_)
   {
     if (exts_.check (ext))
@@ -94,8 +98,8 @@ CpuInfo::is_less (const CpuExts& op1, const CpuExts& op2) const -> bool
 }
 
 
-void
-CpuInfo::full_text (std::string& info)
+auto
+CpuInfo::full_text (std::string& info) -> void
 {
   info.reserve (512);
 

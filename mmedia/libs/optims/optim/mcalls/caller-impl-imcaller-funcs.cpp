@@ -44,7 +44,7 @@ auto
 CallerImpl::set_count_threads (std::uint16_t count) -> void
 {
   U3_XLOG_MARK ("update the number of work threads {}", count);
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   ::libs::utility::utils::check_bounds_inplace< std::uint16_t > (count, 1, consts::max_threads);
   stop_and_wait_threads ();
   max_threads_ = count;
@@ -55,7 +55,7 @@ CallerImpl::set_count_threads (std::uint16_t count) -> void
 auto
 CallerImpl::get_count_threads () const -> std::uint16_t
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   return max_threads_;
 }
 }   // namespace libs::optim::mcalls

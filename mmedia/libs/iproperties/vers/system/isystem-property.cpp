@@ -16,7 +16,7 @@ ISystemProperty::ISystemProperty ()
 
 
 auto
-ISystemProperty::get_appl_lockfree () -> syn::ApplicationProp::craw_ptr const
+ISystemProperty::get_appl_lockfree () const -> syn::ApplicationProp::craw_ptr
 {
   return main_appl_properties_;
 }
@@ -30,7 +30,7 @@ ISystemProperty::set_appl_lockfree (syn::ApplicationProp::raw_ptr ptr) -> void
 
 
 auto
-ISystemProperty::get_log_lockfree () -> syn::PropertyLogModuleEvent::craw_ptr const
+ISystemProperty::get_log_lockfree () const -> syn::PropertyLogModuleEvent::craw_ptr
 {
   return module_log_props_;
 }
@@ -44,7 +44,7 @@ ISystemProperty::set_log_lockfree (syn::PropertyLogModuleEvent::raw_ptr ptr) -> 
 
 
 auto
-ISystemProperty::get_paths_lockfree () -> iproperties::appl_paths::IAppPaths::cptr const
+ISystemProperty::get_paths_lockfree () const -> iproperties::appl_paths::IAppPaths::cptr
 {
   return appl_paths_;
 }
@@ -58,7 +58,7 @@ ISystemProperty::set_paths_lockfree (iproperties::appl_paths::IAppPaths::ptr& pt
 
 
 auto
-ISystemProperty::get_appl_path_lockfree () -> std::string const
+ISystemProperty::get_appl_path_lockfree () const -> std::string
 {
   return appl_path_;
 }
@@ -72,7 +72,7 @@ ISystemProperty::set_appl_path_lockfree (const std::string& str) -> void
 
 
 auto
-ISystemProperty::get_mdata_lockfree () -> std::string const
+ISystemProperty::get_mdata_lockfree () const -> std::string
 {
   return data_path_;
 }

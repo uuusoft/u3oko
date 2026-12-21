@@ -12,46 +12,46 @@ struct SupportExtensionCPU final {
   SupportExtensionCPU ()  = default;
   ~SupportExtensionCPU () = default;
 
-  void
-  reset ()
+  auto
+  reset () -> void
   {
     id_cpu_.clear ();
     exts_cpu_.clear ();
     minor_exts_cpu_.clear ();
   }
 
-  bool
-  check (const CpuExts& prop) const
+  auto
+  check (const CpuExts& prop) const -> bool
   {
     return exts_cpu_.end () == exts_cpu_.find (prop) ? false : true;
   }
 
-  bool
-  check (const CpuMinorExts& prop) const
+  auto
+  check (const CpuMinorExts& prop) const -> bool
   {
     return minor_exts_cpu_.end () == minor_exts_cpu_.find (prop) ? false : true;
   }
 
-  void
-  set (const CpuExts& prop)
+  auto
+  set (const CpuExts& prop) -> void
   {
     exts_cpu_.insert (prop);
   }
 
-  void
-  set (const CpuMinorExts& prop)
+  auto
+  set (const CpuMinorExts& prop) -> void
   {
     minor_exts_cpu_.insert (prop);
   }
 
-  void
-  clear (const CpuExts& prop)
+  auto
+  clear (const CpuExts& prop) -> void
   {
     exts_cpu_.erase (prop);
   }
 
-  void
-  clear (const CpuMinorExts& prop)
+  auto
+  clear (const CpuMinorExts& prop) -> void
   {
     minor_exts_cpu_.erase (prop);
   }

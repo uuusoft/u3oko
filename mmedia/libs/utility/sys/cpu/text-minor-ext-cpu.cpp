@@ -30,14 +30,13 @@ auto
 TextMinorExtCpu::get_text (const CpuMinorExts& val) const -> std::string
 {
   auto it = val2txt_.find (val);
-
   if (it == val2txt_.end ())
   {
     ::libs::utility::checks::mark ("failed");
     return std::string ("???");
   }
 
-  ::libs::utility::checks::throw_ifn (!it->second.empty ());
+  ::libs::utility::checks::throw_if (it->second.empty ());
   return it->second;
 }
 
@@ -47,7 +46,6 @@ TextMinorExtCpu::get_val (const std::string& txt) const -> CpuMinorExts
 {
   ::libs::utility::checks::throw_ifn (!txt.empty ());
   auto it = txt2val_.find (txt);
-
   if (it == txt2val_.end ())
   {
     ::libs::utility::checks::throw_exception ("failed");

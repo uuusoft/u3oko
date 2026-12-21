@@ -6,7 +6,7 @@
 #include "-vgen-motion-includes-int.hpp"
 #include "vgen-motion-info-filter-dll.hpp"
 #include "vgen-motion-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::gens::vgen_motion
 {
@@ -21,8 +21,8 @@ Filter::load_int (
 
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  cmp_get_const_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCmpGTConstAlg::val_key));
-  motion_est1_   = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CMotionEst1Alg::val_key));
+  cmp_get_const_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CCmpGTConstAlg::val_key));
+  motion_est1_   = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CMotionEst1Alg::val_key));
 }
 
 
@@ -145,7 +145,7 @@ Filter::itransform () -> void
     }
 
     syn::IVideoBuf::raw_ptr pcur_src { (*pbuf_)[b2b.indx_sbuf_] };
-    if (!pcur_src || pcur_src->get_flag (::utils::dbufs::BufFlags::empty))
+    if (!pcur_src || pcur_src->get_flag (::services::dbufs::BufFlags::empty))
     {
       continue;
     }
@@ -153,22 +153,22 @@ Filter::itransform () -> void
     ::libs::bufs::alloc_buf_at_indx (pbuf_, b2b.indx_dbuf_, pcur_src);
 
     syn::IVideoBuf::raw_ptr pdst { (*pbuf_)[b2b.indx_dbuf_] };
-    std::uint32_t           dwidth { pcur_src->get_dim_var (::utils::dbufs::video::Dims::width) / b2b.size_block_ };
-    std::uint32_t           dheight { pcur_src->get_dim_var (::utils::dbufs::video::Dims::height) / b2b.size_block_ };
+    std::uint32_t           dwidth { pcur_src->get_dim_var (::services::dbufs::video::Dims::width) / b2b.size_block_ };
+    std::uint32_t           dheight { pcur_src->get_dim_var (::services::dbufs::video::Dims::height) / b2b.size_block_ };
 
     pdst->buf_alloc (
-      ::utils::dbufs::video::AllocParams (
+      ::services::dbufs::video::AllocParams (
         dwidth,
         dheight,
         0,
         ::libs::utility::uids::minor::id_val::y16,
-        utils::dbufs::video::DimChecks::disable));
+        services::dbufs::video::DimChecks::disable));
 
-    pdst->set_flag (utils::dbufs::BufFlags::special, false);
+    pdst->set_flag (services::dbufs::BufFlags::special, false);
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
     // debug
-    ::utils::dbufs::video::helpers::fill (pdst, 0);
+    ::services::dbufs::video::helpers::fill (pdst, 0);
 #endif
 
     syn::IVideoBuf::ptr& prevbuf { indx2prev_buf_[b2b.indx_sbuf_] };
@@ -178,8 +178,8 @@ Filter::itransform () -> void
       prevbuf   = ibuf->create (0);
     }
 
-    if (prevbuf->get_flag (::utils::dbufs::BufFlags::empty) ||
-        !utils::dbufs::video::helpers::buf_dimension_equal (*prevbuf, *pcur_src))
+    if (prevbuf->get_flag (::services::dbufs::BufFlags::empty) ||
+        !services::dbufs::video::helpers::buf_dimension_equal (*prevbuf, *pcur_src))
     {
       prevbuf->clone (pcur_src, 100.0F);
     }
@@ -189,8 +189,8 @@ Filter::itransform () -> void
     prevbuf->clone (pcur_src, 100.0F);
 
     pdst->set_mem_var (
-      ::utils::dbufs::MemVars::size_data,
-      static_cast< const syn::mem_var_type > (pdst->get_dim_var (syn::Dims::stride) * pdst->get_dim_var (syn::Dims::height)));
+      ::services::dbufs::MemVars::size_data,
+      static_cast< syn::mem_var_type > (pdst->get_dim_var (syn::Dims::stride) * pdst->get_dim_var (syn::Dims::height)));
   }
 }
 }   // namespace dnodes::gens::vgen_motion

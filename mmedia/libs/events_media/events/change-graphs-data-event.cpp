@@ -34,8 +34,8 @@ ChangeGraphsDataEvent::get_graph_folders () const -> const ChangeGraphsDataEvent
 }
 
 
-void
-ChangeGraphsDataEvent::set_graph_folders (ChangeGraphsDataEvent::id_graphs_storage_type& folders)
+auto
+ChangeGraphsDataEvent::set_graph_folders (ChangeGraphsDataEvent::id_graphs_storage_type& folders) -> void
 {
   std::swap (folders_, folders);
 }
@@ -48,8 +48,8 @@ ChangeGraphsDataEvent::get_action () const -> GraphActions
 }
 
 
-void
-ChangeGraphsDataEvent::set_action (const GraphActions& action)
+auto
+ChangeGraphsDataEvent::set_action (const GraphActions& action) -> void
 {
   action_ = action;
 }
@@ -70,8 +70,8 @@ ChangeGraphsDataEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::
 }
 
 
-void
-ChangeGraphsDataEvent::load_json_int (const ::boost::json::object& obj)
+auto
+ChangeGraphsDataEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -80,30 +80,30 @@ ChangeGraphsDataEvent::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-ChangeGraphsDataEvent::save_json_int (::boost::json::object& obj) const
+auto
+ChangeGraphsDataEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
-  obj["graph_actions"] = U3_CAST_UINT32_FORCE (action_);
+  obj["graph_actions"] = std::to_underlying (action_);
   obj["folders"]       = ::boost::json::value_from (folders_);
 }
 
 
-void
-ChangeGraphsDataEvent::copy_int (const IEvent::craw_ptr src)
+auto
+ChangeGraphsDataEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ChangeGraphsDataEvent > (src);
+  const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< ChangeGraphsDataEvent > (src) };
   super::copy_int (src);
 
   folders_ = dsrc->folders_;
   action_  = dsrc->action_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-ChangeGraphsDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+ChangeGraphsDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_mediaoeventsoBaseDataEvent", super);
   arh& BOOST_SERIALIZATION_NVP (folders_);

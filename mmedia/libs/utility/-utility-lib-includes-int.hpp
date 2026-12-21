@@ -7,6 +7,7 @@
 #include "mmedia/includes/includes-control-defines.hpp"
 #include "mmedia/includes/includes.hpp"
 
+#include "sys/enum-hardwares.hpp"
 #include "sys/isys-info.hpp"
 
 #include "sys/os/win32/sys-info-impl.hpp"

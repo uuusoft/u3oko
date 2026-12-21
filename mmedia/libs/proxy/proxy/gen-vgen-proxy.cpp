@@ -7,49 +7,55 @@
 #include "mmedia/includes/includes.hpp"
 #include "gen-vgen-proxy.hpp"
 
+namespace loc_syn
+{
+using ISourceImpl = ::dnodes::sources::gen_lib::ISourceImpl;
+}
+
+
 #ifdef U3_OS_ANDROID
 #  if defined(U3_USE_SOURCE_VSS_ANDROID_JAVA_VGEN)
-extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_android_java_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
-extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_android_java_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_android_java_vgen (::loc_syn::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_android_java_vgen (::loc_syn::ISourceImpl** obj);
 #  endif
 
-extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_android_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
-extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_android_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_android_vgen (::loc_syn::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_android_vgen (::loc_syn::ISourceImpl** obj);
 #endif
 
 #if (U3_LIBS_ENABLE_DESK_VGEN_VSS == 1)
-extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_desk_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
-extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_desk_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_desk_vgen (::loc_syn::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_desk_vgen (::loc_syn::ISourceImpl** obj) -> bool;
 #endif
 
-extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_fake_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
-extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_fake_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_fake_vgen (::loc_syn::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_fake_vgen (::loc_syn::ISourceImpl** obj) -> bool;
 
 #if defined(U3_OS_RASPBERRY)
 #  if (U3_LIBS_ENABLE_RASPBERRY_OPENMAX_VGEN_VSS == 1)
-extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_rasp_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
-extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_rasp_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_rasp_vgen (::loc_syn::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_rasp_vgen (::loc_syn::ISourceImpl** obj);
 #  endif
 #endif
 
 #ifdef U3_OS_WIN32_DESKTOP
 #  if (U3_LIBS_ENABLE_WIN32_DSHOW_VGEN_VSS == 1)
-extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_dshow_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
-extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_dshow_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool get_source_vss_dshow_vgen (::loc_syn::ISourceImpl** obj);
+extern "C" BOOST_SYMBOL_EXPORT bool free_source_vss_dshow_vgen (::loc_syn::ISourceImpl** obj);
 #  endif
 #endif
 
 
 #if defined(U3_OS_WIN32_DESKTOP) || defined(U3_OS_GNU_LINUX) || defined(U3_OS_RASPBERRY) || defined(U3_OS_ORANGE_PI) || defined(U3_OS_ANDROID)
 #  if (U3_LIBS_ENABLE_PICT_VGEN_VSS == 1)
-extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_pict_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
-extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_pict_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_pict_vgen (::loc_syn::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_pict_vgen (::loc_syn::ISourceImpl** obj) -> bool;
 #  endif
 #endif
 
 #if defined(U3_OS_GNU_LINUX) || defined(U3_OS_RASPBERRY) || defined(U3_OS_ORANGE_PI)
-extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_v4l2_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
-extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_v4l2_vgen (::dnodes::sources::gen_lib::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto get_source_vss_v4l2_vgen (::loc_syn::ISourceImpl** obj) -> bool;
+extern "C" BOOST_SYMBOL_EXPORT auto free_source_vss_v4l2_vgen (::loc_syn::ISourceImpl** obj) -> bool;
 #endif
 
 namespace libs::proxy

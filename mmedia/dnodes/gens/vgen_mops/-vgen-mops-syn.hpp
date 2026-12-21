@@ -7,7 +7,7 @@
 
 namespace dnodes::gens::vgen_mops::syn
 {
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 using MorphBuffInfo           = ::libs::events_base::props::videos::generic::morph::MorphBuffInfo;
 using off_buf2info_type       = std::pair< persistent_off_buf_type, MorphBuffInfo >;
 using VideoMorphologyProp     = ::libs::events_base::props::videos::generic::morph::VideoMorphologyProp;
@@ -18,5 +18,5 @@ using ConnectInfo             = ::libs::icore::impl::base::obj::ConnectInfo;
 using ProxyBuf                = ::libs::optim::io::ProxyBuf;
 using IEvent                  = ::libs::events::IEvent;
 using AddEvent2EventsMsg      = ::libs::events_msg::events::AddEvent2EventsMsg;
-using IVideoBuf               = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf               = ::services::dbufs::video::IVideoBuf;
 }   // namespace dnodes::gens::vgen_mops::syn

@@ -36,7 +36,7 @@ save_obj (
 
   try
   {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
     boost::archive::xml_oarchive xmla (file, boost::archive::no_header);
     xmla&                        BOOST_SERIALIZATION_NVP (obj);
 #else

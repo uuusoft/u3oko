@@ -9,7 +9,7 @@
 namespace libs::iproperties::appl_paths
 {
 auto
-to_string (const Paths& val) -> const std::string&
+to_string (const Paths& val) noexcept -> const std::string&
 {
   static const boost::unordered_flat_map< Paths, const std::string > tts2ss = {
     { Paths::generic_appl, "generic_appl" },
@@ -34,12 +34,12 @@ to_string (const Paths& val) -> const std::string&
     { Paths::unknown, "" }
   };
 
-  auto finger = tts2ss.find (val);
-  if (tts2ss.end () == finger)
+  auto fng = tts2ss.find (val);
+  if (tts2ss.end () == fng)
   {
-    U3_XLOG_ERROR ("unknown Paths:{}", U3_CAST_UINT32_FORCE (val));
-    finger = tts2ss.find (Paths::unknown);
+    U3_XLOG_ERROR ("unknown Paths:{}", std::to_underlying (val));
+    fng = tts2ss.find (Paths::unknown);
   }
-  return finger->second;
+  return fng->second;
 }
 }   // namespace libs::iproperties::appl_paths

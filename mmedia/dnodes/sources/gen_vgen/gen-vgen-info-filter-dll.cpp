@@ -50,7 +50,7 @@ InfoFilter::~InfoFilter ()
   }
   catch (boost::exception& excpt)
   {
-    U3_LOG_DATA_EXCEPT ("{}", boost::diagnostic_information (excpt));
+    U3_LOG_DATA_EXCEPT ("boost what:{}", boost::diagnostic_information (excpt));
   }
   catch (std::exception& excpt)
   {
@@ -58,7 +58,7 @@ InfoFilter::~InfoFilter ()
   }
   catch (...)
   {
-    U3_LOG_DATA_EXCEPT ("unknown");
+    U3_LOG_DATA_EXCEPT ("what:...");
   }
 }
 

@@ -8,7 +8,7 @@
 
 namespace libs::events_base::props::mix_mul
 {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 OutChannelInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)

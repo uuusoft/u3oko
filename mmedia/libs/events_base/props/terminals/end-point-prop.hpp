@@ -34,8 +34,8 @@ class EndPointProp final : public Event
     return ret;
   }
 
-  bool is_send () const;
-  bool is_notify () const;
+  auto is_send () const -> bool;
+  auto is_notify () const -> bool;
 
   protected:
   // IEvent overrides

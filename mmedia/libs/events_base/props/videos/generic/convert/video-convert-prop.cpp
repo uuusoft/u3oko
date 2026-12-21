@@ -13,7 +13,7 @@ str2size_type (const std::string& str) -> Src2DstEqs
 {
   using convert_type = boost::unordered_flat_map< std::string, Src2DstEqs, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
-  static const convert_type conv = {
+  static const convert_type conv {
     convert_type::value_type ("src_int_dst", Src2DstEqs::src_int_dst),
     convert_type::value_type ("src_int_dst2", Src2DstEqs::src_int_dst2),
     convert_type::value_type ("equal_dst", Src2DstEqs::equal_dst),
@@ -35,7 +35,7 @@ str2atype (const std::string& str) -> Accuracys
 {
   using convert_type = boost::unordered_flat_map< std::string, Accuracys, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
 
-  static const convert_type conv = {
+  static const convert_type conv {
     convert_type::value_type ("default", Accuracys::usual),
     convert_type::value_type ("fast", Accuracys::fast),
     convert_type::value_type ("best", Accuracys::best)
@@ -71,12 +71,12 @@ VideoConvertProp::clone_int (const ::libs::events::Deeps& deep) const -> ::libs:
 }
 
 
-void
-VideoConvertProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoConvertProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
-  rtype_                = src2dst_from_raw_value (::libs::utility::json::get_uint32 (obj.at ("rtype")));
+  rtype_                = from_raw_val (::libs::utility::json::get_uint32 (obj.at ("rtype")));
   atype_                = ::libs::utility::casts::static_cast_helper< Accuracys > (::libs::utility::json::get_uint32 (obj.at ("atype")));
   rwidth_               = ::libs::utility::json::get_uint32 (obj.at ("rwidth"));
   rheight_              = ::libs::utility::json::get_uint32 (obj.at ("rheight"));
@@ -88,13 +88,13 @@ VideoConvertProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-VideoConvertProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoConvertProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
-  obj["rtype"]                                = U3_CAST_UINT32_FORCE (rtype_);
-  obj["atype"]                                = U3_CAST_UINT32_FORCE (atype_);
+  obj["rtype"]                                = std::to_underlying (rtype_);
+  obj["atype"]                                = std::to_underlying (atype_);
   obj["rwidth"]                               = rwidth_;
   obj["rheight"]                              = rheight_;
   obj["duplicate_image"]                      = duplicate_image_;
@@ -105,10 +105,10 @@ VideoConvertProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-VideoConvertProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoConvertProp::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoConvertProp > (src);
+  const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< VideoConvertProp > (src) };
   super::copy_int (src);
 
   buf_                  = dsrc->buf_;
@@ -122,10 +122,10 @@ VideoConvertProp::copy_int (const IEvent::craw_ptr src)
   atype_                = dsrc->atype_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-VideoConvertProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+VideoConvertProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
 

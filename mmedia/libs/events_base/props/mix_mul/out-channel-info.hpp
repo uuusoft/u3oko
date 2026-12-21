@@ -7,8 +7,8 @@
 
 namespace libs::events_base::props::mix_mul::consts
 {
-inline constexpr std::int32_t max_input_points  = 16;   //<
-inline constexpr std::int32_t max_output_points = 16;   //<
+inline constexpr std::int32_t max_input_points { 16 };    //<
+inline constexpr std::int32_t max_output_points { 16 };   //<
 }   // namespace libs::events_base::props::mix_mul::consts
 
 
@@ -30,8 +30,8 @@ struct OutChannelInfo final {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto           tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const OutChannelInfo& src) -> void;
-OutChannelInfo tag_invoke (::boost::json::value_to_tag< OutChannelInfo >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const OutChannelInfo&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< OutChannelInfo >, const ::boost::json::value&) -> OutChannelInfo;
 }   // namespace libs::events_base::props::mix_mul
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::mix_mul::OutChannelInfo);

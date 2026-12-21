@@ -13,8 +13,8 @@ const std::pair< std::int8_t, std::int8_t > inv_vec (U3_CAST_INT8 (127), U3_CAST
 
 namespace libs::events_base::props::videos::generic::motion_est::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events_base::props::videos::generic::motion_est::syn
 
 
@@ -33,8 +33,8 @@ struct EventBufsMotionEst final : public ::libs::events::buf::EventBufs {
   using vectors_type = std::vector< std::pair< std::int8_t, std::int8_t > >;
 
   explicit EventBufsMotionEst (
-    const syn::off_buf_type src = utils::dbufs::video::consts::offs::invalid,
-    const syn::off_buf_type dst = utils::dbufs::video::consts::offs::invalid,
+    const syn::off_buf_type src = services::dbufs::video::consts::offs::invalid,
+    const syn::off_buf_type dst = services::dbufs::video::consts::offs::invalid,
     const Acessor&              = Acessor (0));
 
   explicit EventBufsMotionEst (const ::libs::events::buf::EventBufs& buf);
@@ -58,8 +58,8 @@ struct EventBufsMotionEst final : public ::libs::events::buf::EventBufs {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const EventBufsMotionEst& src) -> void;
-auto tag_invoke (::boost::json::value_to_tag< EventBufsMotionEst >, const ::boost::json::value& jvs) -> EventBufsMotionEst;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const EventBufsMotionEst&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< EventBufsMotionEst >, const ::boost::json::value&) -> EventBufsMotionEst;
 }   // namespace libs::events_base::props::videos::generic::motion_est
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::generic::motion_est::EventBufsMotionEst);

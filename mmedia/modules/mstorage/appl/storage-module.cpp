@@ -33,7 +33,7 @@ StorageModule::process_read_data (syn::ReadData::raw_ptr props) -> void
   impl::IStorageImpl::id_chunk_type id_bin;
 
   auto*        buf_props { ::libs::iproperties::helpers::cast_event< syn::BuffEvent > (int_msg) };
-  std::int64_t size_data { (*buf_props->get_buf ())[::utils::dbufs::MemVars::size_data] };
+  std::int64_t size_data { (*buf_props->get_buf ())[::services::dbufs::MemVars::size_data] };
 
   storage_impl_->load (
     sstream_id,
@@ -72,7 +72,7 @@ StorageModule::process_write_data (syn::WriteData::raw_ptr props) -> void
   if (auto* buf_gen_props { ::libs::iproperties::helpers::cast_event< syn::BuffEvent > (int_msg) })
   {
     id_bin    = storage_impl_->save (sstream_id, buf_gen_props->get_buf ().get ());
-    size_data = (*buf_gen_props->get_buf ())[::utils::dbufs::MemVars::size_data];
+    size_data = (*buf_gen_props->get_buf ())[::services::dbufs::MemVars::size_data];
   }
   else if (auto* buf_zip_props { ::libs::iproperties::helpers::cast_event< syn::ZipDataEvent > (int_msg) })
   {
@@ -82,8 +82,7 @@ StorageModule::process_write_data (syn::WriteData::raw_ptr props) -> void
   else
   {
     ::libs::utility::checks::throw_exception (
-      U3_FORMAT ("unknown type write data :{}",
-                 int_msg->get_mid ()));
+      U3_FORMAT ("unknown write data:{}", int_msg->get_mid ()));
   }
 
   if (props->is_failed ())

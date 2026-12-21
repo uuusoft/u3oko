@@ -18,7 +18,7 @@ class SyncObjs : public RuntimeEvent
   };
 
   public:
-  constexpr static std::uint32_t max_group_count { 6 };   //< с учетом количество действия 4 достаточно для всех случаев синхронизации
+  inline constexpr static std::uint32_t max_group_count { 6 };   //< с учетом количество действия 4 достаточно для всех случаев синхронизации
   //  ext types
   using obj_id_type = std::string;
   using groups_type = std::array< SyncObjsGroup, max_group_count >;
@@ -39,10 +39,10 @@ class SyncObjs : public RuntimeEvent
     return ret;
   }
 
-  const groups_type& get_groups () const;
-  groups_type&       update_groups ();
-  const std::string& get_client_id () const;
-  std::string&       update_client_id ();
+  auto get_groups () const -> const groups_type&;
+  auto update_groups () -> groups_type&;
+  auto get_client_id () const -> const std::string&;
+  auto update_client_id () -> std::string&;
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::runtime::RuntimeEvent)

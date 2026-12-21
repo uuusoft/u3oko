@@ -11,8 +11,8 @@ template< typename TType >
 auto
 set_buf (TType* src, TType val, std::size_t count) -> void
 {
-  ::libs::utility::checks::throw_ifn (src);
-  ::libs::utility::checks::throw_ifn (count > 0);
+  ::libs::utility::checks::throw_if (nullptr == src);
+  ::libs::utility::checks::throw_if (count <= 0);
   std::fill (src, src + count, val);
 }
 }   // namespace libs::utility::mem

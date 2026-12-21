@@ -14,4 +14,6 @@ using InitApplication   = ::libs::link::appl::InitApplication;
 using IApplicationProxy = ::libs::link::appl::IApplicationProxy;
 using IDemonsProperty   = ::libs::iproperties::vers::demon::IDemonsProperty;
 using ISystemProperty   = ::libs::iproperties::vers::system::ISystemProperty;
+
+namespace keys = ::libs::properties::consts::keys;
 }   // namespace modules::mappl::syn

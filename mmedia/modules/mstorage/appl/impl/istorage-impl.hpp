@@ -73,8 +73,8 @@ class IStorageImpl
 
   auto
   save (
-    const seance_type&                seance,
-    ::utils::dbufs::IMemBuf::craw_ptr mem) -> id_chunk_type
+    const seance_type&                   seance,
+    ::services::dbufs::IMemBuf::craw_ptr mem) -> id_chunk_type
   {
     check_state_for_ops ("save");
     const auto res = save_int (seance, mem->get_block ().get ());

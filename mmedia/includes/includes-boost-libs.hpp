@@ -40,7 +40,7 @@
 #include <boost/utility/string_view.hpp>
 #include <boost/json.hpp>
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 // #include <boost/archive/text_iarchive.hpp>
 // #include <boost/archive/text_oarchive.hpp>
 #  include <boost/archive/binary_iarchive.hpp>
@@ -49,6 +49,7 @@
 #  include <boost/archive/xml_oarchive.hpp>
 #  include <boost/archive/tmpdir.hpp>
 
+#  include <boost/serialization/tracking.hpp>
 #  include <boost/serialization/binary_object.hpp>
 #  include <boost/serialization/serialization.hpp>
 #  include <boost/serialization/access.hpp>

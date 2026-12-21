@@ -14,8 +14,8 @@ namespace libs::optim::convert::ycb_rgb24
 void
 get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** yuy2, ::libs::optim::io::ProxyBuf** rgb24)
 {
-  ::libs::utility::checks::throw_ifn (1 == info.srcs_.size (), "src not equal 1");
-  ::libs::utility::checks::throw_ifn (1 == info.dsts_.size (), "dsts not equal 1");
+  ::libs::utility::checks::throw_ifn (1 == info.srcs_.size (), "src not 1");
+  ::libs::utility::checks::throw_ifn (1 == info.dsts_.size (), "dsts not 1");
 
   *yuy2  = &info.srcs_[0];
   *rgb24 = &info.dsts_[0];

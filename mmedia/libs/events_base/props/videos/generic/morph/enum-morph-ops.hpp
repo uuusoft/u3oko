@@ -16,8 +16,8 @@ enum class MorphOps : std::uint32_t
   unknown  = 0xFF    //<
 };
 
-MorphOps str2type_morph_op (const std::string& txt);
-auto     to_string (const MorphOps&) -> const std::string&;
-auto     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const MorphOps& src) -> void;
-MorphOps tag_invoke (::boost::json::value_to_tag< MorphOps >, const ::boost::json::value& jvs);
+auto str2type_morph_op (const std::string&) -> MorphOps;
+auto to_string (const MorphOps&) -> const std::string&;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const MorphOps&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< MorphOps >, const ::boost::json::value&) -> MorphOps;
 }   // namespace libs::events_base::props::videos::generic::morph

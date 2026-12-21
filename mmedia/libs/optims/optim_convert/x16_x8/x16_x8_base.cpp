@@ -14,8 +14,8 @@ namespace libs::optim::convert::x16_x8
 void
 get_params (::libs::optim::io::MCallInfo& info, const ::libs::optim::io::ProxyBuf** x16, ::libs::optim::io::ProxyBuf** x8)
 {
-  ::libs::utility::checks::throw_ifn (1 == info.srcs_.size (), "src not equal 1");
-  ::libs::utility::checks::throw_ifn (1 == info.dsts_.size (), "dst not equal 1");
+  ::libs::utility::checks::throw_ifn (1 == info.srcs_.size (), "src not 1");
+  ::libs::utility::checks::throw_ifn (1 == info.dsts_.size (), "dst not 1");
 
   *x16 = &info.srcs_[0];
   *x8  = &info.dsts_[0];

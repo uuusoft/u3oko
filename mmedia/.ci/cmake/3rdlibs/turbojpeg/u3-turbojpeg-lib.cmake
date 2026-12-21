@@ -19,13 +19,14 @@ u3_project_add(
     SRC_MD5 ${U3_3RDLIB_TURBO_JPEG_MD5}
     ESRC_URL ${U3_3RDLIB_ESRC_URL_TURBO_JPEG_SRC}
     ESRC_MD5 ${U3_3RDLIB_TURBO_JPEG_MD5}
-    PATCH_CMD ""
+    PATCH_CMD "echo"
     INSTALL_COMMAND "echo"
     USE_HTTP_FOR_ESRC FALSE
     BUILD_IN_SOURCE TRUE
     IT_CMAKE_PROJECT TRUE
     FORCE_COMPILE FALSE
-    EXT_CMAKE_ARGS "")
+    EXT_CMAKE_ARGS ""
+)
 
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_TURBO_JPEG_UTIL} install_dir)
 
@@ -64,7 +65,8 @@ if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
       COMMAND
       ${CMAKE_COMMAND} -E copy "${install_dir}/src/turbo_jpeg-util/src/*.h" "${U3_BIN_TEMP_FOLDER_EXTLIB_TURBO_JPEG}"
       COMMAND
-      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_TURBO_JPEG}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_TURBO_JPEG_BIN}" "./")
+      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_TURBO_JPEG}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_TURBO_JPEG_BIN}" "./"
+  )
 
 endif ()
 

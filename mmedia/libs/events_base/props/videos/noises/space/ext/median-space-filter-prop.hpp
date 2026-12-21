@@ -30,8 +30,8 @@ enum class Sortings : std::uint32_t
 };
 
 auto to_string (const Sortings&) -> const std::string&;
-auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sortings& src) -> void;
-auto tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value& jvs) -> Sortings;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const Sortings&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value&) -> Sortings;
 
 class MedianSpaceFilterProp final : virtual public events_base::Event
 {

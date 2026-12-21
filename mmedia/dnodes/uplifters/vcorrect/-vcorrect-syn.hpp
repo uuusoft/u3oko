@@ -10,7 +10,7 @@ namespace dnodes::uplifters::vcorrect::syn
 using VideoCorrectProp        = ::libs::events_base::props::videos::generic::correct::VideoCorrectProp;
 using ICorrectImage           = ::libs::events_base::runtime::interf::interfaces::ICorrectImage;
 using InterfCorrectImageEvent = ::libs::events_base::runtime::interf::InterfCorrectImageEvent;
-using IVideoBuf               = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf               = ::services::dbufs::video::IVideoBuf;
 using IMCaller                = ::libs::optim::mcalls::IMCaller;
 using TransformInfo           = ::libs::icore::impl::base::obj::dll::TransformInfo;
 using CallInterfInfo          = ::libs::icore::impl::base::obj::dll::CallInterfInfo;

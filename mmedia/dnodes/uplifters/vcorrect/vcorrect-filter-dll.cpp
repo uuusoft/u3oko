@@ -47,7 +47,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
 
         finfo_.hardware_impl_ = devent->get_interface ();
         finfo_.active_impl_   = enable_hardware ? finfo_.hardware_impl_ : finfo_.soft_impl_;
-        ::libs::utility::checks::throw_ifn (!finfo_.active_impl_.expired ());
+        ::libs::utility::checks::throw_if (finfo_.active_impl_.expired ());
         auto impl = finfo_.active_impl_.lock ();
         if (impl)
         {
@@ -62,9 +62,9 @@ Filter::transform_int (syn::TransformInfo& info) -> void
     return;
   }
 
-  syn::IVideoBuf::raw_ptr h16_buf { (*pbuf_)[utils::dbufs::video::consts::offs::hue] };
-  syn::IVideoBuf::raw_ptr s16_buf { (*pbuf_)[utils::dbufs::video::consts::offs::sat] };
-  syn::IVideoBuf::raw_ptr l16_buf { (*pbuf_)[utils::dbufs::video::consts::offs::lit] };
+  syn::IVideoBuf::raw_ptr h16_buf { (*pbuf_)[services::dbufs::video::consts::offs::hue] };
+  syn::IVideoBuf::raw_ptr s16_buf { (*pbuf_)[services::dbufs::video::consts::offs::sat] };
+  syn::IVideoBuf::raw_ptr l16_buf { (*pbuf_)[services::dbufs::video::consts::offs::lit] };
 
   auto impl { finfo_.active_impl_.lock () };
   if (impl)

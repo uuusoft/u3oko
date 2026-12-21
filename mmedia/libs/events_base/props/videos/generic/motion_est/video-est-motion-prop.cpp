@@ -9,7 +9,7 @@
 namespace libs::events_base::props::videos::generic::motion_est
 {
 VideoEstMotionProp::VideoEstMotionProp (const Acessor& pha) :
-  bufs_ ({ EventBufsMotionEst (::utils::dbufs::video::consts::offs::lit, ::utils::dbufs::video::consts::offs::move_est_res) })
+  bufs_ ({ EventBufsMotionEst (::services::dbufs::video::consts::offs::lit, ::services::dbufs::video::consts::offs::move_est_res) })
 {
 }
 
@@ -54,7 +54,7 @@ VideoEstMotionProp::copy_int (const IEvent::craw_ptr src)
   bufs_ = dsrc->bufs_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoEstMotionProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

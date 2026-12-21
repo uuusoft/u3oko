@@ -9,12 +9,12 @@
 
 namespace libs::ilink::appl
 {
-void
-EventPropsForApplication::init ()
+auto
+EventPropsForApplication::init () -> void
 {
   U3_CALL_TRACE_DBG;
   main_appl_properties_ = ::libs::iproperties::helpers::create_event< syn::ApplicationProp > ().first;
-  info_cpu_             = ::libs::iproperties::helpers::create_event< syn::InfoCPUEvent > ().first;
+  hardware_info_        = ::libs::iproperties::helpers::create_event< syn::InfoCPUEvent > ().first;
   module_log_           = ::libs::iproperties::helpers::create_event< syn::PropertyLogModuleEvent > ().first;
   storage_module_       = ::libs::iproperties::helpers::create_event< syn::PropertyStorageModuleEvent > ().first;
 }

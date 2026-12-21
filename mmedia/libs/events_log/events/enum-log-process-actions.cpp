@@ -21,20 +21,26 @@ to_string (const LogProcessActions& val) -> std::string
   case LogProcessActions::unknown:
     return "unknown";
   default:
-    U3_XLOG_ERROR ("unknown LogProcessActions:{}", U3_CAST_UINT32_FORCE (val));
+    U3_XLOG_ERROR ("unknown LogProcessActions:{}", std::to_underlying (val));
     return "unknown LogProcessActions";
   }
 }
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const LogProcessActions& src)
+
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value&    jvs,
+  const LogProcessActions& src) -> void
 {
-  jvs = U3_CAST_UINT32_FORCE (src);
+  jvs = std::to_underlying (src);
 }
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< LogProcessActions >, const ::boost::json::value& jvs) -> LogProcessActions
+tag_invoke (
+  ::boost::json::value_to_tag< LogProcessActions >,
+  const ::boost::json::value& jvs) -> LogProcessActions
 {
   return ::libs::utility::casts::static_cast_helper< LogProcessActions > (::libs::utility::json::get_uint32 (jvs));
 }

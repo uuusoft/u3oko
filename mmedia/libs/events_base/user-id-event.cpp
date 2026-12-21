@@ -90,7 +90,7 @@ UserIdEvent::save_json_int (::boost::json::object& obj) const -> void
 }
 #endif
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 UserIdEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

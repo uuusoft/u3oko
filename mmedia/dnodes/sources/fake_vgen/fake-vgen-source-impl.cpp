@@ -58,26 +58,26 @@ SourceImpl::get_raw_data_int (
   syn::tevents_type*    events) -> void
 {
   U3_CALL_TRACE_DBG;
-  auto& buf { (*bufs)[::utils::dbufs::video::consts::offs::raw] };
+  auto& buf { (*bufs)[::services::dbufs::video::consts::offs::raw] };
   ::libs::utility::checks::throw_if (false == (bool) buf);
 
-  buf->set_flag (::utils::dbufs::BufFlags::empty, true);
+  buf->set_flag (::services::dbufs::BufFlags::empty, true);
 
   boost::posix_time::ptime now_time { boost::posix_time::microsec_clock::universal_time () };
   const auto&              props { srcimpinfo_.capture_props_ };
   const auto               px_format { syn::id_val::device_specific == props->capi_.px_format_ ? syn::id_val::yuy2 : props->capi_.px_format_ };
   const auto               add_conv_support { syn::id_val::y16 == px_format };
 
-  auto alloc_info = ::utils::dbufs::video::AllocParams (
+  auto alloc_info = ::services::dbufs::video::AllocParams (
     props->capi_.width_,
     props->capi_.height_,
     0,
     px_format,
-    utils::dbufs::video::DimChecks::enable);
+    services::dbufs::video::DimChecks::enable);
 
   if (add_conv_support)
   {
-    alloc_info.flags_[::utils::dbufs::BufFlags::convolution_support] = true;
+    alloc_info.flags_[::services::dbufs::BufFlags::convolution_support] = true;
   }
 
   buf->buf_alloc (alloc_info);
@@ -88,14 +88,14 @@ SourceImpl::get_raw_data_int (
   auto& make_func { it_make_func->second };
 
   make_func (
-    buf->get_dim_var (::utils::dbufs::video::Dims::width),
-    buf->get_dim_var (::utils::dbufs::video::Dims::height),
-    buf->get_dim_var (::utils::dbufs::video::Dims::stride),
-    utils::dbufs::video::helpers::get_data (buf.get ()));
+    buf->get_dim_var (::services::dbufs::video::Dims::width),
+    buf->get_dim_var (::services::dbufs::video::Dims::height),
+    buf->get_dim_var (::services::dbufs::video::Dims::stride),
+    services::dbufs::video::helpers::get_data (buf.get ()));
 
   buf->set_mem_var (
-    ::utils::dbufs::MemVars::size_data,
-    static_cast< const syn::mem_var_type > (buf->get_dim_var (syn::Dims::stride) * props->capi_.height_));
+    ::services::dbufs::MemVars::size_data,
+    static_cast< syn::mem_var_type > (buf->get_dim_var (syn::Dims::stride) * props->capi_.height_));
 
   ++indx_bcomp_;
   ++frame_counter_;
@@ -121,10 +121,10 @@ auto
 SourceImpl::update_source_info_int (const syn::SourceImplInfo& info) -> void
 {
   const auto& px_format { srcimpinfo_.capture_props_->capi_.px_format_ };
-  U3_CALL_TRACE_INFO ("update format:{}", ::libs::utility::uids::helpers::get_readable_name (px_format));
+  U3_CALL_TRACE_INFO ("update format:{}", ::libs::utility::uids::get_readable_name (px_format));
   ::libs::utility::checks::test (
     !gen_funcs_[px_format],
-    U3_FORMAT ("try use unsupported format fake camera:{}", ::libs::utility::uids::helpers::get_readable_name (px_format)));
+    U3_FORMAT ("try use unsupported format fake camera:{}", ::libs::utility::uids::get_readable_name (px_format)));
 }
 
 

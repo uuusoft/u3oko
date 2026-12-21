@@ -68,7 +68,7 @@ OpsStatusEvent::save_json_int (::boost::json::object& jsn) const
 {
   super::save_json_int (jsn);
 
-  jsn["ops_status"]    = U3_CAST_INT32_FORCE (ops_status_);
+  jsn["ops_status"]    = std::to_underlying (ops_status_);
   jsn["ops_json_info"] = ops_json_info_;
   // jsn["ops_json_info"]  = ::boost::json::serialize(ops_json_info_);
 }
@@ -84,7 +84,7 @@ OpsStatusEvent::copy_int (const IEvent::craw_ptr src)
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 OpsStatusEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

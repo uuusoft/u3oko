@@ -9,7 +9,7 @@
 #include "gen-vgen-filter-dll.hpp"
 
 #include <algorithm>
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::sources::gen_vgen
 {
@@ -142,8 +142,8 @@ Filter::thread_func_impl (std::uint32_t indx_thread) -> void
     auto gnew_buf { pdriver2buf_impl->create (0) };
     auto gnew_codec_buf { pdriver2buf_impl->create (0) };
 
-    (*new_bufs)[::utils::dbufs::video::consts::offs::raw]  = gnew_buf;
-    (*new_bufs)[::utils::dbufs::video::consts::offs::mjpg] = gnew_codec_buf;
+    (*new_bufs)[::services::dbufs::video::consts::offs::raw]  = gnew_buf;
+    (*new_bufs)[::services::dbufs::video::consts::offs::mjpg] = gnew_codec_buf;
 
     gnew_buf->flush ();
     gnew_codec_buf->flush ();
@@ -154,7 +154,7 @@ Filter::thread_func_impl (std::uint32_t indx_thread) -> void
       for (auto& new_buf : (*new_bufs))
       {
         //  достаточно любого непустого буфера внутри метабуфера, чтобы произвести передачу всей структуры дальше.
-        if (new_buf.second && !new_buf.second->get_flag (utils::dbufs::BufFlags::empty))
+        if (new_buf.second && !new_buf.second->get_flag (services::dbufs::BufFlags::empty))
         {
           frame_loaded = true;
           break;

@@ -36,7 +36,7 @@ class IEvents
   /// \return     выходное событие или null, если преобразование невозможно
   virtual auto dcast (IEvent::craw_ptr, const hid_type&) -> const void* = 0;
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
   /// Функция преобразования события в xml, внтури базового модуля
   /// \param[in]  src  входное событие
   /// \param[in]  xml   строка xml в формате boost::serialization

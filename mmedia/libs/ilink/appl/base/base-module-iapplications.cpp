@@ -38,15 +38,26 @@ BaseModule::init_appl_data_int () -> void
 auto
 BaseModule::init_proxys_int () -> void
 {
-  ::libs::utility::checks::throw_ifn (all2mem_ = syn::BlockMemAllocatorProxy::instance (paths_->get_path (syn::Paths::bins)), "null all2mem");
-  ::libs::utility::checks::throw_ifn (all2buf_ = syn::BufAllocatorProxy::instance (paths_->get_path (syn::Paths::bins)), "null all2buf");
-  ::libs::utility::checks::throw_ifn (all2optim_ = ::libs::proxy::IOptimProxy::instance (paths_->get_path (syn::Paths::bins)), "null all2optim");
-  ::libs::utility::checks::throw_ifn (all2events_ = ::libs::proxy::IEventsProxy::instance (paths_->get_path (syn::Paths::bins)), "null all2events");
+  ::libs::utility::checks::throw_ifn (
+    all2mem_ = syn::BlockMemAllocatorProxy::instance (paths_->get_path (syn::Paths::bins)),
+    "null all2mem");
+
+  ::libs::utility::checks::throw_ifn (
+    all2buf_ = syn::BufAllocatorProxy::instance (paths_->get_path (syn::Paths::bins)),
+    "null all2buf");
+
+  ::libs::utility::checks::throw_ifn (
+    all2optim_ = ::libs::proxy::IOptimProxy::instance (paths_->get_path (syn::Paths::bins), "vdd_doptim", "create_impl_vdd_doptim"),
+    "null all2optim");
+
+  ::libs::utility::checks::throw_ifn (
+    all2events_ = ::libs::proxy::IEventsProxy::instance (paths_->get_path (syn::Paths::bins), "vdd_devents", "create_impl_vdd_devents"),
+    "null all2events");
 
   {
-    auto orinfo { ::libs::iproperties::helpers::cast_prop_demons () };
+    auto                            orinfo { ::libs::iproperties::helpers::cast_prop_demons () };
+    syn::ISharedProperty::lock_type lock { orinfo->get_sync () };
 
-    syn::ISharedProperty::lock_type lock (orinfo->get_sync ());
     orinfo->set_bufs_lockfree (all2buf_);
     orinfo->set_mem_lockfree (all2mem_);
     orinfo->set_optim_lockfree (all2optim_);

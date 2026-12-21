@@ -7,8 +7,8 @@
 
 namespace libs::events_base::props::videos::noises::time::ext::consts
 {
-inline constexpr std::uint32_t min_count_bufs = 3;    //< Минимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
-inline constexpr std::uint32_t max_count_bufs = 31;   //< Максимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
+inline constexpr std::uint32_t min_count_bufs { 3 };    //< Минимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
+inline constexpr std::uint32_t max_count_bufs { 31 };   //< Максимальное количество буферов во временной области, которое может быть использовано для медианной фильтрации
 }   // namespace libs::events_base::props::videos::noises::time::ext::consts
 
 
@@ -26,8 +26,8 @@ enum class Sortings : std::uint32_t
   unknown           = 0xFF    //< Не определенно для общности
 };
 
-auto     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sortings& src) -> void;
-Sortings tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const Sortings&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value&) -> Sortings;
 
 /// Свойства фильтрации во временной области
 class MedianTimeFilterProp final : virtual public events_base::Event
@@ -56,12 +56,12 @@ class MedianTimeFilterProp final : virtual public events_base::Event
     return ret;
   }
 
-  std::uint32_t                count_bufs_ { 3 };                                                       //< Количество буферов медианной фильтрации
-  std::uint32_t                rang_ { 2 };                                                             //< Ранг выбираемого числа из отсортированной последовательности 0 <= rang < count_bufs_
-  bool                         motion_detect_ { false };                                                //< Флаг учета движения в кадре при фильтрации
-  Sortings                     sort_type_ { Sortings::usual };                                          //< Тип сортировки
-  syn::persistent_off_buf_type indx_diff_buf_ { utils::dbufs::video::consts::offs::move_detect_res };   //<
-  bool                         use_diff_buf_ { false };                                                 //<
+  std::uint32_t                count_bufs_ { 3 };                                                          //< Количество буферов медианной фильтрации
+  std::uint32_t                rang_ { 2 };                                                                //< Ранг выбираемого числа из отсортированной последовательности 0 <= rang < count_bufs_
+  bool                         motion_detect_ { false };                                                   //< Флаг учета движения в кадре при фильтрации
+  Sortings                     sort_type_ { Sortings::usual };                                             //< Тип сортировки
+  syn::persistent_off_buf_type indx_diff_buf_ { services::dbufs::video::consts::offs::move_detect_res };   //<
+  bool                         use_diff_buf_ { false };                                                    //<
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)

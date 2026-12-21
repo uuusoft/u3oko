@@ -24,6 +24,6 @@ enum class Convs : std::uint32_t
   unknown   = 0xFF    //< unknown
 };
 
-auto  tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Convs& src) -> void;
-Convs tag_invoke (::boost::json::value_to_tag< Convs >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const Convs&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< Convs >, const ::boost::json::value&) -> Convs;
 }   // namespace libs::events_base::props::videos::generic::convolution

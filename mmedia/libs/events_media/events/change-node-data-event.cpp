@@ -39,8 +39,8 @@ ChangeNodeDataEvent::get_node () const -> const ChangeNodeDataEvent::id_node_gra
 }
 
 
-void
-ChangeNodeDataEvent::set_node (const id_node_graph_type& node)
+auto
+ChangeNodeDataEvent::set_node (const id_node_graph_type& node) -> void
 {
   id_node_ = node;
 }
@@ -53,8 +53,8 @@ ChangeNodeDataEvent::get_action () const -> GraphNodeActions
 }
 
 
-void
-ChangeNodeDataEvent::set_action (const GraphNodeActions& action)
+auto
+ChangeNodeDataEvent::set_action (const GraphNodeActions& action) -> void
 {
   action_ = action;
 }
@@ -67,8 +67,8 @@ ChangeNodeDataEvent::get_events () const -> const ChangeNodeDataEvent::events_li
 }
 
 
-void
-ChangeNodeDataEvent::set_events (const ChangeNodeDataEvent::events_list_type& events)
+auto
+ChangeNodeDataEvent::set_events (const ChangeNodeDataEvent::events_list_type& events) -> void
 {
   events_ = events;
 }
@@ -117,13 +117,13 @@ ChangeNodeDataEvent::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-ChangeNodeDataEvent::save_json_int (::boost::json::object& obj) const
+auto
+ChangeNodeDataEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
   obj["id_node"]            = ::boost::json::value_from (id_node_);
-  obj["graph_node_actions"] = U3_CAST_UINT32_FORCE (action_);
+  obj["graph_node_actions"] = std::to_underlying (action_);
 
   auto& events = obj["events"].emplace_array ();
   for (const auto& event : events_)
@@ -135,8 +135,8 @@ ChangeNodeDataEvent::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-ChangeNodeDataEvent::copy_int (const IEvent::craw_ptr src)
+auto
+ChangeNodeDataEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< ChangeNodeDataEvent > (src);
   super::copy_int (src);
@@ -146,10 +146,10 @@ ChangeNodeDataEvent::copy_int (const IEvent::craw_ptr src)
   events_  = dsrc->events_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-ChangeNodeDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+ChangeNodeDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_mediaoeventsoBaseNodesDataEvent", super);
   arh& BOOST_SERIALIZATION_NVP (id_node_);

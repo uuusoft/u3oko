@@ -11,10 +11,7 @@ template< typename TTypeGDI = HRGN >
 class GuardeGDI final
 {
   public:
-  GuardeGDI () :
-    handle_ (0)
-  {
-  }
+  GuardeGDI () = default;
 
   ~GuardeGDI ()
   {
@@ -27,26 +24,25 @@ class GuardeGDI final
     return handle_;
   }
 
-  void
-  free_handle ()
+  auto
+  free_handle () -> void
   {
     if (!is_valid ())
     {
       return;
     }
-
     ::libs::utility::platforms::win32::safe_delete_gdi_object (handle_);
     handle_ = 0;
   }
 
-  bool
-  is_valid ()
+  auto
+  is_valid () -> bool
   {
     return (0 != handle_) ? true : false;
   }
 
-  TTypeGDI&
-  operator= (const TTypeGDI& handle)
+  auto
+  operator= (const TTypeGDI& handle) -> TTypeGDI&
   {
     free_handle ();
     handle_ = handle;
@@ -54,7 +50,7 @@ class GuardeGDI final
   }
 
   private:
-  TTypeGDI handle_;   //<
+  TTypeGDI handle_ { 0 };   //<
 
   GuardeGDI (const GuardeGDI&) = delete;
 };

@@ -8,11 +8,11 @@
 
 namespace libs::properties::consts::keys
 {
-using key_property_type            = std::string_view;
-using persistent_key_property_type = std::string;
+using key_type            = std::string_view;
+using persistent_key_type = std::string;
 
-inline constexpr std::string_view shared_os_property { "shared_os_property" };       //< Идентификатор свойств ОС
-inline constexpr std::string_view specific_os_property { "specific_os_property" };   //< Идентификатор свойств ОС специфичных для каждой из них
-inline constexpr std::string_view links_property { "links_property" };               //< Идентификатор свойств связей между подсистемами
-inline constexpr std::string_view demons_property { "demons_property" };             //< Идентификатор свойств интерфейсов различных сервисов (памяти, оптимизации etc)
+inline constexpr std::string_view general { "properties-general-os" };     //< Идентификатор свойств ОС
+inline constexpr std::string_view specific { "properties-specific-os" };   //< Идентификатор свойств ОС специфичных для каждой из них
+inline constexpr std::string_view connects { "properties-connects" };      //< Идентификатор свойств связей между подсистемами
+inline constexpr std::string_view demons { "properties-demons" };          //< Идентификатор свойств интерфейсов различных сервисов (памяти, оптимизации etc)
 }   // namespace libs::properties::consts::keys

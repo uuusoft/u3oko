@@ -9,9 +9,9 @@
 namespace libs::iproperties::helpers
 {
 inline auto
-get_storage () -> ::libs::properties::ISharedPropertyStorage::raw_ptr
+get_storage () -> ::libs::properties::ISharedStorage::raw_ptr
 {
-  auto proxy { ::libs::iproperties::SharedPropertyStorageProxy::instance () };
+  auto proxy { ::libs::iproperties::SharedStorageProxy::instance () };
   ::libs::utility::checks::throw_if (nullptr == proxy);
   auto impl { proxy->impl () };
   ::libs::utility::checks::throw_if (false == (bool) impl);
@@ -46,11 +46,11 @@ get_prop (const std::string_view id) -> ::libs::properties::ISharedProperty::raw
 inline auto
 get_shared_prop_os () -> vers::system::ISystemProperty::raw_ptr
 {
-  U3_XLOG_DBG ("get_shared_prop_os:{}", ::libs::properties::consts::keys::shared_os_property);
-  auto rprop { get_prop (::libs::properties::consts::keys::shared_os_property) };
+  U3_XLOG_DBG ("get_shared_prop_os:{}", ::libs::properties::consts::keys::general);
+  auto rprop { get_prop (::libs::properties::consts::keys::general) };
   ::libs::utility::checks::throw_if (nullptr == rprop);
   void* ret { rprop->cast2top () };
-  ::libs::utility::checks::throw_if (nullptr == ret, U3_FORMAT ("{}", ::libs::properties::consts::keys::shared_os_property));
+  ::libs::utility::checks::throw_if (nullptr == ret, U3_FORMAT ("{}", ::libs::properties::consts::keys::general));
   return ::libs::utility::casts::reinterpret_cast_helper< vers::system::ISystemProperty::raw_ptr > (ret);
 }
 
@@ -58,7 +58,7 @@ get_shared_prop_os () -> vers::system::ISystemProperty::raw_ptr
 inline auto
 get_spec_prop_os () -> void*
 {
-  ::libs::properties::ISharedProperty::raw_ptr rprop = get_prop (::libs::properties::consts::keys::specific_os_property);
+  ::libs::properties::ISharedProperty::raw_ptr rprop = get_prop (::libs::properties::consts::keys::specific);
   ::libs::utility::checks::throw_if (nullptr == rprop);
   void* ret { rprop->cast2top () };
   ::libs::utility::checks::throw_if (nullptr == ret);
@@ -69,21 +69,20 @@ get_spec_prop_os () -> void*
 inline auto
 check_prop_links () -> bool
 {
-  if (!check_prop (::libs::properties::consts::keys::links_property))
+  if (!check_prop (::libs::properties::consts::keys::connects))
   {
     return false;
   }
-  ::libs::properties::ISharedProperty::raw_ptr rprop = get_prop (::libs::properties::consts::keys::links_property);
+  ::libs::properties::ISharedProperty::raw_ptr rprop { get_prop (::libs::properties::consts::keys::connects) };
   ::libs::utility::checks::throw_if (nullptr == rprop);
-  void* ret { rprop->cast2top () };
-  return ret ? true : false;
+  return rprop->cast2top () ? true : false;
 }
 
 
 inline auto
 get_prop_links () -> ::libs::properties::vers::links::ILinksProperty::raw_ptr
 {
-  auto rprop { get_prop (::libs::properties::consts::keys::links_property) };
+  auto rprop { get_prop (::libs::properties::consts::keys::connects) };
   ::libs::utility::checks::throw_if (nullptr == rprop);
   void* ret { rprop->cast2top () };
   ::libs::utility::checks::throw_if (nullptr == ret);
@@ -94,7 +93,7 @@ get_prop_links () -> ::libs::properties::vers::links::ILinksProperty::raw_ptr
 inline auto
 get_prop_demons () -> void*
 {
-  ::libs::properties::ISharedProperty::raw_ptr rprop = get_prop (::libs::properties::consts::keys::demons_property);
+  ::libs::properties::ISharedProperty::raw_ptr rprop = get_prop (::libs::properties::consts::keys::demons);
   ::libs::utility::checks::throw_if (nullptr == rprop);
   void* ret { rprop->cast2top () };
   ::libs::utility::checks::throw_if (nullptr == ret);

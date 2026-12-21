@@ -9,7 +9,7 @@
 #include "mmedia/libs/utility/thread/generic-thread-func.hpp"
 #include "gen-vgen-info-filter-dll.hpp"
 #include "gen-vgen-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::sources::gen_vgen
 {
@@ -26,7 +26,7 @@ Filter::load_int (
   auto ibuf { pdemons->get_bufs_lockfree ()->impl () };
   auto ioptim { pdemons->get_optim_lockfree ()->impl () };
 
-  flip_y_     = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CFlipYAlg::val_key));
+  flip_y_     = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CFlipYAlg::val_key));
   finfo_.buf_ = ibuf->create (0);
   finfo_.capture_fps_.set_fps (U3_CAST_FLOAT (finfo_.capture_props_->capi_.fps_));
 

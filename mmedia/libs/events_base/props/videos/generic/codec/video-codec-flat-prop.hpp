@@ -11,13 +11,13 @@ namespace libs::events_base::props::videos::generic::codec
 /// Может использоваться как POD тип, для бинарного сохранения/восстановления/передачи между различными платформами
 struct VideoCodecFlatProp final {
   explicit VideoCodecFlatProp (
-    const libs::utility::uids::minor::id_val& = libs::utility::uids::minor::id_val::unknown,
-    const CodecModes&                         = CodecModes::coder,
-    std::uint32_t                             = 50,
-    float                                     = 8.0F,
-    std::uint32_t                             = 500,
-    float                                     = 8.0F,
-    bool                                      = false);
+    const syn::id_val& = syn::id_val::unknown,
+    const CodecModes&  = CodecModes::coder,
+    std::uint32_t      = 50,
+    float              = 8.0F,
+    std::uint32_t      = 500,
+    float              = 8.0F,
+    bool               = false);
 
   VideoCodecFlatProp (const VideoCodecFlatProp& op);
   const VideoCodecFlatProp& operator= (const VideoCodecFlatProp& op);
@@ -25,14 +25,14 @@ struct VideoCodecFlatProp final {
   void correct ();
   void reset ();
 
-  std::uint16_t                      size_ { sizeof (VideoCodecFlatProp) };                     //< Текущий размер данной структуры, требуется для идентификации версии
-  libs::utility::uids::minor::id_val format_ { libs::utility::uids::minor::id_val::unknown };   //<
-  CodecModes                         type_ { CodecModes::coder };                               //< Режим работы (кодер/декодер)
-  std::uint32_t                      quality_ { 50 };                                           //< Качество сжатия от 1 до 100
-  float                              max_percent_pframe_ { 8.0F };                              //< Максимальный процент обновляея экрана, при котором будет генерироваться P-frame
-  std::uint32_t                      max_period_kframe_ { 500 };                                //< Максимальный период ключевых кадров
-  float                              percent_block_ { 8.0F };                                   //<
-  bool                               nocolor_ { false };                                        //< Флаг, отбрасывать цвет, даже если он есть в исходном изображении (сжатом/несжатом)
+  std::uint16_t size_ { sizeof (VideoCodecFlatProp) };   //< Текущий размер данной структуры, требуется для идентификации версии
+  syn::id_val   format_ { syn::id_val::unknown };        //<
+  CodecModes    type_ { CodecModes::coder };             //< Режим работы (кодер/декодер)
+  std::uint32_t quality_ { 50 };                         //< Качество сжатия от 1 до 100
+  float         max_percent_pframe_ { 8.0F };            //< Максимальный процент обновляея экрана, при котором будет генерироваться P-frame
+  std::uint32_t max_period_kframe_ { 500 };              //< Максимальный период ключевых кадров
+  float         percent_block_ { 8.0F };                 //<
+  bool          nocolor_ { false };                      //< Флаг, отбрасывать цвет, даже если он есть в исходном изображении (сжатом/несжатом)
 };
 
 auto to_string (const VideoCodecFlatProp&) -> std::string;

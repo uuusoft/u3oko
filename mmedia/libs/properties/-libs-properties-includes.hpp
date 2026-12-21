@@ -8,7 +8,7 @@ file        -libs-properties-includes.hpp
 #include "consts/-libs-properties-keys.hpp"
 
 #include "ishared-property.hpp"
-#include "ishared-property-storage.hpp"
+#include "ishared-storage.hpp"
 
 #include "vers/links/links-application.hpp"
 #include "vers/links/ilinks-property.hpp"

@@ -11,48 +11,55 @@
 #include "mmedia/libs/icore/-libs-icore-includes.hpp"
 #include "icore-proxy.hpp"
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vcodec_gen () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vcd_all2hsl () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vcd_all2rgb () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+namespace loc_syn
+{
+using IFilter               = ::libs::icore::impl::base::obj::dll::IFilter;
+using create_impl_func_type = ::libs::icore::impl::base::obj::dll::create_impl_func_type;
+}   // namespace loc_syn
+
+
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vcodec_gen () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vcd_all2hsl () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vcd_all2rgb () -> ::loc_syn::IFilter*;
 
 #if (U3_LIBS_ENABLE_DETECT_FACE_VDD == 1)
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_detect_face () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_detect_face () -> ::loc_syn::IFilter*;
 #endif
 
 #if (U3_LIBS_ENABLE_VDETECT1_VDD == 1)
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_detect_move () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_detect_move () -> ::loc_syn::IFilter*;
 #endif
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vfn_freq_domain () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vfn_freq_domain () -> ::loc_syn::IFilter*;
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vfn_space () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vfn_time () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_base_id () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_conv3_11 () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_diff () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_mops () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vfn_space () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vfn_time () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_base_id () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_conv3_11 () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_diff () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_mops () -> ::loc_syn::IFilter*;
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vsa_fixed () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vsa_flow () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vsa_fixed () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vsa_flow () -> ::loc_syn::IFilter*;
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vsd_gen_vgen () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vcorrect () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vsd_gen_vgen () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vcorrect () -> ::loc_syn::IFilter*;
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vgradient () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vhistogram () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vmatrix () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vsharper () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vtexter () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vut_vec2image () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vgradient () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vhistogram () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vmatrix () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vsharper () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdd_vtexter () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vut_vec2image () -> ::loc_syn::IFilter*;
 
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vts_video_sender () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdm_mix_multiplier () -> ::libs::icore::impl::base::obj::dll::IFilter*;
-extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_motion () -> ::libs::icore::impl::base::obj::dll::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vts_video_sender () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vdm_mix_multiplier () -> ::loc_syn::IFilter*;
+extern "C" BOOST_SYMBOL_EXPORT auto create_impl_vgd_vgen_motion () -> ::loc_syn::IFilter*;
 
 namespace libs::proxy
 {
 auto
-get_create_data_path_module_func (const std::string& plib_id) -> std::function< libs::icore::impl::base::obj::dll::create_impl_func_type >
+get_create_data_path_module_func (const std::string& plib_id) -> std::function< ::loc_syn::create_impl_func_type >
 {
   const auto lib_id = libs::utility::dlls::undecorate_dll_name (plib_id);
 
@@ -154,12 +161,22 @@ get_create_data_path_module_func (const std::string& plib_id) -> std::function< 
     return create_impl_vdd_vgradient;
   }
 #endif
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   if (lib_id == "vdd_vhistogram")
   {
     return create_impl_vdd_vhistogram;
   }
+#if (U3_LIBS_ENABLE_VEC2IMAGE_VUT == 1)
+  if (lib_id == "vut_vec2image")
+  {
+    return create_impl_vut_vec2image;
+  }
+#endif
+  if (lib_id == "vgd_vgen_motion")
+  {
+    return create_impl_vgd_vgen_motion;
+  }
 
+#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   if (lib_id == "vdd_vmatrix")
   {
     return create_impl_vdd_vmatrix;
@@ -175,17 +192,7 @@ get_create_data_path_module_func (const std::string& plib_id) -> std::function< 
     return create_impl_vdd_vtexter;
   }
 #endif
-#if (U3_LIBS_ENABLE_VEC2IMAGE_VUT == 1)
-  if (lib_id == "vut_vec2image")
-  {
-    return create_impl_vut_vec2image;
-  }
-#endif
-  if (lib_id == "vgd_vgen_motion")
-  {
-    return create_impl_vgd_vgen_motion;
-  }
 
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("find create module funct {} {}", lib_id, plib_id));
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("create-module-func {} {} not found", lib_id, plib_id));
 }
 }   // namespace libs::proxy

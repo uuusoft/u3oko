@@ -7,8 +7,8 @@
 
 namespace libs::events_base::props::videos::generic::morph::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events_base::props::videos::generic::morph::syn
 
 
@@ -37,8 +37,8 @@ struct MorphOperationParams final {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto                 tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const MorphOperationParams& src) -> void;
-MorphOperationParams tag_invoke (::boost::json::value_to_tag< MorphOperationParams >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const MorphOperationParams&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< MorphOperationParams >, const ::boost::json::value&) -> MorphOperationParams;
 }   // namespace libs::events_base::props::videos::generic::morph
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::generic::morph::MorphOperationParams);

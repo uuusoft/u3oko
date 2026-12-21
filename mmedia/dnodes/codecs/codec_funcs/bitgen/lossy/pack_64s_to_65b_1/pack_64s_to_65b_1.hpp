@@ -25,8 +25,6 @@ class CObj : public IBitGen
   protected:
   void forward_int (const void*, const std::uint32_t, void*, std::uint32_t&) override;
   void backward_int (const void*, const std::uint32_t, void*, std::uint32_t&) override;
-  // auto forward_int (const void*, const std::uint32_t, void*, std::uint32_t&) -> void override;
-  // auto backward_int (const void*, const std::uint32_t, void*, std::uint32_t&) -> void override;
   auto get_granularity_int () const -> std::uint32_t override;
   auto get_id_int () const -> const std::string& override;
   auto get_max_size_int (const std::uint32_t) const -> std::uint32_t override;

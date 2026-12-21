@@ -6,7 +6,7 @@
 #include "-vgen-diff-includes-int.hpp"
 #include "vgen-diff-info-filter-dll.hpp"
 #include "vgen-diff-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::gens::vgen_diff
 {

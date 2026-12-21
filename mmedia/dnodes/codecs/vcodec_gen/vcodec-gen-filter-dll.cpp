@@ -5,7 +5,7 @@
 */
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "-vcodec-gen-includes-int.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 #include "vcodec-gen-filter-dll.hpp"
 
 namespace dnodes::codecs::vcodec_gen
@@ -35,7 +35,7 @@ Filter::load_int (
 
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  flip_y_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CFlipYAlg::val_key));
+  flip_y_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CFlipYAlg::val_key));
   sync_props2int ();
 }
 
@@ -67,7 +67,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
   }
   catch (U3_MARK_UNUSED boost::exception& excpt)
   {
-    U3_LOG_DATA_EXCEPT ("{}", boost::diagnostic_information (excpt));
+    U3_LOG_DATA_EXCEPT ("boost what:{}", boost::diagnostic_information (excpt));
   }
   catch (std::exception& excpt)
   {
@@ -158,7 +158,7 @@ Filter::prepare_process_frame (syn::TransformInfo& info) -> bool
     return false;
   }
   //  Проверяем на необходимость производить действие над входным буфером.
-  if (!sbuf || sbuf->get_flag (::utils::dbufs::BufFlags::empty))
+  if (!sbuf || sbuf->get_flag (::services::dbufs::BufFlags::empty))
   {
     return false;
   }
@@ -169,7 +169,7 @@ Filter::prepare_process_frame (syn::TransformInfo& info) -> bool
     return false;
   }
 
-  const auto dst_empty { dbuf->get_flag (::utils::dbufs::BufFlags::empty) };
+  const auto dst_empty { dbuf->get_flag (::services::dbufs::BufFlags::empty) };
   switch (finfo_.rprops_->write_codec_strategy_)
   {
   case syn::Writes::write_if_empty: {
@@ -190,14 +190,15 @@ Filter::prepare_process_frame (syn::TransformInfo& info) -> bool
     break;
   }
   default: {
-    U3_LOG_DATA_WRN ("unknown write strategy:{}", U3_CAST_UINT32_FORCE (finfo_.rprops_->write_codec_strategy_));
+    U3_LOG_DATA_WRN ("unknown write strategy:{}", std::to_underlying (finfo_.rprops_->write_codec_strategy_));
     break;
   }
   }
 
   if (decode)
   {
-    const auto* head { ::libs::utility::casts::reinterpret_cast_helper< const syn::HeaderIFrame* > (utils::dbufs::video::helpers::get_const_data (sbuf)) };
+    auto*       rhead { services::dbufs::video::helpers::get_const_data (sbuf) };
+    const auto* head { ::libs::utility::casts::reinterpret_cast_helper< const syn::HeaderIFrame* > (rhead) };
     if (!head || !head->check ())
     {
       U3_LOG_DATA_WRN ("invalid source buf for decode, skip");
@@ -244,7 +245,7 @@ Filter::process_frame (syn::TransformInfo& info) -> void
     {
       U3_LOG_DATA_DBG ("debug->copy frame for send to storage");
       const syn::IVideoBuf::raw_ptr in_buf  = (*pbuf_)[finfo_.rprops_->bufs_.indx_dbuf_];
-      const syn::IVideoBuf::raw_ptr out_buf = (*pbuf_)[::utils::dbufs::video::consts::offs::storage];
+      const syn::IVideoBuf::raw_ptr out_buf = (*pbuf_)[::services::dbufs::video::consts::offs::storage];
       out_buf->clone (in_buf, 100.0F);
     }
 #endif

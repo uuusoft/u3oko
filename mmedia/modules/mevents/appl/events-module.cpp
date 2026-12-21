@@ -36,7 +36,7 @@ EventsModule::EventsModule ()
 }
 
 
-EventsModule::~EventsModule ()
+EventsModule::~EventsModule () noexcept
 {
   try
   {

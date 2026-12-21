@@ -12,7 +12,7 @@ namespace libs::events_base::props::videos::noises::time::ext
 auto
 str2sort (const std::string& val) -> Sortings
 {
-  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > val2val = {
+  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals {
     { "default", Sortings::usual },
     { "adaptive", Sortings::adaptive },
     { "skip", Sortings::skip },
@@ -22,11 +22,11 @@ str2sort (const std::string& val) -> Sortings
     { "unknown", Sortings::unknown }
   };
 
-  auto finger = val2val.find (val);
-  if (val2val.end () == finger)
+  auto finger = vals.find (val);
+  if (vals.end () == finger)
   {
     ::libs::utility::checks::mark (U3_FORMAT ("failed find sorting type by name {}", val));
-    finger = val2val.find ("default");
+    finger = vals.find ("default");
   }
   return finger->second;
 }
@@ -51,8 +51,8 @@ MedianTimeFilterProp::clone_int (const ::libs::events::Deeps& deep) const -> ::l
 }
 
 
-void
-MedianTimeFilterProp::self_correct_int ()
+auto
+MedianTimeFilterProp::self_correct_int () -> void
 {
   count_bufs_ = count_bufs_ / 2 * 2 + 1;   // гарантируем нечетность.
   count_bufs_ = ::libs::utility::utils::check_bounds (count_bufs_, consts::min_count_bufs, consts::max_count_bufs);
@@ -60,8 +60,8 @@ MedianTimeFilterProp::self_correct_int ()
 }
 
 
-void
-MedianTimeFilterProp::load_json_int (const ::boost::json::object& obj)
+auto
+MedianTimeFilterProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -74,8 +74,8 @@ MedianTimeFilterProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-MedianTimeFilterProp::save_json_int (::boost::json::object& obj) const
+auto
+MedianTimeFilterProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -88,8 +88,8 @@ MedianTimeFilterProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-MedianTimeFilterProp::copy_int (const IEvent::craw_ptr src)
+auto
+MedianTimeFilterProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< MedianTimeFilterProp > (src);
   super::copy_int (src);
@@ -103,7 +103,7 @@ MedianTimeFilterProp::copy_int (const IEvent::craw_ptr src)
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 MedianTimeFilterProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -120,15 +120,20 @@ MedianTimeFilterProp::serialize (Archive& arh, const std::uint32_t /* file_versi
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sortings& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value& jvs,
+  const Sortings&       src) -> void
 {
-  jvs = U3_CAST_UINT32_FORCE (src);
+  jvs = std::to_underlying (src);
 }
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value& jvs) -> Sortings
+tag_invoke (
+  ::boost::json::value_to_tag< Sortings >,
+  const ::boost::json::value& jvs) -> Sortings
 {
   return ::libs::utility::casts::static_cast_helper< Sortings > (::libs::utility::json::get_uint32 (jvs));
 }

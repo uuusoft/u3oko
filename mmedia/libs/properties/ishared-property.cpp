@@ -11,7 +11,7 @@ namespace libs::properties
 auto
 ISharedProperty::self_test () const -> bool
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   return self_test_int ();
 }
 

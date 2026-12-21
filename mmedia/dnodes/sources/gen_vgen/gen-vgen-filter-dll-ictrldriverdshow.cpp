@@ -7,7 +7,7 @@
 #include "-gen-vgen-includes-int.hpp"
 #include "gen-vgen-info-filter-dll.hpp"
 #include "gen-vgen-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::sources::gen_vgen
 {

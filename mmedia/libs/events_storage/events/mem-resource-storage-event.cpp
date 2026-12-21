@@ -87,7 +87,7 @@ MemResourceStorageEvent::copy_int (const IEvent::craw_ptr src)
   request_for_transmit_ = dsrc->request_for_transmit_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 MemResourceStorageEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

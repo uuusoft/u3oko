@@ -15,7 +15,6 @@ extern "C" BOOST_SYMBOL_EXPORT auto
 create_impl_appl_u3oko () -> ::libs::link::appl::IApplication::raw_ptr
 {
   std::scoped_lock lock (g_sinc);
-
   if (!g_appl)
   {
     g_appl = new ::appls::u3oko::appl::U3OkoAppl;
@@ -28,7 +27,7 @@ create_impl_appl_u3oko () -> ::libs::link::appl::IApplication::raw_ptr
 extern "C" BOOST_SYMBOL_EXPORT auto
 delete_impl_appl_u3oko (::libs::link::appl::IApplication::raw_ptr appl) -> void
 {
-  std::scoped_lock (g_sinc);
+  std::scoped_lock lock (g_sinc);
   ::libs::utility::checks::assert_soft (appl);
   ::libs::utility::checks::assert_soft (appl == g_appl);
   ::libs::utility::checks::assert_soft (g_appl);

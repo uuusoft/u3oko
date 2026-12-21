@@ -11,7 +11,7 @@ namespace libs::events_base::props::videos::noises::space::ext
 auto
 to_string (const Sortings& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< Sortings, const std::string > val2val = {
+  static const boost::unordered_flat_map< Sortings, const std::string > vals {
     { Sortings::usual, "usual" },
     { Sortings::adaptive, "adaptive" },
     { Sortings::skip, "skip" },
@@ -22,11 +22,11 @@ to_string (const Sortings& val) -> const std::string&
     { Sortings::unknown, "unknown" }
   };
 
-  auto finger = val2val.find (val);
-  if (val2val.end () == finger)
+  auto finger = vals.find (val);
+  if (vals.end () == finger)
   {
     ::libs::utility::checks::mark ("failed find name sorting type");
-    finger = val2val.find (Sortings::usual);
+    finger = vals.find (Sortings::usual);
   }
   return finger->second;
 }
@@ -35,7 +35,7 @@ to_string (const Sortings& val) -> const std::string&
 auto
 str2sort (const std::string& str) -> Sortings
 {
-  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > str2sort = {
+  static const boost::unordered_flat_map< std::string, const Sortings, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals {
     { "usual", Sortings::usual },
     { "adaptive", Sortings::adaptive },
     { "skip", Sortings::skip },
@@ -46,11 +46,11 @@ str2sort (const std::string& str) -> Sortings
     { "unknown", Sortings::unknown }
   };
 
-  auto finger = str2sort.find (str);
-  if (str2sort.end () == finger)
+  auto finger { vals.find (str) };
+  if (vals.end () == finger)
   {
     ::libs::utility::checks::mark (U3_FORMAT ("failed find sorting type by name {}", str));
-    finger = str2sort.find ("default");
+    finger = vals.find ("default");
   }
   return finger->second;
 }
@@ -68,8 +68,8 @@ MedianSpaceFilterProp::get_mid_int () const -> const ::libs::events::IEvent::hid
 }
 
 
-void
-MedianSpaceFilterProp::self_correct_int ()
+auto
+MedianSpaceFilterProp::self_correct_int () -> void
 {
   size_core_      = ::libs::utility::utils::check_bounds (size_core_, consts::min_size_core, consts::max_size_core);
   dim_core_       = ::libs::utility::utils::check_bounds (dim_core_, consts::min_dim_core, consts::max_dim_core);
@@ -86,8 +86,8 @@ MedianSpaceFilterProp::clone_int (const ::libs::events::Deeps& deep) const -> ::
 }
 
 
-void
-MedianSpaceFilterProp::load_json_int (const ::boost::json::object& obj)
+auto
+MedianSpaceFilterProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -102,8 +102,8 @@ MedianSpaceFilterProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-MedianSpaceFilterProp::save_json_int (::boost::json::object& obj) const
+auto
+MedianSpaceFilterProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -118,8 +118,8 @@ MedianSpaceFilterProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-MedianSpaceFilterProp::copy_int (const IEvent::craw_ptr src)
+auto
+MedianSpaceFilterProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< MedianSpaceFilterProp > (src);
   super::copy_int (src);
@@ -134,10 +134,10 @@ MedianSpaceFilterProp::copy_int (const IEvent::craw_ptr src)
   use_cond_buf_   = dsrc->use_cond_buf_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-MedianSpaceFilterProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+MedianSpaceFilterProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
 
@@ -154,15 +154,20 @@ MedianSpaceFilterProp::serialize (Archive& arh, const std::uint32_t /* file_vers
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Sortings& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value& jvs,
+  const Sortings&       src) -> void
 {
-  jvs = U3_CAST_UINT32_FORCE (src);
+  jvs = std::to_underlying (src);
 }
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< Sortings >, const ::boost::json::value& jvs) -> Sortings
+tag_invoke (
+  ::boost::json::value_to_tag< Sortings >,
+  const ::boost::json::value& jvs) -> Sortings
 {
   return ::libs::utility::casts::static_cast_helper< Sortings > (::libs::utility::json::get_uint32 (jvs));
 }

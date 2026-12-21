@@ -47,7 +47,7 @@ EventBufsVec2Image1::correct_int () -> void
   mul_koeff_vec_ = std::max< std::int32_t > (0, mul_koeff_vec_);
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 EventBufsVec2Image1::serialize (Archive& arh, const std::uint32_t /* file_version */)

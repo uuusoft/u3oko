@@ -7,5 +7,5 @@
 
 namespace libs::properties::consts
 {
-inline constexpr std::string_view id_proxy_shared_mem { "uuusoft.xxx.mmedia.libs.helpers.properties.property_storage_proxy.managed_shared_memory." };
+inline constexpr std::string_view id_shared_mem { "u3soft.mmedia.libs.properties.storage_proxy.id_shared_mem" };
 }

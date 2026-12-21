@@ -5,7 +5,7 @@
 \date       24.07.2018
 */
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 namespace boost::archive
 {
 template< class Archive, typename clock >
@@ -49,14 +49,14 @@ class TimeStream final
   TimeStream ();
   virtual ~TimeStream () = default;
 
-  const time_point_type& get_time () const;
-  void                   set_time (const time_point_type& time);
-  const StreamTimes&     get_type () const;
-  void                   set_type (const StreamTimes& type);
+  auto get_time () const -> const time_point_type&;
+  auto set_time (const time_point_type&) -> void;
+  auto get_type () const -> const StreamTimes&;
+  auto set_type (const StreamTimes&) -> void;
 
   private:
-  time_point_type time_;   //<
-  StreamTimes     type_;   //<
+  time_point_type time_;                            //<
+  StreamTimes     type_ { StreamTimes::unknown };   //<
 
   friend class boost::serialization::access;
 
@@ -66,9 +66,9 @@ class TimeStream final
 
 bool operator< (const TimeStream& left, const TimeStream& right);
 
-auto       to_string (const TimeStream&) -> std::string;
-auto       tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const TimeStream& src) -> void;
-TimeStream tag_invoke (::boost::json::value_to_tag< TimeStream >, const ::boost::json::value& jvs);
+auto to_string (const TimeStream&) -> std::string;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const TimeStream&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< TimeStream >, const ::boost::json::value&) -> TimeStream;
 }   // namespace libs::events_storage
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_storage::TimeStream);

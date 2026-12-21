@@ -14,7 +14,7 @@ tag_invoke (
   ::boost::json::value& jvs,
   const CodecModes&     src) -> void
 {
-  jvs = { "codec_mode", U3_CAST_UINT32_FORCE (src) };
+  jvs = { "codec_mode", std::to_underlying (src) };
 }
 
 

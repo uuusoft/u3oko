@@ -12,9 +12,9 @@ namespace libs::events_base::props::videos::noises::time
 VideoTimeNoiseRemoverProp::VideoTimeNoiseRemoverProp (const Acessor& pha)
 {
   bufs_.reserve (3);
-  bufs_.emplace_back (::utils::dbufs::video::consts::offs::lit, ::utils::dbufs::video::consts::offs::lit);
-  bufs_.emplace_back (::utils::dbufs::video::consts::offs::sat, ::utils::dbufs::video::consts::offs::sat);
-  bufs_.emplace_back (::utils::dbufs::video::consts::offs::hue, ::utils::dbufs::video::consts::offs::hue);
+  bufs_.emplace_back (::services::dbufs::video::consts::offs::lit, ::services::dbufs::video::consts::offs::lit);
+  bufs_.emplace_back (::services::dbufs::video::consts::offs::sat, ::services::dbufs::video::consts::offs::sat);
+  bufs_.emplace_back (::services::dbufs::video::consts::offs::hue, ::services::dbufs::video::consts::offs::hue);
 }
 
 
@@ -32,8 +32,8 @@ VideoTimeNoiseRemoverProp::clone_int (const ::libs::events::Deeps& deep) const -
 }
 
 
-void
-VideoTimeNoiseRemoverProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoTimeNoiseRemoverProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -43,8 +43,8 @@ VideoTimeNoiseRemoverProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-VideoTimeNoiseRemoverProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoTimeNoiseRemoverProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -54,8 +54,8 @@ VideoTimeNoiseRemoverProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-VideoTimeNoiseRemoverProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoTimeNoiseRemoverProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoTimeNoiseRemoverProp > (src);
   super::copy_int (src);
@@ -66,12 +66,12 @@ VideoTimeNoiseRemoverProp::copy_int (const IEvent::craw_ptr src)
 }
 
 
-void
-VideoTimeNoiseRemoverProp::self_correct_int ()
+auto
+VideoTimeNoiseRemoverProp::self_correct_int () -> void
 {
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoTimeNoiseRemoverProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

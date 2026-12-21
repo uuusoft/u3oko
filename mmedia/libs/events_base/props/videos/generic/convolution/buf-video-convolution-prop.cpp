@@ -41,19 +41,19 @@ BuffVideoConvolutionProp::BuffVideoConvolutionProp (
 }
 
 
-void
-BuffVideoConvolutionProp::check_int ()
+auto
+BuffVideoConvolutionProp::check_int () -> void
 {
-  ::libs::utility::checks::throw_ifn (core_size_ >= 3, "size core less 3");
-  ::libs::utility::checks::throw_ifn (core_size_ <= 11, "size core large 11");
+  ::libs::utility::checks::throw_if (core_size_ < 3, "size core less 3");
+  ::libs::utility::checks::throw_if (core_size_ > 11, "size core large 11");
   ::libs::utility::checks::throw_ifn (
     Convs::skip == convolution_type_ || Convs::use_exist != convolution_type_ || core_vals_.size () == U3_CAST_SIZE_T (core_size_ * core_size_),
     U3_FORMAT ("invalid vals core {} {}", core_size_ * core_size_, core_vals_.size ()));
 }
 
 
-void
-BuffVideoConvolutionProp::correct_int ()
+auto
+BuffVideoConvolutionProp::correct_int () -> void
 {
   core_size_ = ::libs::utility::utils::check_bounds< std::int16_t > (core_size_, 3, 11);
 
@@ -64,10 +64,10 @@ BuffVideoConvolutionProp::correct_int ()
   }
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-BuffVideoConvolutionProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+BuffVideoConvolutionProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoeventsobufoEventBufs", super);
   arh& BOOST_SERIALIZATION_NVP (core_size_);
@@ -78,8 +78,11 @@ BuffVideoConvolutionProp::serialize (Archive& arh, const std::uint32_t /* file_v
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const BuffVideoConvolutionProp& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag   tag,
+  ::boost::json::value&           jvs,
+  const BuffVideoConvolutionProp& src) -> void
 {
   ::boost::json::value pjv;
   ::libs::events::buf::tag_invoke (
@@ -87,10 +90,9 @@ tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const 
     pjv,
     ::libs::utility::casts::static_cast_helper< const ::libs::events::buf::EventBufs& > (src));
 
-  // EAI-JSON-TEST-86
   jvs = {
     { "parent", pjv },
-    { "convolution_type", U3_CAST_INT32_FORCE (src.convolution_type_) },
+    { "convolution_type", std::to_underlying (src.convolution_type_) },
     { "core_size", src.core_size_ },
     { "core_vals", ::boost::json::value_from (src.core_vals_) },
     { "core_koeff", src.core_koeff_ },
@@ -100,11 +102,13 @@ tag_invoke (::boost::json::value_from_tag tag, ::boost::json::value& jvs, const 
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< BuffVideoConvolutionProp >, const ::boost::json::value& jvs) -> BuffVideoConvolutionProp
+tag_invoke (
+  ::boost::json::value_to_tag< BuffVideoConvolutionProp >,
+  const ::boost::json::value& jvs) -> BuffVideoConvolutionProp
 {
-  const auto&                  pobj = jvs.at ("parent").as_object ();
+  const auto&                  pobj { jvs.at ("parent").as_object () };
   BuffVideoConvolutionProp     ret (::libs::events::buf::tag_invoke (::boost::json::value_to_tag< ::libs::events::buf::EventBufs > (), pobj));
-  const ::boost::json::object& obj = jvs.as_object ();
+  const ::boost::json::object& obj { jvs.as_object () };
 
   ret.convolution_type_ = ::boost::json::value_to< Convs > (obj.at ("convolution_type"));
   ret.core_size_        = ::libs::utility::json::get_int32 (obj.at ("core_size"));

@@ -9,7 +9,7 @@
 
 namespace libs::utility::json::consts
 {
-constexpr char special_symbol = '~';
+inline constexpr char special_symbol = '~';
 }
 
 namespace libs::utility::json::details
@@ -20,11 +20,12 @@ check_source (const std::string& val) -> bool
   return std::string::npos == val.find (libs::utility::json::consts::special_symbol) ? true : false;
 }
 
+
 auto
 to_json_string (const std::string& val) -> std::string
 {
-  ::libs::utility::checks::throw_ifn (check_source (val));
-  std::string temp (val);
+  ::libs::utility::checks::throw_if (false == check_source (val));
+  std::string temp { val };
 
   std::ranges::transform (
     temp,
@@ -35,10 +36,11 @@ to_json_string (const std::string& val) -> std::string
   return temp;
 }
 
+
 auto
 from_json_string (const std::string& val) -> std::string
 {
-  std::string temp (val);
+  std::string temp { val };
 
   std::ranges::transform (
     temp,
@@ -55,9 +57,35 @@ from_json_string (const std::string& val) -> std::string
 namespace libs::utility::json
 {
 auto
+is_valid_json (std::string_view val) -> bool
+{
+  boost::json::stream_parser p;
+  boost::system::error_code  errc;
+  p.write (val, errc);
+  if (!errc)
+  {
+    p.finish (errc);
+  }
+  return !errc;
+}
+
+
+auto
 get_bool (const ::boost::json::value& val) -> bool
 {
-  return U3_CAST_BOOL (val.is_string () ? std::stoi (val.as_string ().c_str ()) : (val.is_bool () ? val.as_bool () : (val.is_int64 () ? val.as_int64 () : val.as_uint64 ())));
+  if (val.is_string ())
+  {
+    return std::stoi (val.as_string ().c_str ());
+  }
+  if (val.is_bool ())
+  {
+    return val.as_bool ();
+  }
+  if (val.is_int64 ())
+  {
+    return val.as_int64 ();
+  }
+  return val.as_uint64 ();
 }
 
 
@@ -76,7 +104,7 @@ get_int32 (const ::boost::json::value& val) -> std::int32_t
   {
     return U3_CAST_INT32 (std::stoi (temp->c_str ()));
   }
-  U3_XLOG_WARN ("load int32 from json {}", U3_CAST_INT32_FORCE (val.kind ()));
+  U3_XLOG_WARN ("load int32 from json {}", std::to_underlying (val.kind ()));
   return 0;
 }
 
@@ -96,7 +124,7 @@ get_uint32 (const ::boost::json::value& val) -> std::uint32_t
   {
     return U3_CAST_UINT32 (std::stoi (temp->c_str ()));
   }
-  U3_XLOG_WARN ("load uint32 from json {}", U3_CAST_INT32_FORCE (val.kind ()));
+  U3_XLOG_WARN ("load uint32 from json {}", std::to_underlying (val.kind ()));
   return 0;
 }
 
@@ -116,7 +144,7 @@ get_int64 (const ::boost::json::value& val) -> std::int64_t
   {
     return U3_CAST_INT64 (std::stoi (temp->c_str ()));
   }
-  U3_XLOG_WARN ("load int64 from json {}", U3_CAST_INT32_FORCE (val.kind ()));
+  U3_XLOG_WARN ("load int64 from json {}", std::to_underlying (val.kind ()));
   return 0;
 }
 
@@ -136,7 +164,7 @@ get_uint64 (const ::boost::json::value& val) -> std::uint64_t
   {
     return U3_CAST_UINT64 (std::stoi (temp->c_str ()));
   }
-  U3_XLOG_WARN ("load uint64 from json {}", U3_CAST_INT32_FORCE (val.kind ()));
+  U3_XLOG_WARN ("load uint64 from json {}", std::to_underlying (val.kind ()));
   return 0;
 }
 

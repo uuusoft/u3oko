@@ -8,9 +8,9 @@
 
 namespace libs::events_base::props::modules::log::consts
 {
-const PropertyLogModuleEvent::bounds_type bounds_max_cache_events (0, 16 * 1024);                    //<
-const PropertyLogModuleEvent::bounds_type bounds_ms_max_period_flush_events (0, 15 * 60 * 1000);     //<
-const PropertyLogModuleEvent::bounds_type bounds_max_size_one_log_file_byte (0, 10 * 1024 * 1024);   //<
+inline constexpr PropertyLogModuleEvent::bounds_type bounds_max_cache_events { 0, 16 * 1024 };                    //<
+inline constexpr PropertyLogModuleEvent::bounds_type bounds_ms_max_period_flush_events { 0, 15 * 60 * 1000 };     //<
+inline constexpr PropertyLogModuleEvent::bounds_type bounds_max_size_one_log_file_byte { 0, 10 * 1024 * 1024 };   //<
 }   // namespace libs::events_base::props::modules::log::consts
 
 
@@ -102,7 +102,8 @@ PropertyLogModuleEvent::correct ()
 
   for (const auto& id : ids)
   {
-    auto val        = vals_[id.first];
+    auto val = vals_[id.first];
+
     val             = ::libs::utility::utils::check_bounds< PropertyLogModuleEvent::value_type > (val, id.second->first, id.second->second);
     vals_[id.first] = val;
   }
@@ -118,7 +119,7 @@ PropertyLogModuleEvent::copy_int (const IEvent::craw_ptr src)
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 PropertyLogModuleEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

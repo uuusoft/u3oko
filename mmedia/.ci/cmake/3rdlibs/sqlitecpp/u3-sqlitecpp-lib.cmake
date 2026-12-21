@@ -23,7 +23,8 @@ u3_project_add(
     BUILD_IN_SOURCE FALSE
     IT_CMAKE_PROJECT TRUE
     FORCE_COMPILE FALSE
-    EXT_CMAKE_ARGS "")
+    EXT_CMAKE_ARGS ""
+)
 
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_SQLITECPP_UTIL} install_dir)
 
@@ -56,7 +57,8 @@ if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
       COMMAND
       ${CMAKE_COMMAND} -E copy "${install_dir}/src/sqlitecpp-util/include/SQLiteCpp/*.h" "${U3_BIN_TEMP_FOLDER_EXTLIB_SQLITECPP}/include/SQLiteCpp/"
       COMMAND
-      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_SQLITECPP}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_SQLITECPP_BIN}" "./")
+      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_SQLITECPP}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_SQLITECPP_BIN}" "./"
+  )
 
 endif ()
 

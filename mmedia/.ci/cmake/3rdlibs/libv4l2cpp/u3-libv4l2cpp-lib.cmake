@@ -16,13 +16,14 @@ u3_project_add(
     SRC_MD5 ${U3_3RDLIB_V4L2CPP_MD5}
     ESRC_URL ${U3_3RDLIB_ESRC_URL_V4L2CPP_SRC}
     ESRC_MD5 ${U3_3RDLIB_V4L2CPP_EXT_MD5}
-    PATCH_CMD ""
+    PATCH_CMD "echo"
     INSTALL_COMMAND "echo"
     USE_HTTP_FOR_ESRC FALSE
     BUILD_IN_SOURCE FALSE
     IT_CMAKE_PROJECT TRUE
     FORCE_COMPILE FALSE
-    EXT_CMAKE_ARGS "")
+    EXT_CMAKE_ARGS ""
+)
 
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_V4L2CPP_UTIL} install_dir)
 
@@ -45,7 +46,8 @@ if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
       COMMAND
       ${CMAKE_COMMAND} -E copy_directory_if_different "${install_dir}/src/v4l2cpp-util/inc/" "${U3_BIN_TEMP_FOLDER_EXTLIB_V4L2CPP}/inc/"
       COMMAND
-      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_V4L2CPP}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_V4L2CPP_BIN}" "./")
+      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_V4L2CPP}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_V4L2CPP_BIN}" "./"
+  )
 
 endif ()
 

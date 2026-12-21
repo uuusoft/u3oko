@@ -26,8 +26,8 @@ VideoCorrectProp::clone_int (const ::libs::events::Deeps& deep) const -> ::libs:
 }
 
 
-void
-VideoCorrectProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoCorrectProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
@@ -47,8 +47,8 @@ VideoCorrectProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-VideoCorrectProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoCorrectProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -64,12 +64,12 @@ VideoCorrectProp::save_json_int (::boost::json::object& obj) const
   obj["exposure"]               = ::boost::json::value_from (exposure_);
   obj["adaptive"]               = adaptive_;
   obj["short2byte"]             = short2byte_;
-  obj["hint_correct_impl"]      = U3_CAST_UINT32_FORCE (hint_correct_impl_);
+  obj["hint_correct_impl"]      = std::to_underlying (hint_correct_impl_);
 }
 
 
-void
-VideoCorrectProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoCorrectProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoCorrectProp > (src);
   super::copy_int (src);
@@ -89,10 +89,10 @@ VideoCorrectProp::copy_int (const IEvent::craw_ptr src)
   hint_correct_impl_      = dsrc->hint_correct_impl_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-VideoCorrectProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+VideoCorrectProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
   arh& BOOST_SERIALIZATION_NVP (saturation_);
@@ -113,8 +113,8 @@ VideoCorrectProp::serialize (Archive& arh, const std::uint32_t /* file_version *
 }
 #endif
 
-void
-VideoCorrectProp::self_correct_int ()
+auto
+VideoCorrectProp::self_correct_int () -> void
 {
   ::libs::utility::utils::check_bounds_inplace< float > (saturation_.first, consts::min, consts::max);
   ::libs::utility::utils::check_bounds_inplace< float > (bright_.first, consts::min, consts::max);

@@ -51,7 +51,7 @@ NodeGraphInfo::get_name_dll () const -> const std::string&
   return name_dll_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 NodeGraphInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)

@@ -7,7 +7,7 @@
 
 namespace libs::events_base::props::videos::generic::convolution::syn
 {
-using off_buf_type = ::utils::dbufs::video::consts::offs::off_buf_type;
+using off_buf_type = ::services::dbufs::video::consts::offs::off_buf_type;
 }
 
 namespace libs::events_base::props::videos::generic::convolution
@@ -15,25 +15,25 @@ namespace libs::events_base::props::videos::generic::convolution
 struct BuffVideoConvolutionProp final : public ::libs::events::buf::EventBufs {
   public:
   explicit BuffVideoConvolutionProp (
-    const syn::off_buf_type src              = utils::dbufs::video::consts::offs::invalid,
-    const syn::off_buf_type dst              = utils::dbufs::video::consts::offs::invalid,
-    const Convs&            convolution_type = Convs::skip,
-    const std::int32_t      core_size        = 5,
-    const std::int32_t      core_koeff       = 0,
-    const bool              use_module       = false);
+    const syn::off_buf_type = services::dbufs::video::consts::offs::invalid,
+    const syn::off_buf_type = services::dbufs::video::consts::offs::invalid,
+    const Convs&            = Convs::skip,
+    const std::int32_t      = 5,
+    const std::int32_t      = 0,
+    const bool              = false);
 
   explicit BuffVideoConvolutionProp (
-    const ::libs::events::buf::EventBufs& buf,
-    const Convs&                          convolution_type = Convs::skip,
-    const std::int32_t                    core_size        = 5,
-    const std::int32_t                    core_koeff       = 0,
-    const bool                            use_module       = false);
+    const ::libs::events::buf::EventBufs&,
+    const Convs&       = Convs::skip,
+    const std::int32_t = 5,
+    const std::int32_t = 0,
+    const bool         = false);
 
-  Convs                       convolution_type_ = Convs::skip;   //<
-  std::int32_t                core_size_        = 5;             //<
-  std::int32_t                core_koeff_       = 0;             //<
-  bool                        use_module_       = false;         //<
-  std::vector< std::int16_t > core_vals_;                        //<
+  Convs                       convolution_type_ { Convs::skip };   //<
+  std::int32_t                core_size_ { 5 };                    //<
+  std::int32_t                core_koeff_ { 0 };                   //<
+  bool                        use_module_ { false };               //<
+  std::vector< std::int16_t > core_vals_;                          //<
 
   protected:
   auto check_int () -> void override;
@@ -48,8 +48,8 @@ struct BuffVideoConvolutionProp final : public ::libs::events::buf::EventBufs {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto                     tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const BuffVideoConvolutionProp& src) -> void;
-BuffVideoConvolutionProp tag_invoke (::boost::json::value_to_tag< BuffVideoConvolutionProp >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const BuffVideoConvolutionProp&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< BuffVideoConvolutionProp >, const ::boost::json::value&) -> BuffVideoConvolutionProp;
 }   // namespace libs::events_base::props::videos::generic::convolution
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::generic::convolution::BuffVideoConvolutionProp);

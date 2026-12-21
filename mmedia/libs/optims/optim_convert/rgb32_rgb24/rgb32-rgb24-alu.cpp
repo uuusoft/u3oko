@@ -10,25 +10,25 @@
 
 namespace libs::optim::convert::rgb32_rgb24
 {
-void
-alu (::libs::optim::io::MCallInfo& info)
+auto
+alu (::libs::optim::io::MCallInfo& info) -> void
 {
-  const auto&         rgb32      = info.srcs_.at (0);
-  auto&               rgb24      = info.dsts_.at (0);
-  const auto          rgb32_bpp  = ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32);
-  const auto          rgb24_bpp  = ::libs::utility::uids::helpers::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb24);
-  const std::uint8_t* rgb32_buf  = rgb32.ubuf ();
-  std::uint8_t*       rgb24_buf  = rgb24.ubuf ();
-  const uint32_t      rgb32_leak = rgb32.stride_ - rgb32.width_ * rgb32_bpp;
-  const uint32_t      rgb24_leak = rgb24.stride_ - rgb24.width_ * rgb24_bpp;
-  const auto          width      = rgb32.width_;
-  const auto          height     = rgb32.height_;
+  const auto&         rgb32 { info.srcs_.at (0) };
+  auto&               rgb24 { info.dsts_.at (0) };
+  const auto          rgb32_bpp { ::libs::utility::uids::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb32) };
+  const auto          rgb24_bpp { ::libs::utility::uids::get_count_bytes_format (::libs::utility::uids::minor::id_val::rgb24) };
+  const std::uint8_t* rgb32_buf { rgb32.ubuf () };
+  std::uint8_t*       rgb24_buf { rgb24.ubuf () };
+  const uint32_t      rgb32_leak { rgb32.stride_ - rgb32.width_ * rgb32_bpp };
+  const uint32_t      rgb24_leak { rgb24.stride_ - rgb24.width_ * rgb24_bpp };
+  const auto          width { rgb32.width_ };
+  const auto          height { rgb32.height_ };
 
-  ::libs::utility::checks::throw_ifn (rgb32_leak >= 0);
-  ::libs::utility::checks::throw_ifn (rgb24_leak >= 0);
-  for (std::uint32_t iy = 0; iy < height; ++iy)
+  ::libs::utility::checks::throw_if (rgb32.stride_ < rgb32.width_ * rgb32_bpp);
+  ::libs::utility::checks::throw_if (rgb24.stride_ < rgb24.width_ * rgb24_bpp);
+  for (std::uint32_t iy = 0U; iy < height; ++iy)
   {
-    for (std::uint32_t ix = 0; ix < width; ++ix)
+    for (std::uint32_t ix = 0U; ix < width; ++ix)
     {
       rgb24_buf[0] = rgb32_buf[0];
       rgb24_buf[1] = rgb32_buf[1];

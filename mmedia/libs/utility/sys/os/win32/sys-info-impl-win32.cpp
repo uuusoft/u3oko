@@ -169,26 +169,26 @@ SysInfoImpl::~SysInfoImpl ()
 
 
 std::string
-SysInfoImpl::get (const HardwareType& type) const
+SysInfoImpl::get (const Hardwares& type) const
 {
   std::string ret ("???");
 
   switch (type)
   {
-  case HardwareType::os:
+  case Hardwares::os:
     ret = get_os_info ();
     break;
-  case HardwareType::memory:
+  case Hardwares::memory:
     ret = get_mem_info ();
     break;
-  case HardwareType::display:
+  case Hardwares::display:
     ret = get_display_info ();
     break;
-  case HardwareType::cpu:
+  case Hardwares::cpu:
     helper_.full_text (ret);
     break;
 #  ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-  case HardwareType::cpu_speed:
+  case Hardwares::cpu_speed:
     // ret = helpers::sys::cpu::x86::get_speed();
     ret = "???";
     break;

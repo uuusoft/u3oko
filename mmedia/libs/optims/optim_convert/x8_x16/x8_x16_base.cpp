@@ -17,8 +17,8 @@ get_params (
   const ::libs::optim::io::ProxyBuf** x8,
   ::libs::optim::io::ProxyBuf**       x16)
 {
-  ::libs::utility::checks::throw_ifn (1 == info.srcs_.size (), "src not equal 1");
-  ::libs::utility::checks::throw_ifn (1 == info.dsts_.size (), "dst not equal 1");
+  ::libs::utility::checks::throw_ifn (1 == info.srcs_.size (), "src not 1");
+  ::libs::utility::checks::throw_ifn (1 == info.dsts_.size (), "dst not 1");
 
   *x8  = &info.srcs_[0];
   *x16 = &info.dsts_[0];

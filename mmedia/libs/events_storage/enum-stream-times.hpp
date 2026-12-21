@@ -15,7 +15,7 @@ enum class StreamTimes : std::uint32_t
   unknown  = 0xFF    //<
 };
 
-auto        to_string (const StreamTimes&) -> std::string;
-auto        tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const StreamTimes&) -> void;
-StreamTimes tag_invoke (::boost::json::value_to_tag< StreamTimes >, const ::boost::json::value&);
+auto to_string (const StreamTimes&) -> std::string;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const StreamTimes&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< StreamTimes >, const ::boost::json::value&) -> StreamTimes;
 }   // namespace libs::events_storage

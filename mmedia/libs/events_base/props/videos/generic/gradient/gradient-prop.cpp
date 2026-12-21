@@ -10,9 +10,9 @@ namespace libs::events_base::props::videos::generic::gradient
 {
 GradientProp::GradientProp (const Acessor& pha)
 {
-  channels_.emplace_back (::utils::dbufs::video::consts::offs::lit, ChannelGradient ());
-  channels_.emplace_back (::utils::dbufs::video::consts::offs::sat, ChannelGradient ());
-  channels_.emplace_back (::utils::dbufs::video::consts::offs::hue, ChannelGradient ());
+  channels_.emplace_back (::services::dbufs::video::consts::offs::lit, ChannelGradient ());
+  channels_.emplace_back (::services::dbufs::video::consts::offs::sat, ChannelGradient ());
+  channels_.emplace_back (::services::dbufs::video::consts::offs::hue, ChannelGradient ());
 }
 
 
@@ -77,7 +77,9 @@ text2grad_type (const std::string& text) -> Gradients
 
 
 void
-GradientProp::load_layer_from_xml (const ::pugi::xml_named_node_iterator& node, ChannelGradient* prop)
+GradientProp::load_layer_from_xml (
+  const ::pugi::xml_named_node_iterator& node,
+  ChannelGradient*                       prop)
 {
   ::libs::utility::checks::throw_ifn (prop);
 
@@ -168,7 +170,7 @@ GradientProp::copy_int (const IEvent::craw_ptr src)
   channels_ = dsrc->channels_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 GradientProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

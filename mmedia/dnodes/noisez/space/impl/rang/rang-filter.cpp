@@ -6,7 +6,7 @@
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "-space-noise-impl-rang-includes-int.hpp"
 #include "rang-filter.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::noisez::space::impl::rang
 {
@@ -25,8 +25,8 @@ get_params (
   iinfo.reset ();
 
   ::libs::utility::checks::throw_if (3 != mcinfo.params_.evals_.size (), "invald size evals");
-  ::libs::utility::checks::throw_if (2 != mcinfo.srcs_.size (), "src not equal 2");
-  ::libs::utility::checks::throw_if (1 != mcinfo.dsts_.size (), "dsts not equal 1");
+  ::libs::utility::checks::throw_if (2 != mcinfo.srcs_.size (), "src not 2");
+  ::libs::utility::checks::throw_if (1 != mcinfo.dsts_.size (), "dsts not 1");
 
   iinfo.sbuf_ = &mcinfo.srcs_[0];
   iinfo.dbuf_ = &mcinfo.srcs_[1];
@@ -109,7 +109,7 @@ RangFilter::transform_int (
     }
 
     auto src { (*pbuf)[bufs.indx_sbuf_] };
-    if (!src || src->get_flag (::utils::dbufs::BufFlags::empty))
+    if (!src || src->get_flag (::services::dbufs::BufFlags::empty))
     {
       continue;
     }
@@ -143,10 +143,10 @@ RangFilter::transform_int (
     const auto indx_diff { dbuf_valid ? impl_info->indx_cond_buf_ : syn::offs::temp2 };
     auto       cdiff { (*pbuf)[indx_diff] };
 
-    ::libs::utility::checks::throw_ifn (!impl_info->use_cond_buf_ || syn::offs::invalid != indx_diff, "invalid indx diff buf");
-    ::libs::utility::checks::throw_ifn (!impl_info->use_cond_buf_ || cdiff, "invalid diff buf");
+    ::libs::utility::checks::throw_if (impl_info->use_cond_buf_ && syn::offs::invalid == indx_diff, "invalid indx diff buf");
+    ::libs::utility::checks::throw_if (impl_info->use_cond_buf_ && nullptr == cdiff, "invalid diff buf");
 
-    utils::dbufs::video::helpers::fill_edges (src);
+    services::dbufs::video::helpers::fill_edges (src);
 
     if (use_temp_buf)
     {
@@ -178,11 +178,11 @@ RangFilter::transform_int (
 
     if (use_temp_buf)
     {
-      tbuf->set_mem_var (::utils::dbufs::MemVars::size_data, (*src)[::utils::dbufs::MemVars::size_data]);
+      tbuf->set_mem_var (::services::dbufs::MemVars::size_data, (*src)[::services::dbufs::MemVars::size_data]);
       dst->clone (tbuf, 100.0F);
     }
 
-    dst->set_mem_var (::utils::dbufs::MemVars::size_data, (*src)[::utils::dbufs::MemVars::size_data]);
+    dst->set_mem_var (::services::dbufs::MemVars::size_data, (*src)[::services::dbufs::MemVars::size_data]);
   }
 }
 
@@ -212,7 +212,7 @@ RangFilter::make_rang_impl (
     return std::make_shared< vars::SkipSortImpl > ();
   }
 
-  U3_LOG_DATA_WRN ("unknown type sort impl:{}", U3_CAST_UINT32_FORCE (impl_info->sort_type_));
+  U3_LOG_DATA_WRN ("unknown sort impl:{}", std::to_underlying (impl_info->sort_type_));
   return std::make_shared< vars::SkipSortImpl > ();
 }
 }   // namespace dnodes::noisez::space::impl::rang

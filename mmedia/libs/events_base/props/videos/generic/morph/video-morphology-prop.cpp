@@ -8,8 +8,10 @@
 
 namespace libs::events_base::props::videos::generic::morph
 {
-void
-load_op (const ::pugi::xml_named_node_iterator& prop, MorphOperationParams& info)
+auto
+load_op (
+  const ::pugi::xml_named_node_iterator& prop,
+  MorphOperationParams&                  info) -> void
 {
   pugi::xml_attribute name_op = prop->attribute ("name");
 
@@ -41,7 +43,8 @@ load_op (const ::pugi::xml_named_node_iterator& prop, MorphOperationParams& info
 VideoMorphologyProp::VideoMorphologyProp (const Acessor& pha)
 {
   MorphBuffInfo::morph_operations_type default_ops (3);
-  const auto                           default_morph_buf_info = MorphBuffInfo (::utils::dbufs::video::consts::offs::lit, ::utils::dbufs::video::consts::offs::lit, default_ops);
+
+  const auto default_morph_buf_info { MorphBuffInfo (::services::dbufs::video::consts::offs::lit, ::services::dbufs::video::consts::offs::lit, default_ops) };
 
   diffs_.clear ();
   diffs_.reserve (3);
@@ -65,16 +68,16 @@ VideoMorphologyProp::clone_int (const ::libs::events::Deeps& deep) const -> ::li
 }
 
 
-void
-VideoMorphologyProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoMorphologyProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
   diffs_ = ::boost::json::value_to< VideoMorphologyProp::morph_buf_infos_type > (obj.at ("diffs"));
 }
 
 
-void
-VideoMorphologyProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoMorphologyProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
@@ -82,8 +85,8 @@ VideoMorphologyProp::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-VideoMorphologyProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoMorphologyProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoMorphologyProp > (src);
   super::copy_int (src);
@@ -91,7 +94,7 @@ VideoMorphologyProp::copy_int (const IEvent::craw_ptr src)
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoMorphologyProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

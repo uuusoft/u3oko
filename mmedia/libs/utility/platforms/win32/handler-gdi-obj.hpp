@@ -85,8 +85,8 @@ class HandlerWindowDC
   }
 
   private:
-  HWND hwnd_;   //<
-  HDC  hdc_;    //<
+  HWND hwnd_ { 0 };   //<
+  HDC  hdc_ { 0 };    //<
 };
 
 
@@ -134,7 +134,7 @@ class HandlerCompatibleDC
   }
 
   private:
-  HDC     hdc_;               //<
-  HBITMAP original_bitmap_;   //<
+  HDC     hdc_ { 0 };               //<
+  HBITMAP original_bitmap_ { 0 };   //<
 };
 }   // namespace libs::utility::platforms::win32

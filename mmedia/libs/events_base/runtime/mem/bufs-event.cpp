@@ -69,7 +69,7 @@ BufsEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::events
 auto
 BufsEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BufsEvent > (src);
+  U3_MARK_UNUSED const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< BufsEvent > (src) };
   super::copy_int (src);
   ::libs::utility::checks::throw_exception ("unimplemented");
 }

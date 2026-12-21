@@ -7,9 +7,10 @@
 
 namespace libs::events_base::props::base_id::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events_base::props::base_id::syn
+
 
 namespace libs::events_base::props::base_id
 {
@@ -22,7 +23,7 @@ struct Buff2ModuleInfo final {
 
   explicit Buff2ModuleInfo (
     float                  = 0.0F,
-    syn::off_buf_type      = ::utils::dbufs::video::consts::offs::invalid,
+    syn::off_buf_type      = ::services::dbufs::video::consts::offs::invalid,
     persisent_id_link_type = "");
 
   virtual ~Buff2ModuleInfo () = default;
@@ -38,8 +39,8 @@ struct Buff2ModuleInfo final {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto            tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Buff2ModuleInfo& src) -> void;
-Buff2ModuleInfo tag_invoke (::boost::json::value_to_tag< Buff2ModuleInfo >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const Buff2ModuleInfo&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< Buff2ModuleInfo >, const ::boost::json::value&) -> Buff2ModuleInfo;
 }   // namespace libs::events_base::props::base_id
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::base_id::Buff2ModuleInfo);

@@ -56,7 +56,8 @@ class VideoDriverProp final : virtual public events_base::Event
   auto save_json_int (::boost::json::object&) const -> void override;
   auto copy_int (const IEvent::craw_ptr) -> void override;
 
-  void sync_data ();
+  // internal
+  auto sync_data () -> void;
 };
 }   // namespace libs::events_base::props::videos::generic::driver
 

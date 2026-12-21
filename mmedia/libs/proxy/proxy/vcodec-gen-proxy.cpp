@@ -8,27 +8,27 @@
 #include "vcodec-gen-proxy.hpp"
 
 #if (U3_LIBS_ENABLE_VCODEC_MJPG_VVD == 1)
-extern "C" BOOST_SYMBOL_EXPORT void create_codec_vvd_vcodec_mjpg (::dnodes::codecs::codec_gen::CodecGeneric** pobj);
-extern "C" BOOST_SYMBOL_EXPORT void delete_codec_vvd_vcodec_mjpg (::dnodes::codecs::codec_gen::CodecGeneric* obj);
-extern "C" BOOST_SYMBOL_EXPORT void get_codec_info_vvd_vcodec_mjpg (libs::utility::uids::minor::id_val guids[4]);
+extern "C" BOOST_SYMBOL_EXPORT auto create_codec_vvd_vcodec_mjpg (::dnodes::codecs::codec_gen::CodecGeneric**) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto delete_codec_vvd_vcodec_mjpg (::dnodes::codecs::codec_gen::CodecGeneric*) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto get_codec_info_vvd_vcodec_mjpg (libs::utility::uids::minor::id_val[4]) -> void;
 #endif
 
 #if (U3_LIBS_ENABLE_VCODEC_TEST_VVD == 1)
-extern "C" BOOST_SYMBOL_EXPORT void create_codec_vvd_vcodec_test (::dnodes::codecs::codec_gen::CodecGeneric** pobj);
-extern "C" BOOST_SYMBOL_EXPORT void delete_codec_vvd_vcodec_test (::dnodes::codecs::codec_gen::CodecGeneric* obj);
-extern "C" BOOST_SYMBOL_EXPORT void get_codec_info_vvd_vcodec_test (libs::utility::uids::minor::id_val guids[4]);
+extern "C" BOOST_SYMBOL_EXPORT auto create_codec_vvd_vcodec_test (::dnodes::codecs::codec_gen::CodecGeneric**) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto delete_codec_vvd_vcodec_test (::dnodes::codecs::codec_gen::CodecGeneric*) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto get_codec_info_vvd_vcodec_test (libs::utility::uids::minor::id_val[4]) -> void;
 #endif
 
 #if (U3_LIBS_ENABLE_VCODEC_X264_VVD == 1)
-extern "C" BOOST_SYMBOL_EXPORT void create_codec_vvd_vcodec_x264 (::dnodes::codecs::codec_gen::CodecGeneric** pobj);
-extern "C" BOOST_SYMBOL_EXPORT void delete_codec_vvd_vcodec_x264 (::dnodes::codecs::codec_gen::CodecGeneric* obj);
-extern "C" BOOST_SYMBOL_EXPORT void get_codec_info_vvd_vcodec_x264 (libs::utility::uids::minor::id_val guids[4]);
+extern "C" BOOST_SYMBOL_EXPORT auto create_codec_vvd_vcodec_x264 (::dnodes::codecs::codec_gen::CodecGeneric**) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto delete_codec_vvd_vcodec_x264 (::dnodes::codecs::codec_gen::CodecGeneric*) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto get_codec_info_vvd_vcodec_x264 (libs::utility::uids::minor::id_val[4]) -> void;
 #endif
 
 #if (U3_LIBS_ENABLE_VCODEC_VA_VVD1 == 1)
-extern "C" BOOST_SYMBOL_EXPORT void create_codec_vvd_vcodec_va (::dnodes::codecs::codec_gen::CodecGeneric** pobj);
-extern "C" BOOST_SYMBOL_EXPORT void delete_codec_vvd_vcodec_va (::dnodes::codecs::codec_gen::CodecGeneric* obj);
-extern "C" BOOST_SYMBOL_EXPORT void get_codec_info_vvd_vcodec_va (libs::utility::uids::minor::id_val guids[4]);
+extern "C" BOOST_SYMBOL_EXPORT auto create_codec_vvd_vcodec_va (::dnodes::codecs::codec_gen::CodecGeneric**) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto delete_codec_vvd_vcodec_va (::dnodes::codecs::codec_gen::CodecGeneric*) -> void;
+extern "C" BOOST_SYMBOL_EXPORT auto get_codec_info_vvd_vcodec_va (libs::utility::uids::minor::id_val[4]) -> void;
 #endif
 
 namespace libs::proxy
@@ -62,7 +62,7 @@ get_create_codec_func (const std::string& plib_id) -> syn::funcs::func_get_codec
     return create_codec_vvd_vcodec_va;
   }
 #endif
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("find create codec funct {}", lib_id));
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("create-codec func {} not found", lib_id));
 }
 
 
@@ -96,7 +96,7 @@ get_free_codec_func (const std::string& plib_id) -> syn::funcs::func_free_codec_
   }
 #endif
 
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("find free codec funct {}", lib_id));
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("free-codec func {} not found", lib_id));
 }
 
 
@@ -130,6 +130,6 @@ get_info_codec_func (const std::string& plib_id) -> syn::funcs::func_codec_info_
   }
 #endif
 
-  ::libs::utility::checks::throw_exception (U3_FORMAT ("find get info codec funct {}", lib_id));
+  ::libs::utility::checks::throw_exception (U3_FORMAT ("get-info-codec func {} not found", lib_id));
 }
 }   // namespace libs::proxy

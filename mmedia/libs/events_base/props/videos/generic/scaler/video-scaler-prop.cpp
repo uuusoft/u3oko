@@ -9,7 +9,7 @@
 namespace libs::events_base::props::videos::generic::scaler
 {
 VideoScalerProp::VideoScalerProp (const Acessor& pha) :
-  bufs_ ({ EventBufsVideoScaler (utils::dbufs::video::consts::offs::lit, utils::dbufs::video::consts::offs::lit) })
+  bufs_ ({ EventBufsVideoScaler (services::dbufs::video::consts::offs::lit, services::dbufs::video::consts::offs::lit) })
 {
 }
 
@@ -61,7 +61,7 @@ VideoScalerProp::copy_int (const IEvent::craw_ptr src)
   bufs_ = dsrc->bufs_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoScalerProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

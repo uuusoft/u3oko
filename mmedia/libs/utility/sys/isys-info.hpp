@@ -7,17 +7,6 @@
 
 namespace libs::utility::sys
 {
-/// Перечисления типов различных частей аппаратного обеспечения
-enum class HardwareType : std::uint32_t
-{
-  os      = 0x00,   //< Общая информация о ОС
-  memory  = 0x01,   //< Колиество ОП в системе
-  display = 0x02,   //< Параметры дисплея в системе
-  cpu     = 0x03,   //< Параметры процессоров системы
-  unknown = 0xFF    //< Не определенно для общности
-  // cpu_speed   = 0x04, //< Параметры скорости процессоров в системе
-};
-
 /// Интерфейс для получения информации об аппаратном обеспечении системы и его возможностях
 class ISysInfo
 {
@@ -28,7 +17,7 @@ class ISysInfo
   virtual ~ISysInfo () = default;
 
   /// Получить текстовое описание к подсистеме
-  virtual auto get (const HardwareType&) const -> std::string = 0;
+  virtual auto get (const Hardwares&) const -> std::string = 0;
   /// Получить количество процессоров в системе
   virtual auto count_cpu () const -> std::int16_t = 0;
 };

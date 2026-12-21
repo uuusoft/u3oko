@@ -17,13 +17,13 @@ struct InfoLogSessionFragment final {
   template< class Archive >
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
-  data_session_type data_ = {};   //<
-  std::uint64_t     off_  = 0;    //<
-  std::uint64_t     size_ = 0;    //<
+  data_session_type data_;         //<
+  std::uint64_t     off_ { 0 };    //<
+  std::uint64_t     size_ { 0 };   //<
 };
 
-auto                   tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoLogSessionFragment& src) -> void;
-InfoLogSessionFragment tag_invoke (::boost::json::value_to_tag< InfoLogSessionFragment >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const InfoLogSessionFragment&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< InfoLogSessionFragment >, const ::boost::json::value&) -> InfoLogSessionFragment;
 }   // namespace libs::events_log::events
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_log::events::InfoLogSessionFragment);

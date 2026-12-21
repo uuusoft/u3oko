@@ -14,7 +14,7 @@ PathInfo::check () const -> bool
   return path2data_.empty () || 0 == max_data_size_ ? false : true;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 PathInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -28,14 +28,19 @@ PathInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
 #endif
 
 void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const PathInfo& src)
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value& jvs,
+  const PathInfo&       src)
 {
   ::libs::utility::checks::assert_soft (0, "???");
 }
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< PathInfo >, const ::boost::json::value& jvs) -> PathInfo
+tag_invoke (
+  ::boost::json::value_to_tag< PathInfo >,
+  const ::boost::json::value& jvs) -> PathInfo
 {
   ::libs::utility::checks::assert_soft (0, "???");
   return {};

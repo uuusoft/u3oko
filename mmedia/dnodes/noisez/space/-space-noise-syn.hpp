@@ -12,7 +12,7 @@ using VideoSpaceNoiseRemoverProp = ::libs::events_base::props::videos::noises::s
 using MedianSpaceFilterProp      = ::libs::events_base::props::videos::noises::space::ext::MedianSpaceFilterProp;
 using Sortings                   = ::libs::events_base::props::videos::noises::space::ext::Sortings;
 using ExpandedTimes              = ::libs::utility::statistic::ExpandedTimes;
-using IVideoBuf                  = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf                  = ::services::dbufs::video::IVideoBuf;
 using TransformInfo              = ::libs::icore::impl::base::obj::dll::TransformInfo;
 using CallInterfInfo             = ::libs::icore::impl::base::obj::dll::CallInterfInfo;
 using FilterInfo                 = ::libs::icore::impl::base::obj::FilterInfo;
@@ -25,5 +25,5 @@ using IMCaller                   = ::libs::optim::mcalls::IMCaller;
 using MCallInfo                  = ::libs::optim::io::MCallInfo;
 
 namespace space_consts = ::libs::events_base::props::videos::noises::space::ext::consts;
-namespace offs         = ::utils::dbufs::video::consts::offs;
+namespace offs         = ::services::dbufs::video::consts::offs;
 }   // namespace dnodes::noisez::space::syn

@@ -13,7 +13,7 @@ namespace libs::events_storage
 auto
 to_string (const StreamUpdates& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< StreamUpdates, const std::string > vals = {
+  static const boost::unordered_flat_map< StreamUpdates, const std::string > vals {
     { StreamUpdates::open, "open" },
     { StreamUpdates::close, "close" },
     { StreamUpdates::check_and_get_info, "check_and_get_info" },

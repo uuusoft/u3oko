@@ -25,7 +25,7 @@ set(U3_3RDLIB_BOOST_1_91_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_address
 set(U3_3RDLIB_BOOST_1_91_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub 3152036396d310c9133f41d884481523)
 set(U3_3RDLIB_BOOST_1_91_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none 4d67078bffc7383e6a48d184a6b814c7)
 set(U3_3RDLIB_BOOST_1_92_0_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 67103e21b1520d8f109ebf9d542c9b7f)
-set(U3_3RDLIB_BOOST_1_92_0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none c6e9adcd5838e86928380b60f192b6ca)
+set(U3_3RDLIB_BOOST_1_92_0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 7c50bbd960fee8e3c2235d3f77ddede6)
 set(U3_3RDLIB_BOOST_1_92_0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address ad37edd6a0b2fdff1dda6550716e4636)
 
 set(U3_3RDLIB_BOOST_1_92_0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 330be8a80ede476c4a4a6d27aaedc59c)
@@ -38,6 +38,7 @@ set(U3_3RDLIB_BOOST_1_92_0_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none ee1
 ######################################################################################################
 # boost-for-android
 # EAI-REFACT
+
 
 ######################################################################################################
 # dlib
@@ -52,7 +53,7 @@ set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 9d520bc8e
 set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_thread 2c273ce349cdd4c0beae530acf1b8f4b)
 set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_memory c5dd63192e4dbd112b23ea3da89f5d99)
 set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_ub bf67a05b024139509ab48f51d2e50c55)
-set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub dd463916eabd51b91371013a7f020e94)
+set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 36dca778f99b1ff2e2ed78c6bca95912)
 set(U3_3RDLIB_DLIB_20_0_MD5_Linux_Clang_23_Clang_23__x64_Release_address 561fcb5a7d39b2d947a8db3a918ba436)
 set(U3_3RDLIB_DLIB_20_0_MD5_Linux_GNU_15_GNU_15__x64_Debug_address 93be87e7f827d3ad55936d58bc5cd364)
 set(U3_3RDLIB_DLIB_20_0_MD5_Linux_GNU_15_GNU_15__x64_Debug_thread de600d865acf16bbf4c62780e47e712d)
@@ -64,6 +65,7 @@ set(U3_3RDLIB_DLIB_20_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub 0)
 set(U3_3RDLIB_DLIB_20_0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 2d238b2f9714f61701d5cfa7b0e63c3d)
 set(U3_3RDLIB_DLIB_20_0_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 8a00863f6e36b5ced71bdead3f144d23)
 
+
 ######################################################################################################
 # googletest
 set(U3_3RDLIB_GOOGLETEST_1_17_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none 0651a23d54f49fbfce0c90b3c5102d67)
@@ -72,13 +74,16 @@ set(U3_3RDLIB_GOOGLETEST_1_17_0_MD5_Linux_Clang_21_Clang_21__x64_Release_none 85
 set(U3_3RDLIB_GOOGLETEST_1_17_0_MD5_Linux_Clang_21_Clang_21__x64_Debug_ub e0d635585e7e60dd28cb46ad63e5841b)
 set(U3_3RDLIB_GOOGLETEST_1_17_0_MD5_Linux_GNU_15_GNU_15__x64_Debug_thread c1398b65c741b855ec4af998f2d91208)
 
+
 ######################################################################################################
 # libcamera
 set(U3_3RDLIB_LIBCAMERA_0_MD5_OrangePi_GNU_GNU__aarch64_Release_ub 0)
 
+
 ######################################################################################################
 # libdatachannel
 set(U3_3RDLIB_LIBDATACHANNEL_0_24_2_MD5_OrangePi_GNU_GNU__aarch64_Release_ub 6129bdf4b2a597c5969e6619b743c777)
+
 
 ######################################################################################################
 # libdrm
@@ -103,6 +108,7 @@ set(U3_3RDLIB_LIBDRM_2_23_0_MD5_OrangePi_Clang_Clang__aarch64_Release_ub 9132bd6
 set(U3_3RDLIB_LIBDRM_2_23_0_MD5_OrangePi_Clang_Clang__aarch64_Release_none 16b3a43262d47232f810c9e4b946e90d)
 set(U3_3RDLIB_LIBDRM_2_23_0_MD5_OrangePi_GNU_GNU__aarch64_Release_ub b7ff0374bea4187f3c004912873a43b2)
 
+
 ######################################################################################################
 # libscreencapture-wayland
 set(U3_3RDLIB_WLSCREENCAPT0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 5818b75cc24ab2a56c2dbf952fd298b2)
@@ -117,6 +123,7 @@ set(U3_3RDLIB_WLSCREENCAPT0_MD5_Raspberry_Clang_Clang__aarch64_Release_ub d74c9a
 set(U3_3RDLIB_WLSCREENCAPT0_MD5_OrangePi_Clang_Clang__aarch64_Release_ub d74c9aae8ed4b26a0de73c677296b673)
 set(U3_3RDLIB_WLSCREENCAPT0_MD5_OrangePi_Clang_Clang__aarch64_Release_none d74c9aae8ed4b26a0de73c677296b673)
 set(U3_3RDLIB_WLSCREENCAPT0_MD5_OrangePi_GNU_GNU__aarch64_Release_ub 0bce02eccfc4e8ef07c0130975b35842)
+
 
 ######################################################################################################
 # libv4l2
@@ -142,11 +149,12 @@ set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub 0)
 set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 4ae50e66d550348d2dde5ac3f67ff43d)
 set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_Clang_23_Clang_23__aarch64_Debug_address b57d40462afc5637f9216fccccfa745c)
 set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_address ff727eb59d10f540b467c11ab0ac35e2)
-set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 876fcf79b14db0ab0f5f2ff84fb844d8)
+set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none b8e8c56ed0e872a488949e31e6485a66)
 set(U3_3RDLIB_V4L2CPP_0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address f228df2f584e2ecb5a1275937c05f7f7)
 
 set(U3_3RDLIB_V4L2CPP_0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 0)
 set(U3_3RDLIB_V4L2CPP_0_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 0)
+
 
 ######################################################################################################
 # libva
@@ -158,6 +166,7 @@ set(U3_3RDLIB_LIBVA_2_23_0_MD5_Linux_GNU_15_GNU_15__x64_Debug_thread 0041b04a19b
 set(U3_3RDLIB_LIBVA_2_23_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_none 339217a8f7985b0947d06d1ce2e7ac08)
 set(U3_3RDLIB_LIBVA_2_23_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address f0fab81e6733461a6785c7794c425454)
 
+
 ######################################################################################################
 # libva-utils
 set(U3_3RDLIB_LIBVA_UTILS_2_23_0_MD5_Linux_Clang_21_Clang_21__x64_Release_none ccf62534ac706ff5ad5825bd45e3be20)
@@ -168,6 +177,7 @@ set(U3_3RDLIB_LIBVA_UTILS_2_23_0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 
 
 set(U3_3RDLIB_LIBVA_UTILS_2_23_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none 258cae107e6cea45d09e5176cf31e329)
 set(U3_3RDLIB_LIBVA_UTILS_2_23_0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_address e2855fe3bcc9d38d75f16080daa1b5e8)
+
 
 ######################################################################################################
 # openh264
@@ -190,11 +200,12 @@ set(U3_3RDLIB_OPENH264_2_5_1_MD5_Linux_GNU_15_GNU_15__x64_Debug_thread f81dd3014
 set(U3_3RDLIB_OPENH264_2_5_1_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none d6dd2b59277a7830223445fb9c023d09)
 set(U3_3RDLIB_OPENH264_2_5_1_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_address 0aff623c702af346bf2a5df8d89ca4a8)
 set(U3_3RDLIB_OPENH264_2_5_1_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 138144a188da76f56894fdbe12c44c33)
-set(U3_3RDLIB_OPENH264_2_5_1_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 10986b48ed1f787d5ffa8e81d6cb064a)
+set(U3_3RDLIB_OPENH264_2_5_1_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 80bc38255284b07a4e3ad20e94f634c7)
 set(U3_3RDLIB_OPENH264_2_5_1_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address de0cb1e4550a231b8564dce1d320467c)
 
 set(U3_3RDLIB_OPENH264_2_5_1_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 8eb3e27174cdddc90518117616770859)
 set(U3_3RDLIB_OPENH264_2_5_1_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 277555ca29b2c1915052ed93f81d83bf)
+
 
 ######################################################################################################
 # openssl
@@ -221,11 +232,12 @@ set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none
 set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 3fbe754bb6c09f1141e277222e1bafaa)
 set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_address a731705d2d79a249349f1d49756f8082)
 set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_Clang_23_Clang_23__aarch64_Debug_address b83f87b26acc57ee0f53021080c4b81b)
-set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 725a08169af433b1fc27c9361e95a22f)
+set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 500c218e9744cec5ffaddcbe14447fe5)
 set(U3_3RDLIB_OPENSSL_3_3_2_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address def8c0c133006ca7f066e6cd33501023)
 
 set(U3_3RDLIB_OPENSSL_3_3_2_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none fd474f6d622df2d9a1c0b3405ddce857)
 set(U3_3RDLIB_OPENSSL_3_3_2_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 13352652bc59f592283b62d4b5806a91)
+
 
 ######################################################################################################
 # pugixml
@@ -249,11 +261,12 @@ set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none 
 set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_address b0d9cfb3535595ae97c0fb199e1a5eb8)
 set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub 0ae96cc4d8215799c1c1e3854292cd23)
 set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 3d34d0933fddcec99f235ebfbc12ad3b)
-set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 8a8a4d72114af9c155fd119da050d72b)
+set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 0da0966f5faf73ddb4f183e398af7913)
 set(U3_3RDLIB_PUGIXML_1_14_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address 9e2bb43b0dadb5324725db5da022a3e1)
 
 set(U3_3RDLIB_PUGIXML_1_14_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 4ffefe203fd66e567138f19fb9bbd4ad)
 set(U3_3RDLIB_PUGIXML_1_14_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 234101ad41b2ead2f6312a5e0168f5ca)
+
 
 ######################################################################################################
 # sqlite
@@ -278,11 +291,12 @@ set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_addre
 set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub f87658d56ae8b8185bef5a9cdaa6471b)
 set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none d75ff6b5c3a73b00311e417e2458dc40)
 set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 4472ef91e7cd67c2613c4d11934ebb59)
-set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 8b9642bb1d42408a3a4f1ef6ac9faff4)
+set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 778dd87dd264a379012ed562e681bd11)
 set(U3_3RDLIB_SQLITE_3460100_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address 0fa6ab2c023d8782c5ee7a888af295fe)
 
 set(U3_3RDLIB_SQLITE_3460100_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 87f846948a4f64fbb9cb8bde10226795)
 set(U3_3RDLIB_SQLITE_3460100_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none e615983824ba9b67499adb6a4ecc46fb)
+
 
 ######################################################################################################
 # sqlitecpp
@@ -307,11 +321,12 @@ set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_addr
 set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub d9cbda3ca7bb662c35dd7758791773ea)
 set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none cf7e2a0d1825df0f387add0daafd3ef5)
 set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none ebb7fd7d49905ea480e6f67743039486)
-set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none fe27d498d7dbeeae9e68cfb3130a2a86)
+set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 3736d4f999d5976bb3bfeac6ea211a7b)
 set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address df0f7a8738faacb527440e3857691e1d)
 
 set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 171e3b4a2ea6e80511bd92b394c57224)
 set(U3_3RDLIB_SQLITECPP_3_3_3_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none d3e9533fce5ea81e6742c0a4e377ac14)
+
 
 ######################################################################################################
 # stb
@@ -335,11 +350,12 @@ set(U3_3RDLIB_STB0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_none f02ed37c
 set(U3_3RDLIB_STB0_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_address 35ae9167fc2caae85533d0df449a45e7)
 set(U3_3RDLIB_STB0_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none abf03ebe02f973a0f7b720be1ce7d982)
 set(U3_3RDLIB_STB0_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_address f2bbe7e056d1d98f481986ab340d817e)
-set(U3_3RDLIB_STB0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 40fe824f47ea18f9d49c5dea3a3b2908)
+set(U3_3RDLIB_STB0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none 2d50c2b2594ee9bbbf2b35bcf4cebe91)
 set(U3_3RDLIB_STB0_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address 3fc64f1a4daf2a8bcbfa5691a199d632)
 
 set(U3_3RDLIB_STB0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 9a834ba20ec236641b243039c1137f2d)
 set(U3_3RDLIB_STB0_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 2a458acafed312a2801c5270e7685df2)
+
 
 ######################################################################################################
 # turbojpeg
@@ -363,8 +379,29 @@ set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_
 set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_Clang_22_Clang_22__aarch64_Debug_address e900c6f25aad3dcbc094da77d7e9aff7)
 set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_Clang_22_Clang_22__aarch64_Release_ub 584e75a4cf36f9be50e24b97bd308744)
 set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_Clang_23_Clang_23__aarch64_Release_none 03b5a35c8be6625cce061015fc348fb9)
-set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none c814f177999cfdce02e88eb386123734)
+set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_GNU_15_GNU_15__aarch64_Release_none fc34fcfcbec576d24e5a4892657c37b0)
 set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_OrangePi_GNU_15_GNU_15__aarch64_Debug_address c5bd0ab0328376dcd50faa2af8cd031a)
 
 set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none e64f3f9f43f2225c54ea772e1444181f)
 set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_Android_Clang_21_Clang_21__aarch64_Debug_none 1675df9b2accf460ab8675b97b624a3c)
+
+
+######################################################################################################
+# vulkan-kompute
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 7ca9cb3cd777a77bf1f7c53b6141e4be)
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 36c26a308c87186c89c2ff5bffa75060)
+
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none d64d8d32a4fd818165826b2e699bf6bb)
+
+
+######################################################################################################
+# vulkan-hpp
+set(U3_3RDLIB_VULKAN_HPP0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 9aaddbf8ab71a23039645b6c672502be)
+
+
+######################################################################################################
+# fmt
+set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 626bd20bc7e65a3fe3511759165d1854)
+set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address cd9f9e69629f4cccaf032e7efe11d5c4)
+
+set(U3_3RDLIB_FMT0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 1828cdfab138c25c322331c37bd6afbf)

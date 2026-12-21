@@ -61,6 +61,23 @@ if (U3_BUILD_AS_MONOLITH)
   set(U3_SHARED_COMPILE_DEF_CPP ${U3_SHARED_COMPILE_DEF_CPP} "-DU3_BUILD_AS_MONOLITH=1")
 endif ()
 
+# EAI-REFACT
+if (U3_ENABLED_BOOST_SERIALIZTION)
+  set(U3_SHARED_COMPILE_DEF_CPP ${U3_SHARED_COMPILE_DEF_CPP} "-DU3_ENABLED_BOOST_SERIALIZTION=1")
+endif ()
+
+# EAI-REFACT
+if (NOT U3_PLATFORM_NAME STREQUAL U3_PLATFORM_NAME_ANDROID)
+  if (U3_ENABLED_OPENCL_SUPPORT)
+    set(U3_SHARED_COMPILE_DEF_CPP ${U3_SHARED_COMPILE_DEF_CPP} "-DU3_ENABLED_OPENCL_SUPPORT=1")
+    set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} "-lOpenCL")
+  endif ()
+endif ()
+
+if (U3_ENABLED_VULKAN_SUPPORT)
+  set(U3_SHARED_COMPILE_DEF_CPP ${U3_SHARED_COMPILE_DEF_CPP} "-DU3_ENABLED_VULKAN_SUPPORT=1")
+endif ()
+
 # точно устанавливаем место результатов сборки
 # + страхуемся от зависимости целевой платформы / генератора / ошибки установки CMAKE_BINARY_DIR при вызове cmake
 # + отделяем мусор сборки от результатов
@@ -78,13 +95,13 @@ include("./.ci/cmake/specific-module/u3-define-modules.cmake")
 include("./.ci/cmake/specific-module/u3-shared-3rd-libs-list.cmake")
 # internal libs targets, depends from external targets
 include("./libs/-libs-list.cmake")
-include("./utils/-utils-list.cmake")
+include("./services/-services-list.cmake")
 # for debug test compile
 include("./modules/mtest/-module-test.cmake")
 
 # EAI-REFACT move to dnodes
 if (U3_COMMERCIAL_PART EQUAL 1)
-  include("./utils/dshow_helpers/dshow-helpers-list.cmake")
+  include("./services/dshow_helpers/-dshow-helpers-list.cmake")
 endif ()
 
 # include internal dnodes targets, depends from internal libs

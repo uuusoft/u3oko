@@ -37,15 +37,15 @@ SyncObjs::SyncObjs (
 #endif
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 SyncObjs::SyncObjs (
-  ::utils::dbufs::video::IVideoBuf::raw_ptr buf,
-  const number_buf_type&                    number_buf,
-  const id_buf_type&                        id) :
+  ::services::dbufs::video::IVideoBuf::raw_ptr buf,
+  const number_buf_type&                       number_buf,
+  const id_buf_type&                           id) :
 
   id_zip_buf_ (id),
   number_zip_buf_ (number_buf)
 {
   property_name_ = gen_get_mid ();
-  utils::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
+  services::dbufs::video::helpers::copy_video_buf2vector (buf, zip_buf_);
   size_zip_buf_ = zip_buf_.size ();
 }
 #endif
@@ -121,9 +121,9 @@ SyncObjs::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-  obj["action???"]  = ::boost::json::value_from (action_???);
-  obj["info"]       = ::boost::json::value_from (info_);
-  obj["session"]    = session_;
+  obj["action?"]  = ::boost::json::value_from (action_?);
+  obj["info"]     = ::boost::json::value_from (info_);
+  obj["session"]  = session_;
 #endif
 }
 
@@ -145,7 +145,7 @@ SyncObjs::copy_int (const IEvent::craw_ptr src) -> void
   obj_groups_ = dsrc->obj_groups_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 SyncObjs::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

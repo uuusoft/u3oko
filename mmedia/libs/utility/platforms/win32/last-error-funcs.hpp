@@ -10,8 +10,8 @@ namespace libs::utility::platforms::win32
 inline std::string
 last_error2string (unsigned long error)
 {
-  constexpr std::uint32_t max_size      = 5 * 128;
-  char                    buf[max_size] = { '\0' };
+  constexpr std::uint32_t max_size { 5 * 128 };
+  char                    buf[max_size] { '\0' };
 
   const std::size_t size = FormatMessageA (
     FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,

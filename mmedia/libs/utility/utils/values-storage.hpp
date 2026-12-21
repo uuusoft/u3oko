@@ -13,14 +13,14 @@ namespace libs::utility::utils
 /// Достаточно частая операция в свойствах и т.п
 /// \tparam   TTKey   тип ключа
 /// \tparam   TTVal   тип значения
-/// \tparam   max_key максимальное значение ключа + 1 для массива
-/// \tparam   def_val значения по умолчанию для сброса
+/// \tparam   bound_key максимальное значение ключа + 1 для массива
+/// \tparam   default_val значения по умолчанию для сброса
 template<
   typename TTKey,
   typename TTVal,
-  TTKey max_key,
-  TTVal def_val,
-  typename TTStorage = std::array< TTVal, U3_CAST_SIZE_T_FORCE (max_key) > >
+  TTKey bound_key,
+  TTVal default_val,
+  typename TTStorage = std::array< TTVal, std::to_underlying (bound_key) > >
 class ValuesStorage final
 {
   public:
@@ -31,7 +31,7 @@ class ValuesStorage final
 
   ValuesStorage ()
   {
-    fill (def_val);
+    fill (default_val);
   }
 
   ~ValuesStorage () = default;
@@ -48,8 +48,6 @@ class ValuesStorage final
     return raw_vals_[std::to_underlying (indx)];
   }
 
-  /// Установка значений
-  /// \param[in]  val  новое значение для всего контейнера
   auto
   fill (const raw_value_type& val) -> void
   {
@@ -61,7 +59,7 @@ class ValuesStorage final
 
   friend class boost::serialization::access;
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
   template< class Archive >
   void
   serialize (Archive& arh, const std::uint32_t /* file_version */)

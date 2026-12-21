@@ -106,7 +106,8 @@ cmake \
     -DU3_SANITY_TYPE=${U3_SANITY} \
     -DU3_BUILD_TESTING=${U3_BUILD_TESTING} \
     -DCMAKE_VERBOSE_MAKEFILE=OFF \
-    ${U3_EXT_PARAMS}
+    -DU3_ENABLED_BOOST_SERIALIZTION=0 \
+    ${U3_EXT_PARAMS}  
 
 if [[ ${U3_BUILD_TESTING} == "1" ]]; then
     cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD} --target ${U3_APPL_NAME}-tests
@@ -135,7 +136,8 @@ fi
 # build
 #result=$(cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD})
 #echo "result=${result}"
-cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD}
+cmake --build ${U3_BIN} -j ${U3_BUILDS_JOB} --config ${U3_BUILD} 
+#> !u3-build.log 2>&1
 
 # copy resource
 echo cp -r ./../../.assets/xmls/templates   ${U3_BIN}/${U3_OS}/${U3_BUILD}

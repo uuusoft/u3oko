@@ -81,7 +81,7 @@ cast_event_int (::libs::events::IEvent::craw_ptr event, const ::libs::events::IE
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 auto
 event2xml (::libs::events::IEvent::ptr& src, std::string& xml) -> bool
 {

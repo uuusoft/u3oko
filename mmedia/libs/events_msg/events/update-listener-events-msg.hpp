@@ -17,6 +17,7 @@ enum class SubscribeActions : std::uint32_t
 auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const SubscribeActions&) -> void;
 auto tag_invoke (::boost::json::value_to_tag< SubscribeActions >, const ::boost::json::value&) -> SubscribeActions;
 
+
 class UpdateListenerEventsMsg : public BaseEventsMsg
 {
   friend class boost::serialization::access;

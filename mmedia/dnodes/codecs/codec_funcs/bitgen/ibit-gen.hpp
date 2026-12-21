@@ -17,17 +17,17 @@ class IBitGen
   IBitGen ()          = default;
   virtual ~IBitGen () = default;
 
-  void forward (
-    const void*         src,
-    const std::uint32_t count_byte_src,
-    void*               dst,
-    std::uint32_t&      count_byte_dst);
+  auto forward (
+    const void*,
+    const std::uint32_t,
+    void*,
+    std::uint32_t&) -> void;
 
-  void backward (
-    const void*         src,
-    const std::uint32_t count_byte_src,
-    void*               dst,
-    std::uint32_t&      count_byte_dst);
+  auto backward (
+    const void*,
+    const std::uint32_t,
+    void*,
+    std::uint32_t&) -> void;
 
   auto get_granularity () const -> std::uint32_t;
   auto get_id () const -> const std::string&;

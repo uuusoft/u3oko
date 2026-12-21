@@ -102,10 +102,10 @@ VideoDriverProp::copy_int (const IEvent::craw_ptr src) -> void
   ext_vals_      = dsrc->ext_vals_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-VideoDriverProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+VideoDriverProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
 

@@ -8,16 +8,15 @@
 
 namespace libs::utility::platforms::win32
 {
-inline void
-add_process_privilage ()
+inline auto
+add_process_privilage () -> void
 {
-  HANDLE htk = 0;
+  HANDLE htk { 0 };
+  ::libs::utility::checks::throw_if (0 == OpenProcessToken (GetCurrentProcess (), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &htk), "open process token");
+  ::libs::utility::checks::throw_if (0 == htk);
 
-  ::libs::utility::checks::throw_ifn (OpenProcessToken (GetCurrentProcess (), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &htk), "open process token");
-  ::libs::utility::checks::throw_ifn (htk);
-
-  bool         res        = true;
-  const TCHAR* text_ids[] = {
+  bool         res { true };
+  const TCHAR* text_ids[] {
     SE_DEBUG_NAME,
     SE_LOCK_MEMORY_NAME,
     SE_INC_BASE_PRIORITY_NAME,

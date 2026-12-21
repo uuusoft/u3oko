@@ -16,12 +16,12 @@ load_xml (
 {
   ::libs::utility::mem::IBlockMem::ptr bmem;
   loader->load (file_name, storage_type, bmem);
-
   if (!bmem.get () || 0 == bmem->get_size ())
   {
     return false;
   }
 
+  // EAI-REFACT
   U3_XLOG_DEV ("WTF xml_doc.load_buffer doing?");
   return xml_doc.load_buffer (bmem->get (), bmem->get_size ()), (std::string ("load xml, ") + file_name).c_str ();
 }

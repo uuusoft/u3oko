@@ -8,17 +8,12 @@
 
 namespace modules::mappl
 {
-// syn::CpuInfo                g_cpu_informer;
-// syn::ISysInfo::raw_ptr      g_sys_info (nullptr);
-// syn::InitApplication        g_init_appl;
-// syn::IApplicationProxy::ptr g_module_appl;
-
 auto
 check_process () -> bool
 {
   g_sys_info = ::libs::utility::sys::get_impl ();
 
-  const syn::CpuExts min_ext = syn::CpuExts::sse2;
+  const syn::CpuExts min_ext { syn::CpuExts::sse2 };
   if (g_cpu_informer.is_less (g_cpu_informer.get_max (), min_ext))
   {
     U3_LOG_APPL_WRN ("check_process failed: minimum SSE2 or NEON required");
@@ -56,9 +51,9 @@ process_cmd_line (std::int32_t argc, char* argv[]) -> void
 
   if (mapvars.count (std::string (::libs::link::consts::text::id_delay_ms)) >= 1)
   {
-    const auto         sdelay = mapvars.find (std::string (::libs::link::consts::text::id_delay_ms))->second.as< std::string > ();
-    const std::int32_t rdelay = std::stoi (sdelay);
-    const auto         delay  = ::libs::utility::utils::check_bounds< std::int32_t > (rdelay, 0, 60 * 1000);
+    const auto         sdelay { mapvars.find (std::string (::libs::link::consts::text::id_delay_ms))->second.as< std::string > () };
+    const std::int32_t rdelay { std::stoi (sdelay) };
+    const auto         delay { ::libs::utility::utils::check_bounds< std::int32_t > (rdelay, 0, 60 * 1000) };
     U3_XLOG_WARN ("debug delay before start {} ms", delay)
     std::this_thread::sleep_for (std::chrono::milliseconds (delay));
   }
@@ -78,8 +73,8 @@ process_cmd_line (std::int32_t argc, char* argv[]) -> void
       continue;
     }
 
-    auto        itlib = mapvars.find (cmd_val.first);
-    const auto& lib   = itlib->second;
+    auto        itlib { mapvars.find (cmd_val.first) };
+    const auto& lib { itlib->second };
 
     cmd_val.second = lib.as< std::string > ();
   }
@@ -87,34 +82,30 @@ process_cmd_line (std::int32_t argc, char* argv[]) -> void
 
 
 auto
-find_default_appl_lib (const std::string& fullpath) -> std::string
+find_default_appl_lib (U3_MARK_UNUSED const std::string& fullpath) -> std::string
 {
-  boost::filesystem::path bpath (fullpath);
-  std::string             ret = "module-appl-lib-not-found";
-
-  // EAI-REFACT
-#if (U3_BUILD_AS_MONOLITH == 1)
-  ret = "appl_u3oko";
+#if (1 == U3_BUILD_AS_MONOLITH)
+  return std::string { consts::module_name };
 #else
-#  ifdef U3_OS_ANDROID
-  ret = "libappl_u3oko";
-#  endif
-
-  for (auto it = boost::filesystem::directory_iterator (bpath); it != boost::filesystem::directory_iterator (); ++it)
+  boost::filesystem::path bpath { fullpath };
+  for (auto it { boost::filesystem::directory_iterator (bpath) }; it != boost::filesystem::directory_iterator (); ++it)
   {
-    const auto filename = it->path ().stem ().string ();
+    const auto filename { it->path ().stem ().string () };
     if (std::string::npos != filename.find ("appl_"))
     {
       return filename;
     }
   }
+  return std::string { consts::module_name_not_found };
 #endif
-  return ret;
 }
 
 
 auto
-up_links (const std::string& fullpath, std::int32_t argc, char* argv[]) -> void
+up_links (
+  const std::string& fullpath,
+  std::int32_t       argc,
+  char*              argv[]) -> void
 {
   process_cmd_line (argc, argv);
   if (g_init_appl.lib_name_.empty ())

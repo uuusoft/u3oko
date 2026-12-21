@@ -7,5 +7,5 @@
 
 namespace libs::utility::sys
 {
-ISysInfo::raw_ptr get_impl ();
+auto get_impl () -> ISysInfo::raw_ptr;
 }

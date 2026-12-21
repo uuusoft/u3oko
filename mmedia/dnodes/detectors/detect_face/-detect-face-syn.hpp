@@ -7,7 +7,7 @@
 
 namespace dnodes::detectors::detect_face::syn
 {
-using IVideoBuf          = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf          = ::services::dbufs::video::IVideoBuf;
 using VideoDetectProp    = ::libs::events_base::props::videos::generic::detect::VideoDetectProp;
 using TransformInfo      = ::libs::icore::impl::base::obj::dll::TransformInfo;
 using CallInterfInfo     = ::libs::icore::impl::base::obj::dll::CallInterfInfo;

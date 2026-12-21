@@ -36,9 +36,9 @@ class VideoImpl final
 
   private:
   //  internal typess
-  using std::list< utils::dbufs::video::IVideoBuf::ptr > bufs_type;
-  using std::mutex                                       sync_type;
-  using std::scoped_lock< sync_type >                    lock_type;
+  using std::list< services::dbufs::video::IVideoBuf::ptr > bufs_type;
+  using std::mutex                                          sync_type;
+  using std::scoped_lock< sync_type >                       lock_type;
 
   void buf_callback_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf);
   void complete_bufs_int (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf);

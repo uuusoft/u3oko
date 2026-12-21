@@ -1,0 +1,32 @@
+#pragma once
+/**
+\file       block-mem.hpp
+\author     Erashov Anton erashov2026@proton.me
+\date       01.01.2017
+*/
+
+namespace services::mems::impl
+{
+///  Реализация блока памяти
+class BlockMem final : public syn::IBlockMem
+{
+  public:
+  using size_type = syn::IBlockMem::size_type;
+
+  BlockMem (const BlockMem::size_type);
+  virtual ~BlockMem ();
+
+  private:
+  // syn::IBlockMem overrides
+  auto get_int () -> std::uint8_t* override;
+  auto get_int () const -> const std::uint8_t* override;
+  auto get_capacity_int () const -> BlockMem::size_type override;
+  auto get_size_int () const -> BlockMem::size_type override;
+  auto set_size_int (size_type) -> void override;
+  auto resize_int (size_type) -> void override;
+
+  std::uint8_t* buf_ { nullptr };   //< Сырой блок памяти
+  size_type     mem_size_ { 0 };    //< Размер сырого блока памяти
+  size_type     data_size_ { 0 };   //< Размер данных в блоке
+};
+}   // namespace services::mems::impl

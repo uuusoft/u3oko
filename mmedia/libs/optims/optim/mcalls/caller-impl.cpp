@@ -13,16 +13,12 @@
 
 namespace libs::optim::mcalls
 {
-std::atomic< std::uint32_t > CallerImpl::impl_counter_ = 0;
+std::atomic< std::uint32_t > CallerImpl::impl_counter_ { 0 };
 
 CallerImpl::CallerImpl ()
 {
-  lock_type lock (mtx_);
-
-  ::libs::utility::checks::throw_ifn (
-    impl_counter_ >= 0 && impl_counter_ <= 1,
-    U3_FORMAT ("{}", impl_counter_.load ()));
-
+  lock_type lock { mtx_ };
+  ::libs::utility::checks::throw_if (impl_counter_ > 1, U3_FORMAT ("{}", impl_counter_.load ()));
   ++impl_counter_;
   max_threads_ = 1;
   create_threads ();
@@ -32,7 +28,8 @@ CallerImpl::CallerImpl ()
 CallerImpl::~CallerImpl ()
 {
   U3_CALL_TRACE_DBG;
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
+  ::libs::utility::checks::throw_if (0 == impl_counter_, U3_FORMAT ("{}", impl_counter_.load ()));
   --impl_counter_;
   stop_and_wait_threads ();
 }
@@ -139,10 +136,10 @@ get_count_threads_func (
   const std::uint16_t max_threads,
   std::uint16_t&      athreads) -> void
 {
-  ::libs::utility::checks::throw_ifn (info.srcs_.size () || info.dsts_.size ());   // очевидно, какие то данные алгоритм должен или получать или генерировать
+  ::libs::utility::checks::throw_if (0 == info.srcs_.size () && 0 == info.dsts_.size ());   // очевидно, какие то данные алгоритм должен или получать или генерировать
 
   // Ищем минимальный размер буфера среди всех переданных, как источников, так и приемников результата.
-  std::uint32_t min_src_height = std::numeric_limits< std::uint32_t >::max ();
+  std::uint32_t min_src_height { std::numeric_limits< std::uint32_t >::max () };
   for (const io::ProxyBuf& csrc : info.srcs_)
   {
     if (csrc.self_test ())
@@ -151,7 +148,7 @@ get_count_threads_func (
     }
   }
 
-  std::uint32_t min_dst_height = std::numeric_limits< std::uint32_t >::max ();
+  std::uint32_t min_dst_height { std::numeric_limits< std::uint32_t >::max () };
   for (const io::ProxyBuf& cdst : info.dsts_)
   {
     if (cdst.self_test ())
@@ -230,13 +227,12 @@ CallerImpl::mthreads_call_int (
 
   info.count_threads_ = thread_per_height;
 
-  std::uint32_t thread_indx = 0;
-
-  for (std::uint32_t indxy = 0; indxy < thread_per_height; ++indxy)
+  std::uint32_t thread_indx { 0 };
+  for (std::uint32_t indxy { 0 }; indxy < thread_per_height; ++indxy)
   {
-    for (std::uint32_t indxx = 0; indxx < width_macro; ++indxx)
+    for (std::uint32_t indxx { 0 }; indxx < width_macro; ++indxx)
     {
-      io::MCallInfo& ccall = calls_[thread_indx];
+      io::MCallInfo& ccall { calls_[thread_indx] };
 
       ccall.thread_indx_     = thread_indx;
       ccall.count_threads_   = thread_per_height;
@@ -253,14 +249,14 @@ CallerImpl::mthreads_call_int (
 
       for (const io::ProxyBuf& cbuf : info.srcs_)
       {
-        io::ProxyBuf new_add = cbuf;
+        io::ProxyBuf new_add { cbuf };
         new_add.reset_const ();
 
         if (new_add.buf ())
         {
-          const std::uint32_t macro_height      = new_add.height_ / func.src_align_.ay_;
-          const std::uint32_t height_prev_block = macro_height / thread_per_height;
-          std::uint32_t       height_cur_block  = height_prev_block;
+          const std::uint32_t macro_height { new_add.height_ / func.src_align_.ay_ };
+          const std::uint32_t height_prev_block { macro_height / thread_per_height };
+          std::uint32_t       height_cur_block { height_prev_block };
 
           if (indxy + 1 == thread_per_height)
           {
@@ -285,7 +281,7 @@ CallerImpl::mthreads_call_int (
 
       for (const io::ProxyBuf& cbuf : info.dsts_)
       {
-        io::ProxyBuf new_add = cbuf;
+        io::ProxyBuf new_add { cbuf };
         ::libs::utility::checks::throw_ifn (new_add.buf (), "new add buf empty");
         if (new_add.buf ())
         {
@@ -377,7 +373,7 @@ CallerImpl::create_threads () -> void
   threads_.clear ();
   threads_.reserve (max_threads_);
 
-  for (std::uint16_t thread_indx = 0; thread_indx < max_threads_; ++thread_indx)
+  for (std::uint16_t thread_indx { 0 }; thread_indx < max_threads_; ++thread_indx)
   {
     threads_.emplace_back (
       ::libs::utility::thread::generic_thread_func< CallerImpl >,
@@ -422,15 +418,15 @@ CallerImpl::thread_func_impl (const std::uint32_t thread_indx) -> void
     }
     catch (boost::exception& excpt)
     {
-      U3_LOG_DATA_ERROR ("CallerImpl::thread_func_impl: exception:{}", std::string (boost::diagnostic_information_what (excpt)));
+      U3_LOG_DATA_ERROR ("CallerImpl boost what:{}", std::string (boost::diagnostic_information_what (excpt)));
     }
     catch (std::exception& excpt)
     {
-      U3_LOG_DATA_ERROR ("CallerImpl::thread_func_impl: exception:{}", excpt.what ());
+      U3_LOG_DATA_ERROR ("CallerImpl what:{}", excpt.what ());
     }
     catch (...)
     {
-      U3_LOG_DATA_ERROR ("CallerImpl::thread_func_impl: exception...");
+      U3_LOG_DATA_ERROR ("CallerImpl what:...");
     }
     //  release main thread
     sinfo_.bstart_->arrive_and_wait ();

@@ -23,7 +23,7 @@ class MorphOperator final
     const syn::NodeId&,
     const syn::MorphOperationParams&,
     ::libs::bufs::Bufs*,
-    ::utils::dbufs::video::IVideoBuf*) -> void;
+    ::services::dbufs::video::IVideoBuf*) -> void;
 
   private:
   /// Функция реализации операции эрозии над буфером
@@ -34,7 +34,7 @@ class MorphOperator final
     const syn::NodeId&,
     const syn::MorphOperationParams&,
     ::libs::bufs::Bufs*,
-    ::utils::dbufs::video::IVideoBuf*) -> void;
+    ::services::dbufs::video::IVideoBuf*) -> void;
 
   /// Функция подготовки параметров для МО erosion
   /// \param[in]    size_spot  размер пятна операции
@@ -53,7 +53,7 @@ class MorphOperator final
     const syn::NodeId&,
     const syn::MorphOperationParams&,
     ::libs::bufs::Bufs*,
-    ::utils::dbufs::video::IVideoBuf*) -> void;
+    ::services::dbufs::video::IVideoBuf*) -> void;
 
   /// Функция подготовки параметров для МО dilation
   /// \param[in]    size_spot  размер пятна операции

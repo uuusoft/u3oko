@@ -17,12 +17,14 @@ u3_project_add(
     SRC_MD5 ${U3_3RDLIB_OPENSSL_MD5}
     ESRC_URL ${U3_3RDLIB_ESRC_URL_OPENSSL_SRC}
     ESRC_MD5 ${U3_3RDLIB_OPENSSL_MD5}
-    PATCH_CMD ""
+    PATCH_CMD "echo"
+    INSTALL_COMMAND "echo"
     USE_HTTP_FOR_ESRC TRUE
     BUILD_IN_SOURCE FALSE
     IT_CMAKE_PROJECT FALSE
     FORCE_COMPILE FALSE
-    EXT_CMAKE_ARGS "")
+    EXT_CMAKE_ARGS ""
+)
 
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_OPENSSL_UTIL} install_dir)
 
@@ -181,7 +183,9 @@ else ()
         TARGET
         ${U3_3RDLIB_NAME_OPENSSL_UTIL}
         POST_BUILD
-        COMMAND /bin/bash -c ${CMAKE_CURRENT_BINARY_DIR}/u3-openssl-android-build.sh VERBATIM)
+        COMMAND /bin/bash -c ${CMAKE_CURRENT_BINARY_DIR}/u3-openssl-android-build.sh
+        VERBATIM
+    )
 
     set(U3_INSTALL_DIR_EXTLIB_OPENSSL "${U3_INSTALL_DIR_EXTLIB_OPENSSL_UTIL}/lib/libssl.a")
     set(U3_INSTALL_DIR_EXTLIB_CRYPTO "${U3_INSTALL_DIR_EXTLIB_OPENSSL_UTIL}/lib/libcrypto.a")
@@ -206,7 +210,8 @@ else ()
       COMMAND
       ${CMAKE_COMMAND} -E copy_directory_if_different "${U3_INCLUDE_DIR_EXTLIB_OPENSSL}" "${U3_BIN_TEMP_FOLDER_EXTLIB_OPENSSL}/include/"
       COMMAND
-      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_OPENSSL}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_OPENSSL_BIN}" "./")
+      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_OPENSSL}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_OPENSSL_BIN}" "./"
+  )
 
 endif ()
 

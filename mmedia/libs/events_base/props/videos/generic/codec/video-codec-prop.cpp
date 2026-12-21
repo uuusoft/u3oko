@@ -132,7 +132,7 @@ VideoCodecProp::copy_int (const IEvent::craw_ptr src)
   hint_codec_impl_      = dsrc->hint_codec_impl_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 VideoCodecProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

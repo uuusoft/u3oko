@@ -26,7 +26,7 @@ class Vec2ImageProp final : public ::libs::events_base::Event
 
   explicit Vec2ImageProp (
     const Acessor& = Acessor (0),
-    vec_bufs_type  = { EventBufsVec2Image1 (::utils::dbufs::video::consts::offs::temp1, ::utils::dbufs::video::consts::offs::lit) });
+    vec_bufs_type  = { EventBufsVec2Image1 (::services::dbufs::video::consts::offs::temp1, ::services::dbufs::video::consts::offs::lit) });
 
   virtual ~Vec2ImageProp () = default;
 

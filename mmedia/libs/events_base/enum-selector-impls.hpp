@@ -15,8 +15,8 @@ enum class SelectorImpls : std::uint32_t
   unknown   = 0xFF    //<
 };
 
-inline constexpr SelectorImpls
-to_selector_impl_type (std::uint32_t val)
+inline constexpr auto
+to_selector_impl_type (std::uint32_t val) -> SelectorImpls
 {
   return ::libs::utility::casts::static_cast_helper< SelectorImpls > (val);
 }

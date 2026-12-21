@@ -22,10 +22,10 @@ using VideoDriverProp          = ::libs::events_base::props::videos::generic::dr
 using SystemSpecificDriverProp = ::libs::events_base::runtime::video::SystemSpecificDriverProp;
 using VideoCodecProp           = ::libs::events_base::props::videos::generic::codec::VideoCodecProp;
 using VideoCorrectProp         = ::libs::events_base::props::videos::generic::correct::VideoCorrectProp;
-using IBuf                     = ::utils::dbufs::IBuf;
-using IVideoBuf                = ::utils::dbufs::video::IVideoBuf;
+using IBuf                     = ::services::dbufs::IBuf;
+using IVideoBuf                = ::services::dbufs::video::IVideoBuf;
 using TransformInfo            = ::libs::icore::impl::base::obj::dll::TransformInfo;
 using NodeId                   = ::libs::core::graph::NodeId;
-using off_buf_type             = ::utils::dbufs::video::consts::offs::off_buf_type;
+using off_buf_type             = ::services::dbufs::video::consts::offs::off_buf_type;
 using source_name_type         = ::libs::events_base::props::base_id::source_name_type;
 }   // namespace libs::events_base::runtime::interf::interfaces::syn

@@ -8,18 +8,13 @@
 
 namespace libs::events_base::props::videos::generic::histogram
 {
-#if (U3_USE_BOOST_SERIALIZTION)
-template< class Archive >
-void
-EventBufsHistogram::serialize (Archive& arh, const std::uint32_t /* file_version */)
-{
-  arh& BOOST_SERIALIZATION_NVP (norm_);
-  arh& BOOST_SERIALIZATION_NVP (dindx_);
-}
-#endif
-
 VideoHistogramProp::VideoHistogramProp (const Acessor& pha)
 {
+  normbufs_.clear ();
+  normbufs_.reserve (3);
+  normbufs_.emplace_back (true, -1, syn::offs::lit, syn::offs::lit);
+  normbufs_.emplace_back (false, -1, syn::offs::sat, syn::offs::sat);
+  normbufs_.emplace_back (false, -1, syn::offs::hue, syn::offs::hue);
 }
 
 
@@ -37,45 +32,42 @@ VideoHistogramProp::clone_int (const ::libs::events::Deeps& deep) const -> ::lib
 }
 
 
-void
-VideoHistogramProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoHistogramProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
-  ::libs::utility::checks::assert_soft (0, "???");
+  normbufs_ = ::boost::json::value_to< VideoHistogramProp::bufs_type > (obj.at ("normbufs"));
 }
 
 
-void
-VideoHistogramProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoHistogramProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
-  ::libs::utility::checks::assert_soft (0, "???");
+  obj["normbufs"] = ::boost::json::value_from (normbufs_);
 }
 
 
-void
-VideoHistogramProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoHistogramProp::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoHistogramProp > (src);
+  const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< VideoHistogramProp > (src) };
   super::copy_int (src);
-  bufs2norm_ = dsrc->bufs2norm_;
+  normbufs_ = dsrc->normbufs_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-VideoHistogramProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+VideoHistogramProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
-  arh& BOOST_SERIALIZATION_NVP (bufs2norm_);
+  arh& BOOST_SERIALIZATION_NVP (normbufs_);
 
   self_correct ();
 }
 #endif
 }   // namespace libs::events_base::props::videos::generic::histogram
-
-U3_BOOST_CLASS_EXPORT_IMPLEMENT (::libs::events_base::props::videos::generic::histogram::EventBufsHistogram);
-U3_BOOST_ADD_SERIALIZE_ARCH (::libs::events_base::props::videos::generic::histogram::EventBufsHistogram);
 
 U3_BOOST_CLASS_EXPORT_IMPLEMENT (::libs::events_base::props::videos::generic::histogram::VideoHistogramProp);
 U3_BOOST_ADD_SERIALIZE_ARCH (::libs::events_base::props::videos::generic::histogram::VideoHistogramProp);

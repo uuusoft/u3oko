@@ -17,7 +17,7 @@ LoaderAssetAndroidImpl::LoaderAssetAndroidImpl (const InitLoaderInfo& info) :
   common_impl_ (std::make_unique< xml::general::LoaderFileImpl > (info))
 {
   auto*                           osinfo { ::libs::utility::casts::reinterpret_cast_helper< vers::system::SystemAndroidProperty* > (::libs::iproperties::helpers::get_spec_prop_os ()) };
-  syn::ISharedProperty::lock_type lock (osinfo->get_sync ());
+  syn::ISharedProperty::lock_type lock { osinfo->get_sync () };
 
   asset_manager_ = osinfo->get_aappl_lockfree ()->activity->assetManager;
   ::libs::utility::checks::throw_if (nullptr == asset_manager_, "empty asset_manager_");
@@ -89,7 +89,7 @@ LoaderAssetAndroidImpl::enum_items_struct (
     }
     else
     {
-      ::libs::utility::checks::throw_exception (("unknown type item " + path_item).c_str ());
+      ::libs::utility::checks::throw_exception (("unknown item " + path_item).c_str ());
     }
   } while (true);
 
@@ -207,7 +207,7 @@ LoaderAssetAndroidImpl::get_int (
     return false;
   }
 
-  ::utils::mems::helpers::get_as< char > (ret.get ())[size] = '\0';
+  ::services::mems::helpers::get_as< char > (ret.get ())[size] = '\0';
   ret->set_size (size);
   AAsset_close (dbuf);
   return true;

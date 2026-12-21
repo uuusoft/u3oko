@@ -11,7 +11,7 @@ namespace libs::link::details
 auto
 to_string (const ModuleLinks& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< ModuleLinks, const std::string > vals = {
+  static const boost::unordered_flat_map< ModuleLinks, const std::string > vals {
     { ModuleLinks::appl, "appl" },
     { ModuleLinks::gui, "gui" },
     { ModuleLinks::http, "http" },

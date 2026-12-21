@@ -10,7 +10,7 @@
 
 namespace libs::ilink::appl::helpers
 {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 auto
 save_event_to_bin_file (
   const std::string&           path2folder,

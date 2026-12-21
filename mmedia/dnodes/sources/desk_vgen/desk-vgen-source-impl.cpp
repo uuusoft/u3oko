@@ -68,8 +68,8 @@ SourceImpl::get_raw_data_int (
   syn::pkeys2bufs_type& bufs,
   syn::tevents_type*    events) -> void
 {
-  auto& buf { (*bufs)[::utils::dbufs::video::consts::offs::raw] };
-  buf->set_flag (::utils::dbufs::BufFlags::empty, true);
+  auto& buf { (*bufs)[::services::dbufs::video::consts::offs::raw] };
+  buf->set_flag (::services::dbufs::BufFlags::empty, true);
 
   if (!rgb_buf_)
   {
@@ -82,17 +82,17 @@ SourceImpl::get_raw_data_int (
   if (rgb_buf_->get ())
   {
     buf->buf_alloc (
-      ::utils::dbufs::video::AllocParams (
+      ::services::dbufs::video::AllocParams (
         capinfo.width_dest_,
         capinfo.height_dest_,
         capinfo.stride_dest_,
         ::libs::utility::uids::minor::id_val::rgb24,
-        utils::dbufs::video::DimChecks::disable));
+        services::dbufs::video::DimChecks::disable));
 
     ::libs::utility::checks::throw_if (rgb_buf_->get_size () < capinfo.size_dest_data_, "buffer too small");
     ::libs::utility::mem::mem_copy_raw (rgb_buf_->get (), buf->get_buf (), capinfo.size_dest_data_);
-    buf->set_flag (::utils::dbufs::BufFlags::empty, false);
-    buf->set_mem_var (::utils::dbufs::MemVars::size_data, capinfo.size_dest_data_);
+    buf->set_flag (::services::dbufs::BufFlags::empty, false);
+    buf->set_mem_var (::services::dbufs::MemVars::size_data, capinfo.size_dest_data_);
   }
 }
 

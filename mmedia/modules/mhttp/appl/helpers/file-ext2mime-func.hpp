@@ -11,7 +11,7 @@ inline const std::string&
 file_ext2mime (const std::string& ext)
 {
   // source https://mimetype.io/all-types
-  static const boost::unordered_flat_map< std::string, const std::string, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > ext2http_type = {
+  static const boost::unordered_flat_map< std::string, const std::string, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals {
     { ".html", "text/html" },
     { ".htm", "text/html" },
     { ".js", "application/javascript" },
@@ -42,10 +42,10 @@ file_ext2mime (const std::string& ext)
     { "", "application/text" }
   };
 
-  auto finger { ext2http_type.find (ext) };
-  if (ext2http_type.end () == finger)
+  auto finger { vals.find (ext) };
+  if (vals.end () == finger)
   {
-    finger = ext2http_type.find ("");
+    finger = vals.find ("");
   }
   return finger->second;
 }

@@ -29,7 +29,7 @@ ParamsVideoDiffProp::self_test () const -> bool
   return true;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 ParamsVideoDiffProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -41,14 +41,19 @@ ParamsVideoDiffProp::serialize (Archive& arh, const std::uint32_t /* file_versio
 #endif
 
 void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const ParamsVideoDiffProp& src)
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value&      jvs,
+  const ParamsVideoDiffProp& src)
 {
   ::libs::utility::checks::assert_soft (0, "???");
 }
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< ParamsVideoDiffProp >, const ::boost::json::value& jvs) -> ParamsVideoDiffProp
+tag_invoke (
+  ::boost::json::value_to_tag< ParamsVideoDiffProp >,
+  const ::boost::json::value& jvs) -> ParamsVideoDiffProp
 {
   ParamsVideoDiffProp ret;
   ::libs::utility::checks::assert_soft (0, "???");

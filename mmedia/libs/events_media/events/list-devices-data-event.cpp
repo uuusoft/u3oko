@@ -22,7 +22,7 @@ DataSourceInfo::DataSourceInfo (
 {
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 DataSourceInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -130,7 +130,7 @@ ListDevicesDataEvent::copy_int (const IEvent::craw_ptr src)
   dnodes_devices_   = dsrc->dnodes_devices_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 ListDevicesDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

@@ -23,8 +23,8 @@ using ISharedProperty            = ::libs::properties::ISharedProperty;
 using ISystemProperty            = ::libs::iproperties::vers::system::ISystemProperty;
 using IAppPaths                  = ::libs::iproperties::appl_paths::IAppPaths;
 using Paths                      = ::libs::iproperties::appl_paths::Paths;
-using BlockMemAllocatorProxy     = ::utils::mems::impl::BlockMemAllocatorProxy;
-using BufAllocatorProxy          = ::utils::dbufs::allocator::BufAllocatorProxy;
+using BlockMemAllocatorProxy     = ::services::mems::impl::BlockMemAllocatorProxy;
+using BufAllocatorProxy          = ::services::dbufs::allocator::BufAllocatorProxy;
 using persisent_id_link_type     = ::libs::events_base::props::base_id::persisent_id_link_type;
 using ILinksProperty             = ::libs::properties::vers::links::ILinksProperty;
 

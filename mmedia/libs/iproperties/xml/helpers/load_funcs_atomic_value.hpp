@@ -34,13 +34,7 @@ load_generic (
   }
 
   val_param = param->attribute ("val");
-
-  if (!val_param)
-  {
-    return false;
-  }
-
-  if (id != name_node)
+  if (!val_param || id != name_node)
   {
     return false;
   }

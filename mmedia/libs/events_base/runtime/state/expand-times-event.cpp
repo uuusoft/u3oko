@@ -101,7 +101,7 @@ ExpandTimesEvent::save_json_int (::boost::json::object& jsn) const -> void
 {
   super::save_json_int (jsn);
 
-  jsn["actions"]   = U3_CAST_INT32_FORCE (action_);
+  jsn["actions"]   = std::to_underlying (action_);
   jsn["source_id"] = source_id_;
 
   // graph paths
@@ -144,7 +144,7 @@ ExpandTimesEvent::copy_int (const IEvent::craw_ptr src) -> void
   source_id_ = dsrc->source_id_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 ExpandTimesEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

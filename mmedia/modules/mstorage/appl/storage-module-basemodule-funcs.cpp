@@ -198,7 +198,7 @@ StorageModule::update_catch_funcs_int () -> void
   };
 
   catch_funcs_[syn::WriteData::gen_get_mid ()] =
-    [this] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
+    [] (syn::IEvent::ptr& msg, bool forward, const syn::StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
       auto* props = ::libs::iproperties::helpers::cast_event< syn::WriteData > (msg);

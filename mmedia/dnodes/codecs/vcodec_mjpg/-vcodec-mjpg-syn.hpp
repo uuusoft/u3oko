@@ -10,9 +10,9 @@ namespace dnodes::codecs::vcodec_mjpg::syn
 using VideoCodecProp = ::libs::events_base::props::videos::generic::codec::VideoCodecProp;
 using TransformInfo  = ::libs::icore::impl::base::obj::dll::TransformInfo;
 using VideoCodecProp = ::libs::events_base::props::videos::generic::codec::VideoCodecProp;
-using IVideoBuf      = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf      = ::services::dbufs::video::IVideoBuf;
 using StatisticInfo  = ::dnodes::codecs::codec_gen::StatisticInfo;
-using AllocParams    = ::utils::dbufs::video::AllocParams;
+using AllocParams    = ::services::dbufs::video::AllocParams;
 using HeaderIFrame   = ::dnodes::codecs::codec_gen::HeaderIFrame;
 using IMCaller       = ::libs::optim::mcalls::IMCaller;
 }   // namespace dnodes::codecs::vcodec_mjpg::syn

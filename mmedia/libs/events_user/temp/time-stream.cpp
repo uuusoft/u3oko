@@ -25,8 +25,8 @@ TimeStream::get_time () const
 }
 
 
-void
-TimeStream::set_time (const time_point_type& time)
+auto
+TimeStream::set_time (const time_point_type& time) -> void
 {
   time_ = time;
 }
@@ -39,16 +39,16 @@ TimeStream::get_type () const
 }
 
 
-void
-TimeStream::set_type (const StreamTimes& type)
+auto
+TimeStream::set_type (const StreamTimes& type) -> void
 {
   type_ = type;
 }
 
-#  if (U3_USE_BOOST_SERIALIZTION)
+#  if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-TimeStream::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+TimeStream::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& BOOST_SERIALIZATION_NVP (time_);
   arh& BOOST_SERIALIZATION_NVP (type_);
@@ -78,14 +78,14 @@ operator< (const TimeStream& left, const TimeStream& right)
 }
 
 
-std::string
-to_string (const TimeStream& val)
+auto
+to_string (const TimeStream& val) -> std::string
 {
-  auto        ms       = std::chrono::duration_cast< std::chrono::milliseconds > (val.get_time ().time_since_epoch ());
-  auto        s        = std::chrono::duration_cast< std::chrono::seconds > (ms);
-  std::time_t time     = s.count ();
-  auto        fraction = ms.count () % 1000;
-  std::string ret      = std::string (std::ctime (&time)) + std::string (".") + std::to_string (fraction) + " : " + to_string (val.get_type ());
+  auto        ms       {std::chrono::duration_cast< std::chrono::milliseconds > (val.get_time ().time_since_epoch ())};
+  auto        s        {std::chrono::duration_cast< std::chrono::seconds > (ms)};
+  std::time_t time     {s.count ()};
+  auto        fraction {ms.count () % 1000};
+  std::string ret      {std::string (std::ctime (&time)) + std::string (".") + std::to_string (fraction) + " : " + to_string (val.get_type ())};
   return ret;
 }
 }   // namespace libs::events_storage

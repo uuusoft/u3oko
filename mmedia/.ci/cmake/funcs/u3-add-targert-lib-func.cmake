@@ -24,8 +24,22 @@ function(u3_add_target_lib)
 
   add_library(${U3_GVXX_TARGET_NAME} STATIC ${${U3_GVXX_TARGET_NAME}-FILES})
 
-  target_compile_definitions(${U3_GVXX_TARGET_NAME} PUBLIC ${U3_SHARED_COMPILE_DEF_CPP})
-  target_compile_options(${U3_GVXX_TARGET_NAME} PUBLIC ${U3_SHARED_COMPILE_OPTIONS_CPP} $<$<COMPILE_LANGUAGE:CXX>:${shared_cpp_compile_options}>)
-  add_dependencies(${U3_GVXX_TARGET_NAME} ${U3_SELECTED_3RDLIBS_LIST} ${U3_DEPENDENCY_TARGETS_LIST})
+  target_compile_definitions(
+      ${U3_GVXX_TARGET_NAME}
+      PUBLIC
+      ${U3_SHARED_COMPILE_DEF_CPP}
+  )
+
+  target_compile_options(
+      ${U3_GVXX_TARGET_NAME}
+      PUBLIC
+      ${U3_SHARED_COMPILE_OPTIONS_CPP} $<$<COMPILE_LANGUAGE:CXX>:${shared_cpp_compile_options}>
+  )
+
+  add_dependencies(
+      ${U3_GVXX_TARGET_NAME}
+      ${U3_SELECTED_3RDLIBS_LIST}
+      ${U3_DEPENDENCY_TARGETS_LIST}
+  )
 
 endfunction(u3_add_target_lib)

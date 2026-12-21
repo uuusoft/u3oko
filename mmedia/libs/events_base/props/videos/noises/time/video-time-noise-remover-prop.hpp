@@ -7,8 +7,8 @@
 
 namespace libs::events_base::props::videos::noises::time::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events_base::props::videos::noises::time::syn
 
 

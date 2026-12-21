@@ -12,11 +12,11 @@ struct NodeGraphInfo {
   explicit NodeGraphInfo (std::string id = "", std::string name_dll = "");
   virtual ~NodeGraphInfo () = default;
 
-  bool               check () const;
-  const std::string& get_id () const;
-  std::string&       update_id ();
-  const std::string& get_name_dll () const;
-  std::string&       update_name_dll ();
+  auto check () const -> bool;
+  auto get_id () const -> const std::string&;
+  auto update_id () -> std::string&;
+  auto get_name_dll () const -> const std::string&;
+  auto update_name_dll () -> std::string&;
 
   private:
   std::string id_;         //< Уникальный идентификатор узла в графе
@@ -28,8 +28,8 @@ struct NodeGraphInfo {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto          tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const NodeGraphInfo& src) -> void;
-NodeGraphInfo tag_invoke (::boost::json::value_to_tag< NodeGraphInfo >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const NodeGraphInfo&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< NodeGraphInfo >, const ::boost::json::value&) -> NodeGraphInfo;
 }   // namespace libs::events_media::events
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_media::events::NodeGraphInfo);

@@ -16,6 +16,7 @@ enum class Image2Frames : std::uint32_t
 
 Image2Frames image2frame (const std::string&);
 
+
 struct LoadedImage final {
   // U3_ADD_DELETE_MOVE_COPY (LoadedImage)
 
@@ -80,7 +81,7 @@ class SourceImpl final : public ::dnodes::sources::gen_lib::ISourceImpl
   // internal
   auto stop_and_free () -> void;
   auto refresh_files () -> void;
-  auto print_images2buf (utils::dbufs::video::IVideoBuf::ptr&) -> void;
+  auto print_images2buf (services::dbufs::video::IVideoBuf::ptr&) -> void;
   auto sync_internal () -> void;
   auto load_image2buf (const std::string&) -> LoadedImage;
   auto is_image_valid (const std::string&) -> bool;

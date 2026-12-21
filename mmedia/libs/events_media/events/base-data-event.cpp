@@ -44,14 +44,14 @@ BaseDataEvent::save_json_int (::boost::json::object& obj) const
 }
 
 
-void
-BaseDataEvent::copy_int (const IEvent::craw_ptr src)
+auto
+BaseDataEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BaseDataEvent > (src);
+  U3_MARK_UNUSED const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BaseDataEvent > (src);
   super::copy_int (src);
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 BaseDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

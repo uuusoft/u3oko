@@ -1,7 +1,7 @@
 # author      Erashov Anton erashov2026@proton.me
 # date        01.01.2017
 # copyright   Erashov A.I.
-# file        uplifterss-vcorrect.cmake
+# file        -uplifterss-vcorrect.cmake
 
 u3_add_target_dylib(
     TARGET_NAME vcorrect_vdd

@@ -12,7 +12,7 @@ class SysInfoImpl final : public ISysInfo
   public:
   virtual ~SysInfoImpl ();
 
-  auto get (const HardwareType&) const -> std::string override;
+  auto get (const Hardwares&) const -> std::string override;
   auto count_cpu () const -> std::int16_t override;
 
   private:

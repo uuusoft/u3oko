@@ -13,6 +13,6 @@ using VideoCodecProp     = ::libs::events_base::props::videos::generic::codec::V
 using NodeId             = ::libs::core::graph::NodeId;
 using IMCaller           = ::libs::optim::mcalls::IMCaller;
 using CpuExts            = ::libs::utility::sys::cpu::CpuExts;
-using IVideoBuf          = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf          = ::services::dbufs::video::IVideoBuf;
 using FilterInfo         = ::libs::icore::impl::base::obj::FilterInfo;
 }   // namespace dnodes::codecs::codec_gen::syn

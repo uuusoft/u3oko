@@ -11,7 +11,7 @@ namespace libs::link::details
 auto
 to_string (const Calls& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< Calls, const std::string > vals = {
+  static const boost::unordered_flat_map< Calls, const std::string > vals {
     { Calls::set, "set" },
     { Calls::request, "request" },
     { Calls::answer, "answer" },
@@ -31,7 +31,7 @@ to_string (const Calls& val) -> const std::string&
 auto
 to_request (const std::string& val) -> Calls
 {
-  static const boost::unordered_flat_map< std::string, const Calls, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals = {
+  static const boost::unordered_flat_map< std::string, const Calls, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals {
     { "set", Calls::set },
     { "request", Calls::request },
     { "answer", Calls::answer },

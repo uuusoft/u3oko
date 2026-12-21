@@ -18,7 +18,7 @@ Buff2ModuleInfo::Buff2ModuleInfo (
 {
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 Buff2ModuleInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -29,8 +29,11 @@ Buff2ModuleInfo::serialize (Archive& arh, const std::uint32_t /* file_version */
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Buff2ModuleInfo& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value&  jvs,
+  const Buff2ModuleInfo& src) -> void
 {
   jvs = {
     { "fps", src.fps_ },
@@ -41,7 +44,9 @@ tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Buff
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< Buff2ModuleInfo >, const ::boost::json::value& jvs) -> Buff2ModuleInfo
+tag_invoke (
+  ::boost::json::value_to_tag< Buff2ModuleInfo >,
+  const ::boost::json::value& jvs) -> Buff2ModuleInfo
 {
   Buff2ModuleInfo              ret;
   const ::boost::json::object& obj = jvs.as_object ();

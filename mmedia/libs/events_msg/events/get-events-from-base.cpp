@@ -127,7 +127,7 @@ GetEventsFromBase::copy_int (const IEvent::craw_ptr src) -> void
   database_events_ = dsrc->database_events_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 GetEventsFromBase::serialize (Archive& arh, const std::uint32_t /* file_version */)

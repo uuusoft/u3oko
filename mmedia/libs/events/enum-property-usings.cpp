@@ -11,18 +11,18 @@ namespace libs::events
 auto
 to_string (const PropertyUsings& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< PropertyUsings, const std::string > valmap = {
+  static const boost::unordered_flat_map< PropertyUsings, const std::string > vals {
     { PropertyUsings::disabled, "disabled" },
     { PropertyUsings::enabled, "enabled" },
     { PropertyUsings::automatic, "automatic" },
     { PropertyUsings::unknown, "unknown" }
   };
 
-  auto finger = valmap.find (val);
-  if (valmap.end () == finger)
+  auto finger { vals.find (val) };
+  if (vals.end () == finger)
   {
-    U3_XLOG_WARN ("unknown type PropertyUsings:{}", U3_CAST_UINT32_FORCE (val));
-    finger = valmap.find (PropertyUsings::unknown);
+    U3_XLOG_WARN ("unknown PropertyUsings:{}", std::to_underlying (val));
+    finger = vals.find (PropertyUsings::unknown);
   }
   return finger->second;
 }

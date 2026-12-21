@@ -53,14 +53,14 @@ class IBlockMem
   get_size () const -> IBlockMem::size_type
   {
     const auto ret = get_size_int ();
-    ::libs::utility::checks::throw_ifn (ret <= get_capacity_int (), U3_FORMAT ("invalid state memory {} {}", get_capacity_int (), ret));
+    ::libs::utility::checks::throw_if (ret > get_capacity_int (), U3_FORMAT ("capacity:{} size:{}", get_capacity_int (), ret));
     return ret;
   }
 
   auto
   set_size (const size_type& size) -> void
   {
-    ::libs::utility::checks::throw_ifn (size <= get_capacity_int (), U3_FORMAT ("capacity too small {} {}", get_capacity_int (), size));
+    ::libs::utility::checks::throw_if (size > get_capacity_int (), U3_FORMAT ("capacity:{} size:{}", get_capacity_int (), size));
     set_size_int (size);
   }
 
@@ -68,7 +68,7 @@ class IBlockMem
   resize (const size_type& size) -> void
   {
     resize_int (size);
-    ::libs::utility::checks::throw_ifn (get_capacity () >= size, "resize failed");
+    ::libs::utility::checks::throw_if (get_capacity_int () < size, U3_FORMAT ("capacity:{} size:{}", get_capacity_int (), size));
   }
 
   protected:

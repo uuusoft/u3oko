@@ -9,12 +9,16 @@ namespace libs::optim::io
 {
 /// Структура для группировки параметров инициализации интерфейса по управлению оптимизированными алгоритмами
 struct TInit final {
-  explicit TInit (const syn::CpuExts& ext = syn::CpuExts::usual) :
-    ext_ (ext)
+  explicit TInit (
+    const syn::CpuExts& ext = syn::CpuExts::usual,
+    const syn::GpuExts& gpu = syn::GpuExts::usual) :
+    ext_ (ext),
+    gpu_ (gpu)
   {
   }
 
-  syn::CpuExts ext_ { syn::CpuExts::usual };
+  syn::CpuExts ext_ { syn::CpuExts::usual };   //<
+  syn::GpuExts gpu_ { syn::GpuExts::usual };   //<
 };
 
 /// Интерфейс для управления всеми доступными в системе оптимизированными алгоритмами

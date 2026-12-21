@@ -5,7 +5,7 @@
 */
 #include "-vgen-mops-lib-includes-int.hpp"
 #include "morph-operator.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::gens::vgen_mops::lib::helpers
 {
@@ -14,20 +14,20 @@ MorphOperator::init () -> void
 {
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  conv_mod_3x3_   = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CConvMod3x3Alg::val_key));
-  conv_mod_5x5_   = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CConvMod5x5Alg::val_key));
-  conv_mod_7x7_   = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CConvMod7x7Alg::val_key));
-  conv_mod_9x9_   = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CConvMod9x9Alg::val_key));
-  conv_mod_11x11_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CConvMod11x11Alg::val_key));
+  conv_mod_3x3_   = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CConvMod3x3Alg::val_key));
+  conv_mod_5x5_   = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CConvMod5x5Alg::val_key));
+  conv_mod_7x7_   = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CConvMod7x7Alg::val_key));
+  conv_mod_9x9_   = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CConvMod9x9Alg::val_key));
+  conv_mod_11x11_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CConvMod11x11Alg::val_key));
 }
 
 
 auto
 MorphOperator::applay_operation2buf (
-  const syn::NodeId&                id_node,
-  const syn::MorphOperationParams&  op,
-  ::libs::bufs::Bufs*               pbuf,
-  ::utils::dbufs::video::IVideoBuf* pdst) -> void
+  const syn::NodeId&                   id_node,
+  const syn::MorphOperationParams&     op,
+  ::libs::bufs::Bufs*                  pbuf,
+  ::services::dbufs::video::IVideoBuf* pdst) -> void
 {
   pthreads_ = ::libs::iproperties::helpers::get_shared_prop_os ()->get_mcalls_lockfree ();
 
@@ -44,7 +44,7 @@ MorphOperator::applay_operation2buf (
     erosion_buf (id_node, op, pbuf, pdst);
     break;
   default:
-    U3_LOG_DATA_ERROR ("unknown type MorphOps:{}", U3_CAST_UINT32_FORCE (op.morph_type_));
+    U3_LOG_DATA_ERROR ("unknown MorphOps:{}", std::to_underlying (op.morph_type_));
     break;
   }
 }
@@ -60,8 +60,7 @@ MorphOperator::set_transform_info (syn::TransformInfo* tranform_info) -> void
 auto
 get_mkoeff_for_erosion_operation (const std::int16_t size_spot) -> short
 {
-  std::int16_t ret { 1 };
-
+  // std::int16_t ret { 1 };
   if (size_spot <= 3)
   {
     std::int16_t       mval { syn::c3x3::cores::spot1.center_val () };
@@ -136,15 +135,15 @@ MorphOperator::fill_koeffs_for_erosion_operation (
 
 auto
 MorphOperator::erosion_buf (
-  const syn::NodeId&                id_node,
-  const syn::MorphOperationParams&  op,
-  ::libs::bufs::Bufs*               pbuf,
-  ::utils::dbufs::video::IVideoBuf* pdst) -> void
+  const syn::NodeId&                   id_node,
+  const syn::MorphOperationParams&     op,
+  ::libs::bufs::Bufs*                  pbuf,
+  ::services::dbufs::video::IVideoBuf* pdst) -> void
 {
-  auto tbuf { (*pbuf)[utils::dbufs::video::consts::offs::temp1] };
+  auto tbuf { (*pbuf)[services::dbufs::video::consts::offs::temp1] };
   tbuf->clone (pdst, 100.0F);
 
-  utils::dbufs::video::helpers::fill_edges (tbuf);
+  services::dbufs::video::helpers::fill_edges (tbuf);
 
 #ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
   ::libs::utility::checks::throw_if.n (tbuf->check (
@@ -157,7 +156,7 @@ MorphOperator::erosion_buf (
     }));
 #endif
 
-  ::libs::utility::checks::throw_if (false == utils::dbufs::video::helpers::buf_dimension_equal (*tbuf, *pdst));
+  ::libs::utility::checks::throw_if (false == services::dbufs::video::helpers::buf_dimension_equal (*tbuf, *pdst));
 
   ::libs::optim::io::MCallInfo cinfo;
 
@@ -240,16 +239,16 @@ MorphOperator::fill_koeffs_for_dilation_operation (
 
 auto
 MorphOperator::dilation_buf (
-  const syn::NodeId&                id_node,
-  const syn::MorphOperationParams&  op,
-  ::libs::bufs::Bufs*               pbuf,
-  ::utils::dbufs::video::IVideoBuf* pdst) -> void
+  const syn::NodeId&                   id_node,
+  const syn::MorphOperationParams&     op,
+  ::libs::bufs::Bufs*                  pbuf,
+  ::services::dbufs::video::IVideoBuf* pdst) -> void
 {
-  auto tbuf { (*pbuf)[utils::dbufs::video::consts::offs::temp1] };
+  auto tbuf { (*pbuf)[services::dbufs::video::consts::offs::temp1] };
   tbuf->clone (pdst, 100.0F);
 
-  utils::dbufs::video::helpers::fill_edges (tbuf);
-  ::libs::utility::checks::throw_if (false == utils::dbufs::video::helpers::buf_dimension_equal (*tbuf, *pdst));
+  services::dbufs::video::helpers::fill_edges (tbuf);
+  ::libs::utility::checks::throw_if (false == services::dbufs::video::helpers::buf_dimension_equal (*tbuf, *pdst));
 
   ::libs::optim::io::MCallInfo cinfo;
 

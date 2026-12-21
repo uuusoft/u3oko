@@ -12,8 +12,8 @@ class TextExtDsp final
   public:
   TextExtDsp ();
 
-  std::string get_text (const DspExts& val) const;
-  DspExts     get_val (const std::string& txt) const;
+  auto get_text (const DspExts& val) const -> std::string;
+  auto get_val (const std::string& txt) const -> DspExts;
 
   private:
   //  internal typess

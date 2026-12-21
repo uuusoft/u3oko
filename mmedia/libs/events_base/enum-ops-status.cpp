@@ -12,7 +12,7 @@ namespace libs::events_base
 auto
 to_string (const OpsStatus& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< OpsStatus, const std::string > vals = {
+  static const boost::unordered_flat_map< OpsStatus, const std::string > vals {
     { OpsStatus::success, "success" },
     { OpsStatus::failed, "failed" },
     { OpsStatus::mixed, "mixed" },
@@ -23,7 +23,7 @@ to_string (const OpsStatus& val) -> const std::string&
   auto finger = vals.find (val);
   if (vals.end () == finger)
   {
-    U3_XLOG_ERROR ("unknown OpsStatus:{}", U3_CAST_UINT32_FORCE (val));
+    U3_XLOG_ERROR ("unknown OpsStatus:{}", std::to_underlying (val));
     finger = vals.find (OpsStatus::unknown);
   }
   return finger->second;
@@ -36,7 +36,7 @@ tag_invoke (
   ::boost::json::value& jvs,
   const OpsStatus&      src) -> void
 {
-  jvs = U3_CAST_UINT32_FORCE (src);
+  jvs = std::to_underlying (src);
 }
 
 

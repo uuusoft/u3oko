@@ -40,7 +40,7 @@ SourceImpl::~SourceImpl ()
 
 
 auto
-SourceImpl::print_images2buf (utils::dbufs::video::IVideoBuf::ptr& genimage) -> void
+SourceImpl::print_images2buf (services::dbufs::video::IVideoBuf::ptr& genimage) -> void
 {
   const auto capwidth { U3_CAST_INT32 (source_impl_info_.capture_props_->capi_.width_) };
   const auto capheight { U3_CAST_INT32 (source_impl_info_.capture_props_->capi_.height_) };
@@ -54,17 +54,17 @@ SourceImpl::print_images2buf (utils::dbufs::video::IVideoBuf::ptr& genimage) -> 
     });
 
   genimage->buf_alloc (
-    ::utils::dbufs::video::AllocParams (
+    ::services::dbufs::video::AllocParams (
       capwidth,
       capheight,
       capstride,
       ::libs::utility::uids::minor::id_val::rgb24));
 
-  ::utils::dbufs::video::helpers::replace_buf_params (*genimage, 0, size_copy);
+  ::services::dbufs::video::helpers::replace_buf_params (*genimage, 0, size_copy);
 
   if (Image2Frames::one == image2frame_style_)
   {
-    utils::dbufs::video::helpers::fill (genimage.get (), 0);
+    services::dbufs::video::helpers::fill (genimage.get (), 0);
     off_first_image_ = 0.0F;
   }
 
@@ -146,7 +146,7 @@ SourceImpl::print_images2buf (utils::dbufs::video::IVideoBuf::ptr& genimage) -> 
     {
       auto* srcline { image_info.data_->get () + static_cast< ptrdiff_t > (iy * srcstride) + static_cast< ptrdiff_t > (offfirst * image_info.bppx_) };
       auto* dstline { dstbuf + cpwidth * 3 + static_cast< ptrdiff_t > (iy * capstride) };
-      ::libs::utility::checks::throw_ifn (srcline, U3_FORMAT ("get scan file rgb24 image {}", iy));
+      ::libs::utility::checks::throw_if (nullptr == srcline, U3_FORMAT ("get scan file rgb24 image {}", iy));
       ::libs::utility::mem::mem_copy_raw (srcline, dstline, cpstride);
     }
 

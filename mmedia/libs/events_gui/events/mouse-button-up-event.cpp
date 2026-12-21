@@ -79,7 +79,7 @@ MouseButtonUpEvent::copy_int (const IEvent::craw_ptr src)
   pos_  = dsrc->pos_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 MouseButtonUpEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

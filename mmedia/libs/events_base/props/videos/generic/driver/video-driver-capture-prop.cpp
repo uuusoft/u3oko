@@ -28,12 +28,12 @@ VideoDriverCaptureProp::clone_int (const ::libs::events::Deeps& deep) const -> :
 }
 
 
-void
-VideoDriverCaptureProp::load_json_int (const ::boost::json::object& obj)
+auto
+VideoDriverCaptureProp::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
-  capi_.type_resize_         = convert::src2dst_from_raw_value (::libs::utility::json::get_uint32 (obj.at ("type_resize")));
+  capi_.type_resize_         = convert::from_raw_val (::libs::utility::json::get_uint32 (obj.at ("type_resize")));
   capi_.type_capture_        = catch_rgn_from_raw_value (::libs::utility::json::get_uint32 (obj.at ("type_capture")));
   capi_.fps_                 = ::libs::utility::json::get_uint32 (obj.at ("capture_fps"));
   capi_.width_               = ::libs::utility::json::get_uint32 (obj.at ("width"));
@@ -49,13 +49,13 @@ VideoDriverCaptureProp::load_json_int (const ::boost::json::object& obj)
 }
 
 
-void
-VideoDriverCaptureProp::save_json_int (::boost::json::object& obj) const
+auto
+VideoDriverCaptureProp::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
-  obj["type_resize"]         = U3_CAST_UINT32_FORCE (capi_.type_resize_);
-  obj["type_capture"]        = U3_CAST_UINT32_FORCE (capi_.type_capture_);
+  obj["type_resize"]         = std::to_underlying (capi_.type_resize_);
+  obj["type_capture"]        = std::to_underlying (capi_.type_capture_);
   obj["capture_fps"]         = capi_.fps_;
   obj["width"]               = capi_.width_;
   obj["height"]              = capi_.height_;
@@ -65,13 +65,13 @@ VideoDriverCaptureProp::save_json_int (::boost::json::object& obj) const
   obj["mirror_x"]            = capi_.mirror_x_;
   obj["mirror_y"]            = capi_.mirror_y_;
   obj["rotation"]            = capi_.rotation_;
-  obj["focus"]               = U3_CAST_UINT32_FORCE (capi_.focus_);
-  obj["px_format"]           = U3_CAST_UINT32_FORCE (capi_.px_format_);
+  obj["focus"]               = std::to_underlying (capi_.focus_);
+  obj["px_format"]           = std::to_underlying (capi_.px_format_);
 }
 
 
-void
-VideoDriverCaptureProp::copy_int (const IEvent::craw_ptr src)
+auto
+VideoDriverCaptureProp::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< VideoDriverCaptureProp > (src);
   super::copy_int (src);
@@ -91,10 +91,10 @@ VideoDriverCaptureProp::copy_int (const IEvent::craw_ptr src)
   capi_.focus_               = dsrc->capi_.focus_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-VideoDriverCaptureProp::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+VideoDriverCaptureProp::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
   arh& BOOST_SERIALIZATION_NVP (capi_.px_format_);

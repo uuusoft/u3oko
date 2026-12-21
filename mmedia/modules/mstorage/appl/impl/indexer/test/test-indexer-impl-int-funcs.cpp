@@ -56,7 +56,7 @@ TestIndexerImpl::load_state () -> void
 
   try
   {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
     boost::archive::xml_iarchive xmla (file, boost::archive::no_header);
     xmla&                        BOOST_SERIALIZATION_NVP (state_);
 #else
@@ -90,7 +90,7 @@ TestIndexerImpl::save_state () -> void
 
   try
   {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
     boost::archive::xml_oarchive xmla (file, boost::archive::no_header);
     xmla&                        BOOST_SERIALIZATION_NVP (state_);
 #else

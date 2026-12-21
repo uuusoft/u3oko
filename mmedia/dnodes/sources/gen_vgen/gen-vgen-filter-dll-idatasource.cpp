@@ -7,7 +7,7 @@
 #include "-gen-vgen-includes-int.hpp"
 #include "gen-vgen-info-filter-dll.hpp"
 #include "gen-vgen-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::sources::gen_vgen
 {
@@ -38,7 +38,7 @@ Filter::fill_buf (
       for (auto& keybuf : framefront)
       {
         bufs->set_buf (keybuf.first, keybuf.second);
-        if (!keybuf.second || keybuf.second->get_flag (::utils::dbufs::BufFlags::empty))
+        if (!keybuf.second || keybuf.second->get_flag (::services::dbufs::BufFlags::empty))
         {
           continue;
         }
@@ -46,7 +46,7 @@ Filter::fill_buf (
         if (!set_raw_as_base)
         {
           bufs->set_base_index (keybuf.first);
-          set_raw_as_base = utils::dbufs::video::consts::offs::raw == keybuf.first ? true : false;
+          set_raw_as_base = services::dbufs::video::consts::offs::raw == keybuf.first ? true : false;
         }
       }
     }
@@ -70,7 +70,7 @@ Filter::fill_buf (
       {
         U3_LOG_DATA_MARK ("recive InterfCaptureImageEvent -> update properties:{}", devent->is_active ());
         finfo_.capture_impl_ = devent->is_active () ? devent->get_interface () : finfo->null_impl_;
-        ::libs::utility::checks::throw_ifn (!finfo_.capture_impl_.expired ());
+        ::libs::utility::checks::throw_if (finfo_.capture_impl_.expired ());
         if (auto impl = finfo_.capture_impl_.lock ())
         {
           impl->update_capture_property (finfo->capture_props_);

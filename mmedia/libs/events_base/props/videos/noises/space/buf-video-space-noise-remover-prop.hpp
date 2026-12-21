@@ -6,10 +6,10 @@
 */
 namespace libs::events_base::props::videos::noises::space::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 
-namespace offs = ::utils::dbufs::video::consts::offs;
+namespace offs = ::services::dbufs::video::consts::offs;
 }   // namespace libs::events_base::props::videos::noises::space::syn
 
 
@@ -26,7 +26,7 @@ struct BuffVideoSpaceNoiseRemoverProp final : public ::libs::events::buf::EventB
   ::libs::events::IEvent::ptr impl_info_;   //< Расширенные свойства, связанные с конкретной реализацией фильтрации
 
   protected:
-  // overrides ::libs::events::buf::EventBufs
+  // overrides EventBufs
   auto check_int () -> void override;
   auto correct_int () -> void override;
 

@@ -26,9 +26,9 @@ class JpegImpl final
 
   private:
   //  internal typess
-  using std::list< utils::dbufs::video::IVideoBuf::ptr > bufs_type;
-  using std::mutex                                       sync_type;
-  using std::scoped_lock< sync_type >                    lock_type;
+  using std::list< services::dbufs::video::IVideoBuf::ptr > bufs_type;
+  using std::mutex                                          sync_type;
+  using std::scoped_lock< sync_type >                       lock_type;
 
 
   bool                      init_device_;         //< Флаг инициализации устройства openmax

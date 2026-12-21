@@ -4,7 +4,7 @@
 \date       28.05.2022
 */
 #include "../../../../-events-base-includes-int.hpp"
-#include "type-gradient.hpp"
+#include "enum-gradients.hpp"
 #include "channel-gradient.hpp"
 
 namespace libs::events_base::props::videos::generic::gradient
@@ -16,7 +16,7 @@ ChannelGradient::ChannelGradient (const Gradients& type) :
   std::ranges::fill (vals_, 0);
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 ChannelGradient::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -31,7 +31,10 @@ ChannelGradient::serialize (Archive& arh, const std::uint32_t /* file_version */
 #endif
 
 void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const ChannelGradient& src)
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value&  jvs,
+  const ChannelGradient& src)
 {
   jvs = {
     { "gradient_type", ::boost::json::value_from (src.gradient_type_) },
@@ -45,7 +48,9 @@ tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Chan
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< ChannelGradient >, const ::boost::json::value& jvs) -> ChannelGradient
+tag_invoke (
+  ::boost::json::value_to_tag< ChannelGradient >,
+  const ::boost::json::value& jvs) -> ChannelGradient
 {
   ChannelGradient              ret;
   const ::boost::json::object& obj = jvs.as_object ();

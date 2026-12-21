@@ -18,7 +18,7 @@ DataGraphFolderInfoType::DataGraphFolderInfoType (
 {
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 DataGraphFolderInfoType::serialize (Archive& arh, const std::uint32_t /* file_version */)
@@ -81,7 +81,7 @@ ListXmlFilesDataEvent::save_json_int (::boost::json::object& obj) const
     values.push_back (
       ::boost::json::value {
         { "folder_name", data_graph_states.folder_name_ },
-        { "graph_state", U3_CAST_UINT32_FORCE (data_graph_states.graph_state_) } });
+        { "graph_state", std::to_underlying (data_graph_states.graph_state_) } });
   }
 }
 
@@ -94,7 +94,7 @@ ListXmlFilesDataEvent::copy_int (const IEvent::craw_ptr src)
   data_graph_states_ = dsrc->data_graph_states_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 ListXmlFilesDataEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)

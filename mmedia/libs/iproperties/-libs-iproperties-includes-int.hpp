@@ -16,6 +16,7 @@
 #include "mmedia/libs/optims/optim/io/-libs-optims-optim-io-includes.hpp"
 #include "mmedia/libs/optims/optim/mcalls/-libs-optims-optim-mcalls-includes.hpp"
 
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 

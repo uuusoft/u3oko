@@ -16,7 +16,7 @@ enum class StreamUpdates : std::uint32_t
   unknown            = 0xFF    //<
 };
 
-auto          to_string (const StreamUpdates&) -> const std::string&;
-auto          tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const StreamUpdates& src) -> void;
-StreamUpdates tag_invoke (::boost::json::value_to_tag< StreamUpdates >, const ::boost::json::value& jvs);
+auto to_string (const StreamUpdates&) -> const std::string&;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const StreamUpdates&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< StreamUpdates >, const ::boost::json::value&) -> StreamUpdates;
 }   // namespace libs::events_storage

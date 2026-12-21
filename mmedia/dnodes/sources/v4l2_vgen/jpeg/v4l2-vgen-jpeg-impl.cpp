@@ -37,7 +37,7 @@ JpegImpl::get_interface_event ()
 int
 JpegImpl::get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type& bufs)
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
 
   if (ready_jpeg_bufs_.empty ())
   {
@@ -45,14 +45,14 @@ JpegImpl::get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type& bufs
   }
 
 
-  auto& codec_buf = (*bufs)[::utils::dbufs::video::consts::offs::mjpg];
+  auto& codec_buf = (*bufs)[::services::dbufs::video::consts::offs::mjpg];
   ::libs::utility::checks::throw_ifn (codec_buf);
 
   auto source_buf = ready_jpeg_bufs_.front ();
   ready_jpeg_bufs_.pop_front ();
   codec_buf->swap (*source_buf);
-  source_buf->set_flag (::utils::dbufs::BufFlags::empty, true);
-  codec_buf->set_flag (::utils::dbufs::BufFlags::empty, false);
+  source_buf->set_flag (::services::dbufs::BufFlags::empty, true);
+  codec_buf->set_flag (::services::dbufs::BufFlags::empty, false);
   empty_jpeg_bufs_.push_back (source_buf);
   return 1;
 }
@@ -60,7 +60,7 @@ JpegImpl::get_filled_buf (::dnodes::sources::gen_lib::syn::pkeys2bufs_type& bufs
 void
 JpegImpl::update_source_info (const ::dnodes::sources::gen_lib::SourceImplInfo& info)
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   auto      buf_alocator = info.links_props_.pdriver2buf_->impl ();
 
   std::copy (ready_jpeg_bufs_.begin (), ready_jpeg_bufs_.end (), std::back_inserter (empty_jpeg_bufs_));
@@ -80,7 +80,7 @@ JpegImpl::update_source_info (const ::dnodes::sources::gen_lib::SourceImplInfo& 
 bool
 JpegImpl::init_device (const ::dnodes::sources::gen_lib::SourceImplInfo& info)
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
 
   if (init_device_)
   {
@@ -174,7 +174,7 @@ JpegImpl::encoder_buf_callback (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
       time_type end       = U3_GET_CURRENT_TIME;
       auto      diff_time = end - jpeg_beg_time_;
 
-      buf->buf_alloc (::utils::dbufs::video::AllocParams (
+      buf->buf_alloc (::services::dbufs::video::AllocParams (
         2048,
         2048,
         // width,
@@ -183,7 +183,7 @@ JpegImpl::encoder_buf_callback (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
         ::libs::utility::uids::minor::id_val::y8));
 
       jpeg_frame_size_ = sizeof (HeaderIFrame);
-      ::utils::dbufs::video::helpers::replace_buf_params (*buf, 0, jpeg_frame_size_);
+      ::services::dbufs::video::helpers::replace_buf_params (*buf, 0, jpeg_frame_size_);
 
       auto* head = ::libs::utility::casts::reinterpret_cast_helper< HeaderIFrame* > (buf->get_buf ());
       head->reset ();
@@ -205,8 +205,8 @@ JpegImpl::encoder_buf_callback (MMAL_PORT_T* port, MMAL_BUFFER_HEADER_T* buf)
     mmal_buf_header_mem_unlock (buf);
 
     jpeg_frame_size_ += bytes_to_write;
-    buf->set_flag (::utils::dbufs::BufFlags::empty, false);
-    buf->set_mem_var (::utils::dbufs::MemVars::size_data, jpeg_frame_size_);
+    buf->set_flag (::services::dbufs::BufFlags::empty, false);
+    buf->set_mem_var (::services::dbufs::MemVars::size_data, jpeg_frame_size_);
   }
   // Check end of frame or error
   if (buf->flags & (MMAL_BUFFER_HEADER_FLAG_FRAME_END | MMAL_BUFFER_HEADER_FLAG_TRANSMISSION_FAILED))

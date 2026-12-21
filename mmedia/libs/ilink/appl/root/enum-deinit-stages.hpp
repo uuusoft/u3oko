@@ -27,5 +27,5 @@ enum class DeInitStages : std::uint32_t
   unknown = 0xFFFF            //<
 };
 
-auto to_string (const DeInitStages& val) noexcept -> const std::string&;
+auto to_string (const DeInitStages&) noexcept -> const std::string&;
 }   // namespace libs::ilink::appl::root

@@ -14,7 +14,7 @@ namespace libs::events_media::events
 auto
 to_string (const GraphActions& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< GraphActions, const std::string > vals = {
+  static const boost::unordered_flat_map< GraphActions, const std::string > vals {
     { GraphActions::add, "add" },
     { GraphActions::disable, "disable" },
     { GraphActions::enable, "enable" },

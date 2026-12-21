@@ -6,7 +6,7 @@
 #include "-all2hsl-dll-includes-int.hpp"
 #include "all2hsl-dll-info-filter-dll.hpp"
 #include "all2hsl-dll-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::convertors::all2hsl
 {
@@ -20,13 +20,13 @@ Filter::load_int (
 
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  fx8_to_x16_          = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CX8_X16Alg::val_key));
-  rgb24_to_hsl_        = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CRgb2HSLAlg::val_key));
-  rgb24_to_l_fast_     = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CRgb2LAlg::val_key));
-  rgb24_to_l_accurate_ = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CRgb2LAlg2::val_key));
-  set_const_func_      = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CSetConstAlg::val_key));
-  scale_func_          = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CScaleNearestAlg::val_key));
-  flip_y_              = ioptim->get (syn::qoptim (::utils::doptim::impl::algs::CFlipYAlg::val_key));
+  fx8_to_x16_          = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CX8_X16Alg::val_key));
+  rgb24_to_hsl_        = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CRgb2HSLAlg::val_key));
+  rgb24_to_l_fast_     = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CRgb2LAlg::val_key));
+  rgb24_to_l_accurate_ = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CRgb2LAlg2::val_key));
+  set_const_func_      = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CSetConstAlg::val_key));
+  scale_func_          = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CScaleNearestAlg::val_key));
+  flip_y_              = ioptim->get (syn::qoptim (::services::doptim::impl::algs::CFlipYAlg::val_key));
 }
 
 
@@ -50,11 +50,11 @@ Filter::transform_int (syn::TransformInfo& info) -> void
     return;
   }
 
-  auto        indx_base_buf { ::utils::dbufs::video::consts::offs::raw };
+  auto        indx_base_buf { ::services::dbufs::video::consts::offs::raw };
   auto        base_buf { (*ibufs)[indx_base_buf] };
   const auto& format { base_buf->get_format () };
 
-  if (base_buf->get_flag (::utils::dbufs::BufFlags::empty))
+  if (base_buf->get_flag (::services::dbufs::BufFlags::empty))
   {
     //  Требуется уточнение уже для непосредственного буфера источника. Пустой буфер допустим, например если все преобразование происходит аппаратно.
     return;
@@ -64,10 +64,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
       syn::id_val::y16 != format &&
       syn::id_val::y8 != format)
   {
-    U3_LOG_DATA_WRN (
-      "unknown format HSL convert indx_base_buf:{} format:{}",
-      indx_base_buf,
-      ::libs::utility::uids::helpers::get_readable_name (format));
+    U3_LOG_DATA_WRN ("unknown HSL convert indx_base_buf:{} format:{}", indx_base_buf, ::libs::utility::uids::get_readable_name (format));
     return;
   }
 

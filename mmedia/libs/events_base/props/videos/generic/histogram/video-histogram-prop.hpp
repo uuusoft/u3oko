@@ -7,18 +7,6 @@
 
 namespace libs::events_base::props::videos::generic::histogram
 {
-struct EventBufsHistogram final : public ::libs::events::buf::EventBufs {
-  public:
-  EventBufsHistogram () = default;
-
-  bool         norm_ { false };   //<
-  std::int32_t dindx_ { -1 };     //<
-
-  template< class Archive >
-  auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
-};
-
-
 class VideoHistogramProp final : virtual public events_base::Event
 {
   friend class boost::serialization::access;
@@ -30,7 +18,7 @@ class VideoHistogramProp final : virtual public events_base::Event
 
   public:
   //  ext types
-  using type2buf_type = std::vector< std::pair< ::utils::dbufs::video::consts::offs::persistent_off_buf_type, EventBufsHistogram > >;
+  using bufs_type = std::vector< EventBufsHistogram >;
 
   U3_ADD_POINTERS_TO_SELF (VideoHistogramProp)
   U3_ADD_MAKE_SHARED_THIS (VideoHistogramProp)
@@ -48,7 +36,7 @@ class VideoHistogramProp final : virtual public events_base::Event
     return ret;
   }
 
-  type2buf_type bufs2norm_;   //<
+  bufs_type normbufs_;   //<
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)

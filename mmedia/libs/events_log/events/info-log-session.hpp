@@ -12,20 +12,20 @@ struct InfoLogSession final {
   using id_session_type = std::string;
 
   explicit InfoLogSession (
-    id_session_type session_id        = "",
-    std::uint64_t   size_session_data = 0);
+    id_session_type = "",
+    std::uint64_t   = 0);
 
   virtual ~InfoLogSession () = default;
 
   template< class Archive >
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 
-  id_session_type session_id_;          //<
-  std::uint64_t   size_session_data_;   //<
+  id_session_type session_id_;                //<
+  std::uint64_t   size_session_data_ { 0 };   //<
 };
 
-auto           tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const InfoLogSession& src) -> void;
-InfoLogSession tag_invoke (::boost::json::value_to_tag< InfoLogSession >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const InfoLogSession&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< InfoLogSession >, const ::boost::json::value&) -> InfoLogSession;
 }   // namespace libs::events_log::events
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_log::events::InfoLogSession);

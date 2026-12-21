@@ -16,8 +16,8 @@ class CpuInfo final
   CpuExts get_max () const;
   CpuExts get_min () const;
 
-  bool is_less (const CpuExts& op1, const CpuExts& op2) const;
-  void full_text (std::string& info);
+  auto is_less (const CpuExts&, const CpuExts&) const -> bool;
+  auto full_text (std::string&) -> void;
 
   protected:
   SupportExtensionCPU         exts_;                   //<

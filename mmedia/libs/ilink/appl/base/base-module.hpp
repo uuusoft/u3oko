@@ -49,7 +49,7 @@ class BaseModule : public ::libs::link::appl::IApplication
   ::libs::link::ILink::ptr                logger_;                                                           //< Логер текущего модуля, может быть null. Настраивается наследниками
   id_msg2func_type                        catch_funcs_;                                                      //< Функции-обработчики сообщений
   StateProcessEventExt                    current_seq_;                                                      //< Текущий запрос события в обработке, хранит всю runtime информацию события
-  ::libs::utility::sys::ISysInfo::raw_ptr sys_info_ { nullptr };                                             //< Свойства програмного окружения
+  ::libs::utility::sys::ISysInfo::raw_ptr sys_info_ { nullptr };                                             //< Свойства аппаратного окружения
   syn::BlockMemAllocatorProxy::raw_ptr    all2mem_ { nullptr };                                              //< Указатель на интерфейс по работе с блоками памяти
   syn::BufAllocatorProxy::raw_ptr         all2buf_ { nullptr };                                              //< Указатель на интерфейс по работе с буферами
   ::libs::proxy::IOptimProxy*             all2optim_ { nullptr };                                            //< Указатель на интерфейс-хранилище оптимизированных алгоритмов

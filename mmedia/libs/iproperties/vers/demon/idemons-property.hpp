@@ -4,13 +4,9 @@
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
-
-// REFACT
-namespace libs::proxy
-{
-class IOptimProxy;
-class IEventsProxy;
-}   // namespace libs::proxy
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
+#include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
+#include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 
 namespace libs::iproperties::vers::demon
 {

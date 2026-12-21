@@ -11,7 +11,7 @@ namespace libs::link::details
 auto
 to_string (const CodeRuns& val) -> const std::string&
 {
-  static const boost::unordered_flat_map< CodeRuns, const std::string > vals = {
+  static const boost::unordered_flat_map< CodeRuns, const std::string > vals {
     { CodeRuns::usual, "usual" },
     { CodeRuns::dll, "dll" },
     { CodeRuns::appl, "appl" },

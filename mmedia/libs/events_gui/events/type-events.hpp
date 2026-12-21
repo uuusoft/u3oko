@@ -7,6 +7,7 @@
 
 namespace libs::events_gui::events
 {
+// EAI-REFACT name
 enum class TypeEvents : std::uint32_t
 {
   unknow         = 0x00,   //<

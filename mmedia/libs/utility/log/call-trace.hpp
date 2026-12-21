@@ -52,15 +52,15 @@ class CallTrace final
   };
 
   auto
-  get_deep (std::int32_t deep) const -> std::int32_t
+  get_deep (std::uint32_t deep) const -> std::uint32_t
   {
     return deep2off.size () > deep && deep > 0 ? deep : deep2off.size () - 1;
   }
 
-  const std::source_location              place_;             //<
-  const std::thread::id                   thread_id_;         //<
-  const std::string                       info_;              //<
-  inline static thread_local std::int32_t call_deep_ { 0 };   //<
+  const std::source_location               place_;              //<
+  const std::thread::id                    thread_id_;          //<
+  const std::string                        info_;               //<
+  inline static thread_local std::uint32_t call_deep_ { 0U };   //<
 };
 }   // namespace libs::utility::log
 
@@ -92,7 +92,7 @@ class CallTrace final
 #    ifdef U3_DBG_LOG_LEVEL_ENABLE
 #      define U3_CALL_TRACE_INFO_DBG(u3def_param, ...) ::libs::utility::log::CallTrace trace (std::format (u3def_param __VA_OPT__ (, ) __VA_ARGS__));
 #    else
-#      define U3_CALL_TRACE_INFO_DBG
+#      define U3_CALL_TRACE_INFO_DBG(u3def_param, ...)
 #    endif
 #  endif
 

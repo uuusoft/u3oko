@@ -84,11 +84,11 @@ Filter::process_events (syn::TransformInfo& info) -> void
 
   for (const auto& event : *info.frame_events_)
   {
-    auto* devent = ::libs::iproperties::helpers::cast_event< ::libs::events_base::runtime::interf::InterfBaseIdEvent > (event);
+    auto* devent { ::libs::iproperties::helpers::cast_event< ::libs::events_base::runtime::interf::InterfBaseIdEvent > (event) };
     if (devent)
     {
       finfo_.active_impl_ = devent->get_interface ();
-      ::libs::utility::checks::throw_ifn (!finfo_.active_impl_.expired ());
+      ::libs::utility::checks::throw_if (finfo_.active_impl_.expired ());
     }
   }
 }
@@ -100,7 +100,7 @@ Filter::default_send_func (
   const syn::Buff2ModuleInfo::craw_ptr minfo,
   const syn::persisent_id_link_type&   id) -> void
 {
-  ::libs::utility::checks::throw_ifn (minfo);
+  ::libs::utility::checks::throw_if (nullptr == minfo);
 
   auto*                   linkprops { ::libs::iproperties::helpers::get_prop_links () };
   auto                    helper { linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
@@ -108,7 +108,7 @@ Filter::default_send_func (
   const auto&             indx_buf { minfo->indx_buf_ };
   syn::IVideoBuf::raw_ptr send_buf { bufs[indx_buf] };
 
-  if (!send_buf || (*send_buf)[::utils::dbufs::MemVars::size_data] <= 0)
+  if (!send_buf || (*send_buf)[::services::dbufs::MemVars::size_data] <= 0)
   {
     return;
   }
@@ -116,7 +116,7 @@ Filter::default_send_func (
   auto impl { senders_.find (id) };
   if (impl == senders_.end ())
   {
-    U3_LOG_DATA_ERROR ("unknown type senders, skip send for {}", id);
+    U3_LOG_DATA_ERROR ("unknown senders, skip send to:{}", id);
     return;
   }
 

@@ -17,15 +17,15 @@ class ISystemProperty final : public ::libs::properties::ISharedProperty
   ISystemProperty ();
   virtual ~ISystemProperty () = default;
 
-  auto get_appl_lockfree () -> syn::ApplicationProp::craw_ptr const;
+  auto get_appl_lockfree () const -> syn::ApplicationProp::craw_ptr;
   auto set_appl_lockfree (syn::ApplicationProp::raw_ptr) -> void;
-  auto get_log_lockfree () -> syn::PropertyLogModuleEvent::craw_ptr const;
+  auto get_log_lockfree () const -> syn::PropertyLogModuleEvent::craw_ptr;
   auto set_log_lockfree (syn::PropertyLogModuleEvent::raw_ptr) -> void;
-  auto get_paths_lockfree () -> iproperties::appl_paths::IAppPaths::cptr const;
+  auto get_paths_lockfree () const -> iproperties::appl_paths::IAppPaths::cptr;
   auto set_paths_lockfree (iproperties::appl_paths::IAppPaths::ptr&) -> void;
-  auto get_appl_path_lockfree () -> std::string const;
+  auto get_appl_path_lockfree () const -> std::string;
   auto set_appl_path_lockfree (const std::string&) -> void;
-  auto get_mdata_lockfree () -> std::string const;
+  auto get_mdata_lockfree () const -> std::string;
   auto set_mdata_lockfree (const std::string&) -> void;
   auto get_mcalls_lockfree () -> ::libs::optim::mcalls::IMCaller::ptr;
   auto set_mcalls_lockfree (::libs::optim::mcalls::IMCaller::ptr&) -> void;

@@ -13,7 +13,7 @@ BuffEvent::BuffEvent (const Acessor& pha)
 }
 
 
-BuffEvent::BuffEvent (::utils::dbufs::video::IVideoBuf::cptr& buf)
+BuffEvent::BuffEvent (::services::dbufs::video::IVideoBuf::cptr& buf)
 {
   if (buf)
   {
@@ -26,7 +26,7 @@ BuffEvent::BuffEvent (::utils::dbufs::video::IVideoBuf::cptr& buf)
 
 
 auto
-BuffEvent::get_buf () -> ::utils::dbufs::video::IVideoBuf::ptr&
+BuffEvent::get_buf () -> ::services::dbufs::video::IVideoBuf::ptr&
 {
   return buf_;
 }
@@ -49,7 +49,7 @@ BuffEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::events
 auto
 BuffEvent::copy_int (const ::libs::events::IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< BuffEvent > (src);
+  U3_MARK_UNUSED const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< BuffEvent > (src) };
   super::copy_int (src);
   ::libs::utility::checks::throw_exception ("unimplemented");
 }

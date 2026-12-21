@@ -9,11 +9,13 @@
 namespace libs::events_base::props::hardware
 {
 InfoCPUEvent::InfoCPUEvent (
-  const Acessor&      ph,
-  const syn::CpuExts& simd,
+  const Acessor&,
+  const syn::CpuExts& cpu,
+  const syn::GpuExts& gpu,
   const std::uint32_t count_cpu) :
   count_cpu_ (count_cpu),
-  simd_ (simd)
+  cpu_ (cpu),
+  gpu_ (gpu)
 {
   sync_val2txt ();
 }
@@ -29,14 +31,14 @@ InfoCPUEvent::get_mid_int () const -> const ::libs::events::IEvent::hid_type&
 auto
 InfoCPUEvent::get_cpu_type () const -> syn::CpuExts
 {
-  return simd_;
+  return cpu_;
 }
 
 
-void
-InfoCPUEvent::set_cpu_type (const syn::CpuExts& type)
+auto
+InfoCPUEvent::set_cpu_type (const syn::CpuExts& type) -> void
 {
-  simd_ = type;
+  cpu_ = type;
   sync_val2txt ();
 }
 
@@ -48,10 +50,25 @@ InfoCPUEvent::get_cpu_count () const -> std::uint32_t
 }
 
 
-void
-InfoCPUEvent::set_cpu_count (const std::uint32_t count_cpu)
+auto
+InfoCPUEvent::set_cpu_count (const std::uint32_t count_cpu) -> void
 {
   count_cpu_ = count_cpu;
+}
+
+
+auto
+InfoCPUEvent::get_gpu_type () const -> syn::GpuExts
+{
+  return gpu_;
+}
+
+
+auto
+InfoCPUEvent::set_gpu_type (const syn::GpuExts& type) -> void
+{
+  gpu_ = type;
+  sync_val2txt ();
 }
 
 
@@ -62,64 +79,106 @@ InfoCPUEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::eve
 }
 
 
-void
-InfoCPUEvent::load_json_int (const ::boost::json::object& obj)
+auto
+InfoCPUEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
 
   text_simd_ = obj.at ("text_simd").as_string ();
-  simd_      = ::libs::utility::casts::static_cast_helper< syn::CpuExts > (::libs::utility::json::get_uint32 (obj.at ("simd")));
+  cpu_       = ::libs::utility::casts::static_cast_helper< syn::CpuExts > (::libs::utility::json::get_uint32 (obj.at ("cpu")));
   count_cpu_ = ::libs::utility::json::get_uint32 (obj.at ("count_cpu"));
+  gpu_       = ::libs::utility::casts::static_cast_helper< syn::GpuExts > (::libs::utility::json::get_uint32 (obj.at ("gpu")));
+  cpu_info_  = obj.at ("cpu_info").as_string ();
+  gpu_info_  = obj.at ("gpu_info").as_string ();
 }
 
 
-void
-InfoCPUEvent::save_json_int (::boost::json::object& obj) const
+auto
+InfoCPUEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
 
   obj["text_simd"] = text_simd_;
-  obj["simd"]      = U3_CAST_UINT32_FORCE (simd_);
+  obj["cpu"]       = std::to_underlying (cpu_);
   obj["count_cpu"] = count_cpu_;
+  obj["gpu"]       = std::to_underlying (gpu_);
+  obj["cpu_info"]  = cpu_info_;
+  obj["gpu_info"]  = gpu_info_;
 }
 
 
-void
-InfoCPUEvent::sync_txt2val_int ()
+auto
+InfoCPUEvent::get_cpu_json () const -> std::string
+{
+  return cpu_info_;
+}
+
+
+auto
+InfoCPUEvent::set_cpu_json (const std::string& val) -> void
+{
+  ::libs::utility::checks::test (false == ::libs::utility::json::is_valid_json (val), U3_FORMAT ("{}", val));
+  cpu_info_ = val;
+}
+
+
+auto
+InfoCPUEvent::get_gpu_json () const -> std::string
+{
+  return gpu_info_;
+}
+
+
+auto
+InfoCPUEvent::set_gpu_json (const std::string& val) -> void
+{
+  ::libs::utility::checks::test (false == ::libs::utility::json::is_valid_json (val), U3_FORMAT ("{}", val));
+  gpu_info_ = val;
+}
+
+
+auto
+InfoCPUEvent::sync_txt2val_int () -> void
 {
   ::libs::utility::sys::cpu::TextExtCpu texter;
-  simd_ = texter.get_val (text_simd_);
+  cpu_ = texter.get_val (text_simd_);
 }
 
 
-void
-InfoCPUEvent::sync_val2txt_int ()
+auto
+InfoCPUEvent::sync_val2txt_int () -> void
 {
   ::libs::utility::sys::cpu::TextExtCpu texter;
-  text_simd_ = texter.get_text (simd_);
+  text_simd_ = texter.get_text (cpu_);
 }
 
 
-void
-InfoCPUEvent::copy_int (const IEvent::craw_ptr src)
+auto
+InfoCPUEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   auto dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< InfoCPUEvent > (src);
   super::copy_int (src);
 
   text_simd_ = dsrc->text_simd_;
-  simd_      = dsrc->simd_;
+  cpu_       = dsrc->cpu_;
   count_cpu_ = dsrc->count_cpu_;
+  gpu_       = dsrc->gpu_;
+  cpu_info_  = dsrc->cpu_info_;
+  gpu_info_  = dsrc->gpu_info_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-InfoCPUEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+InfoCPUEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_baseoEvent", super);
   arh& BOOST_SERIALIZATION_NVP (text_simd_);
-  arh& BOOST_SERIALIZATION_NVP (simd_);
+  arh& BOOST_SERIALIZATION_NVP (cpu_);
   arh& BOOST_SERIALIZATION_NVP (count_cpu_);
+  arh& BOOST_SERIALIZATION_NVP (gpu_);
+  arh& BOOST_SERIALIZATION_NVP (cpu_info_);
+  arh& BOOST_SERIALIZATION_NVP (gpu_info_);
 }
 #endif
 }   // namespace libs::events_base::props::hardware

@@ -32,6 +32,7 @@
 #include "mmedia/libs/ilink/-libs-ilink-includes.hpp"
 #include "mmedia/libs/ilink/appl/-libs-ilink-appl-includes.hpp"
 
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 

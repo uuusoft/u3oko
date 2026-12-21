@@ -9,21 +9,23 @@
 
 namespace dnodes::codecs::vcodec_gen::browser::consts
 {
-const std::string id_codecs_in_name_file = "vvd_";
-}
+#if (U3_BUILD_AS_MONOLITH == 0)
+const std::string id_codecs_in_name_file { "vvd_" };
+#endif
+}   // namespace dnodes::codecs::vcodec_gen::browser::consts
 
 namespace dnodes::codecs::vcodec_gen::browser
 {
 auto
 CodecBrowser::get_codec (const syn::minor::id_val& id) -> std::string
 {
-  lock_type lock (mtx_);
+  lock_type lock { mtx_ };
   refresh_list_codecs ();
 
-  const auto find = format2file_.find (id);
+  const auto find { format2file_.find (id) };
   if (format2file_.end () == find)
   {
-    U3_LOG_DATA_WRN ("not find codec for format:{}", ::libs::utility::uids::helpers::get_readable_name (id));
+    U3_LOG_DATA_WRN ("not find codec for format:{}", ::libs::utility::uids::get_readable_name (id));
     return "";
   }
   return find->second;
@@ -53,8 +55,8 @@ CodecBrowser::refresh_list_codecs () -> void
     files,
     { .include_fiolders_ = syn::IncludeSubFolders::disabled, .include_files_ = syn::IncludeFiles::enabled, .recursive_ = syn::Recursives::disabled },
     [] (const boost::filesystem::path& lib_path) -> bool {
-      const std::string file_name = lib_path.filename ().string ();
-      const std::size_t pos       = file_name.find (consts::id_codecs_in_name_file);
+      const std::string file_name { lib_path.filename ().string () };
+      const std::size_t pos { file_name.find (consts::id_codecs_in_name_file) };
 
       if (std::string::npos == pos)
       {
@@ -78,7 +80,7 @@ CodecBrowser::refresh_list_codecs () -> void
       if (format != syn::minor::id_val::unknown)
       {
         format2file_.insert (format2file_type::value_type (format, file.name_));
-        U3_LOG_DATA_DEV ("found codec format:{} file:{}", ::libs::utility::uids::helpers::get_readable_name (format), file.name_);
+        U3_LOG_DATA_DEV ("found codec format:{} file:{}", ::libs::utility::uids::get_readable_name (format), file.name_);
       }
     }
   }

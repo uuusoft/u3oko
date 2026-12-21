@@ -1,0 +1,36 @@
+#pragma once
+/**
+\file       shared-storage.hpp
+\author     Erashov Anton erashov2026@proton.me
+\date       01.01.2017
+*/
+
+namespace libs::iproperties
+{
+// Функция возвращает указатель на реализацию хранилища.
+syn::ISharedStorage::raw_ptr instance ();
+
+/// Реализация хранилища свойств, общих для всей системы
+class SharedStorage : public ::libs::properties::ISharedStorage
+{
+  private:
+  //  internal typess
+  using storage_type = boost::unordered_flat_map< syn::persistent_key_type, syn::ISharedProperty::ptr, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> >;
+  using sync_type    = std::mutex;
+  using lock_type    = std::scoped_lock< sync_type >;
+
+  public:
+  SharedStorage () = default;
+  virtual ~SharedStorage ();
+
+  // ISharedStorage overrides
+  auto check (const syn::key_type) const -> bool override;
+  auto get (const syn::key_type) -> syn::ISharedProperty::raw_ptr override;
+  auto set_prop (const syn::key_type, const syn::ISharedProperty::ptr&) -> void override;
+  auto reset_prop (const syn::key_type) -> void override;
+
+  private:
+  mutable sync_type mtx_;     //< Для синхронизации доступа к хранилищу
+  storage_type      props_;   //< Собственно множество свойств системы
+};
+}   // namespace libs::iproperties

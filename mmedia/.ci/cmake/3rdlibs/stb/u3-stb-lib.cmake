@@ -17,12 +17,14 @@ u3_project_add(
     SRC_MD5 ${U3_3RDLIB_STB_MD5}
     ESRC_URL ${U3_3RDLIB_ESRC_URL_STB_SRC}
     ESRC_MD5 ${U3_3RDLIB_STB_EXT_MD5}
-    PATCH_CMD ""
+    PATCH_CMD "echo"
+    INSTALL_COMMAND "echo"
     USE_HTTP_FOR_ESRC FALSE
     BUILD_IN_SOURCE FALSE
     IT_CMAKE_PROJECT FALSE
     FORCE_COMPILE FALSE
-    EXT_CMAKE_ARGS "")
+    EXT_CMAKE_ARGS ""
+)
 
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_STB_UTIL} install_dir)
 
@@ -45,7 +47,8 @@ if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
       COMMAND
       ${CMAKE_COMMAND} -E copy_directory_if_different "${install_dir}/src/stb-util/deprecated/" "${U3_BIN_TEMP_FOLDER_EXTLIB_STB}/deprecated/"
       COMMAND
-      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_STB}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_STB_BIN}" "./")
+      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_STB}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_STB_BIN}" "./"
+  )
 
 endif ()
 

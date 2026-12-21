@@ -29,6 +29,7 @@
 
 #include "mmedia/modules/mlog/-module-log-includes.hpp"
 
+#include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
 

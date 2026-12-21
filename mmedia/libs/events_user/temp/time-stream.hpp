@@ -6,7 +6,7 @@
 \date       24.07.2018
 */
 
-#  if (U3_USE_BOOST_SERIALIZTION)
+#  if (U3_ENABLED_BOOST_SERIALIZTION)
 namespace boost::archive
 {
 template< class Archive, typename clock >

@@ -74,7 +74,7 @@ EndPointProp::copy_int (const IEvent::craw_ptr src)
   enable_notify_ = dsrc->enable_notify_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 EndPointProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

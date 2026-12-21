@@ -8,23 +8,23 @@
 
 namespace dnodes::codecs::bitgen::lossless::entropy::rle::u8
 {
-void
+auto
 CObj::forward_int (
   const void*         src,
   const std::uint32_t count_byte_src,
   void*               dst,
-  std::uint32_t&      count_byte_dst)
+  std::uint32_t&      count_byte_dst) -> void
 {
   impl_.forward (src, count_byte_src, dst, count_byte_dst);
 }
 
 
-void
+auto
 CObj::backward_int (
   const void*         src,
   const std::uint32_t count_byte_src,
   void*               dst,
-  std::uint32_t&      count_byte_dst)
+  std::uint32_t&      count_byte_dst) -> void
 {
   impl_.backward (src, count_byte_src, dst, count_byte_dst);
 }

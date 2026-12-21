@@ -25,8 +25,8 @@ AppllPartLogInfo::AppllPartLogInfo (
   thread_id_ (thread_id),
   line_ (place.line ())
 {
-  const std::string id_begin = "mmedia";
-  auto              beg_indx = file_.find (id_begin);
+  const std::string id_begin { "mmedia" };
+  auto              beg_indx { file_.find (id_begin) };
 
   if (std::string::npos != beg_indx && beg_indx)
   {
@@ -34,7 +34,7 @@ AppllPartLogInfo::AppllPartLogInfo (
   }
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 AppllPartLogInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)

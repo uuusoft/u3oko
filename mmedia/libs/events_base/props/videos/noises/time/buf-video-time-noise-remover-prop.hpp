@@ -6,10 +6,10 @@
 */
 namespace libs::events_base::props::videos::noises::time::syn
 {
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
 
-namespace offs = ::utils::dbufs::video::consts::offs;
+namespace offs = ::services::dbufs::video::consts::offs;
 }   // namespace libs::events_base::props::videos::noises::time::syn
 
 
@@ -39,8 +39,8 @@ struct BuffVideoTimeNoiseRemoverProp final : public ::libs::events::buf::EventBu
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const BuffVideoTimeNoiseRemoverProp& src) -> void;
-auto tag_invoke (::boost::json::value_to_tag< BuffVideoTimeNoiseRemoverProp >, const ::boost::json::value& jvs) -> BuffVideoTimeNoiseRemoverProp;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const BuffVideoTimeNoiseRemoverProp&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< BuffVideoTimeNoiseRemoverProp >, const ::boost::json::value&) -> BuffVideoTimeNoiseRemoverProp;
 }   // namespace libs::events_base::props::videos::noises::time
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::noises::time::BuffVideoTimeNoiseRemoverProp);

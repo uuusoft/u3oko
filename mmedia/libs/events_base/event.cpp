@@ -89,12 +89,12 @@ Event::save_json_int (::boost::json::object& obj) const -> void
 auto
 Event::copy_int (const IEvent::craw_ptr src) -> void
 {
-  const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< Event > (src);
+  const auto* dsrc { ::libs::iproperties::helpers::dbg_check_copy_event< Event > (src) };
   super::copy_int (src);
   genextprop_json_ = dsrc->genextprop_json_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 Event::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

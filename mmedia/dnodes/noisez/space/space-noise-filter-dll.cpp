@@ -8,7 +8,7 @@
 //  #include "memory"
 #include "-space-noise-includes-int.hpp"
 #include "space-noise-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::noisez::space
 {
@@ -55,7 +55,7 @@ Filter::update_impl () -> void
     return;
   }
 
-  U3_LOG_DATA_WRN ("unknown type filter impl:{}", name);
+  U3_LOG_DATA_WRN ("unknown filter impl:{}", name);
   impl_ = std::make_unique< impl::rang::RangFilter > ();
 }
 

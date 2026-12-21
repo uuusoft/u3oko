@@ -10,7 +10,7 @@ namespace libs::events_base::props::videos::generic::detect::syn
 using MorphOps  = ::libs::events_base::props::videos::generic::morph::MorphOps;
 using EventBufs = ::libs::events::buf::EventBufs;
 
-namespace offs = utils::dbufs::video::consts::offs;
+namespace offs = services::dbufs::video::consts::offs;
 }   // namespace libs::events_base::props::videos::generic::detect::syn
 
 namespace libs::events_base::props::videos::generic::detect

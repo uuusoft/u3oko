@@ -23,7 +23,7 @@ Impl2Gui::send_int (
     U3_LOG_DATA_WRN (
       "skip send msg to gui count frames:{} height:{}",
       finfo.count_frames_,
-      send_buf->get_dim_var (utils::dbufs::video::Dims::height));
+      send_buf->get_dim_var (services::dbufs::video::Dims::height));
     return;
   }
 
@@ -40,21 +40,20 @@ Impl2Gui::fill_frame (const syn::TransformInfo& info, void* pmem) -> bool
   try
   {
     auto*      header { ::libs::utility::casts::reinterpret_cast_helper< ::modules::mgui::appl::io::VideoIO* > (pmem) };
-    const auto bbuf { (**info.ibuf_)[utils::dbufs::video::consts::offs::lit] };
+    const auto bbuf { (**info.ibuf_)[services::dbufs::video::consts::offs::lit] };
 
-    ::libs::utility::checks::throw_ifn (header, "empty header video frame");
-    // ::libs::utility::checks::throw_ifn( header->check(), "check header video frame" );
+    ::libs::utility::checks::throw_if (nullptr == header, "empty header video frame");
 
     header->reset ();
     ++header->in_.counter_;
 
-    header->in_.width_  = bbuf->get_dim_var (::utils::dbufs::video::Dims::width);
-    header->in_.height_ = bbuf->get_dim_var (::utils::dbufs::video::Dims::height);
+    header->in_.width_  = bbuf->get_dim_var (::services::dbufs::video::Dims::width);
+    header->in_.height_ = bbuf->get_dim_var (::services::dbufs::video::Dims::height);
 
-    const ::utils::dbufs::video::consts::offs::off_buf_type buf_indxs[] = {
-      utils::dbufs::video::consts::offs::hue,
-      utils::dbufs::video::consts::offs::sat,
-      utils::dbufs::video::consts::offs::lit
+    const ::services::dbufs::video::consts::offs::off_buf_type buf_indxs[] = {
+      services::dbufs::video::consts::offs::hue,
+      services::dbufs::video::consts::offs::sat,
+      services::dbufs::video::consts::offs::lit
     };
 
     std::int32_t* buf_offs[] = {
@@ -64,31 +63,30 @@ Impl2Gui::fill_frame (const syn::TransformInfo& info, void* pmem) -> bool
     };
 
     std::uint32_t off_buf = header->off_bufs_;
-
-    for (std::size_t bindx = 0; bindx < std::size (buf_indxs); ++bindx)
+    for (std::size_t bindx { 0 }; bindx < std::size (buf_indxs); ++bindx)
     {
       auto buf { (**info.ibuf_)[buf_indxs[bindx]] };
-      if (!buf || buf->get_flag (::utils::dbufs::BufFlags::empty))
+      if (!buf || buf->get_flag (::services::dbufs::BufFlags::empty))
       {
         continue;
       }
 
       void* dest_buf { ::libs::utility::mem::move_ptr< void* > (pmem, off_buf) };
 
-      header->in_.stride_ = buf->get_dim_var (::utils::dbufs::video::Dims::stride);
+      header->in_.stride_ = buf->get_dim_var (::services::dbufs::video::Dims::stride);
       *buf_offs[bindx]    = off_buf;
 
       ::libs::utility::mem::mem_copy_raw (
-        utils::dbufs::video::helpers::get_const_data (buf),
+        services::dbufs::video::helpers::get_const_data (buf),
         dest_buf,
-        (*buf)[::utils::dbufs::MemVars::size_data]);
+        (*buf)[::services::dbufs::MemVars::size_data]);
 
-      off_buf += (*buf)[::utils::dbufs::MemVars::size_data];
+      off_buf += (*buf)[::services::dbufs::MemVars::size_data];
     }
   }
   catch (boost::exception& excpt)
   {
-    U3_LOG_DATA_EXCEPT ("{}", boost::diagnostic_information (excpt));
+    U3_LOG_DATA_EXCEPT ("boost what:{}", boost::diagnostic_information (excpt));
     ret = false;
   }
   catch (std::exception& excpt)
@@ -103,7 +101,7 @@ Impl2Gui::fill_frame (const syn::TransformInfo& info, void* pmem) -> bool
 auto
 Impl2Gui::is_empty_frame (const void* pmem) const -> bool
 {
-  ::libs::utility::checks::throw_ifn (pmem);
+  ::libs::utility::checks::throw_if (nullptr == pmem);
   const auto* header { ::libs::utility::casts::reinterpret_cast_helper< const ::modules::mgui::appl::io::VideoIO* > (pmem) };
   return header->in_.is_valid () ? false : true;
 }
@@ -132,10 +130,10 @@ Impl2Gui::send_frame (
     {
       std::size_t count_bufs { 0 };
 
-      const ::utils::dbufs::video::consts::offs::off_buf_type buf_indxs[] = {
-        utils::dbufs::video::consts::offs::hue,
-        utils::dbufs::video::consts::offs::sat,
-        utils::dbufs::video::consts::offs::lit
+      const ::services::dbufs::video::consts::offs::off_buf_type buf_indxs[] = {
+        services::dbufs::video::consts::offs::hue,
+        services::dbufs::video::consts::offs::sat,
+        services::dbufs::video::consts::offs::lit
       };
 
       for (std::size_t buf_indx = 0; buf_indx < std::size (buf_indxs); ++buf_indx)
@@ -145,12 +143,12 @@ Impl2Gui::send_frame (
         {
           continue;
         }
-        if (buf->get_flag (utils::dbufs::BufFlags::empty))
+        if (buf->get_flag (services::dbufs::BufFlags::empty))
         {
           continue;
         }
 
-          size_mem += buf->get_dim_var( ::utils::dbufs::MemVars::size_data];
+          size_mem += buf->get_dim_var( ::services::dbufs::MemVars::size_data];
           //buf->fill( rand() % 255 );//debug
           ++count_bufs;
       }
@@ -163,16 +161,19 @@ Impl2Gui::send_frame (
 
     if (finfo_.last_hmem_.check () && finfo_.last_hmem_.size_ < size_mem)
     {
-      ::libs::utility::checks::throw_ifn (helper->mem_free (finfo_.last_hmem_), "free mem");
+      ::libs::utility::checks::throw_if (false == helper->mem_free (finfo_.last_hmem_), "free mem");
     }
 
     if (!finfo_.last_hmem_.check ())
     {
-      ::libs::utility::checks::throw_ifn (helper->mem_alloc (size_mem, finfo_.last_hmem_), "alloc mem for send to gui");
+      ::libs::utility::checks::throw_if (false == helper->mem_alloc (size_mem, finfo_.last_hmem_), "alloc mem for send to gui");
     }
 
-    ::libs::utility::checks::throw_ifn (finfo_.last_hmem_.check ());
-    ::libs::utility::checks::throw_ifn (helper->mem_atomic_call (finfo_.last_hmem_, FillFrameHelper (this, info)), "call mem_atomic_call");
+    ::libs::utility::checks::throw_if (false == finfo_.last_hmem_.check ());
+
+    ::libs::utility::checks::throw_if (
+      false == helper->mem_atomic_call (finfo_.last_hmem_, FillFrameHelper (this, info)),
+      "call mem_atomic_call");
 
     helper->s1end_msg (BaseGUIEvent::ptr (
       new ::libs::events_gui::events::MemBlockEvent (finfo_.last_hmem_, finfo_.rprops_->get_id ())));

@@ -6,7 +6,7 @@
 #include "-detect-move-includes-int.hpp"
 #include "detect-move-info-filter-dll.hpp"
 #include "detect-move-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::detectors::detect_move
 {
@@ -19,7 +19,7 @@ Filter::load_int (
   finfo_.load (node);
 
   auto ioptim  = ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl ();
-  count_if_ge_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCountIfGEAlg::val_key));
+  count_if_ge_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CCountIfGEAlg::val_key));
 }
 
 
@@ -54,7 +54,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
   }
 
   syn::IVideoBuf::raw_ptr psrc = (*pbuf_)[finfo_.rprops_->bufs_.indx_sbuf_];
-  if (!psrc || psrc->get_flag (::utils::dbufs::BufFlags::empty))
+  if (!psrc || psrc->get_flag (::services::dbufs::BufFlags::empty))
   {
     return;
   }
@@ -111,7 +111,7 @@ Filter::itransform (syn::TransformInfo& info) -> void
     finfo_.mops_impl_.set_transform_info (nullptr);
   }
 
-  if (!pdst || pdst->get_flag (::utils::dbufs::BufFlags::empty))
+  if (!pdst || pdst->get_flag (::services::dbufs::BufFlags::empty))
   {
     U3_LOG_DATA_WRN ("empty diff:{}", finfo_.rprops_->bufs_.indx_dbuf_);
     return;

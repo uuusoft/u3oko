@@ -5,11 +5,11 @@
 \date       01.01.2017
 */
 
-namespace utils::devents::impl
+namespace services::devents::impl
 {
 //  forward
 class EventsImpl;
-}   // namespace utils::devents::impl
+}   // namespace services::devents::impl
 
 namespace libs::events
 {
@@ -125,7 +125,7 @@ deep_clone (
 }
 }   // namespace libs::events
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events::IEvent);
 U3_BOOST_CLASS_TRACKING (::libs::events::IEvent, boost::serialization::track_always);
 #endif

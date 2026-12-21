@@ -41,35 +41,36 @@
 //////////////////////////////////////////////////////////////////////////////
 #include "../../-codec-funcs-includes-int.hpp"
 
+#if 0
 namespace dnodes::codecs::dct
 {
-#ifdef U3_CPU_X86
+#  ifdef U3_CPU_X86
 
-#  undef OUT
+#    undef OUT
 
-#  define INP eax      // pointer to (short *blk)
-#  define OUT ecx      // pointer to output ( temporary store space qwTemp[] )
-#  define TABLE ebx    // pointer to tab_frw_01234567[]
-#  define TABLEF ebx   // pointer to tg_all_16
-#  define round_frw_row edx
+#    define INP eax      // pointer to (short *blk)
+#    define OUT ecx      // pointer to output ( temporary store space qwTemp[] )
+#    define TABLE ebx    // pointer to tab_frw_01234567[]
+#    define TABLEF ebx   // pointer to tg_all_16
+#    define round_frw_row edx
 // #define round_frw_col edx
 
-#  define x0 (INP + 0 * 16)
-#  define x1 (INP + 1 * 16)
-#  define x2 (INP + 2 * 16)
-#  define x3 (INP + 3 * 16)
-#  define x4 (INP + 4 * 16)
-#  define x5 (INP + 5 * 16)
-#  define x6 (INP + 6 * 16)
-#  define x7 (INP + 7 * 16)
-#  define y0 (OUT + 0 * 16)
-#  define y1 (OUT + 1 * 16)
-#  define y2 (OUT + 2 * 16)
-#  define y3 (OUT + 3 * 16)
-#  define y4 (OUT + 4 * 16)
-#  define y5 (OUT + 5 * 16)
-#  define y6 (OUT + 6 * 16)
-#  define y7 (OUT + 7 * 16)
+#    define x0 (INP + 0 * 16)
+#    define x1 (INP + 1 * 16)
+#    define x2 (INP + 2 * 16)
+#    define x3 (INP + 3 * 16)
+#    define x4 (INP + 4 * 16)
+#    define x5 (INP + 5 * 16)
+#    define x6 (INP + 6 * 16)
+#    define x7 (INP + 7 * 16)
+#    define y0 (OUT + 0 * 16)
+#    define y1 (OUT + 1 * 16)
+#    define y2 (OUT + 2 * 16)
+#    define y3 (OUT + 3 * 16)
+#    define y4 (OUT + 4 * 16)
+#    define y5 (OUT + 5 * 16)
+#    define y6 (OUT + 6 * 16)
+#    define y7 (OUT + 7 * 16)
 
 
 //////////////////////////////////////////////////////////////////////
@@ -83,9 +84,9 @@ namespace dnodes::codecs::dct
 //
 //////////////////////////////////////////////////////////////////////
 
-#  define BITS_FRW_ACC 2   //; 2 or 3 for accuracy
-#  define SHIFT_FRW_COL BITS_FRW_ACC
-#  define SHIFT_FRW_ROW (BITS_FRW_ACC + 17)
+#    define BITS_FRW_ACC 2   //; 2 or 3 for accuracy
+#    define SHIFT_FRW_COL BITS_FRW_ACC
+#    define SHIFT_FRW_ROW (BITS_FRW_ACC + 17)
 
 // v1.01 The original SHIFT_FRW_ROW constant has been replaced by a
 //      "two stage" shift operation.  The 1st-shift (CLIP1 ) aligns the
@@ -94,13 +95,13 @@ namespace dnodes::codecs::dct
 //      the intermediate-data into 16-bit format.
 //      The 2nd-shift (CLIP2 ) restores the proper final range {-2048,+2047}
 
-#  define SHIFT_FRW_ROW_CLIP2 (4)   // 4-bit shift -> { 32768 <> 2048 }
-#  define SHIFT_FRW_ROW_CLIP1 (SHIFT_FRW_ROW - SHIFT_FRW_ROW_CLIP2)
+#    define SHIFT_FRW_ROW_CLIP2 (4)   // 4-bit shift -> { 32768 <> 2048 }
+#    define SHIFT_FRW_ROW_CLIP1 (SHIFT_FRW_ROW - SHIFT_FRW_ROW_CLIP2)
 
 // #define RND_FRW_ROW		(262144 * (BITS_FRW_ACC - 1 ) ) //; 1 << (SHIFT_FRW_ROW-1 )
-#  define RND_FRW_ROW (1 << (SHIFT_FRW_ROW - 1))
+#    define RND_FRW_ROW (1 << (SHIFT_FRW_ROW - 1))
 // #define RND_FRW_COL		(2 * (BITS_FRW_ACC - 1 ) ) //; 1 << (SHIFT_FRW_COL-1 )
-#  define RND_FRW_COL (1 << (SHIFT_FRW_COL - 1))
+#    define RND_FRW_COL (1 << (SHIFT_FRW_COL - 1))
 
 const static long long one_corr     = 0x0001000100010001;
 const static long      r_frw_row[2] = { RND_FRW_ROW, RND_FRW_ROW };
@@ -126,11 +127,11 @@ const static std::int16_t tg_all_16[] = {
   23170   // cos * (2<<15 ) + 0.5
 };
 
-#  define tg_1_16 (TABLEF + 0)
-#  define tg_2_16 (TABLEF + 8)
-#  define tg_3_16 (TABLEF + 16)
-#  define cos_4_16 (TABLEF + 24)
-#  define ocos_4_16 (TABLEF + 32)
+#    define tg_1_16 (TABLEF + 0)
+#    define tg_2_16 (TABLEF + 8)
+#    define tg_3_16 (TABLEF + 16)
+#    define cos_4_16 (TABLEF + 24)
+#    define ocos_4_16 (TABLEF + 32)
 
 
 // CONCATENATED IDCT COEFF TABLE, rows 0,1,2,3,4,5,6,7 (in order )
@@ -497,10 +498,10 @@ static const std::int16_t tab_frw_01234567[] = {
 void
 fdct_mm32 (short *blk)
 {
-#  if defined(U3_CPU_X86_64) || defined(U3_OS_ANDROID) || defined(U3_CNTRL_FORCE_USE_X86_X64_ASM)
+#    if defined(U3_CPU_X86_64) || defined(U3_OS_ANDROID) || defined(U3_CNTRL_FORCE_USE_X86_X64_ASM)
   ::libs::utility::checks::mark_i64 ("i64");
   // U1UU_THROW_EXCEPTION("req intrinsic impl") );
-#  else
+#    else
   static long long     xt70[2];   // xt7xt6xt5xt4, xt3xt2xt1xt0
   static int           a0, a1, a2, a3, b0, b1, b2, b3;
   static std::int16_t *sptr, *optr, *tf;   // tf = table_ptr
@@ -917,7 +918,7 @@ fdct_mm32 (short *blk)
 			jg lp_mmx_fdct_row1;   // begin fdct processing on next row
 			emms;
   }
-#  endif
+#    endif
   /*
       ////////////////////////////////////////////////////////////////////////
       //
@@ -1102,5 +1103,6 @@ fdct_mm32 (short *blk)
       } // end for ( j = 0 ..., end of C_equivalent code for forward_dct_row_1
       */
 }   // fdct_mm32( std::int16_t *blk )
-#endif
+#  endif
 }   // namespace dnodes::codecs::dct
+#endif

@@ -24,7 +24,7 @@ class BuffEvent : public RuntimeEvent
   U3_ADD_DELETE_MOVE_COPY (BuffEvent)
 
   BuffEvent (const Acessor& = Acessor (0));
-  explicit BuffEvent (::utils::dbufs::video::IVideoBuf::cptr& buf);
+  explicit BuffEvent (::services::dbufs::video::IVideoBuf::cptr& buf);
   virtual ~BuffEvent () = default;
 
   static constexpr auto
@@ -35,12 +35,12 @@ class BuffEvent : public RuntimeEvent
     return ret;
   }
 
-  auto get_buf () -> ::utils::dbufs::video::IVideoBuf::ptr&;
+  auto get_buf () -> ::services::dbufs::video::IVideoBuf::ptr&;
 
   private:
   U3_ADD_SUPER_CLASS (RuntimeEvent)
 
-  ::utils::dbufs::video::IVideoBuf::ptr buf_;   //< Буфер с данными, связанный с событием
+  ::services::dbufs::video::IVideoBuf::ptr buf_;   //< Буфер с данными, связанный с событием
 
   // IEvent overrides
   auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;

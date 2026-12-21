@@ -4,7 +4,7 @@
 # file        desk-vgen-source-dnodes.cmake
 
 if (NOT U3_COMMERCIAL_PART EQUAL 1)
-  message(FATAL_ERROR "unvalid value U3_COMMERCIAL_PART=${U3_COMMERCIAL_PART}")
+  message(FATAL_ERROR "unvalid U3_COMMERCIAL_PART=${U3_COMMERCIAL_PART}")
   return()
 endif ()
 

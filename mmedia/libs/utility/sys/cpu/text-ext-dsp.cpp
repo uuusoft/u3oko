@@ -30,7 +30,6 @@ auto
 TextExtDsp::get_text (const DspExts& val) const -> std::string
 {
   auto it = val2txt_.find (val);
-
   if (it == val2txt_.end ())
   {
     ::libs::utility::checks::mark ("failed");
@@ -47,7 +46,6 @@ TextExtDsp::get_val (const std::string& txt) const -> DspExts
 {
   ::libs::utility::checks::throw_ifn (!txt.empty ());
   auto it = txt2val_.find (txt);
-
   if (it == txt2val_.end ())
   {
     ::libs::utility::checks::throw_exception ("failed");

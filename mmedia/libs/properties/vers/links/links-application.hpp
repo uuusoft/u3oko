@@ -63,9 +63,9 @@ struct pair_hash {
   auto
   operator() (const std::pair< T1, T2 >& p) const -> std::size_t
   {
-    const auto h1 { std::hash< std::uint32_t > {}(U3_CAST_UINT32_FORCE (p.first)) };
-    const auto h2 { std::hash< std::uint32_t > {}(U3_CAST_UINT32_FORCE (p.second)) };
-    return U3_CAST_UINT32_FORCE (h1) ^ (U3_CAST_UINT32_FORCE (h2) << 1);
+    const auto h1 { std::hash< std::uint32_t > {}(std::to_underlying (p.first)) };
+    const auto h2 { std::hash< std::uint32_t > {}(std::to_underlying (p.second)) };
+    return h1 ^ (h2 << 1);
   }
 };
 

@@ -17,10 +17,10 @@ using FilterInfo              = ::libs::icore::impl::base::obj::FilterInfo;
 using ConnectInfo             = ::libs::icore::impl::base::obj::ConnectInfo;
 using NodeId                  = ::libs::core::graph::NodeId;
 using IMCaller                = ::libs::optim::mcalls::IMCaller;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 using off_buf2info_type       = std::pair< persistent_off_buf_type, MorphBuffInfo >;
 using MorphOps                = ::libs::events_base::props::videos::generic::morph::MorphOps;
-using IVideoBuf               = ::utils::dbufs::video::IVideoBuf;
+using IVideoBuf               = ::services::dbufs::video::IVideoBuf;
 
 namespace c3x3   = ::libs::optim::s16bit::conv::base::c3x3;
 namespace c5x5   = ::libs::optim::s16bit::conv::base::c5x5;

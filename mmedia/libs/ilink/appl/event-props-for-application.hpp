@@ -11,7 +11,7 @@ namespace libs::ilink::appl
 enum class ApplEventProps : std::uint32_t
 {
   main_appl      = 0x00,   //<
-  info_cpu       = 0x01,   //<
+  hardware_info  = 0x01,   //<
   log_module     = 0x02,   //<
   storage_module = 0x03,   //<
   unknown        = 0xFF    //<
@@ -28,7 +28,7 @@ struct EventPropsForApplication final {
   auto init () -> void;
 
   syn::IEvent::ptr main_appl_properties_;   //< Обшие свойства системы
-  syn::IEvent::ptr info_cpu_;               //< Свойства аппартаного обеспечения
+  syn::IEvent::ptr hardware_info_;          //< Свойства аппартаного обеспечения
   syn::IEvent::ptr module_log_;             //< Свойства модуля логирования
   syn::IEvent::ptr storage_module_;         //< Свойства подсистемы хранения данных
 };

@@ -61,7 +61,7 @@ class Event : public ::libs::events::IEvent
 };
 }   // namespace libs::events_base
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::Event);
 U3_BOOST_CLASS_TRACKING (::libs::events_base::Event, boost::serialization::track_always);
 #endif

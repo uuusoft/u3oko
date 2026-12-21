@@ -8,7 +8,7 @@
 
 namespace libs::events_base::props::videos::gens::diff
 {
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 InfoBuffVideoDiffProp::serialize (Archive& arh, const std::uint32_t /* file_version */)

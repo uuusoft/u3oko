@@ -16,14 +16,14 @@
 namespace libs::iproperties::vers::system
 {
 // syn
-using gui_func_type = bool (android_app*, android_poll_source*);
+using gui_func_type = auto(android_app*, android_poll_source*) -> bool;
 
 class SystemAndroidProperty final : public ::libs::properties::ISharedProperty
 {
   public:
   //  ext types
   using gui_functor_type = std::function< gui_func_type >;
-  using IVideoBuf        = ::utils::dbufs::video::IVideoBuf;
+  using IVideoBuf        = ::services::dbufs::video::IVideoBuf;
 
   U3_ADD_POINTERS_TO_SELF (SystemAndroidProperty)
 
@@ -58,13 +58,13 @@ class SystemAndroidProperty final : public ::libs::properties::ISharedProperty
   }
 
   auto
-  get_buf_lockfree () -> ::utils::dbufs::video::IVideoBuf::ptr
+  get_buf_lockfree () -> ::services::dbufs::video::IVideoBuf::ptr
   {
     return buf_java2cpp_;
   }
 
   auto
-  set_buf_lockfree (::utils::dbufs::video::IVideoBuf::ptr buf) -> void
+  set_buf_lockfree (::services::dbufs::video::IVideoBuf::ptr buf) -> void
   {
     buf_java2cpp_ = buf;
   }
@@ -100,7 +100,7 @@ class SystemAndroidProperty final : public ::libs::properties::ISharedProperty
 
   std::atomic< android_app* >                          pappl_ { nullptr };           //<
   std::atomic< syn::VideoDriverCaptureProp::craw_ptr > capture_props_ { nullptr };   //<
-  ::utils::dbufs::video::IVideoBuf::ptr                buf_java2cpp_;                //<
+  ::services::dbufs::video::IVideoBuf::ptr             buf_java2cpp_;                //<
   gui_functor_type                                     pfunc_gui_;                   //<
 };
 }   // namespace libs::iproperties::vers::system

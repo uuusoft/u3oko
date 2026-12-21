@@ -1,6 +1,6 @@
 #pragma once
 /**
-\file       beast-websocket-session.hpp
+\file       beast-websocket-session-ssl.hpp
 \author     Erashov Anton erashov2026@proton.me
 \date       16.03.2026
 \original   https://github.com/boostorg/beast/blob/develop/example/http/server/async/http_server_async.cpp

@@ -80,7 +80,7 @@ struct ProxyBuf final {
     syn::IVideoBuf::raw_ptr buf,
     const std::string_view& debinfo)
   {
-    if (nullptr == buf || 0 == (*buf)[::utils::dbufs::MemVars::size_buf])
+    if (nullptr == buf || 0 == (*buf)[::services::dbufs::MemVars::size_buf])
     {
       reset ();
       return;
@@ -93,7 +93,7 @@ struct ProxyBuf final {
     syn::IVideoBuf::craw_ptr buf,
     const std::string_view&  debinfo)
   {
-    if (nullptr == buf || 0 == (*buf)[::utils::dbufs::MemVars::size_buf])
+    if (nullptr == buf || 0 == (*buf)[::services::dbufs::MemVars::size_buf])
     {
       reset ();
       const_data_ = true;
@@ -112,13 +112,13 @@ struct ProxyBuf final {
     const std::string_view& debinfo) -> void
   {
     ::libs::utility::checks::throw_if (nullptr == src);
-    std::int16_t* buf { src->get_flag (utils::dbufs::BufFlags::null) ? nullptr : utils::dbufs::video::helpers::get_data_as< std::int16_t* > (src) };
+    std::int16_t* buf { src->get_flag (services::dbufs::BufFlags::null) ? nullptr : services::dbufs::video::helpers::get_data_as< std::int16_t* > (src) };
 
     set_buf (buf);
 
-    stride_ = src->get_dim_var (::utils::dbufs::video::Dims::stride);
-    width_  = src->get_dim_var (::utils::dbufs::video::Dims::width);
-    height_ = src->get_dim_var (::utils::dbufs::video::Dims::height);
+    stride_ = src->get_dim_var (::services::dbufs::video::Dims::stride);
+    width_  = src->get_dim_var (::services::dbufs::video::Dims::width);
+    height_ = src->get_dim_var (::services::dbufs::video::Dims::height);
 
     const_data_ = false;
     check (debinfo);

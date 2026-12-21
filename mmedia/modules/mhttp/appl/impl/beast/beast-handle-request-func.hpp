@@ -75,8 +75,8 @@ handle_request (
     // return bad_request ("Illegal request-target");
   }
 
-  auto       result = handler_func (req.target (), req.body ());
-  auto const size   = std::get< 0 > (result).size ();
+  auto       result { handler_func (req.target (), req.body ()) };
+  auto const size { std::get< 0 > (result).size () };
 
   // Respond to HEAD request
   if (req.method () == appl::syn::http::verb::head)
@@ -98,7 +98,7 @@ handle_request (
       std::make_tuple (std::get< 2 > (result), req.version ())
     };
 
-    U3_XLOG_DBG ("out (get/post) :{} :{} :{}", size, std::get< 1 > (result), U3_CAST_UINT32_FORCE (std::get< 2 > (result)));
+    U3_XLOG_DBG ("out (get/post) :{} :{} :{}", size, std::get< 1 > (result), std::to_underlying (std::get< 2 > (result)));
     res.set (appl::syn::http::field::server, BOOST_BEAST_VERSION_STRING);
     res.set (appl::syn::http::field::content_type, std::get< 1 > (result));
     res.content_length (size);

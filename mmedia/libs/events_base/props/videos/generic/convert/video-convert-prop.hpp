@@ -9,7 +9,10 @@
 namespace libs::events_base::props::videos::generic::convert::syn
 {
 using EventBufs = ::libs::events::buf::EventBufs;
-}
+
+namespace offs = ::services::dbufs::video::consts::offs;
+}   // namespace libs::events_base::props::videos::generic::convert::syn
+
 
 namespace libs::events_base::props::videos::generic::convert
 {
@@ -39,15 +42,15 @@ class VideoConvertProp final : virtual public events_base::Event
     return ret;
   }
 
-  syn::EventBufs buf_ { ::utils::dbufs::video::consts::offs::raw, ::utils::dbufs::video::consts::offs::invalid };   //< Индекс подготовленного буфера (разница с отфильтрованным шумом) для детекции
-  Src2DstEqs     rtype_ { Src2DstEqs::src_int_dst };                                                                //< Тип вычисления размеров буфера назначения
-  Accuracys      atype_ { Accuracys::fast };                                                                        //< Тип точности конверсии
-  std::int32_t   rwidth_ { 640 };                                                                                   //< Ширина источника
-  std::int32_t   rheight_ { 480 };                                                                                  //< Высота источника
-  bool           duplicate_image_ { false };                                                                        //< Флаг, требование продублировать буфера в dupl_l dupl_h dupl_s Зачем?
-  bool           strip_color_ { false };                                                                            //< Флаг, требования отбросить цвета при преобразовании. Драматически сказывается на скорости в лучшую сторону
-  bool           debug_skip_transform_ { false };                                                                   //< Флаг, требование пропустить конвертацию. Для отладки и тестирования последующих модулей на корректность обработки неправильных данных
-  bool           flip_y_ { true };                                                                                  //< Флаг, требования отзеркалить изображения по вертикали во время конверсии. Ряд источников по разному трактуют положение нулевой строки
+  syn::EventBufs buf_ { syn::offs::raw, syn::offs::invalid };   //< Индекс подготовленного буфера (разница с отфильтрованным шумом) для детекции
+  Src2DstEqs     rtype_ { Src2DstEqs::src_int_dst };            //< Тип вычисления размеров буфера назначения
+  Accuracys      atype_ { Accuracys::fast };                    //< Тип точности конверсии
+  std::int32_t   rwidth_ { 640 };                               //< Ширина источника
+  std::int32_t   rheight_ { 480 };                              //< Высота источника
+  bool           duplicate_image_ { false };                    //< Флаг, требование продублировать буфера в dupl_l dupl_h dupl_s Зачем?
+  bool           strip_color_ { false };                        //< Флаг, требования отбросить цвета при преобразовании. Драматически сказывается на скорости в лучшую сторону
+  bool           debug_skip_transform_ { false };               //< Флаг, требование пропустить конвертацию. Для отладки и тестирования последующих модулей на корректность обработки неправильных данных
+  bool           flip_y_ { true };                              //< Флаг, требования отзеркалить изображения по вертикали во время конверсии. Ряд источников по разному трактуют положение нулевой строки
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::Event)

@@ -13,11 +13,10 @@ namespace libs::iproperties::appl_paths
 auto
 AppPaths::load_paths (const ::libs::link::appl::InitApplication& appl_info) -> void
 {
-  U3_XLOG_MARK (
-    "update paths :{} :{} :{}",
-    appl_info.appl_name_,
-    appl_info.company_name_,
-    appl_info.service_name_);
+  U3_XLOG_MARK ("update paths :{} :{} :{}",
+                appl_info.appl_name_,
+                appl_info.company_name_,
+                appl_info.service_name_);
 
   ::libs::utility::checks::throw_if (false == appl_info.check (), "failed appl_info.check");
 
@@ -38,6 +37,7 @@ AppPaths::load_paths (const ::libs::link::appl::InitApplication& appl_info) -> v
   paths_[Paths::active_appl_module]    = ::libs::utility::files::make_path (service_path, get_path_suffix (Paths::active_appl_module));
   paths_[Paths::active_event_module]   = ::libs::utility::files::make_path (service_path, get_path_suffix (Paths::active_event_module));
   paths_[Paths::active_storage_module] = ::libs::utility::files::make_path (service_path, get_path_suffix (Paths::active_storage_module));
+
   // shared folders between services
   paths_[Paths::templates_event_module] = ::libs::utility::files::make_path (paths_[Paths::generic_appl], get_path_suffix (Paths::templates_event_module));
   paths_[Paths::templates_appl_module]  = ::libs::utility::files::make_path (paths_[Paths::generic_appl], get_path_suffix (Paths::templates_appl_module));
@@ -123,7 +123,7 @@ AppPaths::get_path_suffix (const Paths& type) const -> std::string
     return "unknown";
   }
 
-  U3_XLOG_ERROR ("unknown get suffix:{}", to_string (type));
+  U3_XLOG_ERROR ("unknown suffix:{}", to_string (type));
   return {};
 }
 

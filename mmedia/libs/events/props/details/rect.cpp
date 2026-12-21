@@ -54,10 +54,10 @@ Rect::load (::pugi::xml_node& param) -> bool
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-Rect::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+Rect::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& BOOST_SERIALIZATION_NVP (width_);
   arh& BOOST_SERIALIZATION_NVP (height_);

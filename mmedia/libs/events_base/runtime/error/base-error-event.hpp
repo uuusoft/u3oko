@@ -24,7 +24,7 @@ class BaseErrorEvent : public RuntimeEvent
   U3_ADD_MAKE_SHARED_THIS (BaseErrorEvent)
   U3_ADD_DELETE_MOVE_COPY (BaseErrorEvent)
 
-  explicit BaseErrorEvent (const Acessor& = Acessor (0), std::string info = std::string ());
+  explicit BaseErrorEvent (const Acessor& = Acessor (0), std::string = std::string ());
   virtual ~BaseErrorEvent () = default;
 
   static constexpr auto
@@ -35,7 +35,7 @@ class BaseErrorEvent : public RuntimeEvent
     return ret;
   }
 
-  const std::string& what () const;
+  auto what () const -> const std::string&;
 
   private:
   U3_ADD_SUPER_CLASS (::libs::events_base::runtime::RuntimeEvent)

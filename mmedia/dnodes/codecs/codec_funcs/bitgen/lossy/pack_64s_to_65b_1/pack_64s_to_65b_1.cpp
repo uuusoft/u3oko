@@ -19,19 +19,20 @@
 #define INT_COMPRESS32(val, icount) \
   (((val) & INT_FILL_BITS32 ((icount) - 1)) | INT_MOVE_SIGN2BIT (val, (icount) - 1))
 
+
 namespace dnodes::codecs::bitgen::lossy::pack_64s_to_65b_1
 {
-void
+auto
 CObj::forward_int (
   const void*         src,
   const std::uint32_t count_byte_src,
   void*               dst,
-  std::uint32_t&      count_byte_dst)
+  std::uint32_t&      count_byte_dst) -> void
 {
   ::libs::utility::checks::throw_if (count_byte_src < 4, "source too small");
 
-  const auto* ssrc = ::libs::utility::casts::reinterpret_cast_helper< const std::int16_t* > (src);
-  auto*       udst = ::libs::utility::casts::reinterpret_cast_helper< char* > (dst);
+  const auto* ssrc { ::libs::utility::casts::reinterpret_cast_helper< const std::int16_t* > (src) };
+  auto*       udst { ::libs::utility::casts::reinterpret_cast_helper< char* > (dst) };
 
   for (std::uint32_t bindx = 0; bindx < count_byte_src / consts::src_granularity; ++bindx)
   {

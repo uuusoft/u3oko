@@ -22,10 +22,10 @@ enum class DataSources : std::uint32_t
 struct DataSourceInfo final {
   public:
   DataSourceInfo (
-    std::string        name      = "",
-    const DataSources& type      = DataSources::unknown,
-    std::int32_t       max_count = 1,
-    std::int32_t       number    = 1);
+    std::string        = "",
+    const DataSources& = DataSources::unknown,
+    std::int32_t       = 1,
+    std::int32_t       = 1);
 
   virtual ~DataSourceInfo () = default;
 

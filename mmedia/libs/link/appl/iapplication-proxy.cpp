@@ -34,9 +34,9 @@ IApplicationProxy::IApplicationProxy (
   ::libs::utility::checks::throw_if (name_lib.empty ());
 
 #ifdef U3_OS_ANDROID
-  boost::filesystem::path cpath ("");
+  boost::filesystem::path cpath { "" };
 #else
-  boost::filesystem::path cpath (dll_path);
+  boost::filesystem::path cpath { dll_path };
 #endif
 
   cpath /= ::libs::utility::dlls::decorate_dll_name (name_lib);

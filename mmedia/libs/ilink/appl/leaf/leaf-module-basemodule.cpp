@@ -41,7 +41,7 @@ LeafModule::update_catch_funcs_int () -> void
 
   // Функция обработчик сообщения признака синхронности
   catch_funcs_[::libs::events::ISyncEvent::gen_get_mid ()] =
-    [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
+    [] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
       auto ret { ::libs::iproperties::helpers::cast_event< ::libs::events::ISyncEvent > (msg)->get_msg () };

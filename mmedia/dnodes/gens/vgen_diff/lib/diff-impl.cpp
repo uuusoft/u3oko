@@ -5,7 +5,7 @@
 */
 #include "-vgen-diff-lib-includes-int.hpp"
 #include "diff-impl.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::gens::vgen_diff::lib
 {
@@ -21,8 +21,8 @@ DiffImpl::init () -> void
 {
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  cmp_get_const_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCmpGTConstAlg::val_key));
-  abs_diff_      = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CAbsDiffAlg::val_key));
+  cmp_get_const_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CCmpGTConstAlg::val_key));
+  abs_diff_      = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CAbsDiffAlg::val_key));
   pthreads_      = ::libs::iproperties::helpers::get_shared_prop_os ()->get_mcalls_lockfree ();
 }
 
@@ -48,7 +48,7 @@ DiffImpl::itransform (
     const auto              dindx { b2b.second.bindx_diff_ };
     syn::IVideoBuf::raw_ptr psrc { pbufs[sindx] };
 
-    if (!psrc || psrc->get_flag (::utils::dbufs::BufFlags::empty))
+    if (!psrc || psrc->get_flag (::services::dbufs::BufFlags::empty))
     {
       continue;
     }
@@ -65,7 +65,7 @@ DiffImpl::itransform (
     prevbuf   = prevbuf ? prevbuf : ibuf->create (0);
     temp_buf_ = temp_buf_ ? temp_buf_ : ibuf->create (0);
 
-    if (prevbuf->get_flag (::utils::dbufs::BufFlags::empty) || !utils::dbufs::video::helpers::buf_dimension_equal (*prevbuf, *psrc))
+    if (prevbuf->get_flag (::services::dbufs::BufFlags::empty) || !services::dbufs::video::helpers::buf_dimension_equal (*prevbuf, *psrc))
     {
       prevbuf->clone (psrc, 100.0F);
       copy2prev = false;

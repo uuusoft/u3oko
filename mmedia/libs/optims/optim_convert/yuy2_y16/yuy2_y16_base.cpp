@@ -17,8 +17,8 @@ get_params (
   const ::libs::optim::io::ProxyBuf** yuy2,
   ::libs::optim::io::ProxyBuf**       y16) -> void
 {
-  ::libs::utility::checks::throw_if (1 != info.srcs_.size (), "src not equal 1");
-  ::libs::utility::checks::throw_if (1 != info.dsts_.size (), "dst not equal 1");
+  ::libs::utility::checks::throw_if (1 != info.srcs_.size (), "src not 1");
+  ::libs::utility::checks::throw_if (1 != info.dsts_.size (), "dst not 1");
 
   *yuy2 = &info.srcs_[0];
   *y16  = &info.dsts_[0];

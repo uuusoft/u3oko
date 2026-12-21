@@ -9,13 +9,13 @@
 namespace libs::events_base::props::videos::generic::codec
 {
 VideoCodecFlatProp::VideoCodecFlatProp (
-  const libs::utility::uids::minor::id_val& format,
-  const CodecModes&                         type,
-  std::uint32_t                             quality,
-  float                                     max_percent_pframe,
-  std::uint32_t                             max_period_kframe,
-  float                                     percent_block,
-  bool                                      nocolor) :
+  const syn::id_val& format,
+  const CodecModes&  type,
+  std::uint32_t      quality,
+  float              max_percent_pframe,
+  std::uint32_t      max_period_kframe,
+  float              percent_block,
+  bool               nocolor) :
 
   format_ (format),
   type_ (type),
@@ -54,7 +54,7 @@ VideoCodecFlatProp::reset () -> void
 {
   size_ = sizeof (VideoCodecFlatProp);
 
-  format_             = libs::utility::uids::minor::id_val::unknown;
+  format_             = syn::id_val::unknown;
   quality_            = 50;
   max_percent_pframe_ = 8.0F;
   max_period_kframe_  = 500;
@@ -95,11 +95,11 @@ tag_invoke (
 {
   jvs = {
     { "size", src.size_ },
-    { "format", U3_CAST_UINT32_FORCE (src.format_) },
+    { "format", std::to_underlying (src.format_) },
     { "max_percent_pframe", src.max_percent_pframe_ },
     { "max_period_kframe", src.max_period_kframe_ },
     { "percent_block", src.percent_block_ },
-    { "codec_mode", U3_CAST_UINT32_FORCE (src.type_) },
+    { "codec_mode", std::to_underlying (src.type_) },
     { "quality", src.quality_ },
     { "nocolor", src.nocolor_ }
   };
@@ -117,8 +117,8 @@ tag_invoke (
   ret.max_percent_pframe_ = ::libs::utility::json::get_float (jvs.at ("max_percent_pframe"));
   ret.max_period_kframe_  = ::libs::utility::json::get_uint32 (jvs.at ("max_period_kframe"));
   ret.percent_block_      = ::libs::utility::json::get_float (jvs.at ("percent_block"));
-  ret.type_               = ::libs::utility::casts::static_cast_helper< libs::events_base::props::videos::generic::codec::CodecModes > (::libs::utility::json::get_uint32 (jvs.at ("codec_mode")));
-  ret.format_             = ::libs::utility::casts::static_cast_helper< libs::utility::uids::minor::id_val > (::libs::utility::json::get_uint32 (jvs.at ("format")));
+  ret.type_               = ::libs::utility::casts::static_cast_helper< CodecModes > (::libs::utility::json::get_uint32 (jvs.at ("codec_mode")));
+  ret.format_             = ::libs::utility::casts::static_cast_helper< syn::id_val > (::libs::utility::json::get_uint32 (jvs.at ("format")));
   ret.quality_            = ::libs::utility::json::get_uint32 (jvs.at ("quality"));
   ret.nocolor_            = ::libs::utility::json::get_bool (jvs.at ("nocolor"));
   return ret;

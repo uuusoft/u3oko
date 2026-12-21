@@ -5,7 +5,7 @@
 \author     Erashov Anton erashov2026@proton.me
 */
 #include "../-lib-optim-syn.hpp"
-#include "mfunc-params.hpp"
+#include "mtfunc-params.hpp"
 #include "proxy-buf.hpp"
 #include "mcall-info.hpp"
 #include "hioptim.hpp"

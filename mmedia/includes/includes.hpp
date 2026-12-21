@@ -69,6 +69,9 @@
 // 3rd libs
 #include "includes-os-specific-android.hpp"
 #include "includes-intrunsic-files.hpp"
+#include "includes-opencl-files.hpp"
+#include "includes-vulkan-files.hpp"
+#include "includes-cuda-files.hpp"
 #include "includes-boost-libs.hpp"
 #include <pugixml.hpp>
 
@@ -78,7 +81,7 @@
 
 // impls
 #include "mmedia/libs/utility/-utility-lib-includes.hpp"
-#include "mmedia/utils/mems/-mems-includes.hpp"
+#include "mmedia/services/mems/-mems-includes.hpp"
 #include "mmedia/libs/optims/s16bit/optim_conv/-optim-conv-const-vals.hpp"
-#include "mmedia/utils/dbufs/-dbufs-includes.hpp"
+#include "mmedia/services/dbufs/-dbufs-includes.hpp"
 #include "mmedia/libs/bufs/-libs-bufs-includes.hpp"

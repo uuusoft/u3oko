@@ -7,8 +7,8 @@
 
 namespace libs::events_base::props::videos::generic::vec2image::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events_base::props::videos::generic::vec2image::syn
 
 
@@ -19,8 +19,8 @@ struct EventBufsVec2Image1 final : public ::libs::events::buf::EventBufs {
 
   public:
   explicit EventBufsVec2Image1 (
-    const syn::off_buf_type src = utils::dbufs::video::consts::offs::invalid,
-    const syn::off_buf_type dst = utils::dbufs::video::consts::offs::invalid);
+    const syn::off_buf_type src = services::dbufs::video::consts::offs::invalid,
+    const syn::off_buf_type dst = services::dbufs::video::consts::offs::invalid);
 
   explicit EventBufsVec2Image1 (const ::libs::events::buf::EventBufs& buf);
 
@@ -40,8 +40,8 @@ struct EventBufsVec2Image1 final : public ::libs::events::buf::EventBufs {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const EventBufsVec2Image1& src) -> void;
-auto tag_invoke (::boost::json::value_to_tag< EventBufsVec2Image1 >, const ::boost::json::value& jvs) -> EventBufsVec2Image1;
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const EventBufsVec2Image1&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< EventBufsVec2Image1 >, const ::boost::json::value&) -> EventBufsVec2Image1;
 }   // namespace libs::events_base::props::videos::generic::vec2image
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::generic::vec2image::EventBufsVec2Image1);

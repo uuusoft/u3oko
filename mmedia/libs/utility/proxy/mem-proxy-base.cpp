@@ -10,17 +10,19 @@
 
 namespace libs::utility::proxy::consts
 {
-inline constexpr std::size_t min_size { static_cast< const std::size_t > (1 * 1024) };    //< Минимальный размер памяти под разделяемый буфер
-inline constexpr std::size_t max_size { static_cast< const std::size_t > (16 * 1024) };   //< Максимальный размер памяти под разделяемый буфер
+inline constexpr std::size_t min_size { 16 * 1024U };    //< Минимальный размер памяти под разделяемый буфер
+inline constexpr std::size_t max_size { 128 * 1024U };   //< Максимальный размер памяти под разделяемый буфер
 }   // namespace libs::utility::proxy::consts
 
 
 namespace libs::utility::proxy
 {
-MemProxyBase::MemProxyBase (const std::string& prefix, std::size_t req_size)
+MemProxyBase::MemProxyBase (
+  const std::string& prefix,
+  std::size_t        size)
 {
-  ::libs::utility::checks::throw_ifn (!prefix.empty ());
-  ::libs::utility::checks::throw_ifn (req_size <= consts::max_size);
+  ::libs::utility::checks::throw_if (prefix.empty ());
+  ::libs::utility::checks::throw_if (size > consts::max_size);
 
   const std::string pid { std::to_string (process::get_id ()) };
   const std::string times { std::to_string (process::get_start_time ()) };
@@ -28,15 +30,22 @@ MemProxyBase::MemProxyBase (const std::string& prefix, std::size_t req_size)
   mem_id_ = prefix + "pid_" + pid + "times_" + times;
   obj_id_ = mem_id_ + ".obj";
 
-  const auto rsize = std::min< std::size_t > (std::max< std::size_t > (req_size, consts::min_size), consts::max_size);
+  const auto realsize { std::min< std::size_t > (std::max< std::size_t > (size, consts::min_size), consts::max_size) };
 
   boost::interprocess::permissions perm;
+  // EAI-REFACT
   perm.set_unrestricted ();
-  pshm_ = std::make_unique< shared_mem_type > (boost::interprocess::open_or_create, mem_id_.c_str (), rsize, nullptr, perm);
+
+  pshm_ = std::make_unique< shared_mem_type > (
+    boost::interprocess::open_or_create,
+    mem_id_.c_str (),
+    realsize,
+    nullptr,
+    perm);
 }
 
 
-MemProxyBase::~MemProxyBase ()
+MemProxyBase::~MemProxyBase () noexcept
 {
   if (!mem_id_.empty ())
   {

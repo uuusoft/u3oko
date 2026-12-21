@@ -16,15 +16,15 @@ struct DefaultFileMask {
   {
   }
 
-  bool
-  operator() (const boost::filesystem::path& obj) const
+  auto
+  operator() (const boost::filesystem::path& obj) const -> bool
   {
     if (template_.empty ())
     {
       return true;
     }
 
-    std::string ext = std::string ("?") + obj.extension ().string () + std::string ("?");
+    const std::string ext = std::string ("?") + obj.extension ().string () + std::string ("?");
     return std::string::npos != template_.find (ext) ? true : false;
   }
 
@@ -71,18 +71,18 @@ struct FileEnumParams {
   // EAI-CPP20
   // U3_ADD_DELETE_MOVE_COPY (FileEnumParams)
 
-  IncludeSubFolders include_fiolders_ = IncludeSubFolders::disabled;
-  IncludeFiles      include_files_    = IncludeFiles::enabled;
-  Recursives        recursive_        = Recursives::disabled;
-  Sorting           sorting_          = Sorting::disabled;
+  IncludeSubFolders include_fiolders_ { IncludeSubFolders::disabled };
+  IncludeFiles      include_files_ { IncludeFiles::enabled };
+  Recursives        recursive_ { Recursives::disabled };
+  Sorting           sorting_ { Sorting::disabled };
 };
 
 
 struct FileNode {
   std::string   name_;
-  std::time_t   create_time_     = 0;
-  std::time_t   last_write_time_ = 0;
-  std::uint64_t size_            = 0;
+  std::time_t   create_time_ { 0 };
+  std::time_t   last_write_time_ { 0 };
+  std::uint64_t size_ { 0 };
 };
 
 /// Структура для хранения директории перечисления
@@ -92,8 +92,8 @@ struct NodeEnumFiles {
     files_.reserve (1 * 128);
   }
 
-  void
-  clear ()
+  auto
+  clear () -> void
   {
     name_.clear ();
     folders_.clear ();
@@ -104,6 +104,7 @@ struct NodeEnumFiles {
   std::vector< NodeEnumFiles > folders_;   //< Дочерние директории данной
   std::vector< FileNode >      files_;     //< Файлы данной директории
 };
+
 /// Функция создает список из всех файлов c заданными расширениями в данной директории
 /// \param[in]  root                     корневая директория
 /// \param[out] enums                    структура данной директории, заданная параматрами
@@ -111,9 +112,9 @@ struct NodeEnumFiles {
 /// \param[in]  include_files            флаг, включить файлы в перечисление
 /// \param[in]  include_recursive_items  флаг, включит рекурсивный режим перечисления
 /// \param[in]  checker                  параметр фильтрации перечисления
-void get_files (
-  const std::string&         path,
-  NodeEnumFiles&             enums,
-  const FileEnumParams&      params,
-  const get_files_func_type& checker);
+auto get_files (
+  const std::string&,
+  NodeEnumFiles&,
+  const FileEnumParams&,
+  const get_files_func_type&) -> void;
 }   // namespace libs::utility::files

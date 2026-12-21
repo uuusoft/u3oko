@@ -83,12 +83,12 @@ IEvent::save_json () const -> std::string
 {
   ::boost::json::object val;
 
-  val["libs_events_ievent_state"]  = U3_CAST_UINT32_FORCE (state_);
+  val["libs_events_ievent_state"]  = std::to_underlying (state_);
   val["libs_events_property_name"] = gen_get_mid ();
   // val["libs_events_property_name"] = property_name_;
 
   save_json_int (val);
-  const auto ret = ::boost::json::serialize (val);
+  const auto ret { ::boost::json::serialize (val) };
   return ret;
 }
 
@@ -148,7 +148,7 @@ IEvent::is_failed_int () const -> bool
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 IEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

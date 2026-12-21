@@ -71,7 +71,7 @@ NodeId::check () const -> bool
 }
 
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 auto
 NodeId::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void

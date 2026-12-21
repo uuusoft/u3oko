@@ -17,7 +17,7 @@ enum class Src2DstEqs : std::uint32_t
 };
 
 inline constexpr Src2DstEqs
-src2dst_from_raw_value (std::uint32_t val)
+from_raw_val (std::uint32_t val)
 {
   return ::libs::utility::casts::static_cast_helper< Src2DstEqs > (val);
 }

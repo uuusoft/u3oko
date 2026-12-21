@@ -73,43 +73,44 @@
 #include "../../-codec-funcs-includes-int.hpp"
 #include "../../-codec-funcs-const-vals.hpp"
 
+#if 0
 namespace dnodes::codecs::dct
 {
-#ifdef U3_CPU_X86
+#  ifdef U3_CPU_X86
 /* some conversions from readable integer constants to qwords */
-#  define SHORT4_TO_QWORD(A, B, C, D) (                  \
-    ((((uint64_t) (A)) & ((uint64_t) (0xffff))) << 0) |  \
-    ((((uint64_t) (B)) & ((uint64_t) (0xffff))) << 16) | \
-    ((((uint64_t) (C)) & ((uint64_t) (0xffff))) << 32) | \
-    ((((uint64_t) (D)) & ((uint64_t) (0xffff))) << 48))
+#    define SHORT4_TO_QWORD(A, B, C, D) (                  \
+      ((((uint64_t) (A)) & ((uint64_t) (0xffff))) << 0) |  \
+      ((((uint64_t) (B)) & ((uint64_t) (0xffff))) << 16) | \
+      ((((uint64_t) (C)) & ((uint64_t) (0xffff))) << 32) | \
+      ((((uint64_t) (D)) & ((uint64_t) (0xffff))) << 48))
 
-#  define INT2_TO_QWORD(A, B) (                             \
-    ((((uint64_t) (A)) & ((uint64_t) (0xffffffff))) << 0) | \
-    ((((uint64_t) (B)) & ((uint64_t) (0xffffffff))) << 32))
-
-
-#  define BITS_INV_ACC 5 /* 4 or 5 for IEEE */
-#  define SHIFT_INV_ROW (16 - BITS_INV_ACC)
-#  define SHIFT_INV_COL (1 + BITS_INV_ACC)
-#  define RND_INV_ROW (1024 * (6 - BITS_INV_ACC)) /* 1 << (SHIFT_INV_ROW-1 ) */
-#  define RND_INV_COL (16 * (BITS_INV_ACC - 3))   /* 1 << (SHIFT_INV_COL-1 ) */
-#  define RND_INV_CORR (RND_INV_COL - 1)          /* correction -1.0 and round */
-#  define BITS_FRW_ACC 3                          /* 2 or 3 for accuracy */
-#  define SHIFT_FRW_COL BITS_FRW_ACC
-#  define SHIFT_FRW_ROW (BITS_FRW_ACC + 17)
-#  define RND_FRW_ROW (262144 * (BITS_FRW_ACC - 1)) /* 1 << (SHIFT_FRW_ROW-1 ) */
+#    define INT2_TO_QWORD(A, B) (                             \
+      ((((uint64_t) (A)) & ((uint64_t) (0xffffffff))) << 0) | \
+      ((((uint64_t) (B)) & ((uint64_t) (0xffffffff))) << 32))
 
 
-static const std::uint64_t tg_1_16   = SHORT4_TO_QWORD (13036, 13036, 13036, 13036);
-static const std::uint64_t tg_2_16   = SHORT4_TO_QWORD (27146, 27146, 27146, 27146);
-static const std::uint64_t tg_3_16   = SHORT4_TO_QWORD (-21746, -21746, -21746, -21746);
-static const std::uint64_t ocos_4_16 = SHORT4_TO_QWORD (23170, 23170, 23170, 23170);
+#    define BITS_INV_ACC 5 /* 4 or 5 for IEEE */
+#    define SHIFT_INV_ROW (16 - BITS_INV_ACC)
+#    define SHIFT_INV_COL (1 + BITS_INV_ACC)
+#    define RND_INV_ROW (1024 * (6 - BITS_INV_ACC)) /* 1 << (SHIFT_INV_ROW-1 ) */
+#    define RND_INV_COL (16 * (BITS_INV_ACC - 3))   /* 1 << (SHIFT_INV_COL-1 ) */
+#    define RND_INV_CORR (RND_INV_COL - 1)          /* correction -1.0 and round */
+#    define BITS_FRW_ACC 3                          /* 2 or 3 for accuracy */
+#    define SHIFT_FRW_COL BITS_FRW_ACC
+#    define SHIFT_FRW_ROW (BITS_FRW_ACC + 17)
+#    define RND_FRW_ROW (262144 * (BITS_FRW_ACC - 1)) /* 1 << (SHIFT_FRW_ROW-1 ) */
+
+
+// static const std::uint64_t tg_1_16   = SHORT4_TO_QWORD (13036, 13036, 13036, 13036);
+// static const std::uint64_t tg_2_16   = SHORT4_TO_QWORD (27146, 27146, 27146, 27146);
+// static const std::uint64_t tg_3_16   = SHORT4_TO_QWORD (-21746, -21746, -21746, -21746);
+// static const std::uint64_t ocos_4_16 = SHORT4_TO_QWORD (23170, 23170, 23170, 23170);
 
 
 /* rounding value that is added before the row transform's rounding */
 
 
-#  if SHIFT_INV_ROW == 12
+#    if SHIFT_INV_ROW == 12
 static const std::uint64_t rounder[8] = {
   INT2_TO_QWORD (65536, 65536), /* rounder_0 */
   INT2_TO_QWORD (7195, 7195),   /* rounder_1 */
@@ -120,7 +121,7 @@ static const std::uint64_t rounder[8] = {
   INT2_TO_QWORD (1024, 1024),   /* rounder_6 */
   INT2_TO_QWORD (1024, 1024)    /* rounder_7 */
 };
-#  elif SHIFT_INV_ROW == 11
+#    elif SHIFT_INV_ROW == 11
 static const std::uint64_t rounder[2 * 8] = {
   INT2_TO_QWORD (65536, 65536), /* rounder_0 */
   INT2_TO_QWORD (3597, 3597),   /* rounder_1 */
@@ -131,7 +132,7 @@ static const std::uint64_t rounder[2 * 8] = {
   INT2_TO_QWORD (512, 512),     /* rounder_6 */
   INT2_TO_QWORD (512, 512)      /* rounder_7 */
 };
-#  endif
+#    endif
 
 
 /*
@@ -277,18 +278,18 @@ static const std::uint64_t tab_i_04[8 * 8] = {
 std::uint64_t tempMatrix[64 / 4];
 
 
-#  define INP eax
-#  define ROUNDER ebx
-#  define TABLE ecx
-#  define OUTP edx
+#    define INP eax
+#    define ROUNDER ebx
+#    define TABLE ecx
+#    define OUTP edx
 
 
 void
 idct_mm32 (int16_t *block)
 {
-#  if defined(U3_CPU_X86_64) || defined(U3_OS_ANDROID) || defined(U3_CNTRL_FORCE_USE_X86_X64_ASM)
+#    if defined(U3_CPU_X86_64) || defined(U3_OS_ANDROID) || defined(U3_CNTRL_FORCE_USE_X86_X64_ASM)
   ::libs::utility::checks::mark_i64 ("i64");
-#  else
+#    else
   __asm {
 
       push eax
@@ -551,7 +552,8 @@ idct_mm32 (int16_t *block)
       emms
 
   } /* __asm */
-#  endif
+#    endif
 };
-#endif
+#  endif
 }   // namespace dnodes::codecs::dct
+#endif

@@ -5,7 +5,7 @@
 */
 #include "../-vcorrect-includes-int.hpp"
 #include "correct-image-impl.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::uplifters::vcorrect::soft
 {
@@ -14,9 +14,9 @@ CorrectImageImpl::CorrectImageImpl ()
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
   pthreads_        = ::libs::iproperties::helpers::get_shared_prop_os ()->get_mcalls_lockfree ();
-  mfunc_const_add_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CAddConstAlg::val_key));
-  mfunc_sat2byte_  = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CSat2ByteAlg::val_key));
-  mfunc_grad_func_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CGraduent1Alg::val_key));
+  mfunc_const_add_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CAddConstAlg::val_key));
+  mfunc_sat2byte_  = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CSat2ByteAlg::val_key));
+  mfunc_grad_      = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CGraduent1Alg::val_key));
 
   std::int32_t cindx { 0 };
   std::ranges::generate (
@@ -96,9 +96,9 @@ CorrectImageImpl::process_int (
   syn::IVideoBuf::raw_ptr l16s) -> bool
 {
   U3_CALL_TRACE_DBG;
-  if (!l16s || l16s->get_flag (::utils::dbufs::BufFlags::empty))
+  if (!l16s || l16s->get_flag (::services::dbufs::BufFlags::empty))
   {
-    U3_LOG_DATA_WRN ("skip software correction, empty light buf");
+    U3_LOG_DATA_WRN ("empty light buf -> skip correction");
     return false;
   }
   // correct contrast
@@ -107,20 +107,17 @@ CorrectImageImpl::process_int (
     graduent_correct (*l16s, contrasts_);
   }
   // correct hue
-  if (0.0F != props_->hue_.first && h16s && !h16s->get_flag (::utils::dbufs::BufFlags::empty))
+  if (0.0F != props_->hue_.first && h16s && false == h16s->get_flag (::services::dbufs::BufFlags::empty))
   {
     graduent_correct (*h16s, hues_);
   }
   // correct saturation
-  if (0.0F != props_->saturation_.first && s16s && !s16s->get_flag (::utils::dbufs::BufFlags::empty))
+  if (0.0F != props_->saturation_.first && s16s && false == s16s->get_flag (::services::dbufs::BufFlags::empty))
   {
     graduent_correct (*s16s, saturations_);
   }
   // correct bright
-  if (0.0F != props_->bright_.first)
-  {
-    bright_correct (*l16s);
-  }
+  bright_correct (*l16s);
 
   if (props_->short2byte_)
   {
@@ -132,7 +129,7 @@ CorrectImageImpl::process_int (
 
     for (auto cbuf : bufs)
     {
-      if (cbuf && !cbuf->get_flag (::utils::dbufs::BufFlags::empty))
+      if (cbuf && false == cbuf->get_flag (::services::dbufs::BufFlags::empty))
       {
         sat2byte_correct (*cbuf);
       }
@@ -153,18 +150,18 @@ CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s) -> void
     return;
   }
 
-#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
-  if (finfo->int_uints_[consts::tivciAdaptiveCorrection])
+  if (props_->adaptive_)
   {
-    float loc_diff_correction     = finfo->props_.adaptive_ - finfo->m_now_average_frame;
-    float loc_abs_diff_correction = loc_diff_correction < 0.0F ? -loc_diff_correction : loc_diff_correction;
-
-    if (loc_abs_diff_correction > 0.001f)
+    U3_XLOG_DEV ("disabled adaptive correction")
+#if 0    
+    const float diff_correction { finfo->props_.adaptive_ - finfo->m_now_average_frame };
+    const float adiff_correction { diff_correction < 0.0F ? -diff_correction : diff_correction };
+    if (adiff_correction > 0.001f)
     {
       // 21.09.2016 - add speed koeff
-      const float loc_speed_change = 1.0F;
-
-      finfo->m_add_brights_now = ::libs::utility::utils::check_bounds (finfo->m_add_brights_now + (loc_speed_change * loc_diff_correction) / loc_abs_diff_correction, -255, 255);
+      const float speed_change { 1.0F };
+      const auto  raw_val { finfo->m_add_brights_now + (speed_change * diff_correction) / adiff_correction };
+      finfo->m_add_brights_now = ::libs::utility::utils::check_bounds (raw_val, -255, 255);
     }
 
     if (!finfo->m_temp_disabled_adaptive_correction)
@@ -172,13 +169,18 @@ CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s) -> void
       bright = s1tatic_cast< short > (bright + finfo->m_add_brights_now);
       base_funcs::c1heck_bound< short > (bright, -255, 255);
     }
-  }
 #endif
+  }
 
+  // clang-format off
   U3_ALIGN_DEFAULT
   const std::int16_t brights[16] = {
-    bright, bright, bright, bright, bright, bright, bright, bright, bright, bright, bright, bright, bright, bright, bright, bright
+    bright, bright, bright, bright, 
+    bright, bright, bright, bright, 
+    bright, bright, bright, bright, 
+    bright, bright, bright, bright
   };
+  // clang-format on
 
   ::libs::optim::io::MCallInfo cinfo;
 
@@ -208,7 +210,7 @@ CorrectImageImpl::graduent_correct (
   cinfo.params_.consts_.emplace_back (&vals2vals[0]);
   cinfo.params_.ints_.emplace_back (U3_CAST_INT32 (vals2vals.size ()));
 
-  ::libs::optim::mcalls::MTFuncInfo tfunc (&mfunc_grad_func_);
+  ::libs::optim::mcalls::MTFuncInfo tfunc (&mfunc_grad_);
 
   pthreads_->mthreads_call (
     *id_node_graph_,

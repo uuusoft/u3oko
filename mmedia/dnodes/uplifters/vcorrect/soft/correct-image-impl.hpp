@@ -8,13 +8,13 @@
 namespace dnodes::uplifters::vcorrect::soft::consts
 {
 #if 1
-inline constexpr std::uint32_t size_graduent      = 256;   // std::pow (2, 8);
-inline constexpr std::uint16_t max_graduent_val   = 127;   // std::pow (2, 7);
-inline constexpr float         bound_gradient_val = static_cast< float > (max_graduent_val);
+inline constexpr std::uint32_t size_graduent { 256 };      // std::pow (2, 8);
+inline constexpr std::uint16_t max_graduent_val { 127 };   // std::pow (2, 7);
+inline constexpr float         bound_gradient_val { static_cast< float > (max_graduent_val) };
 #else
-inline constexpr std::uint32_t size_graduent      = 65536;   // std::pow (2, 16);
-inline constexpr std::uint16_t max_graduent_val   = 32768;   // std::pow (2, 15);
-inline constexpr float         bound_gradient_val = static_cast< float > (max_graduent_val);
+inline constexpr std::uint32_t size_graduent { 65536 };      // std::pow (2, 16);
+inline constexpr std::uint16_t max_graduent_val { 32768 };   // std::pow (2, 15);
+inline constexpr float         bound_gradient_val { static_cast< float > (max_graduent_val) };
 #endif
 }   // namespace dnodes::uplifters::vcorrect::soft::consts
 
@@ -47,7 +47,7 @@ class CorrectImageImpl final : public ::libs::events_base::runtime::interf::inte
   syn::VideoCorrectProp::craw_ptr props_ { nullptr };   //<
   ::libs::optim::io::hioptim      mfunc_const_add_;     //<
   ::libs::optim::io::hioptim      mfunc_sat2byte_;      //<
-  ::libs::optim::io::hioptim      mfunc_grad_func_;     //<
+  ::libs::optim::io::hioptim      mfunc_grad_;          //<
   graduent_array_type             contrasts_;           //<
   graduent_array_type             saturations_;         //<
   graduent_array_type             hues_;                //<

@@ -18,6 +18,7 @@ enum class StatSources : std::uint32_t
 };
 #endif
 
+// EAI-REFACT
 /// Тип действия, которое надо произвести над источником
 enum class Actions : std::uint32_t
 {

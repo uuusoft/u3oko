@@ -13,15 +13,15 @@ copy2dlib (
   syn::IVideoBuf::raw_ptr  psrc,
   dlib::array2d< TPixel >& img) -> void
 {
-  const std::size_t width { psrc->get_dim_var (utils::dbufs::video::Dims::width) };
-  const std::size_t height { psrc->get_dim_var (utils::dbufs::video::Dims::height) };
+  const std::size_t width { psrc->get_dim_var (services::dbufs::video::Dims::width) };
+  const std::size_t height { psrc->get_dim_var (services::dbufs::video::Dims::height) };
 
   img.set_size (height, width);
 
   for (std::size_t indxy = 0; indxy < height; ++indxy)
   {
     auto row { img[indxy] };
-    auto srow { ::utils::dbufs::video::helpers::get_line_const_data_as< const std::int16_t* > (psrc, indxy) };
+    auto srow { ::services::dbufs::video::helpers::get_line_const_data_as< const std::int16_t* > (psrc, indxy) };
 
     for (std::size_t indxx = 0; indxx < width; ++indxx)
     {

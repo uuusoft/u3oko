@@ -42,10 +42,10 @@ SourceImpl::get_raw_data_int (
   syn::pkeys2bufs_type& bufs,
   syn::tevents_type*    events) -> void
 {
-  auto& buf { (*bufs)[::utils::dbufs::video::consts::offs::raw] };
+  auto& buf { (*bufs)[::services::dbufs::video::consts::offs::raw] };
   ::libs::utility::checks::throw_if (false == (bool) buf);
 
-  buf->set_flag (::utils::dbufs::BufFlags::empty, true);
+  buf->set_flag (::services::dbufs::BufFlags::empty, true);
 
   if (!send_interfaces_ && events)
   {

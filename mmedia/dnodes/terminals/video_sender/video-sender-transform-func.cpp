@@ -55,8 +55,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
     [this, &impl, &info] (
       const syn::offs::off_buf_type indx,
       const syn::IVideoBuf::cptr&   buf) -> void {
-      auto minfos = impl->get_module_infos (indx);
-
+      auto minfos { impl->get_module_infos (indx) };
       if (minfos.empty ())
       {
         return;

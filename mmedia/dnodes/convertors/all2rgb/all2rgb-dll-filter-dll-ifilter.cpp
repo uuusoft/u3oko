@@ -7,7 +7,7 @@
 #include "-all2rgb-dll-includes-int.hpp"
 #include "all2rgb-dll-info-filter-dll.hpp"
 #include "all2rgb-dll-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::convertors::all2rgb
 {
@@ -21,16 +21,16 @@ Filter::load_int (
 
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  rgb32_to_rgb24_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CRGB32_RGB24Alg::val_key));
-  yuy2_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CYUY22RgbAlg::val_key));
-  yuy2_to_y16_    = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CYUY22Y16Alg::val_key));
-  nv21_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CNV212RgbAlg::val_key));
-  nv21_to_y16_    = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CNV212Y16Alg::val_key));
-  ycb_to_rgb24_   = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::YCB2RgbAlg::val_key));
-  scale_func_     = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CScaleNearestAlg::val_key));
-  i420_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::I420ToRgb24Alg::val_key));
-  uyvy_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CUYVY2RgbAlg::val_key));
-  uyvy_to_y16_    = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CUYVY2Y16Alg::val_key));
+  rgb32_to_rgb24_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CRGB32_RGB24Alg::val_key));
+  yuy2_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CYUY22RgbAlg::val_key));
+  yuy2_to_y16_    = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CYUY22Y16Alg::val_key));
+  nv21_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CNV212RgbAlg::val_key));
+  nv21_to_y16_    = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CNV212Y16Alg::val_key));
+  ycb_to_rgb24_   = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::YCB2RgbAlg::val_key));
+  scale_func_     = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CScaleNearestAlg::val_key));
+  i420_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::I420ToRgb24Alg::val_key));
+  uyvy_to_rgb24_  = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CUYVY2RgbAlg::val_key));
+  uyvy_to_y16_    = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CUYVY2Y16Alg::val_key));
 }
 
 
@@ -75,7 +75,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
 
   auto sbuf { (*ibuf)[finfo_.rprops_->buf_.indx_sbuf_] };
   auto dbuf { (*ibuf)[finfo_.rprops_->buf_.indx_dbuf_] };
-  if (!sbuf || !dbuf || sbuf->get_flag (utils::dbufs::BufFlags::empty))
+  if (!sbuf || !dbuf || sbuf->get_flag (services::dbufs::BufFlags::empty))
   {
     return;
   }
@@ -96,7 +96,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
   const auto buf_format { sbuf->get_format () };
   if (!is_valid_format (buf_format))
   {
-    U3_LOG_DATA_ERROR ("invalid format recive:{}", ::libs::utility::uids::helpers::get_readable_name (buf_format));
+    U3_LOG_DATA_ERROR ("invalid format recive:{}", ::libs::utility::uids::get_readable_name (buf_format));
     return;
   }
 

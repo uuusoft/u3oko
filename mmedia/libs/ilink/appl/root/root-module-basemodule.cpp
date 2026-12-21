@@ -459,17 +459,17 @@ RootModule::update_catch_funcs_int () -> void
     [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
     if (forward)
     {
-      auto* info_cpu { ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.info_cpu_) };
+      auto* hardware_info { ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.hardware_info_) };
       if (process_state.request_)
       {
-        msg->copy (info_cpu);
+        msg->copy (hardware_info);
       }
       else if (!process_state.answer_)
       {
         syn::TextExtCpu helper;
-        info_cpu->copy (msg.get ());
-        U3_LOG_APPL_MARK ("updated cpu:{} count:{}", helper.get_text (info_cpu->get_cpu_type ()), info_cpu->get_cpu_count ());
-        const auto active_paths = paths_->get_path (::libs::iproperties::appl_paths::Paths::active_appl_module);
+        hardware_info->copy (msg.get ());
+        U3_LOG_APPL_MARK ("updated cpu:{} count:{}", helper.get_text (hardware_info->get_cpu_type ()), hardware_info->get_cpu_count ());
+        const auto active_paths { paths_->get_path (::libs::iproperties::appl_paths::Paths::active_appl_module) };
         helpers::save_event_to_json_file (active_paths, msg);
 
         links_[syn::mids::appl2mdata]->send_msg (msg);
@@ -550,9 +550,8 @@ RootModule::init_proxys_int () -> void
 
 #if 0
   {
-    auto orinfo = ::libs::iproperties::helpers::cast_prop_demons ();
-
-    syn::ISharedProperty::lock_type lock (orinfo->get_sync ());
+    auto*                           orinfo { ::libs::iproperties::helpers::cast_prop_demons () };
+    syn::ISharedProperty::lock_type lock { orinfo->get_sync () };
     orinfo->set_bufs_lockfree (all2buf_);
     orinfo->set_mem_lockfree (all2mem_);
     orinfo->set_optim_lockfree (all2optim_);
@@ -560,9 +559,9 @@ RootModule::init_proxys_int () -> void
   }
 
   appl_event_props_.init ();
-  
+
   ::libs::utility::checks::throw_if (
-    nullptr == ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (), 
+    nullptr == ::libs::iproperties::helpers::cast_prop_demons ()->get_mem_lockfree (),
     "instance mem block allocator");
 #endif
 }
@@ -621,11 +620,11 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> 
 
   // Устанавливаем контейнер для получения связей от модулей
   ipstorage->set_prop (
-    ::libs::properties::consts::keys::links_property,
+    ::libs::properties::consts::keys::connects,
     std::make_shared< syn::ILinksProperty > (syn::ILinksProperty::links_type {}));
 
-  constexpr std::chrono::milliseconds dbg_delay_process { 100 };
-  std::uint32_t                       create_counter { 0 };
+  // constexpr std::chrono::milliseconds dbg_delay_process { 100 };
+  std::uint32_t create_counter { 0 };
   for (const auto& [dll_name, subsys_name, subsys_id, buf_size, link_id] : create_vals)
   {
     U3_CALL_TRACE_INFO ("create counter:{} dll_name:{}", create_counter, dll_name);
@@ -675,12 +674,15 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> 
 
   {
     syn::TextExtCpu helper;
-    auto*           info_cpu = ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.info_cpu_);
+    auto*           hardware_info = ::libs::iproperties::helpers::cast_event< syn::InfoCPUEvent > (appl_event_props_.hardware_info_);
 
-    U3_LOG_APPL_MARK ("CPU ext       :{} ", helper.get_text (info_cpu->get_cpu_type ()));
-    U3_LOG_APPL_MARK ("Cores count   :{} ", info_cpu->get_cpu_count ());
-    U3_LOG_APPL_MARK ("Threads count :{} ", ::libs::optim::mcalls::get_count_work_threads_by_count_cpu (info_cpu->get_cpu_count ()));
-    links_[syn::mids::appl2mdata]->send_msg (appl_event_props_.info_cpu_);
+    U3_LOG_APPL_MARK ("CPU ext        :{} ", helper.get_text (hardware_info->get_cpu_type ()));
+    U3_LOG_APPL_MARK ("Cores count    :{} ", hardware_info->get_cpu_count ());
+    U3_LOG_APPL_MARK ("Threads count  :{} ", ::libs::optim::mcalls::get_count_work_threads_by_count_cpu (hardware_info->get_cpu_count ()));
+    U3_LOG_APPL_MARK ("GPU ext        :{} ", std::to_underlying (hardware_info->get_gpu_type ()));
+    U3_LOG_APPL_MARK ("CPU json       :{} ", hardware_info->get_cpu_json ());
+    U3_LOG_APPL_MARK ("GPU json       :{} ", hardware_info->get_gpu_json ());
+    links_[syn::mids::appl2mdata]->send_msg (appl_event_props_.hardware_info_);
   }
 
   const std::tuple< syn::mids::key_storage_type > start_vals[] = {

@@ -17,13 +17,14 @@ u3_project_add(
     SRC_MD5 ${U3_3RDLIB_PUGIXML_MD5}
     ESRC_URL ${U3_3RDLIB_ESRC_URL_PUGIXML_SRC}
     ESRC_MD5 ${U3_3RDLIB_PUGIXML_EXT_MD5}
-    PATCH_CMD ""
+    PATCH_CMD "echo"
     INSTALL_COMMAND "echo"
     USE_HTTP_FOR_ESRC FALSE
     BUILD_IN_SOURCE FALSE
     IT_CMAKE_PROJECT TRUE
     FORCE_COMPILE FALSE
-    EXT_CMAKE_ARGS "")
+    EXT_CMAKE_ARGS ""
+)
 
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_PUGIXML_UTIL} install_dir)
 
@@ -56,7 +57,8 @@ if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
       COMMAND
       ${CMAKE_COMMAND} -E copy "${install_dir}/src/pugixml-util/src/*.hpp" "${U3_BIN_TEMP_FOLDER_EXTLIB_PUGIXML}"
       COMMAND
-      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_PUGIXML}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_PUGIXML_BIN}" "./")
+      ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_PUGIXML}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_PUGIXML_BIN}" "./"
+  )
 
 endif ()
 

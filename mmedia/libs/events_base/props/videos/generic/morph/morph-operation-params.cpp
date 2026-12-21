@@ -33,10 +33,10 @@ MorphOperationParams::self_test () const -> bool
   return true;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-MorphOperationParams::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+MorphOperationParams::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& BOOST_SERIALIZATION_NVP (morph_type_);
   arh& BOOST_SERIALIZATION_NVP (size_spot_);
@@ -45,11 +45,14 @@ MorphOperationParams::serialize (Archive& arh, const std::uint32_t /* file_versi
 }
 #endif
 
-void
-tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const MorphOperationParams& src)
+auto
+tag_invoke (
+  ::boost::json::value_from_tag,
+  ::boost::json::value&       jvs,
+  const MorphOperationParams& src) -> void
 {
   jvs = {
-    { "morph_type", U3_CAST_UINT32_FORCE (src.morph_type_) },
+    { "morph_type", std::to_underlying (src.morph_type_) },
     { "size_spot", src.size_spot_ },
     { "bound_filling", src.bound_filling_ },
     { "val_filling", src.val_filling_ }
@@ -58,7 +61,9 @@ tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const Morp
 
 
 auto
-tag_invoke (::boost::json::value_to_tag< MorphOperationParams >, const ::boost::json::value& jvs) -> MorphOperationParams
+tag_invoke (
+  ::boost::json::value_to_tag< MorphOperationParams >,
+  const ::boost::json::value& jvs) -> MorphOperationParams
 {
   MorphOperationParams ret;
 

@@ -6,7 +6,7 @@
 // #define U3_DBG_LOG_LEVEL_ENABLE
 #include "-vcodec-mjpg-includes-int.hpp"
 #include "mjpeg-impl.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::codecs::vcodec_mjpg
 {
@@ -229,12 +229,12 @@ MjpegImpl::decomp_iframe (
     ::libs::utility::checks::throw_if (codec_error, get_error_text ());
 
     const auto px_format { temp_buf_->get_format () };
-    const auto stride_res { info_head.width_ * ::libs::utility::uids::helpers::get_count_bytes_format (px_format) };
+    const auto stride_res { info_head.width_ * ::libs::utility::uids::get_count_bytes_format (px_format) };
     const auto size_res { info_head.height_ * stride_res };
 
-    temp_buf_->set_flag (utils::dbufs::BufFlags::empty, false);
-    temp_buf_->set_mem_var (::utils::dbufs::MemVars::size_data, size_res);
-    temp_buf_->set_dim_var (utils::dbufs::video::Dims::stride, stride_res);
+    temp_buf_->set_flag (services::dbufs::BufFlags::empty, false);
+    temp_buf_->set_mem_var (::services::dbufs::MemVars::size_data, size_res);
+    temp_buf_->set_dim_var (services::dbufs::video::Dims::stride, stride_res);
   }
   catch (std::exception& excpt)
   {

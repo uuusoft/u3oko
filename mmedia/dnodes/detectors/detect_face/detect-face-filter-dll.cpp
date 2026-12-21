@@ -6,7 +6,7 @@
 #include "-detect-face-includes-int.hpp"
 #include "detect-face-info-filter-dll.hpp"
 #include "detect-face-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::detectors::detect_face
 {
@@ -37,8 +37,8 @@ Filter::load_int (
 
   auto ioptim { ::libs::iproperties::helpers::cast_prop_demons ()->get_optim_lockfree ()->impl () };
 
-  // count_if_ge_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CCountIfGEAlg::val_key));
-  fx16_x8_ = ioptim->get (::libs::optim::io::qoptim (::utils::doptim::impl::algs::CX16_X8Alg::val_key));
+  // count_if_ge_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CCountIfGEAlg::val_key));
+  fx16_x8_ = ioptim->get (::libs::optim::io::qoptim (::services::doptim::impl::algs::CX16_X8Alg::val_key));
 
   auto ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl () };
   temp_buf_ = ibuf->create (0);
@@ -101,7 +101,7 @@ Filter::itransform (syn::TransformInfo& info) -> void
 #  endif
 
   temp_buf_->clone (psrc, 100.0F);
-  utils::dbufs::video::helpers::swap_buf_data_by_rows (temp_buf_.get ());
+  services::dbufs::video::helpers::swap_buf_data_by_rows (temp_buf_.get ());
   helpers::copy2dlib (temp_buf_.get (), img);
 
   // Make the image bigger by a factor of two.  This is useful since
@@ -131,7 +131,7 @@ Filter::itransform (syn::TransformInfo& info) -> void
     U3_LOG_DATA_DEV ("Face index:{} from {} left:{} top:{} width:{} height:{}", i, faces.size (), face.left (), face.top (), face.width (), face.height ());
   }
 
-  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "???<<<>>>???") };
+  auto [evnt, revnt] { ::libs::iproperties::helpers::create_event< syn::AddEvent2EventsMsg > (libs::utility::utils::cuuid (), "FaceDetect") };
   auto [fd_evnt, fd_revnt] { ::libs::iproperties::helpers::create_event< syn::FaceDetect > () };
   revnt->set_event (fd_evnt);
   info.frame_events_->emplace_back (evnt);
@@ -144,11 +144,11 @@ Filter::convert_buf2rgb24 (
   syn::IVideoBuf::craw_ptr psrc,
   syn::IVideoBuf::raw_ptr  pdst) -> void
 {
-  // utils::dbufs::video::helpers::fill<short>( psrc, []( int indxx, int indxy, std::int16_t& val ) { val = rand() % 100 + 100;  return; } );
-  // utils::dbufs::video::helpers::fill<short>( psrc, []( int indxx, int indxy, std::int16_t& val ) { val = counter % 100 + 100;  return; } );
+  // services::dbufs::video::helpers::fill<short>( psrc, []( int indxx, int indxy, std::int16_t& val ) { val = rand() % 100 + 100;  return; } );
+  // services::dbufs::video::helpers::fill<short>( psrc, []( int indxx, int indxy, std::int16_t& val ) { val = counter % 100 + 100;  return; } );
 
   pdst->buf_alloc (
-    ::utils::dbufs::video::AllocParams (
+    ::services::dbufs::video::AllocParams (
       psrc->get_dim_vars (),
       ::libs::utility::uids::minor::id_val::y8));
 
@@ -176,7 +176,7 @@ Filter::save_buf2file (
   ::libs::utility::checks::throw_if - n (quality >= 0 && quality <= 100, "check quality");
 
   const syn::ProxyBuf lsrc (temp_buf_.get (), "temp_buf dnodes::detectors::detect_face");
-  const std::uint8_t* cur_buf    = utils::dbufs::video::helpers::get_const_data (temp_buf_.get ());
+  const std::uint8_t* cur_buf    = services::dbufs::video::helpers::get_const_data (temp_buf_.get ());
   const std::int32_t  in_format  = TJPF_GRAY;
   const std::int32_t  out_format = TJSAMP_GRAY;
   unsigned long       jpeg_size  = 0;

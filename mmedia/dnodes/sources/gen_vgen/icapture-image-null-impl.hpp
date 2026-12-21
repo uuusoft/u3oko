@@ -25,7 +25,7 @@ class ICaptureImageNullImpl final : public ::libs::events_base::runtime::interf:
   auto
   update_capture_property_int (const syn::VideoDriverCaptureProp::raw_ptr) -> void override
   {
-    U3_LOG_DATA_DEV ("skip update_capture_property_int - VideoDriverCaptureProp");
+    U3_LOG_DATA_DEV ("VideoDriverCaptureProp::update_capture_property_int => skip");
   }
 
   auto
@@ -37,7 +37,7 @@ class ICaptureImageNullImpl final : public ::libs::events_base::runtime::interf:
   auto
   update_system_specific_property_int (const syn::SystemSpecificDriverProp::raw_ptr) -> void override
   {
-    U3_LOG_DATA_DEV ("skip update_system_specific_property_int - SystemSpecificDriverProp");
+    U3_LOG_DATA_DEV ("SystemSpecificDriverProp::skip update_system_specific_property_int => skip");
   }
 };
 }   // namespace dnodes::sources::gen_vgen

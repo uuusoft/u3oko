@@ -111,7 +111,7 @@ operator!= (const cuuid& lph, const cuuid& rph) -> bool
   return lph == rph ? false : true;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 cuuid::serialize (Archive& arh, const std::uint32_t /* file_version */)

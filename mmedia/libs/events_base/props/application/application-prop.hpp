@@ -36,8 +36,8 @@ class ApplicationProp : virtual public events_base::Event
     return ret;
   }
 
-  bool               is_single_process () const;
-  const std::string& get_messenger_impl () const;
+  auto is_single_process () const -> bool;
+  auto get_messenger_impl () const -> const std::string&;
 
   protected:
   // IEvent overrides

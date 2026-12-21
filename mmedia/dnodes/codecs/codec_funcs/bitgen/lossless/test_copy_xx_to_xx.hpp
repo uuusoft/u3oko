@@ -34,30 +34,30 @@ class CObj : public IBitGen
     ::libs::utility::mem::mem_copy_raw (src, dst, count_byte_src);
   }
 
-  virtual void
+  virtual auto
   backward_int (
     const void*         src,
     const std::uint32_t count_byte_src,
     void*               dst,
-    std::uint32_t&      count_byte_dst) override
+    std::uint32_t&      count_byte_dst) -> void override
   {
     forward_int (src, count_byte_src, dst, count_byte_dst);
   }
 
-  virtual std::uint32_t
-  get_granularity_int () const override
+  virtual auto
+  get_granularity_int () const -> std::uint32_t override
   {
     return consts::src_granularity;
   }
 
-  virtual const std::string&
-  get_id_int () const override
+  virtual auto
+  get_id_int () const -> const std::string& override
   {
     return id_string_;
   }
 
-  virtual std::uint32_t
-  get_max_size_int (const std::uint32_t src_size) const override
+  virtual auto
+  get_max_size_int (const std::uint32_t src_size) const -> std::uint32_t override
   {
     return (src_size / get_granularity_int ()) * consts::dst_granularity;
   }

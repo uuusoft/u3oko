@@ -14,15 +14,15 @@ alloc_buf_at_indx (
   const syn::off_buf_type indx,
   syn::IVideoBuf::raw_ptr src) -> void
 {
-  if (!src || src->get_flag (::utils::dbufs::BufFlags::empty))
+  if (nullptr == src || src->get_flag (::services::dbufs::BufFlags::empty))
   {
     U3_XLOG_WARN ("try alloc buf from null at indx:{}", indx);
     return;
   }
 
   syn::IVideoBuf::raw_ptr res { bufs ? (*bufs)[indx] : nullptr };
-  ::libs::utility::checks::throw_if (nullptr == bufs || nullptr == res);
-  if (utils::dbufs::video::helpers::buf_dimension_equal (*res, *src))
+  ::libs::utility::checks::throw_if (nullptr == bufs || nullptr == res, U3_FORMAT ("bufs:{} indx:{}", U3_CAST_PTR2INT_FORCE (bufs), indx));
+  if (services::dbufs::video::helpers::buf_dimension_equal (*res, *src))
   {
     return;
   }

@@ -35,8 +35,8 @@ class PropertyEventsModuleEvent final : virtual public events_base::Event
     return ret;
   }
 
-  value_type get_val (const EventsVals& key) const;
-  void       set_val (const EventsVals& key, value_type val);
+  auto get_val (const EventsVals&) const -> value_type;
+  auto set_val (const EventsVals&, value_type) -> void;
 
   protected:
   //  internal typess

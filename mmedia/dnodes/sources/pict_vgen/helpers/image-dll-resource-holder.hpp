@@ -79,7 +79,7 @@ class ResourceHolder final
   auto
   operator* () -> TTRes*
   {
-    ::libs::utility::checks::throw_ifn (val_, "operator*");
+    ::libs::utility::checks::throw_if (nullptr == val_, "operator*");
     return val_;
   }
 

@@ -7,8 +7,8 @@
 
 namespace libs::events_base::props::videos::gens::diff::syn
 {
-using off_buf_type            = ::utils::dbufs::video::consts::offs::off_buf_type;
-using persistent_off_buf_type = ::utils::dbufs::video::consts::offs::persistent_off_buf_type;
+using off_buf_type            = ::services::dbufs::video::consts::offs::off_buf_type;
+using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
 }   // namespace libs::events_base::props::videos::gens::diff::syn
 
 
@@ -36,8 +36,8 @@ struct ParamsVideoDiffProp final {
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto                tag_invoke (::boost::json::value_from_tag, ::boost::json::value& jvs, const ParamsVideoDiffProp& src) -> void;
-ParamsVideoDiffProp tag_invoke (::boost::json::value_to_tag< ParamsVideoDiffProp >, const ::boost::json::value& jvs);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const ParamsVideoDiffProp&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< ParamsVideoDiffProp >, const ::boost::json::value&) -> ParamsVideoDiffProp;
 }   // namespace libs::events_base::props::videos::gens::diff
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::props::videos::gens::diff::ParamsVideoDiffProp);

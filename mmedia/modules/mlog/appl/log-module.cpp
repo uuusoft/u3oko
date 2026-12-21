@@ -147,7 +147,7 @@ LogModule::process_list_logs (syn::ProcessListLogsEvent::raw_ptr props) -> void
       break;
     }
     default:
-      U3_XLOG_ERROR ("unknown type LogActions:{}", to_string (action));
+      U3_XLOG_ERROR ("unknown LogActions:{}", to_string (action));
       break;
     }
   }

@@ -39,8 +39,8 @@ class OpsStatusEvent : virtual public events_base::Event
   auto set_ops_info (const std::string& val) -> void;
 
   protected:
-  OpsStatus   ops_status_    = OpsStatus::unset;   //<
-  std::string ops_json_info_ = "{}";               //<
+  OpsStatus   ops_status_ { OpsStatus::unset };   //<
+  std::string ops_json_info_ { "{}" };            //<
 
   // IEvent overrides
   auto get_mid_int () const -> const ::libs::events::IEvent::hid_type& override;
@@ -60,7 +60,7 @@ class OpsStatusEvent : virtual public events_base::Event
 };
 }   // namespace libs::events_base
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#if (U3_ENABLED_BOOST_SERIALIZTION)
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_base::OpsStatusEvent);
 U3_BOOST_CLASS_TRACKING (::libs::events_base::OpsStatusEvent, boost::serialization::track_always);
 #endif

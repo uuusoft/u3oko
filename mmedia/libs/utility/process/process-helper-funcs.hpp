@@ -7,6 +7,6 @@
 
 namespace libs::utility::process
 {
-std::int32_t get_id ();
-std::int64_t get_start_time ();
+auto get_id () -> std::int32_t;
+auto get_start_time () -> std::int64_t;
 }   // namespace libs::utility::process

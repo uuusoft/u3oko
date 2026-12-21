@@ -26,7 +26,7 @@ convert2format (
   vihead->bmiHeader.biClrImportant = 0;
   vihead->bmiHeader.biClrUsed      = 0;
   // vihead->bmiHeader.biCompression   = guid2dword_compression (format);
-  vihead->bmiHeader.biCompression   = 0;   // libs::utility::uids::helpers::idval2fourcc (format);
+  vihead->bmiHeader.biCompression   = 0;   // libs::utility::uids::idval2fourcc (format);
   vihead->bmiHeader.biPlanes        = 1;
   vihead->bmiHeader.biSize          = sizeof (BITMAPINFOHEADER);
   vihead->bmiHeader.biSizeImage     = width * height * bits_count / 8;
@@ -65,7 +65,7 @@ convert2format (
   vihead->bmiHeader.biBitCount      = U3_CAST_INT16 (bits_count);
   vihead->bmiHeader.biClrImportant  = 0;
   vihead->bmiHeader.biClrUsed       = 0;
-  vihead->bmiHeader.biCompression   = 0;   // libs::utility::uids::helpers::idval2fourcc (format);
+  vihead->bmiHeader.biCompression   = 0;   // libs::utility::uids::idval2fourcc (format);
   vihead->bmiHeader.biPlanes        = 1;
   vihead->bmiHeader.biSize          = sizeof (BITMAPINFOHEADER);
   vihead->bmiHeader.biSizeImage     = width * height * bits_count / 8;
@@ -85,7 +85,7 @@ convert2format (
 unsigned long
 guid2dword_compression (const utils::cuuid& guid)
 {
-  static const boost::unordered_flat_map< utils::cuuid, const unsigned long > guid2dword = {
+  static const boost::unordered_flat_map< utils::cuuid, const unsigned long > vals {
     { uids::minor::mjpg, consts::compression::mjpg },
     { uids::minor::id_val::rgb24, consts::compression::rgb },
     { uids::minor::id_val::rgb32, consts::compression::rgb },
@@ -97,10 +97,10 @@ guid2dword_compression (const utils::cuuid& guid)
     { uids::minor::iyuv, consts::compression::VYUY }
   };
 
-  auto find = guid2dword.find (guid);
-  if (guid2dword.end () == find)
+  auto find = vals.find (guid);
+  if (vals.end () == find)
   {
-    U3_XLOG_WARN ("guid not found, default value for {} -> {}", uids::helpers::get_readable_name (guid), ::libs::utility::utils::to_string (guid));
+    U3_XLOG_WARN ("unnown guid:{} to default:{}", uids::get_readable_name (guid), ::libs::utility::utils::to_string (guid));
     return consts::compression::bitfields;
   }
   return find->second;
@@ -112,7 +112,7 @@ dword_compression2guid (const unsigned long val, const BITMAPINFOHEADER* bmp)
 {
   ::libs::utility::checks::throw_ifn (bmp);
 
-  static const boost::unordered_flat_map< unsigned long, std::function< utils::cuuid (const BITMAPINFOHEADER*) > > dword2guid = {
+  static const boost::unordered_flat_map< unsigned long, std::function< utils::cuuid (const BITMAPINFOHEADER*) > > vals {
     { consts::compression::mjpg, [] (const BITMAPINFOHEADER* bmp) { return uids::minor::mjpg; } },
     { consts::compression::MJPG, [] (const BITMAPINFOHEADER* bmp) { return uids::minor::mjpg; } },
     { consts::compression::jpeg, [] (const BITMAPINFOHEADER* bmp) { return uids::minor::mjpg; } },
@@ -140,10 +140,10 @@ dword_compression2guid (const unsigned long val, const BITMAPINFOHEADER* bmp)
       } }
   };
 
-  auto find = dword2guid.find (val);
-  if (dword2guid.end () == find)
+  auto find = vals.find (val);
+  if (vals.end () == find)
   {
-    U3_XLOG_WARN ("compress id not found, default value for {}", val);
+    U3_XLOG_WARN ("unknown compress id default value for {}", val);
     return uids::minor::unknown;
   }
 

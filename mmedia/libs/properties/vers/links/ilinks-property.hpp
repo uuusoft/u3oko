@@ -16,7 +16,7 @@ class ILinksProperty : public ISharedProperty
 
   U3_ADD_POINTERS_TO_SELF (ILinksProperty)
 
-  explicit ILinksProperty (const links_type& links);
+  explicit ILinksProperty (const links_type&);
   virtual ~ILinksProperty () = default;
 
   auto get_links_lockfree () const -> const links_type&;

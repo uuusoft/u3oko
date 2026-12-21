@@ -12,7 +12,7 @@ dump_buf2file (
   const syn::IVideoBuf::raw_ptr out_buf,
   const std::string&            name_file) -> void
 {
-  if (!out_buf || out_buf->get_flag (::utils::dbufs::BufFlags::empty))
+  if (!out_buf || out_buf->get_flag (::services::dbufs::BufFlags::empty))
   {
     U3_LOG_DATA_INFO ("skip dump empty data:{}", name_file);
     return;
@@ -30,7 +30,7 @@ dump_buf2file (
     return;
   }
 
-  const char*   write_data { ::utils::dbufs::video::helpers::get_const_buf_as< const char* > (out_buf) };
+  const char*   write_data { ::services::dbufs::video::helpers::get_const_buf_as< const char* > (out_buf) };
   const auto*   head { ::libs::utility::casts::reinterpret_cast_helper< const ::dnodes::codecs::codec_gen::HeaderIFrame* > (write_data) };
   const char*   sdata { write_data + head->base_part_.size_ };
   const char*   cdata { sdata + head->coff_ };

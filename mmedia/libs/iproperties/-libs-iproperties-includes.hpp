@@ -8,11 +8,15 @@ file        -libs-iproperties-includes.hpp
 
 #include "appl_paths/-libs-iproperties-appl-paths-includes.hpp"
 
-#include "vers/system/-libs-iproperties-vers-system-includes.hpp"
+#include "vers/system/isystem-property.hpp"
+#include "vers/system/system-android-property.hpp"
+#include "vers/system/system-win32-property.hpp"
+#include "vers/system/system-darwin-property.hpp"
+
 #include "vers/demon/idemons-property.hpp"
 
-#include "shared-property-storage.hpp"
-#include "shared-property-storage-proxy.hpp"
+#include "shared-storage.hpp"
+#include "shared-storage-proxy.hpp"
 
 #include "helpers/get-properties-funcs.hpp"
 #include "helpers/cast-events-funcs.hpp"

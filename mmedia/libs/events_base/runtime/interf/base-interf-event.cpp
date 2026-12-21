@@ -1,5 +1,5 @@
 /**
-\file       interf-correct-image-event.cpp
+\file       base-interf-event.cpp
 \author     Erashov Anton erashov2026@proton.me
 \date       01.05.2018
 */
@@ -65,12 +65,12 @@ BaseInterfEvent::copy_int (const IEvent::craw_ptr src) -> void
   available_ = dsrc->available_;
 }
 
-#if (U3_USE_BOOST_SERIALIZTION)
+#ifdef U3_DISABLE_AS_0_FOR_CLANG_TIDY
 template< class Archive >
 auto
 BaseInterfEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
-  arh& U3_BOOST_SERIALIZE_MAKE_NVP (super);
+  arh& U3_BOOST_SERIALIZE_MAKE_NVP ("RuntimeEvent", super);
   arh& BOOST_SERIALIZATION_NVP (impl_);
   arh & active_;
 

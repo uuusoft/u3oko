@@ -20,7 +20,7 @@ namespace dnodes::sources::v4l2_vgen::camera
 auto
 CamImpl::sync_runtime_props (const syn::VideoDriverCaptureProp &capprops) -> void
 {
-  const auto fourcc { ::libs::utility::uids::helpers::idval2fourcc (capprops.capi_.px_format_) };
+  const auto fourcc { ::libs::utility::uids::idval2fourcc (capprops.capi_.px_format_) };
 
   ::libs::utility::checks::throw_if (
     false == (bool) v4l2capture_,
@@ -35,7 +35,7 @@ CamImpl::sync_runtime_props (const syn::VideoDriverCaptureProp &capprops) -> voi
   const auto runtime_width { v4l2capture_->getWidth () };
   const auto runtime_height { v4l2capture_->getHeight () };
   const auto runtime_fourcc_format { v4l2capture_->getFormat () };
-  const auto runtime_format { ::libs::utility::uids::helpers::fourcc2idval (runtime_fourcc_format) };
+  const auto runtime_format { ::libs::utility::uids::fourcc2idval (runtime_fourcc_format) };
 
   if (capparams_.width_ != runtime_width ||
       capparams_.height_ != runtime_height ||
@@ -48,7 +48,7 @@ CamImpl::sync_runtime_props (const syn::VideoDriverCaptureProp &capprops) -> voi
 
     U3_LOG_DATA_WRN (
       "failed set format to v4l2:{} {}",
-      libs::utility::uids::helpers::get_readable_name (runtime_format),
+      libs::utility::uids::get_readable_name (runtime_format),
       runtime_fourcc_format);
 
     capparams_.width_     = runtime_width;
@@ -63,7 +63,7 @@ CamImpl::CamImpl (const gen_lib::SourceImplInfo &props_info) :
 {
   const auto &capprops { *srcparams_.capture_props_ };
   const auto  device_name { std::string (v4l2_vgen::consts::dev_path) + srcparams_.props_->device_name_ };
-  const auto  fourcc { libs::utility::uids::helpers::idval2fourcc (capprops.capi_.px_format_) };
+  const auto  fourcc { libs::utility::uids::idval2fourcc (capprops.capi_.px_format_) };
 
   LogLevel = EMERG;   // FATAL;
   // setLogLevel (0);
@@ -102,25 +102,25 @@ CamImpl::get_buf () -> syn::IVideoBuf::ptr
 
   auto       ibuf { ::libs::iproperties::helpers::cast_prop_demons ()->get_bufs_lockfree ()->impl () };
   auto       new_buf { ibuf->create (0) };
-  const auto bpp { ::libs::utility::uids::helpers::get_count_bytes_format (capparams_.px_format_) };
+  const auto bpp { ::libs::utility::uids::get_count_bytes_format (capparams_.px_format_) };
   const auto stride { capparams_.width_ * bpp };
   const auto align_stride { ::libs::utility::mem::align_value (stride, 64U, true) };
 
   new_buf->buf_alloc (
-    ::utils::dbufs::video::AllocParams (
+    ::services::dbufs::video::AllocParams (
       capparams_.width_,
       capparams_.height_,
       capparams_.px_format_,
       align_stride * capparams_.height_));
 
   U3_MARK_UNUSED const auto req_buf_size { v4l2capture_->getBufferSize () };
-  U3_MARK_UNUSED const auto temp_buf_size { (*new_buf)[utils::dbufs::MemVars::size_buf] };
+  U3_MARK_UNUSED const auto temp_buf_size { (*new_buf)[services::dbufs::MemVars::size_buf] };
 
   U3_MARK_UNUSED const auto size_res = v4l2capture_->read (
-    utils::dbufs::video::helpers::get_buf_as< char * > (new_buf.get ()),
+    services::dbufs::video::helpers::get_buf_as< char * > (new_buf.get ()),
     temp_buf_size);
 
-  new_buf->set_mem_var (syn::MemVars::size_data, static_cast< const syn::mem_var_type > (stride * capparams_.height_));
+  new_buf->set_mem_var (syn::MemVars::size_data, static_cast< syn::mem_var_type > (stride * capparams_.height_));
   new_buf->set_dim_var (syn::Dims::stride, stride);
   return new_buf;
 }

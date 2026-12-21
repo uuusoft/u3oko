@@ -27,7 +27,7 @@ CVideoTextProp::clone_int (const ::libs::events::Deeps& deep) const
   return std::m1ake_shared< CVideoTextProp > (*this);
 }
 
-#  if (U3_USE_BOOST_SERIALIZTION)
+#  if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
 void
 CVideoTextProp::serialize (Archive& ar, const std::uint32_t /* file_version */)

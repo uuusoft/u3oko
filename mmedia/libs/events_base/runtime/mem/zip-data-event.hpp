@@ -29,7 +29,7 @@ class ZipDataEvent : public RuntimeEvent
   U3_ADD_DELETE_MOVE_COPY (ZipDataEvent)
 
   explicit ZipDataEvent (const Acessor& = Acessor (0));
-  explicit ZipDataEvent (::utils::dbufs::video::IVideoBuf::raw_ptr, const number_buf_type& = 0, id_buf_type = "");
+  explicit ZipDataEvent (::services::dbufs::video::IVideoBuf::raw_ptr, const number_buf_type& = 0, id_buf_type = "");
   ZipDataEvent (zip_buf_type&&, std::size_t, const number_buf_type& = 0, const id_buf_type& = "");
   virtual ~ZipDataEvent () = default;
 
@@ -43,7 +43,7 @@ class ZipDataEvent : public RuntimeEvent
 
   auto get_zip () const -> const zip_buf_type&;
   auto update_zip () -> zip_buf_type&;
-  auto update_zip (::utils::dbufs::video::IVideoBuf::raw_ptr&) -> void;
+  auto update_zip (::services::dbufs::video::IVideoBuf::raw_ptr&) -> void;
   auto get_size () const -> std::size_t;
   auto get_id () const -> const id_buf_type&;
   auto set_id (const std::string_view) -> void;

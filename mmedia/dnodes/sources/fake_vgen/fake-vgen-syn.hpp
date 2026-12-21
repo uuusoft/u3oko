@@ -18,7 +18,7 @@ using IEvent                  = ::libs::events::IEvent;
 using InterfCaptureImageEvent = ::libs::events_base::runtime::interf::InterfCaptureImageEvent;
 using IBlockMem               = ::libs::utility::mem::IBlockMem;
 using id_val                  = ::libs::utility::uids::minor::id_val;
-using mem_var_type            = ::utils::dbufs::IBuf::mem_var_type;
-using Dims                    = ::utils::dbufs::video::Dims;
-using MemVars                 = ::utils::dbufs::MemVars;
+using mem_var_type            = ::services::dbufs::IBuf::mem_var_type;
+using Dims                    = ::services::dbufs::video::Dims;
+using MemVars                 = ::services::dbufs::MemVars;
 }   // namespace dnodes::sources::fake_vgen::syn

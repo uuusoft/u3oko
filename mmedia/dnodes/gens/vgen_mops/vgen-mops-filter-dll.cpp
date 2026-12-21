@@ -6,7 +6,7 @@
 #include "-vgen-mops-includes-int.hpp"
 #include "vgen-mops-info-filter-dll.hpp"
 #include "vgen-mops-filter-dll.hpp"
-#include "mmedia/utils/doptim/algs/all_algs.hpp"
+#include "mmedia/services/doptim/-doptim-includes.hpp"
 
 namespace dnodes::gens::vgen_mops
 {

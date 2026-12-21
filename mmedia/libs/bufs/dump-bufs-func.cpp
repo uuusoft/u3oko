@@ -21,11 +21,11 @@ dump (Bufs::craw_ptr bufs, bool only_filled) -> void
   bufs->enum_bufs (
     [only_filled] (const syn::off_buf_type indx, const syn::IVideoBuf::cptr& buf) -> void {
       ::libs::utility::checks::throw_if (false == (bool) buf);
-      if (only_filled && (buf->get_flag (::utils::dbufs::BufFlags::empty) || buf->get_flag (::utils::dbufs::BufFlags::null)))
+      if (only_filled && (buf->get_flag (::services::dbufs::BufFlags::empty) || buf->get_flag (::services::dbufs::BufFlags::null)))
       {
         return;
       }
-      //::utils::dbufs::video::helpers::dump (buf.get (), only_filled);
+      //::services::dbufs::video::helpers::dump (buf.get (), only_filled);
       return;
     });
 }
