@@ -23,11 +23,11 @@ to_string (const GraphActions& val) -> const std::string&
     { GraphActions::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
-    finger = vals.find (GraphActions::unknown);
+    fngr = vals.find (GraphActions::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::events_media::events

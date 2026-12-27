@@ -73,13 +73,29 @@ IDemonsProperty::set_events_lockfree (::libs::proxy::IEventsProxy::raw_ptr ptr) 
 
 
 auto
+IDemonsProperty::get_gpgpu_lockfree () const -> ::libs::proxy::IGPGPUProxy*
+{
+  ::libs::utility::checks::throw_if (nullptr == all2gpgpu_, "empty all2gpgpu");
+  return all2gpgpu_;
+}
+
+
+auto
+IDemonsProperty::set_gpgpu_lockfree (::libs::proxy::IGPGPUProxy::raw_ptr ptr) -> void
+{
+  all2gpgpu_ = ptr;
+}
+
+
+auto
 IDemonsProperty::self_test_int () const -> bool
 {
-  ::libs::utility::checks::throw_if (nullptr == all2mem_);
-  ::libs::utility::checks::throw_if (nullptr == all2buf_);
-  ::libs::utility::checks::throw_if (nullptr == all2optim_);
-  ::libs::utility::checks::throw_if (nullptr == all2mevents_);
-  return all2mem_ && all2buf_ && all2optim_ && all2mevents_ ? true : false;
+  ::libs::utility::checks::test (nullptr == all2mem_);
+  ::libs::utility::checks::test (nullptr == all2buf_);
+  ::libs::utility::checks::test (nullptr == all2optim_);
+  ::libs::utility::checks::test (nullptr == all2mevents_);
+  ::libs::utility::checks::test (nullptr == all2gpgpu_);
+  return all2mem_ && all2buf_ && all2optim_ && all2mevents_ && all2gpgpu_ ? true : false;
 }
 
 

@@ -135,13 +135,13 @@ get (const id_val& par) -> const utils::cuuid&
     { id_val::idata_source, consts::idata_source }
   };
 
-  auto finger = vals.find (par);
-  if (vals.end () == finger)
+  auto fngr = vals.find (par);
+  if (vals.end () == fngr)
   {
     static const utils::cuuid invalid;
     return invalid;
   }
-  return finger->second;
+  return fngr->second;
 }
 
 
@@ -209,12 +209,12 @@ get (const utils::cuuid& par) -> minor::id_val
     { consts::idata_source, id_val::idata_source }
   };
 
-  auto finger = vals.find (par);
-  if (vals.end () == finger)
+  auto fngr = vals.find (par);
+  if (vals.end () == fngr)
   {
     return id_val::unknown;
   }
-  return finger->second;
+  return fngr->second;
 }
 
 
@@ -282,13 +282,13 @@ to_string (const id_val& val) -> const std::string&
     { id_val::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (finger == vals.end ())
+  auto fngr = vals.find (val);
+  if (fngr == vals.end ())
   {
     U3_XLOG_WARN ("unknown id_val:{}", std::to_underlying (val));
-    finger = vals.find (id_val::unknown);
+    fngr = vals.find (id_val::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

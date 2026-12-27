@@ -6,9 +6,22 @@
 */
 
 #if (U3_ENABLED_VULKAN_SUPPORT)
-// EAI-REFACT
-// #  ifdef U3_OS_ANDROID
-// #    include <vulkan/vulkan.h>
 #  include <vulkan/vulkan.hpp>
+
+#  include "SPIRV/GlslangToSpv.h"
+#  include "SPIRV/disassemble.h"
+#  include "SPIRV/doc.h"
+#  include "glslang/Include/Types.h"
+#  include "glslang/Public/ResourceLimits.h"
+#  include "glslang/Public/ShaderLang.h"
+
+// #  include "Initializer.h"
+// #  include "Settings.h"
+
+#  include <shaderc/shaderc.hpp>
+
+// #  include <slang.h>
+// #  include <slang-com-ptr.h>
+
 #  include "kompute/Kompute.hpp"
 #endif

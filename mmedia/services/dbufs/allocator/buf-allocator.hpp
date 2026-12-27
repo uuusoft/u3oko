@@ -32,9 +32,9 @@ class BufAllocator final : public IBufAllocator
   virtual ~BufAllocator ();
 
   /// Функция освобождения буферов
-  void clear ();
+  auto clear () -> void;
   /// Внутренняя реализации без блокировки
-  std::string dump_state_int ();
+  auto dump_state_int () -> std::string;
 
   bufs_type    bufs_;                       //< Список созданных буферов
   sync_type    mtx_;                        //< Примитив для синхронизации доступа к реализации

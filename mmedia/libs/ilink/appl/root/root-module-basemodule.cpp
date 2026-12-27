@@ -80,7 +80,7 @@ RootModule::appl_work_int () -> void
             { ::libs::iproperties::helpers::cast_event< events_base::runtime::RuntimeEvent > (msg), events_base::runtime::RuntimeEvent::gen_get_mid () }
           };
 
-          auto cffinger { catch_funcs_.end () };
+          auto cffngr { catch_funcs_.end () };
           for (const auto& cmsg : cmsgs)
           {
             if (!cmsg.first)
@@ -88,16 +88,16 @@ RootModule::appl_work_int () -> void
               continue;
             }
 
-            cffinger = catch_funcs_.find (cmsg.second);
-            if (catch_funcs_.end () != cffinger)
+            cffngr = catch_funcs_.find (cmsg.second);
+            if (catch_funcs_.end () != cffngr)
             {
               break;
             }
           }
 
           catch_msg_func_type nfunc =
-            catch_funcs_.end () != cffinger ?
-              cffinger->second :
+            catch_funcs_.end () != cffngr ?
+              cffngr->second :
               [this] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
             if (forward)
             {
@@ -154,10 +154,10 @@ RootModule::appl_work_int () -> void
             {
               current_seq_.source_ = src;
 
-              auto seqfinger = seqs_.find (current_seq_);
-              ::libs::utility::checks::throw_if (seqfinger == seqs_.end ());
-              src_complite = seqfinger->source_;
-              seqs_.erase (seqfinger);
+              auto seqfngr = seqs_.find (current_seq_);
+              ::libs::utility::checks::throw_if (seqfngr == seqs_.end ());
+              src_complite = seqfngr->source_;
+              seqs_.erase (seqfngr);
             }
             // 2. Иначе, добавляем данную транзакцию в список существующих и пересылаем сообщение дальше, соответствующему модулю
             else
@@ -678,7 +678,7 @@ RootModule::init_links_int (const ::libs::link::appl::InitApplication& info) -> 
 
     U3_LOG_APPL_MARK ("CPU ext        :{} ", helper.get_text (hardware_info->get_cpu_type ()));
     U3_LOG_APPL_MARK ("Cores count    :{} ", hardware_info->get_cpu_count ());
-    U3_LOG_APPL_MARK ("Threads count  :{} ", ::libs::optim::mcalls::get_count_work_threads_by_count_cpu (hardware_info->get_cpu_count ()));
+    U3_LOG_APPL_MARK ("Threads count  :{} ", ::libs::optim::mcalls::cpu_count2thread_count (hardware_info->get_cpu_count ()));
     U3_LOG_APPL_MARK ("GPU ext        :{} ", std::to_underlying (hardware_info->get_gpu_type ()));
     U3_LOG_APPL_MARK ("CPU json       :{} ", hardware_info->get_cpu_json ());
     U3_LOG_APPL_MARK ("GPU json       :{} ", hardware_info->get_gpu_json ());

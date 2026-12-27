@@ -27,8 +27,8 @@ class NodeId final
   auto get_name_dll () const -> const dll_name_type&;
   auto update_name_dll () -> dll_name_type&;
 
-  bool operator< (const NodeId& obj) const;
-  bool operator== (const NodeId& obj) const;
+  bool operator< (const NodeId&) const;
+  bool operator== (const NodeId&) const;
 
   /// Функция проверки корректности построения экземпляра класса
   auto check () const -> bool;

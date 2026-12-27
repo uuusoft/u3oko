@@ -51,14 +51,137 @@ from_json_string (const std::string& val) -> std::string
     });
   return temp;
 }
+
+
+struct null_handler {
+  inline constexpr static std::size_t max_object_size { -1UZ };
+  inline constexpr static std::size_t max_array_size { -1UZ };
+  inline constexpr static std::size_t max_key_size { -1UZ };
+  inline constexpr static std::size_t max_string_size { -1UZ };
+
+  bool
+  on_document_begin (boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_document_end (boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_object_begin (boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_object_end (std::size_t, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_array_begin (boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_array_end (std::size_t, boost::system::error_code&)
+  {
+    return true;
+  }
+  bool
+  on_key_part (boost::string_view, std::size_t, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_key (boost::string_view, std::size_t, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_string_part (boost::string_view, std::size_t, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_string (boost::string_view, std::size_t, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_number_part (boost::string_view, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_int64 (std::int64_t, boost::string_view, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_uint64 (std::uint64_t, boost::string_view, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_double (double, boost::string_view, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_bool (bool, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_null (boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_comment_part (boost::string_view, boost::system::error_code&)
+  {
+    return true;
+  }
+
+  bool
+  on_comment (boost::string_view, boost::system::error_code&)
+  {
+    return true;
+  }
+};
 }   // namespace libs::utility::json::details
 
 
 namespace libs::utility::json
 {
+
 auto
 is_valid_json (std::string_view val) -> bool
 {
+#if 1
+  boost::json::basic_parser< details::null_handler > nullchecker (boost::json::parse_options {});
+
+  boost::system::error_code ercc;
+  nullchecker.write_some (false, val.data (), val.size (), ercc);
+  return !ercc && nullchecker.done ();
+#else
   boost::json::stream_parser p;
   boost::system::error_code  errc;
   p.write (val, errc);
@@ -67,6 +190,7 @@ is_valid_json (std::string_view val) -> bool
     p.finish (errc);
   }
   return !errc;
+#endif
 }
 
 

@@ -17,13 +17,13 @@ ExpandedTimes::~ExpandedTimes ()
 auto
 ExpandedTimes::find_time (const key_storage_type& id_set) -> ExpandedTimes::storages_type::iterator
 {
-  auto fng = vals_.find (id_set);
-  if (vals_.end () == fng)
+  auto fngr = vals_.find (id_set);
+  if (vals_.end () == fngr)
   {
     auto res { vals_.insert (storages_type::value_type (id_set, storage_type ())) };
-    fng = res.first;
+    fngr = res.first;
   }
-  return fng;
+  return fngr;
 }
 
 
@@ -33,14 +33,14 @@ ExpandedTimes::begin (
   const key_storage_type& id_element) -> void
 {
   time_type ticks { get_current_time () };
-  auto      fng { find_time (id_set) };
-  auto&     elements { fng->second };
-  auto      find_element { elements.find (id_element) };
+  auto      fngr { find_time (id_set) };
+  auto&     elements { fngr->second };
+  auto      efngr { elements.find (id_element) };
 
-  if (elements.end () == find_element)
+  if (elements.end () == efngr)
   {
     auto res { elements.insert (storage_type::value_type (id_element, ExpandedTime ())) };
-    find_element = res.first;
+    efngr = res.first;
   }
 
   ops_.emplace_back (id_set, id_element);
@@ -64,28 +64,32 @@ ExpandedTimes::end () -> bool
   ops_.pop_back ();
   times_.pop_back ();
 
-  auto fng { find_time (name.first) };
-  if (vals_.end () == fng)
+  auto fngr { find_time (name.first) };
+  if (vals_.end () == fngr)
   {
     ::libs::utility::checks::mark ("failed");
     return false;
   }
 
-  auto& elements { fng->second };
-  auto  find_element { elements.find (name.second) };
-  if (elements.end () == find_element)
+  auto& elements { fngr->second };
+  auto  efngr { elements.find (name.second) };
+  if (elements.end () == efngr)
   {
     ::libs::utility::checks::mark ("failed");
     return false;
   }
 
   const duration_type diff { ticks - time };
+  auto&               element { efngr->second };
 
-  find_element->second.max_ = std::max< duration_type > (diff, find_element->second.max_);
-  find_element->second.min_ = ::libs::utility::statistic::count_time_type (0) == find_element->second.min_ ? diff : std::min< duration_type > (diff, find_element->second.min_);
-  find_element->second.sum_ += diff;
+  element.max_ = std::max< duration_type > (diff, element.max_);
+  element.min_ = ::libs::utility::statistic::count_time_type (0) == element.min_ ? diff : std::min< duration_type > (diff, element.min_);
+  element.sum_ += diff;
 
-  ++find_element->second.count_;
+  element.samples_[element.sample_count_] = diff;
+  element.sample_count_                   = (element.sample_count_ + 1) % consts::samples_count;
+
+  ++element.count_;
   return true;
 }
 

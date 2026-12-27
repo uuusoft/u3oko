@@ -18,12 +18,12 @@ to_string (const PropertyUsings& val) -> const std::string&
     { PropertyUsings::unknown, "unknown" }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
     U3_XLOG_WARN ("unknown PropertyUsings:{}", std::to_underlying (val));
-    finger = vals.find (PropertyUsings::unknown);
+    fngr = vals.find (PropertyUsings::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::events

@@ -31,8 +31,8 @@ class TypeObjectId
   auto serialize (Archive& arh, const std::uint32_t /* file_version */) -> void;
 };
 
-auto         tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const TypeObjectId&) -> void;
-TypeObjectId tag_invoke (::boost::json::value_to_tag< TypeObjectId >, const ::boost::json::value&);
+auto tag_invoke (::boost::json::value_from_tag, ::boost::json::value&, const TypeObjectId&) -> void;
+auto tag_invoke (::boost::json::value_to_tag< TypeObjectId >, const ::boost::json::value&) -> TypeObjectId;
 }   // namespace libs::events_user
 
 U3_BOOST_CLASS_EXPORT_KEY (::libs::events_user::TypeObjectId);

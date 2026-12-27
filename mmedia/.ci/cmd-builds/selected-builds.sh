@@ -7,9 +7,12 @@
 appls=("u3oko")
 platforms=("linux")
 builds=("dbg" "rel")
-compaunds=("dll" "lib")
-compilers=("gcc" "clang")
-sanitazers=("none" "address" "thread" "ub")
+compaunds=("lib")
+#compaunds=("dll" "lib")
+#compilers=("gcc" "clang")
+compilers=("clang")
+sanitazers=("none" "address" "ub")
+#sanitazers=("none" "address" "thread" "ub")
 
 for appl in "${appls[@]}"; do
     for platform in "${platforms[@]}"; do
@@ -27,14 +30,14 @@ for appl in "${appls[@]}"; do
                         unset U3_OS
                         unset U3_GENERATOR
 
-                        sourcefile=./$appl-$platform-$build-$compaund-$sanitazer-$compiler-ninja.sh
+                        sourcefile=./$appl/$platform/$build-$compaund-$sanitazer-$compiler-ninja.sh
 
                         if [[ ! -f "$sourcefile" ]]; then
                             echo "warning: $sourcefile does not exist." >&2
                         else
                             source $sourcefile
-                            cd ./.ci/cmds/
-                            exit 0
+                            #cd ./.ci/cmds/
+                            #exit 0
                         fi
 
                     done

@@ -16,4 +16,5 @@ using FilterInfo              = ::libs::icore::impl::base::obj::FilterInfo;
 using ConnectInfo             = ::libs::icore::impl::base::obj::ConnectInfo;
 using NodeId                  = ::libs::core::graph::NodeId;
 using IMCaller                = ::libs::optim::mcalls::IMCaller;
+using UnifiedStringHash       = ::libs::utility::utils::UnifiedStringHash;
 }   // namespace dnodes::gens::vgen_diff::lib::syn

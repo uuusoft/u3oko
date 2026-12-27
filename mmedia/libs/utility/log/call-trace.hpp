@@ -13,49 +13,16 @@ class CallTrace final
   U3_ADD_DELETE_MOVE_COPY (CallTrace)
 
   explicit CallTrace (
-    const std::string_view      info      = "",
-    const std::thread::id&      thread_id = std::this_thread::get_id (),
-    const std::source_location& place     = std::source_location::current ()) :
+    const std::string_view      = "",
+    const std::thread::id&      = std::this_thread::get_id (),
+    const std::source_location& = std::source_location::current ());
 
-    place_ (std::move (place)),
-    thread_id_ (thread_id),
-    info_ (info)
-  {
-    U3_XLOG_MARK ("--->{}:{}", clear_func_name (place_.function_name ()), info_);
-    ++call_deep_;
-  }
-
-  ~CallTrace ()
-  {
-    --call_deep_;
-    U3_XLOG_MARK ("<---{}:{}", clear_func_name (place_.function_name ()), info_);
-  }
+  ~CallTrace ();
 
   private:
-  inline static std::array< std::string, 16 > deep2off = {
-    "",
-    "\t",
-    "\t\t",
-    "\t\t\t",
-    "\t\t\t\t",
-    "\t\t\t\t\t",
-    "\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t\t\t\t\t\t",
-    "\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
-    "|\t\t\t\t\t\t\t\t\t\t\t\t\t\t"
-  };
+  static const std::array< std::string, 16 > deep2off;
 
-  auto
-  get_deep (std::uint32_t deep) const -> std::uint32_t
-  {
-    return deep2off.size () > deep && deep > 0 ? deep : deep2off.size () - 1;
-  }
+  auto get_deep (std::uint32_t deep) const -> std::uint32_t;
 
   const std::source_location               place_;              //<
   const std::thread::id                    thread_id_;          //<

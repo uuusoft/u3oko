@@ -72,9 +72,10 @@ update_template_for_application (
 }
 
 
-void
-BaseModule::load_events_props ()
+auto
+BaseModule::load_events_props () -> void
 {
+  U3_CALL_TRACE;
   const std::string                        name ("sign-ready-init-appl.xml");
   ::libs::iproperties::xml::InitLoaderInfo helper_info (paths_);
   ::libs::iproperties::xml::Loader         helper_xml (helper_info);
@@ -82,9 +83,9 @@ BaseModule::load_events_props ()
 
   if (!helper_xml.is_file_exist (name, ::libs::iproperties::appl_paths::Paths::active_appl_module))
   {
-    U3_XLOG_MARK ("file {} not found -> create new application instance", name, active_paths);
+    U3_XLOG_MARK ("file :{} not found -> create new application instance", name, active_paths);
     const auto templates_paths { paths_->get_path (libs::iproperties::appl_paths::Paths::templates_appl_module) };
-    U3_XLOG_MARK ("prepare assets {} to folder {}", templates_paths, active_paths);
+    U3_XLOG_MARK ("prepare assets :{} to folder :{}", templates_paths, active_paths);
 
     ::libs::iproperties::xml::helpers::copy_files (
       helper_xml,
@@ -96,15 +97,22 @@ BaseModule::load_events_props ()
     update_template_for_application (active_paths, name);
   }
 
-  try
+  std::array< ::libs::events::IEvent::ptr, 3 > evnts {
+    appl_event_props_.hardware_info_,
+    appl_event_props_.module_log_,
+    appl_event_props_.storage_module_
+  };
+
+  for (auto& evnt : evnts)
   {
-    ::libs::ilink::appl::helpers::load_event_from_json_file (active_paths, appl_event_props_.hardware_info_);
-    ::libs::ilink::appl::helpers::load_event_from_json_file (active_paths, appl_event_props_.module_log_);
-    ::libs::ilink::appl::helpers::load_event_from_json_file (active_paths, appl_event_props_.storage_module_);
-  }
-  catch (const std::exception& excpt)
-  {
-    U3_XLOG_ERROR ("what:{}", excpt.what ());
+    try
+    {
+      ::libs::ilink::appl::helpers::load_event_from_json_file (active_paths, evnt);
+    }
+    catch (const std::exception& excpt)
+    {
+      U3_XLOG_ERROR ("what:{} load event :{}", excpt.what (), evnt->get_mid ());
+    }
   }
 
   {
@@ -113,58 +121,12 @@ BaseModule::load_events_props ()
   }
 }
 
-std::string
-deviceTypeToString (VkPhysicalDeviceType type)
-{
-  switch (type)
-  {
-  case VK_PHYSICAL_DEVICE_TYPE_OTHER:
-    return "Other";
-  case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU:
-    return "Integrated GPU";
-  case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU:
-    return "Discrete GPU";
-  case VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU:
-    return "Virtual GPU";
-  case VK_PHYSICAL_DEVICE_TYPE_CPU:
-    return "CPU";
-  default:
-    return "Unknown";
-  }
-}
-
-
-std::string
-physicalDevicePropertiesToString (const VkPhysicalDeviceProperties& props)
-{
-  std::ostringstream oss;
-
-  // Decode Vulkan API version
-  uint32_t major = VK_API_VERSION_MAJOR (props.apiVersion);
-  uint32_t minor = VK_API_VERSION_MINOR (props.apiVersion);
-  uint32_t patch = VK_API_VERSION_PATCH (props.apiVersion);
-
-  oss << "Device Name:    " << props.deviceName << "\n"
-      << "Device Type:    " << deviceTypeToString (props.deviceType) << "\n"
-      << "API Version:    " << major << "." << minor << "." << patch << "\n"
-      << "Driver Version: " << props.driverVersion << "\n"
-      << "Vendor ID:      0x" << std::hex << std::uppercase << props.vendorID << "\n"
-      << "Device ID:      0x" << props.deviceID << std::dec << "\n";
-
-  // Optional: Add key limits (e.g., for compute shaders)
-  oss << "Max Compute Shared Memory: "
-      << props.limits.maxComputeSharedMemorySize << " bytes\n"
-      << "Max Compute Workgroup Invocations: "
-      << props.limits.maxComputeWorkGroupInvocations << "\n";
-
-  return oss.str ();
-}
-
 
 auto
 BaseModule::update_events_props () -> void
 {
-  auto*                           orinfo { ::libs::iproperties::helpers::get_shared_prop_os () };
+  auto* orinfo { ::libs::iproperties::helpers::get_shared_prop_os () };
+
   syn::ISharedProperty::lock_type lock { orinfo->get_sync () };
   if (orinfo->get_appl_lockfree ())
   {
@@ -190,49 +152,30 @@ BaseModule::update_events_props () -> void
     hardware_info->set_cpu_count (sys_info_->count_cpu ());
   }
 
-#if 1
   {
-#  if 0
-    /**
-     * Information about the current device.
-     *
-     * @return vk::PhysicalDeviceProperties containing information about the
-     *device
-     **/
-    vk::PhysicalDeviceProperties getDeviceProperties() const;
+#if (U3_ENABLED_VULKAN_SUPPORT)
+    auto servgpgpu { ::libs::iproperties::helpers::cast_prop_demons ()->get_gpgpu_lockfree ()->impl () };
+    servgpgpu->use ([&hardware_info] (::libs::gpgpu::IGPGPUService::raw_ptr serimpl) -> void {
+      auto gpgpu { serimpl->impl ().lock () };
+      if (false == (bool) gpgpu)
+      {
+        U3_XLOG_ERROR ("try use free gpgpu impl");
+        return;
+      }
 
-    /**
-     * List the devices available in the current vulkan instance.
-     *
-     * @return vector of physical devices containing their respective properties
-     **/
-    std::vector<vk::PhysicalDevice> listDevices() const;
-
-    /**
-     * The current Vulkan instance.
-     *
-     * @return a shared pointer to the current Vulkan instance held by this
-     *object
-     **/
-    std::shared_ptr<vk::Instance> getVkInstance() const;
-#  endif
-
-    kp::Manager mngr;
-    auto        props   = mngr.getDeviceProperties ();
-    auto        devices = mngr.listDevices ();
-
-    const auto device_info = physicalDevicePropertiesToString (props);
-
-
-    hardware_info->set_gpu_json (U3_FORMAT ("{}", device_info));
-
-    hardware_info->set_cpu_json ("{wtf-cpu-info:'test2'}");
-  }
+      // auto       props       = gpgpuimpl->getDeviceProperties ();
+      auto       props       = gpgpu->getDeviceProperties ();
+      auto       devices     = gpgpu->listDevices ();
+      const auto device_info = ::libs::gpgpu::impls::vulkan::helpers::physicalDevicePropertiesToString (props);
+      hardware_info->set_gpu_json (U3_FORMAT ("{}", device_info));
+      hardware_info->set_cpu_json ("{wtf-cpu-info:'test2'}");
+    });
 #endif
+  }
 
   {
     mthreads_ = std::make_shared< ::libs::optim::mcalls::CallerImpl > ();
-    mthreads_->set_count_threads (::libs::optim::mcalls::get_count_work_threads_by_count_cpu (hardware_info->get_cpu_count ()));
+    mthreads_->set_count_threads (::libs::optim::mcalls::cpu_count2thread_count (hardware_info->get_cpu_count ()));
     orinfo->set_mcalls_lockfree (mthreads_);
   }
 }

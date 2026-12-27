@@ -284,10 +284,10 @@ HttpModule::process_request_event (
 
       syn::IEvent::ptr send_event;
       //  Если сообщение можно обработать внутри htpp сервера делаем это без пересылки в другие модули.
-      auto ffinger = int_catch_funcs_.find (recv_event->get_mid ());
-      if (int_catch_funcs_.end () != ffinger)
+      auto ffngr = int_catch_funcs_.find (recv_event->get_mid ());
+      if (int_catch_funcs_.end () != ffngr)
       {
-        send_event = ffinger->second (recv_event, true, current_seq_);
+        send_event = ffngr->second (recv_event, true, current_seq_);
       }
       if (!send_event)
       {

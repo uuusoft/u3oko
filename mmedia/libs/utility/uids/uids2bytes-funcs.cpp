@@ -116,15 +116,15 @@ get_count_bytes_format (const libs::utility::uids::minor::id_val& format) -> std
     //{ minor::id_val::heic, "heic" },
   };
 
-  auto finger = vals.find (format);
-  if (vals.end () == finger)
+  auto fngr = vals.find (format);
+  if (vals.end () == fngr)
   {
     constexpr std::uint32_t def_val = 8U;
     U3_XLOG_WARN ("unknown format :{} set default :{}", to_string (format), def_val);
     // по умолчанию определяем максимальное количество байт на пиксель (т.е. std::int16_t RGBA = 4x2=8 байт)
     return def_val;
   }
-  return finger->second;
+  return fngr->second;
 }
 
 
@@ -240,13 +240,13 @@ get_readable_name (const libs::utility::uids::minor::id_val& format) -> const st
     { minor::id_val::test, "test coder" }
   };
 
-  auto finger = known_ids2names.find (format);
-  if (finger == known_ids2names.end ())
+  auto fngr = known_ids2names.find (format);
+  if (fngr == known_ids2names.end ())
   {
     U3_XLOG_WARN ("unknown minor::id_val:{}", std::to_underlying (format));
-    finger = known_ids2names.find (minor::id_val::unknown);
+    fngr = known_ids2names.find (minor::id_val::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

@@ -22,13 +22,13 @@ str2sort (const std::string& val) -> Sortings
     { "unknown", Sortings::unknown }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     ::libs::utility::checks::mark (U3_FORMAT ("failed find sorting type by name {}", val));
-    finger = vals.find ("default");
+    fngr = vals.find ("default");
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

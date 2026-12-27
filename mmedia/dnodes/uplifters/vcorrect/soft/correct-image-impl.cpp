@@ -98,7 +98,7 @@ CorrectImageImpl::process_int (
   U3_CALL_TRACE_DBG;
   if (!l16s || l16s->get_flag (::services::dbufs::BufFlags::empty))
   {
-    U3_LOG_DATA_WRN ("empty light buf -> skip correction");
+    U3_LOG_DATA_WRN ("empty light buf => skip correction");
     return false;
   }
   // correct contrast
@@ -149,6 +149,8 @@ CorrectImageImpl::bright_correct (syn::IVideoBuf& y16s) -> void
   {
     return;
   }
+
+  // std::this_thread::sleep_for (std::chrono::milliseconds (5 * 1000));   // debug
 
   if (props_->adaptive_)
   {

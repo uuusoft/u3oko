@@ -16,6 +16,7 @@
 #include "mmedia/libs/events_log/-libs-events-log-includes.hpp"
 #include "mmedia/libs/optims/optim/io/-libs-optims-optim-io-includes.hpp"
 #include "mmedia/libs/optims/optim/mcalls/-libs-optims-optim-mcalls-includes.hpp"
+#include "mmedia/libs/gpgpu/-libs-gpgpu-includes.hpp"
 #include "mmedia/libs/iproperties/-libs-iproperties-includes.hpp"
 #include "-dbufs-includes.hpp"
 

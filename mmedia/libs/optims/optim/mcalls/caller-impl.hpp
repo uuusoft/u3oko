@@ -50,5 +50,5 @@ class CallerImpl final : public IMCaller
 
 // U3-REFACT
 /// Функция эвристика, возвращает количество рабочих потоков на основе количества ядер процессора
-auto get_count_work_threads_by_count_cpu (unsigned long) -> unsigned long;
+auto cpu_count2thread_count (unsigned long) -> unsigned long;
 }   // namespace libs::optim::mcalls

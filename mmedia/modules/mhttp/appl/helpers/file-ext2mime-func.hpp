@@ -42,11 +42,11 @@ file_ext2mime (const std::string& ext)
     { "", "application/text" }
   };
 
-  auto finger { vals.find (ext) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (ext) };
+  if (vals.end () == fngr)
   {
-    finger = vals.find ("");
+    fngr = vals.find ("");
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace modules::mhttp::appl::helpers

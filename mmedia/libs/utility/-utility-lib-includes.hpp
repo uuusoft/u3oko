@@ -33,7 +33,8 @@
 #include "sys/cpu/text-ext-dsp.hpp"
 #include "sys/cpu/cpu-info.hpp"
 
-#include "statistic/expanded-times-types.hpp"
+#include "statistic/-expanded-times-syn.hpp"
+#include "statistic/-expanded-times-const-vals.hpp"
 #include "statistic/expanded-time.hpp"
 #include "statistic/expanded-times.hpp"
 // EAI-REFACT

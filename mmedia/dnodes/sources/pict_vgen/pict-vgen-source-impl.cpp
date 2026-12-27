@@ -16,12 +16,12 @@ image2frame (const std::string& val) -> Image2Frames
     { "scroll", Image2Frames::scroll }
   };
 
-  const auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  const auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
     return Image2Frames::one;
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

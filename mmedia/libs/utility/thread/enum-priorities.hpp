@@ -22,4 +22,5 @@ enum class Priorities : std::uint32_t
 
 auto to_string (const Priorities&) -> const std::string&;
 auto set_thread_priority (const std::thread::id&, const Priorities&) -> void;
+auto get_thread_uid (const std::thread::id& = std::this_thread::get_id ()) -> std::size_t;
 }   // namespace libs::utility::thread

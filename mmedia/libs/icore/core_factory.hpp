@@ -12,7 +12,7 @@ namespace libs::icore
 inline ::libs::core::ICore::ptr
 create ()
 {
-#if 1
+#if (U3_COMMERCIAL_PART == 1)
   return ::libs::core::ICore::ptr (new ::libs::icore::impl::base::Core);
 #else
   return ::libs::core::ICore::ptr (new ::libs::icore::impl::test::Core);

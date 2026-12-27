@@ -17,13 +17,13 @@ val2str (const EventsVals& val) -> const std::string&
     { EventsVals::unknown, "unknown" },
   };
 
-  auto finger = vals.find (val);
-  if (finger == vals.end ())
+  auto fngr = vals.find (val);
+  if (fngr == vals.end ())
   {
     U3_XLOG_WARN ("EventsVals to string:{}", std::to_underlying (val));
-    finger = vals.find (EventsVals::unknown);
+    fngr = vals.find (EventsVals::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 auto

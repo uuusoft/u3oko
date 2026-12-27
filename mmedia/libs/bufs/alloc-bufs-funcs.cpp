@@ -21,11 +21,15 @@ alloc_buf_at_indx (
   }
 
   syn::IVideoBuf::raw_ptr res { bufs ? (*bufs)[indx] : nullptr };
-  ::libs::utility::checks::throw_if (nullptr == bufs || nullptr == res, U3_FORMAT ("bufs:{} indx:{}", U3_CAST_PTR2INT_FORCE (bufs), indx));
+  ::libs::utility::checks::throw_if (
+    nullptr == bufs || nullptr == res,
+    U3_FORMAT ("bufs:{} indx:{}", U3_CAST_PTR2INT_FORCE (bufs), indx));
+
   if (services::dbufs::video::helpers::buf_dimension_equal (*res, *src))
   {
     return;
   }
+
   // только размеры копируем
   res->clone (src, 0.0F);
 }

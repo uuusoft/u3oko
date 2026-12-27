@@ -5,13 +5,28 @@
 \date       01.01.2017
 */
 
+// forward
+namespace libs::utility
+{
+namespace thread
+{
+auto get_thread_uid (const std::thread::id&) -> std::size_t;
+}
+namespace log
+{
+auto get_time_log (const ::boost::posix_time::ptime& = ::boost::posix_time::microsec_clock::universal_time ()) -> std::string;
+}   // namespace log
+}   // namespace libs::utility
+
+
 #ifndef U3_XLOG_IMPL
 #  ifdef U3_OS_ANDROID
 #    define U3_XLOG_IMPL(u3def_mark, u3def_param, ...) ::android::log::android_log_write_helper (ANDROID_LOG_INFO, U3_FILE_LOG_TAG, std::format (u3def_param __VA_OPT__ (, ) __VA_ARGS__).c_str ());
 #  else
-#    define U3_XLOG_IMPL(u3def_mark, u3def_param, ...) std::cout << u3def_mark << "." << U3_FILE_LOG_TAG << "|" << std::hash< std::thread::id > {}(std::this_thread::get_id ()) << "\t|" << std::format (u3def_param __VA_OPT__ (, ) __VA_ARGS__) << std::endl;
+#    define U3_XLOG_IMPL(u3def_mark, u3def_param, ...) std::cout << u3def_mark << "." << U3_FILE_LOG_TAG << "|" << ::libs::utility::log::get_time_log () << "\t|" << ::libs::utility::thread::get_thread_uid () << "\t|" << std::format (u3def_param __VA_OPT__ (, ) __VA_ARGS__) << std::endl;
 #  endif
 #endif
+
 
 #ifdef U3_CNTRL_DISABLED_CONSOLE_LOG
 #  ifndef U3_XLOG_DEV

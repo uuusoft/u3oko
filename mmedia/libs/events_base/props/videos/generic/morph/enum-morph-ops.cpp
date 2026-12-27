@@ -19,13 +19,13 @@ str2type_morph_op (const std::string& val) -> MorphOps
     { "unknown", MorphOps::unknown }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     ::libs::utility::checks::mark ("failed find morph type");
-    finger = vals.find ("skip");
+    fngr = vals.find ("skip");
   }
-  return finger->second;
+  return fngr->second;
 }
 
 
@@ -40,13 +40,13 @@ to_string (const MorphOps& val) -> const std::string&
     { MorphOps::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     ::libs::utility::checks::mark ("failed find name morph type");
-    finger = vals.find (MorphOps::empty);
+    fngr = vals.find (MorphOps::empty);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

@@ -38,15 +38,15 @@ if (U3_ENABLED_VULKAN_SUPPORT)
     #set(Vulkan_GLSLC_EXECUTABLE "${ANDROID_NDK}/shader-tools/linux-x86_64/glslc")
     #set(Vulkan_GLSLANG_VALIDATOR_EXECUTABLE "${ANDROID_NDK}/shader-tools/linux-x86_64/glslangValidator")
     #target_link_libraries(your_native_lib PRIVATE vulkan)
-    #set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} -lvulkan)
     #find_package(Vulkan REQUIRED)
-    #set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} Vulkan::Vulkan)
   endif ()
 
   find_package(Vulkan REQUIRED)
   set(U3_SHARED_LINK_OPTIONS_CPP ${U3_SHARED_LINK_OPTIONS_CPP} Vulkan::Vulkan)
 
-  #target_link_libraries(${PROJECT_NAME} PRIVATE Vulkan::Vulkan)
+  #include("./.ci/cmake/3rdlibs/vulkan-spirv/u3-vulkan-spirv-lib.cmake")
+  include("./.ci/cmake/3rdlibs/vulkan-glslang/u3-vulkan-glslang-lib.cmake")
+  include("./.ci/cmake/3rdlibs/vulkan-shaderc/u3-vulkan-shaderc-lib.cmake")
   include("./.ci/cmake/3rdlibs/vulkan-kompute/u3-vulkan-kompute-lib.cmake")
 endif ()
 

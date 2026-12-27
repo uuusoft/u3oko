@@ -27,11 +27,11 @@ PathInfo::serialize (Archive& arh, const std::uint32_t /* file_version */)
 }
 #endif
 
-void
+auto
 tag_invoke (
   ::boost::json::value_from_tag,
-  ::boost::json::value& jvs,
-  const PathInfo&       src)
+  ::boost::json::value&,
+  const PathInfo&) -> void
 {
   ::libs::utility::checks::assert_soft (0, "???");
 }
@@ -40,7 +40,7 @@ tag_invoke (
 auto
 tag_invoke (
   ::boost::json::value_to_tag< PathInfo >,
-  const ::boost::json::value& jvs) -> PathInfo
+  const ::boost::json::value&) -> PathInfo
 {
   ::libs::utility::checks::assert_soft (0, "???");
   return {};

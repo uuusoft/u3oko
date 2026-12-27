@@ -102,24 +102,24 @@ Filter::default_send_func (
 {
   ::libs::utility::checks::throw_if (nullptr == minfo);
 
-  auto*                   linkprops { ::libs::iproperties::helpers::get_prop_links () };
-  auto                    helper { linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
-  auto&                   bufs { (**info.ibuf_) };
-  const auto&             indx_buf { minfo->indx_buf_ };
-  syn::IVideoBuf::raw_ptr send_buf { bufs[indx_buf] };
+  auto*       linkprops { ::libs::iproperties::helpers::get_prop_links () };
+  auto        helper { linkprops->get_links_lockfree ()[syn::mids::mdata2appl].lock () };
+  auto&       bufs { (**info.ibuf_) };
+  const auto& indx_buf { minfo->indx_buf_ };
+  auto        send_buf { bufs[indx_buf] };
 
   if (!send_buf || (*send_buf)[::services::dbufs::MemVars::size_data] <= 0)
   {
     return;
   }
 
-  auto impl { senders_.find (id) };
-  if (impl == senders_.end ())
+  auto fngr { senders_.find (id) };
+  if (fngr == senders_.end ())
   {
     U3_LOG_DATA_ERROR ("unknown senders, skip send to:{}", id);
     return;
   }
 
-  impl->second->send (finfo_, info, minfo, send_buf);
+  fngr->second->send (finfo_, info, minfo, send_buf);
 }
 }   // namespace dnodes::terminals::video_sender

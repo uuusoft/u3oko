@@ -5,7 +5,10 @@
 
 set(U3_3RDLIB_OSRC_URL_FMT https://github.com/fmtlib/fmt.git)
 set(U3_3RDLIB_NAME_FMT fmt)
-set(U3_3RDLIB_VER_FMT 11.1.0) # fmt version depends from kompute 11.0.0
+# fmt version depends from kompute 11.0.0
+set(U3_3RDLIB_VER_FMT 12.2.1)
+#set(U3_3RDLIB_VER_FMT 11.1.0)
+#set(U3_3RDLIB_VER_FMT 10.1.0)
 set(U3_3RDLIB_VER_FMT_CID 0)
 
 set(U3_3RDLIB_NAME_FMT_BIN lib-fmt-bin-${U3_3RDLIB_VER_FMT}-${U3_GENV_RAW_3RDLIB_POSTFIX}.zip)

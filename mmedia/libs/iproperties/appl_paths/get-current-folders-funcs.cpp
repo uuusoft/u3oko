@@ -13,7 +13,8 @@ namespace libs::iproperties::appl_paths
 auto
 get_current_folder () -> std::string
 {
-  auto*                           orinfo { iproperties::helpers::get_shared_prop_os () };
+  auto* orinfo { iproperties::helpers::get_shared_prop_os () };
+
   syn::ISharedProperty::lock_type lock { orinfo->get_sync () };
   const std::string               ret { orinfo->get_appl_path_lockfree () };
   ::libs::utility::checks::throw_if (ret.empty ());

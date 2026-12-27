@@ -11,7 +11,7 @@ namespace services::dbufs::video::consts::offs
 auto
 str2eoffbuf (const std::string& key) -> const off_buf_type
 {
-  static const boost::unordered_flat_map< std::string, const off_buf_type, ::libs::utility::utils::UnifiedStringHash, std::equal_to<> > vals {
+  static const boost::unordered_flat_map< std::string, const off_buf_type, syn::UnifiedStringHash, std::equal_to<> > vals {
     { "", invalid },
     { "-", invalid },
     { "?", invalid },
@@ -20,11 +20,11 @@ str2eoffbuf (const std::string& key) -> const off_buf_type
     { std::string (invalid), invalid }
   };
 
-  auto finger = vals.find (key);
-  if (vals.end () == finger)
+  auto fngr = vals.find (key);
+  if (vals.end () == fngr)
   {
-    finger = vals.find (std::string (invalid));
+    fngr = vals.find (std::string (invalid));
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace services::dbufs::video::consts::offs

@@ -49,5 +49,23 @@ CGraduent1Alg::sync_impl_int (const ::libs::optim::io::TInit& iinfo) -> void
     sel_.set (::libs::optim::s16bit::gen::graduent1::alu);
     break;
   }
+
+  U3_XLOG_DEV ("select gpu:{}", U3_CAST_UINT32_FORCE (iinfo.gpu_));
+  switch (iinfo.gpu_)
+  {
+#if (U3_ENABLED_VULKAN_SUPPORT)
+  case syn::GpuExts::vulkan:
+    U3_XLOG_DEV ("select gpu support: vulkan");
+    sel_.set (::libs::optim::s16bit::gen::graduent1::vulkan);
+    break;
+#endif
+  case syn::GpuExts::opencl:
+  case syn::GpuExts::usual:
+  case syn::GpuExts::min:
+  case syn::GpuExts::max:
+  case syn::GpuExts::unknown:
+  default:
+    break;
+  }
 }
 }   // namespace services::doptim::impl::algs

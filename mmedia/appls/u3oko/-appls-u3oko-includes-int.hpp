@@ -19,6 +19,7 @@
 #include "mmedia/libs/events_log/-libs-events-log-includes.hpp"
 #include "mmedia/libs/iproperties/-libs-iproperties-includes.hpp"
 #include "mmedia/libs/icore/-libs-icore-includes.hpp"
+#include "mmedia/libs/gpgpu/-libs-gpgpu-includes.hpp"
 #include "mmedia/libs/optims/-libs-optims-includes.hpp"
 #include "mmedia/modules/mlog/-module-log-includes.hpp"
 

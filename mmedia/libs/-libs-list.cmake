@@ -29,6 +29,8 @@ include("${U3_PATH_ROOT}/libs/icore/-libs-cores-icore.cmake")
 include("${U3_PATH_ROOT}/libs/properties/-libs-properties-properties.cmake")
 include("${U3_PATH_ROOT}/libs/iproperties/-libs-properties-iproperties.cmake")
 
+include("${U3_PATH_ROOT}/libs/gpgpu/-libs-gpgpu.cmake")
+
 include("${U3_PATH_ROOT}/libs/optims/optim/-libs-optims-optim.cmake")
 include("${U3_PATH_ROOT}/libs/optims/optim_convert/-libs-optims-convert-optim-gen-convert.cmake")
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_s16bit_generic/-libs-optims-s16bit-optim-s16bit-generic.cmake")
@@ -38,7 +40,7 @@ include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_block/-libs-optims-s16bit-opti
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_conv/-libs-optims-s16bit-optim-conv.cmake")
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_filter/libs-optims-s16bit-optim-filter.cmake")
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_freq/-libs-optims-s16bit-optim-freq.cmake")
-include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_gen/libs-optims-s16bit-optim-gen.cmake")
+include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_gen/-libs-optims-s16bit-optim-gen.cmake")
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_statistics/-libs-optims-s16bit-optim-statistics.cmake")
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_motion/-libs-optims-s16bit-optim-motion.cmake")
 include("${U3_PATH_ROOT}/libs/optims/s16bit/optim_ops/-libs-optims-s16bit-optim-ops.cmake")
@@ -62,6 +64,7 @@ set(U3_LINK_BASE_LIBS
     core-lib
     link-lib
     utility-lib
+    gpgpu-lib
 )
 
 set(U3_LINK_IBASE_LIBS

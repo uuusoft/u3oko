@@ -29,12 +29,12 @@ to_string (const ModuleLinks& val) -> const std::string&
     { ModuleLinks::unknown, "unknown" }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
-    finger = vals.find (ModuleLinks::unknown);
+    fngr = vals.find (ModuleLinks::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

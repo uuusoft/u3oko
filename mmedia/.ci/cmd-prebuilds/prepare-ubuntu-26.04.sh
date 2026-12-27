@@ -12,6 +12,7 @@ sudo dpkg --add-architecture arm64
 # Vulkan SDK
 sudo apt update
 sudo apt install -y libxcb-xinput0 libxcb-xinerama0 libxcb-cursor-dev xz-utils
+sudo apt update && sudo apt install glslang-tools
 
 # Configure APT sources to fetch arm64 packages from https://ubuntu.com (if your host is x86_64). 
 # Add [arch=amd64] to your existing entries in /etc/apt/sources.list (or /etc/apt/sources.list.d/ubuntu.sources on Ubuntu 24.04+), 
@@ -30,6 +31,7 @@ sudo apt update
 sudo apt install rocm-opencl-runtime
 sudo usermod -aG render,video $USER
 sudo apt install pocl-opencl-icd
+
 
 echo "install clang 23.0"
 sudo apt install build-essential

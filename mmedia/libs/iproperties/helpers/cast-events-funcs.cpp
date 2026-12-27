@@ -1,5 +1,5 @@
 /**
-\file       cast_events_funcs.cpp
+\file       cast-events-funcs.cpp
 \author     Erashov Anton erashov2026@proton.me
 \date       04.08.2018
 */
@@ -11,7 +11,7 @@ namespace libs::iproperties::helpers
 auto
 get_events_impl () -> ::libs::events::io::IEvents::raw_ptr
 {
-  auto* events = ::libs::iproperties::helpers::cast_prop_demons ()->get_events_lockfree ();
+  auto* events = helpers::cast_prop_demons ()->get_events_lockfree ();
   ::libs::utility::checks::throw_if (false == (bool) events, "empty events");
   auto* impl = events->impl ();
   ::libs::utility::checks::throw_if (nullptr == impl, "empty events impl");
@@ -20,7 +20,7 @@ get_events_impl () -> ::libs::events::io::IEvents::raw_ptr
 
 
 auto
-get_pure_event_int (const ::libs::events::IEvent::hid_type& eid) -> ::libs::events::IEvent::ptr
+get_pure_event_int (const syn::IEvent::hid_type& eid) -> syn::IEvent::ptr
 {
   auto* impl = get_events_impl ();
   auto  res  = impl->get (eid);
@@ -30,7 +30,9 @@ get_pure_event_int (const ::libs::events::IEvent::hid_type& eid) -> ::libs::even
 
 
 auto
-cast_event_int (const ::libs::events::IEvent::ptr& event, const ::libs::events::IEvent::hid_type& eid) -> void*
+cast_event_int (
+  const syn::IEvent::ptr&      event,
+  const syn::IEvent::hid_type& eid) -> void*
 {
   if (!event)
   {
@@ -43,7 +45,9 @@ cast_event_int (const ::libs::events::IEvent::ptr& event, const ::libs::events::
 
 
 auto
-cast_event_int (const ::libs::events::IEvent::cptr& event, const ::libs::events::IEvent::hid_type& eid) -> const void*
+cast_event_int (
+  const syn::IEvent::cptr&     event,
+  const syn::IEvent::hid_type& eid) -> const void*
 {
   if (!event)
   {
@@ -56,7 +60,9 @@ cast_event_int (const ::libs::events::IEvent::cptr& event, const ::libs::events:
 
 
 auto
-cast_event_int (::libs::events::IEvent::raw_ptr event, const ::libs::events::IEvent::hid_type& eid) -> void*
+cast_event_int (
+  syn::IEvent::raw_ptr         event,
+  const syn::IEvent::hid_type& eid) -> void*
 {
   if (!event)
   {
@@ -69,7 +75,9 @@ cast_event_int (::libs::events::IEvent::raw_ptr event, const ::libs::events::IEv
 
 
 auto
-cast_event_int (::libs::events::IEvent::craw_ptr event, const ::libs::events::IEvent::hid_type& eid) -> const void*
+cast_event_int (
+  syn::IEvent::craw_ptr        event,
+  const syn::IEvent::hid_type& eid) -> const void*
 {
   if (!event)
   {
@@ -83,7 +91,7 @@ cast_event_int (::libs::events::IEvent::craw_ptr event, const ::libs::events::IE
 
 #if (U3_ENABLED_BOOST_SERIALIZTION)
 auto
-event2xml (::libs::events::IEvent::ptr& src, std::string& xml) -> bool
+event2xml (syn::IEvent::ptr& src, std::string& xml) -> bool
 {
   auto* impl = get_events_impl ();
   return impl->event2xml (src, xml);
@@ -91,7 +99,7 @@ event2xml (::libs::events::IEvent::ptr& src, std::string& xml) -> bool
 
 
 auto
-event2xml (::libs::events::IEvent::ptr& src) -> std::string
+event2xml (syn::IEvent::ptr& src) -> std::string
 {
   if (!src)
   {
@@ -109,7 +117,7 @@ event2xml (::libs::events::IEvent::ptr& src) -> std::string
 
 
 auto
-xml2event (const std::string& xml, ::libs::events::IEvent::ptr& dst) -> bool
+xml2event (const std::string& xml, syn::IEvent::ptr& dst) -> bool
 {
   auto* impl = get_events_impl ();
   return impl->xml2event (xml, dst);
@@ -117,7 +125,7 @@ xml2event (const std::string& xml, ::libs::events::IEvent::ptr& dst) -> bool
 
 
 auto
-xml2event (const char* xml, ::libs::events::IEvent::ptr& dst) -> bool
+xml2event (const char* xml, syn::IEvent::ptr& dst) -> bool
 {
   auto* impl = get_events_impl ();
   return impl->xml2event (std::string (xml), dst);
@@ -125,7 +133,7 @@ xml2event (const char* xml, ::libs::events::IEvent::ptr& dst) -> bool
 
 
 auto
-event2bin (::libs::events::IEvent::ptr& src, std::ostream& bin) -> void
+event2bin (syn::IEvent::ptr& src, std::ostream& bin) -> void
 {
   auto* impl { get_events_impl () };
   ::libs::utility::checks::throw_if (
@@ -135,7 +143,7 @@ event2bin (::libs::events::IEvent::ptr& src, std::ostream& bin) -> void
 
 
 auto
-bin2event (std::istream& bin, ::libs::events::IEvent::ptr& dst) -> bool
+bin2event (std::istream& bin, syn::IEvent::ptr& dst) -> bool
 {
   auto* impl = get_events_impl ();
   return impl->bin2event (bin, dst);
@@ -144,8 +152,8 @@ bin2event (std::istream& bin, ::libs::events::IEvent::ptr& dst) -> bool
 
 auto
 clone_event (
-  const ::libs::events::IEvent::craw_ptr event,
-  const ::libs::events::Deeps&           type) -> ::libs::events::IEvent::ptr
+  const syn::IEvent::craw_ptr  event,
+  const ::libs::events::Deeps& type) -> syn::IEvent::ptr
 {
   ::libs::utility::checks::throw_if (false == (bool) event);
   auto* impl { get_events_impl () };

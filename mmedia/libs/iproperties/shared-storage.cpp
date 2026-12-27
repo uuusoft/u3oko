@@ -53,7 +53,9 @@ SharedStorage::set_prop (
       // перезапись допустима только для пустого значения.
       if (checkit->second)
       {
-        ::libs::utility::checks::test (!checkit->second, U3_FORMAT ("skip, try change not empty property {}", key));
+        ::libs::utility::checks::test (
+          false == (bool) checkit->second,
+          U3_FORMAT ("try change not empty property {} => skip", key));
         return;
       }
     }

@@ -31,7 +31,6 @@ u3_project_add(
 ExternalProject_Get_Property(${U3_3RDLIB_NAME_FMT_UTIL} install_dir)
 
 set(U3_INCLUDE_DIR_EXTLIB_FMT ${install_dir}/src/fmt-util/include)
-#message(FATAL_ERROR "U3_INCLUDE_DIR_EXTLIB_FMT=${U3_INCLUDE_DIR_EXTLIB_FMT}")
 
 if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
 
@@ -59,19 +58,3 @@ else ()
   set(U3_INSTALL_DIR_EXTLIB_FMT ${install_dir}/src/fmt-util/${U3_3RDLIB_FMT_FILE_NAME})
   set(U3_INSTALL_DIR_EXTLIB_FMTC ${install_dir}/src/fmt-util/${U3_3RDLIB_FMTC_FILE_NAME})
 endif ()
-
-#u3_make_fake_file(FILE_NAME ${U3_INSTALL_DIR_EXTLIB_FMT} CONTENT "fmt")
-#add_library(fmt-lib STATIC IMPORTED)
-#set_target_properties(fmt-lib PROPERTIES IMPORTED_LOCATION ${U3_INSTALL_DIR_EXTLIB_FMT})
-
-#u3_make_fake_file(FILE_NAME ${U3_INSTALL_DIR_EXTLIB_FMTC} CONTENT "fmtc")
-#add_library(fmtc-lib STATIC IMPORTED)
-#set_target_properties(fmtc-lib PROPERTIES IMPORTED_LOCATION ${U3_INSTALL_DIR_EXTLIB_FMTC})
-
-#add_library(fmt-lib INTERFACE)
-#add_dependencies(fmt-lib fmtc-lib ${U3_3RDLIB_NAME_FMT_UTIL})
-
-#set(U3_DEPENDENCY_TARGETS_LIST ${U3_DEPENDENCY_TARGETS_LIST} ${U3_3RDLIB_NAME_FMT_UTIL})
-
-#include_directories(${U3_INCLUDE_DIR_EXTLIB_FMT})
-#ink_libraries(fmt-lib fmtc-lib)

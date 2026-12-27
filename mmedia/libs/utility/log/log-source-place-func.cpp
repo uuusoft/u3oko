@@ -9,19 +9,33 @@
 namespace libs::utility::log
 {
 auto
-clear_func_name (const std::string_view func_name) -> std::string_view
+get_time_log (const ::boost::posix_time::ptime& time) -> std::string
 {
-  const auto beg { func_name.find ("(") };
-  if (std::string::npos != beg && beg)
+  return boost::posix_time::to_simple_string (time);
+}
+
+
+auto
+clear_func_name (std::string_view func_name) -> std::string_view
+{
+  const auto end { func_name.find ("(") };
+  if (std::string::npos != end)
   {
-    return func_name.substr (0, beg);
+    func_name = func_name.substr (0, end);
+  }
+  // skip namespaces but not type
+  const auto beg { func_name.rfind ("::") };
+  if (std::string::npos != beg && beg > 2)
+  {
+    const auto begtype { func_name.rfind ("::", beg - 2) };
+    func_name = func_name.substr (std::string::npos != begtype ? begtype : beg, std::string::npos);
   }
   return func_name;
 }
 
 
 auto
-clear_file_name (const std::string_view file_name) -> std::string_view
+clear_file_name (std::string_view file_name) -> std::string_view
 {
   constexpr auto len_mmedia { sizeof ("mmedia") };
   const auto     beg { file_name.find ("mmedia") };

@@ -4,6 +4,8 @@ file        -libs-iproperties-includes.hpp
 \author     Erashov Anton erashov2026@proton.me
 \date       10.12.2016
 */
+#include "mmedia/libs/gpgpu/-libs-gpgpu-includes.hpp"
+
 #include "-libs-iproperties-syn.hpp"
 
 #include "appl_paths/-libs-iproperties-appl-paths-includes.hpp"

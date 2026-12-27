@@ -48,6 +48,9 @@ if (NOT U3_GVXX_SOURCE_TYPE STREQUAL "U3_ADD_PROJECT_RESULT_BIN")
       ${CMAKE_COMMAND} -E chdir "${U3_BIN_TEMP_FOLDER_EXTLIB_VULKAN_HPP}" tar czvf "${install_dir}/../${U3_3RDLIB_NAME_VULKAN_HPP_BIN}" "./"
   )
 
+else ()
+  # EAI-REFACT куда девается директория include при распаковке?
+  set(U3_INCLUDE_DIR_EXTLIB_VULKAN_HPP ${install_dir}/src/vulkan-hpp-util)
 endif ()
 
 add_library(vulkan-hpp-lib INTERFACE)

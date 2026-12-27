@@ -9,6 +9,27 @@
 namespace services::dbufs
 {
 auto
+IMemBuf::get_block () const -> ::libs::utility::mem::IBlockMem::ptr
+{
+  return raw_block_;
+}
+
+
+auto
+IMemBuf::get_fragments () const -> const fragments_type&
+{
+  return fragments_;
+}
+
+
+auto
+IMemBuf::set_fragments (const fragments_type& src) -> void
+{
+  fragments_ = src;
+}
+
+
+auto
 IMemBuf::resize (const mem_var_type& size) -> void
 {
   if (!raw_block_)

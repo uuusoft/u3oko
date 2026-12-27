@@ -1,9 +1,10 @@
 #pragma once
 /**
-\file       expanded-times-types.hpp
+\file       -expanded-times-syn.hpp
 \date       01.05.2017
 \author     Erashov Anton erashov2026@proton.me
 */
+
 namespace libs::utility::statistic
 {
 using time_type       = boost::posix_time::ptime;

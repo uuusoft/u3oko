@@ -14,14 +14,14 @@ if (U3_PLATFORM_NAME STREQUAL U3_PLATFORM_NAME_ANDROID)
       -DKOMPUTE_OPT_ENABLE_SPDLOG=OFF
       -DANDROID_PLATFORM=android-35
       -DANDROID_ABI=arm64-v8a
+      -DVULKAN_INCLUDE_DIR=${U3_INCLUDE_DIR_EXTLIB_VULKAN_HPP}
+      #-DVULKAN_INCLUDE_DIR=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
   )
-  #-DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
-  #message(FATAL_ERROR "U3_3RDLIB_NAME_VULKAN_KOMPUTE_UTIL_EXT_CMAKE_FLAGS=${U3_3RDLIB_NAME_VULKAN_KOMPUTE_UTIL_EXT_CMAKE_FLAGS}")
 endif ()
 
 u3_project_add(
     PROJECT_NAME ${U3_3RDLIB_NAME_VULKAN_KOMPUTE_UTIL}
-    #PROJECT_VERSION       "v${U3_3RDLIB_VER_VULKAN_KOMPUTE}"
+    #PROJECT_VERSION "v${U3_3RDLIB_VER_VULKAN_KOMPUTE}"
     BIN_URL ${U3_3RDLIB_ESRC_URL_VULKAN_KOMPUTE_BIN}
     NAME_BIN_MD5 U3_3RDLIB_VULKAN_KOMPUTE${U3_3RDLIB_VER_VULKAN_KOMPUTE_CID}_MD5_${U3_GENV_3RDLIB_POSTFIX}
     BIN_MD5 ${U3_3RDLIB_VULKAN_KOMPUTE${U3_3RDLIB_VER_VULKAN_KOMPUTE_CID}_MD5_${U3_GENV_3RDLIB_POSTFIX}}
@@ -31,7 +31,6 @@ u3_project_add(
     ESRC_MD5 ${U3_3RDLIB_VULKAN_KOMPUTE_EXT_MD5}
     PATCH_CMD "echo"
     INSTALL_COMMAND "echo"
-    #INSTALL_COMMAND cmake --install build --prefix ./u3-install
     USE_HTTP_FOR_ESRC FALSE
     BUILD_IN_SOURCE FALSE
     IT_CMAKE_PROJECT TRUE
@@ -40,11 +39,6 @@ u3_project_add(
     -DKOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK=ON
     -DKOMPUTE_OPT_INSTALL=OFF
     -DKOMPUTE_OPT_BUILD_TESTS=ON
-    #-DKOMPUTE_OPT_ANDROID_BUILD=ON
-    #-DKOMPUTE_OPT_DISABLE_VK_DEBUG_LAYERS=ON
-    #-DKOMPUTE_OPT_ENABLE_SPDLOG=OFF
-    #-DANDROID_PLATFORM=android-35
-    #-DANDROID_ABI=arm64-v8a
     ${U3_3RDLIB_NAME_VULKAN_KOMPUTE_UTIL_EXT_CMAKE_FLAGS}
 )
 
@@ -84,7 +78,7 @@ else ()
   set(U3_INCLUDE_DIR_EXTLIB_VULKAN_KOMPUTE_GLSL ${install_dir}/src/vulkan-kompute-util/src/shaders/glsl)
   set(U3_INSTALL_DIR_EXTLIB_VULKAN_KOMPUTE ${install_dir}/src/vulkan-kompute-util/lib/${U3_3RDLIB_VULKAN_KOMPUTE_FILE_NAME})
   set(U3_INSTALL_DIR_EXTLIB_VULKAN_KOMPUTE_LOGGER ${install_dir}/src/vulkan-kompute-util/lib/${U3_3RDLIB_VULKAN_KOMPUTE_LOGGER_FILE_NAME})
-  set(U3_INSTALL_DIR_EXTLIB_VULKAN_FMT_LOGGER ${install_dir}/src/vulkan-kompute-util/lib/${U3_3RDLIB_VULKAN_KOMPUTE_FMT_FILE_NAME})
+  set(U3_INSTALL_DIR_EXTLIB_VULKAN_KOMPUTE_FMT ${install_dir}/src/vulkan-kompute-util/lib/${U3_3RDLIB_VULKAN_KOMPUTE_FMT_FILE_NAME})
 endif ()
 
 #set(U3_INSTALL_DIR_EXTLIB_VULKAN_KOMPUTE "${U3_INSTALL_DIR_EXTLIB_VULKAN_KOMPUTE_UTIL}/lib/libkompute.a")
@@ -101,26 +95,11 @@ set_target_properties(vulkan-kompute-logger-lib PROPERTIES IMPORTED_LOCATION ${U
 
 add_library(vulkan-kompute-fmt-lib STATIC IMPORTED)
 set_target_properties(vulkan-kompute-fmt-lib PROPERTIES IMPORTED_LOCATION ${U3_INSTALL_DIR_EXTLIB_VULKAN_KOMPUTE_FMT})
-#    set(U3_INSTALL_DIR_EXTLIB_OPENSSL "${U3_INSTALL_DIR_EXTLIB_OPENSSL_UTIL}/lib/libssl.a")
-#    set(U3_INSTALL_DIR_EXTLIB_CRYPTO "${U3_INSTALL_DIR_EXTLIB_OPENSSL_UTIL}/lib/libcrypto.a")
-#  else ()
-#    message(FATAL_ERROR "unsupported OS ${U3_PLATFORM_NAME}")
-#  endif ()
 
-#set(U3_INSTALL_DIR_EXTLIB_OPENSSL "${install_dir}/src/openssl-util-build/${U3_ADD2PATH_EXTLIB_OPENSSL}${U3_PREFIX_LIB_NAME}u3-openssl-lib.${U3_SUFFIX_LIB_NAME}")
-#  set(U3_BIN_TEMP_FOLDER_EXTLIB_OPENSSL "${install_dir}/~temp-openssl-util")
-
-#u3_make_fake_file(FILE_NAME ${U3_INSTALL_DIR_EXTLIB_OPENSSL} CONTENT "openssl")
-#u3_make_fake_file(FILE_NAME ${U3_INSTALL_DIR_EXTLIB_CRYPTO} CONTENT "crypto")
-
-#add_library(openssl-lib STATIC IMPORTED)
-#add_dependencies(openssl-lib ${U3_3RDLIB_NAME_OPENSSL_UTIL})
-#set_target_properties(openssl-lib PROPERTIES IMPORTED_LOCATION ${U3_INSTALL_DIR_EXTLIB_OPENSSL})
-
-add_dependencies(
-    vulkan-kompute-lib
+add_dependencies(vulkan-kompute-lib
     vulkan-kompute-logger-lib
     vulkan-kompute-fmt-lib
+    vulkan-glslang-lib
     ${U3_3RDLIB_NAME_VULKAN_KOMPUTE_UTIL}
     ${U3_3RDLIB_NAME_FMT_UTIL}
     ${U3_3RDLIB_NAME_VULKAN_HPP_UTIL}
@@ -134,13 +113,5 @@ set(U3_DEPENDENCY_TARGETS_LIST
 include_directories(${U3_INCLUDE_DIR_EXTLIB_VULKAN_KOMPUTE})
 include_directories(${U3_INCLUDE_DIR_EXTLIB_VULKAN_KOMPUTE_GLSL})
 include_directories(${U3_INCLUDE_DIR_EXTLIB_VULKAN_KOMPUTE_FMT})
-#include_directories(${U3_INCLUDE_DIR_EXTLIB_VULKAN_KOMPUTE}/kompute/operations)
-#message(FATAL_ERROR "${U3_INCLUDE_DIR_EXTLIB_VULKAN_KOMPUTE}/kompute/operations")
 
-# Then add it to the library, so you can access it later in your code
-#add_library(shader INTERFACE "shader/my_shader.hpp")
-#target_include_directories(shader INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
-
-#target_link_libraries(kompute_array_mult PRIVATE shader kompute::kompute)
-#link_libraries(kompute)
 link_libraries(vulkan-kompute-lib vulkan-kompute-logger-lib vulkan-kompute-fmt-lib)

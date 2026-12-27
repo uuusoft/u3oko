@@ -36,8 +36,10 @@ InfoLogEvent::get_appl_info () const -> const AppllPartLogInfo&
 }
 
 
-void
-InfoLogEvent::change_appl_info (const AppllPartLogInfo& appl, const std::string& info)
+auto
+InfoLogEvent::change_appl_info (
+  const AppllPartLogInfo& appl,
+  const std::string&      info) -> void
 {
   info_ = info;
   appl_ = appl;
@@ -69,19 +71,19 @@ InfoLogEvent::text (const LogTexts& type) const -> std::string
 }
 
 
-void
-InfoLogEvent::load_json_int (const ::boost::json::object& obj)
+auto
+InfoLogEvent::load_json_int (const ::boost::json::object& obj) -> void
 {
   super::load_json_int (obj);
-  ::libs::utility::checks::assert_soft (0, "InfoLogEvent::load_json_int:: wtf???");
+  ::libs::utility::checks::assert_soft (0, "InfoLogEvent::load_json_int:wtf");
 }
 
 
-void
-InfoLogEvent::save_json_int (::boost::json::object& obj) const
+auto
+InfoLogEvent::save_json_int (::boost::json::object& obj) const -> void
 {
   super::save_json_int (obj);
-  ::libs::utility::checks::assert_soft (0, "InfoLogEvent::save_json_int:: wtf???");
+  ::libs::utility::checks::assert_soft (0, "InfoLogEvent::save_json_int:wtf");
 }
 
 
@@ -92,8 +94,8 @@ InfoLogEvent::clone_int (const ::libs::events::Deeps& deep) const -> ::libs::eve
 }
 
 
-void
-InfoLogEvent::copy_int (const IEvent::craw_ptr src)
+auto
+InfoLogEvent::copy_int (const IEvent::craw_ptr src) -> void
 {
   const auto* dsrc = ::libs::iproperties::helpers::dbg_check_copy_event< InfoLogEvent > (src);
   super::copy_int (src);
@@ -105,8 +107,8 @@ InfoLogEvent::copy_int (const IEvent::craw_ptr src)
 
 #if (U3_ENABLED_BOOST_SERIALIZTION)
 template< class Archive >
-void
-InfoLogEvent::serialize (Archive& arh, const std::uint32_t /* file_version */)
+auto
+InfoLogEvent::serialize (Archive& arh, const std::uint32_t /* file_version */) -> void
 {
   arh& U3_BOOST_SERIALIZE_MAKE_NVP ("olibsoevents_logoeventsoBaseLogEvent", super);
   arh& BOOST_SERIALIZATION_NVP (appl_);

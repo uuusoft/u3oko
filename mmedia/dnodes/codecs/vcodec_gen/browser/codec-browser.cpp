@@ -14,6 +14,7 @@ const std::string id_codecs_in_name_file { "vvd_" };
 #endif
 }   // namespace dnodes::codecs::vcodec_gen::browser::consts
 
+
 namespace dnodes::codecs::vcodec_gen::browser
 {
 auto

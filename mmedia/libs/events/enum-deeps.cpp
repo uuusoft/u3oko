@@ -17,12 +17,12 @@ to_string (const Deeps& val) -> const std::string&
     { Deeps::unknown, "unknown" }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
     U3_XLOG_WARN ("unknown Deeps:{}", std::to_underlying (val));
-    finger = vals.find (Deeps::unknown);
+    fngr = vals.find (Deeps::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::events

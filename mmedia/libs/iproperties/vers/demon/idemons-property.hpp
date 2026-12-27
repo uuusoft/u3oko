@@ -7,6 +7,7 @@
 #include "mmedia/libs/proxy/proxy/service-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ioptim-proxy.hpp"
 #include "mmedia/libs/proxy/proxy/ievents-proxy.hpp"
+#include "mmedia/libs/proxy/proxy/igpgpu-proxy.hpp"
 
 namespace libs::iproperties::vers::demon
 {
@@ -21,13 +22,15 @@ class IDemonsProperty final : public ::libs::properties::ISharedProperty
   virtual ~IDemonsProperty () = default;
 
   auto get_mem_lockfree () const -> syn::BlockMemAllocatorProxy::raw_ptr;
-  auto set_mem_lockfree (syn::BlockMemAllocatorProxy::raw_ptr ptr) -> void;
+  auto set_mem_lockfree (syn::BlockMemAllocatorProxy::raw_ptr) -> void;
   auto get_bufs_lockfree () const -> syn::BufAllocatorProxy::raw_ptr;
-  auto set_bufs_lockfree (syn::BufAllocatorProxy::raw_ptr ptr) -> void;
+  auto set_bufs_lockfree (syn::BufAllocatorProxy::raw_ptr) -> void;
   auto get_optim_lockfree () const -> ::libs::proxy::IOptimProxy*;
-  auto set_optim_lockfree (::libs::proxy::IOptimProxy* ptr) -> void;
+  auto set_optim_lockfree (::libs::proxy::IOptimProxy*) -> void;
   auto get_events_lockfree () const -> ::libs::proxy::IEventsProxy*;
-  auto set_events_lockfree (::libs::proxy::IEventsProxy* ptr) -> void;
+  auto set_events_lockfree (::libs::proxy::IEventsProxy*) -> void;
+  auto get_gpgpu_lockfree () const -> ::libs::proxy::IGPGPUProxy*;
+  auto set_gpgpu_lockfree (::libs::proxy::IGPGPUProxy*) -> void;
 
   private:
   // ::libs::properties::ISharedProperty
@@ -38,5 +41,6 @@ class IDemonsProperty final : public ::libs::properties::ISharedProperty
   std::atomic< syn::BufAllocatorProxy::raw_ptr >      all2buf_ { nullptr };       //< Интерфейс для работы с буферами данных
   std::atomic< ::libs::proxy::IOptimProxy* >          all2optim_ { nullptr };     //< Интерфейс для работы с реализациями алгоритмов
   std::atomic< ::libs::proxy::IEventsProxy* >         all2mevents_ { nullptr };   //< Интерфейс для создания объектов-свойств по текстовым идентификаторорам
+  std::atomic< ::libs::proxy::IGPGPUProxy* >          all2gpgpu_ { nullptr };     //<
 };
 }   // namespace libs::iproperties::vers::demon

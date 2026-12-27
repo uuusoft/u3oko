@@ -31,12 +31,12 @@ to_string (const DeInitStages& val) noexcept -> const std::string&
     { DeInitStages::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     U3_XLOG_ERROR ("Unknown value DeInitStages");
-    finger = vals.find (DeInitStages::unknown);
+    fngr = vals.find (DeInitStages::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::ilink::appl::root

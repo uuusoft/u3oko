@@ -29,7 +29,7 @@ EventBufsMotionEst::check_int () -> void
   ::libs::utility::checks::throw_if (min_error_ < 0.0F, "min large 0");
   ::libs::utility::checks::throw_if (max_error_ <= 0.0F, "max less 0");
   ::libs::utility::checks::throw_if (min_error_ >= max_error_, "min large max");
-  ::libs::utility::checks::throw_ifn (8 == size_block_ || 16 == size_block_ || 32 == size_block_, "invalid blok size");
+  ::libs::utility::checks::throw_if (8 != size_block_ && 16 != size_block_ && 32 != size_block_, "invalid blok size");
   ::libs::utility::checks::throw_if (size_search_ <= 0, "size search less 0");
   ::libs::utility::checks::throw_if (size_search_ > 126, "size search large 126");   // 127 reserved for invalid
 }

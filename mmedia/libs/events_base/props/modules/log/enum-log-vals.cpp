@@ -24,13 +24,13 @@ val2str (const LogVals& val) -> const std::string&
     { LogVals::no_val, std::string (consts::no_val) }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     U3_XLOG_WARN ("LogVals to string:{}", std::to_underlying (val));
-    finger = vals.find (LogVals::no_val);
+    fngr = vals.find (LogVals::no_val);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

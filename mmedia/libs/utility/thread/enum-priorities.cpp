@@ -48,4 +48,11 @@ set_thread_priority (const std::thread::id& thread, const Priorities& val) -> vo
 #  pragma error "unknown os type for set_thread_priority";
 #endif
 }
+
+
+auto
+get_thread_uid (const std::thread::id& id) -> std::size_t
+{
+  return std::hash< std::thread::id > {}(id);
+}
 }   // namespace libs::utility::thread

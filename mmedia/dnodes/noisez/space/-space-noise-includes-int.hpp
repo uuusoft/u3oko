@@ -10,7 +10,7 @@
 #include "mmedia/libs/utility/statistic/helpers/expanded-times-helpers.hpp"
 #include "-space-noise-syn.hpp"
 #include "space-noise-info-filter-dll.hpp"
-#include "space-noise-ifilter-impl.hpp"
+#include "ifilter-impl.hpp"
 #include "impl/-space-noise-impl-includes.hpp"
 #include "space-noise-filter-dll.hpp"
 

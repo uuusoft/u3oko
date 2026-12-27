@@ -26,10 +26,6 @@
 #include "allocator/buf-allocator.hpp"
 #include "allocator/buf-allocator-proxy.hpp"
 
-#include "video/helpers/replace-buf-params-funcs.hpp"
-#include "video/helpers/buf-dimension-equal-funcs.hpp"
+#include "video/helpers/buf-helpers-funcs.hpp"
 #include "video/helpers/get-data-buf-funcs.hpp"
 #include "video/helpers/fill-buf-funcs.hpp"
-#include "video/helpers/fill-buf-edges-funcs.hpp"
-#include "video/helpers/reset-buf-edges-funcs.hpp"
-#include "video/helpers/swap-buf-data-by-rows-funcs.hpp"

@@ -387,21 +387,44 @@ set(U3_3RDLIB_TURBO_JPEG_3_1_90_MD5_Android_Clang_21_Clang_21__aarch64_Debug_non
 
 
 ######################################################################################################
-# vulkan-kompute
-set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 7ca9cb3cd777a77bf1f7c53b6141e4be)
-set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 36c26a308c87186c89c2ff5bffa75060)
-
-set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none d64d8d32a4fd818165826b2e699bf6bb)
+# vulkan-hpp
+set(U3_3RDLIB_VULKAN_HPP0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 4946d70ce271b36e3343034c67080d4a)
 
 
 ######################################################################################################
-# vulkan-hpp
-set(U3_3RDLIB_VULKAN_HPP0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 9aaddbf8ab71a23039645b6c672502be)
+# vulkan-kompute
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 51b62c9d0643bb8155a945e58ab42b50)
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 4ecc60f742bd2fa7169cc64e8689541e)
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_GNU_15_GNU_15__x64_Debug_address 14ace2fbc92e68a358bd2847ea1da3ec)
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Linux_Clang_23_Clang_23__x64_Debug_ub c2677fdfe1163f3c720998a54e5f99f8)
+
+set(U3_3RDLIB_VULKAN_KOMPUTE0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 791811ac56fce3fae862f75681442b73)
 
 
 ######################################################################################################
 # fmt
-set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 626bd20bc7e65a3fe3511759165d1854)
-set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address cd9f9e69629f4cccaf032e7efe11d5c4)
+set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 230590b1a9dbe9019147e92ca58598af)
+set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 9cec460f3aea7fcdd26abe40291ea41d)
+set(U3_3RDLIB_FMT0_MD5_Linux_GNU_15_GNU_15__x64_Debug_address b122a73fbd3aa3edaf25f2857e5d4cef)
+set(U3_3RDLIB_FMT0_MD5_Linux_Clang_23_Clang_23__x64_Debug_ub 063e3e01aac0f7990554dde93368736c)
 
-set(U3_3RDLIB_FMT0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 1828cdfab138c25c322331c37bd6afbf)
+set(U3_3RDLIB_FMT0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none dd19865b5284f198cb659479bbb666bf)
+
+######################################################################################################
+# vulkan-glslang
+set(U3_3RDLIB_VULKAN_GLSLANG0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 7da77428acfa3424551f578b63a1c428)
+set(U3_3RDLIB_VULKAN_GLSLANG0_MD5_Linux_GNU_15_GNU_15__x64_Debug_address c926bdc0d469303010b46026737da3bd)
+set(U3_3RDLIB_VULKAN_GLSLANG0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub 80ef0effc5a0a8b4db236d17ef43289e)
+set(U3_3RDLIB_VULKAN_GLSLANG0_MD5_Linux_Clang_23_Clang_23__x64_Debug_ub b518a36151098afe968fd815ab8f4561)
+
+set(U3_3RDLIB_VULKAN_GLSLANG0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 4bceebcd3c9ce239adeff8d76bd50837)
+
+
+######################################################################################################
+# vulkan-shaderc
+set(U3_3RDLIB_VULKAN_SHADERC0_MD5_Linux_Clang_23_Clang_23__x64_Debug_address 705733dfd477ac4269f2131f2a218b7f)
+set(U3_3RDLIB_VULKAN_SHADERC0_MD5_Linux_GNU_15_GNU_15__x64_Debug_address 78eac3581d48127e4a6a6ecbd6e1ba1f)
+set(U3_3RDLIB_VULKAN_SHADERC0_MD5_Linux_Clang_23_Clang_23__x64_Release_ub e0d4147b5346c0cefdced98d168fc1ef)
+set(U3_3RDLIB_VULKAN_SHADERC0_MD5_Linux_Clang_23_Clang_23__x64_Debug_ub 1ae1cb1eaa2c351f19d68fc17e193bd2)
+
+set(U3_3RDLIB_VULKAN_SHADERC0_MD5_Android_Clang_21_Clang_21__aarch64_RelWithDebInfo_none 3c645ab2468c1485a9bdd516df12f121)

@@ -141,7 +141,7 @@ LeafModule::appl_work_int () -> void
             { ::libs::iproperties::helpers::cast_event< ::libs::events_log::events::InfoLogEvent > (msg), ::libs::events_log::events::InfoLogEvent::gen_get_mid () }
           };
 
-          auto ffinger = catch_funcs_.end ();
+          auto ffngr = catch_funcs_.end ();
           for (const auto& cmsg : cmsgs)
           {
             if (!cmsg.first)
@@ -149,16 +149,16 @@ LeafModule::appl_work_int () -> void
               continue;
             }
 
-            ffinger = catch_funcs_.find (cmsg.second);
-            if (catch_funcs_.end () != ffinger)
+            ffngr = catch_funcs_.find (cmsg.second);
+            if (catch_funcs_.end () != ffngr)
             {
               break;
             }
           }
 
           catch_msg_func_type nfunc =
-            catch_funcs_.end () != ffinger ?
-              ffinger->second :
+            catch_funcs_.end () != ffngr ?
+              ffngr->second :
               [] (syn::IEvent::ptr& msg, bool forward, const StateProcessEventExt& process_state) -> syn::IEvent::ptr {
             return syn::IEvent::ptr ();
           };

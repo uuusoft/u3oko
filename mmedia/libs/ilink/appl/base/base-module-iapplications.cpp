@@ -54,14 +54,19 @@ BaseModule::init_proxys_int () -> void
     all2events_ = ::libs::proxy::IEventsProxy::instance (paths_->get_path (syn::Paths::bins), "vdd_devents", "create_impl_vdd_devents"),
     "null all2events");
 
-  {
-    auto                            orinfo { ::libs::iproperties::helpers::cast_prop_demons () };
-    syn::ISharedProperty::lock_type lock { orinfo->get_sync () };
+  ::libs::utility::checks::throw_ifn (
+    all2gpgpu_ = ::libs::proxy::IGPGPUProxy::instance (paths_->get_path (syn::Paths::bins), "vdd_dgpgpu", "create_impl_vdd_dgpgpu"),
+    "null all2gpgpu");
 
+  {
+    auto orinfo { ::libs::iproperties::helpers::cast_prop_demons () };
+
+    syn::ISharedProperty::lock_type lock { orinfo->get_sync () };
     orinfo->set_bufs_lockfree (all2buf_);
     orinfo->set_mem_lockfree (all2mem_);
     orinfo->set_optim_lockfree (all2optim_);
     orinfo->set_events_lockfree (all2events_);
+    orinfo->set_gpgpu_lockfree (all2gpgpu_);
   }
 
   appl_event_props_.init ();

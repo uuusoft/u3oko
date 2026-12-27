@@ -21,4 +21,5 @@ using mem_var_type            = ::services::dbufs::IBuf::mem_var_type;
 using Dims                    = ::services::dbufs::video::Dims;
 using MemVars                 = ::services::dbufs::MemVars;
 using persistent_off_buf_type = ::services::dbufs::video::consts::offs::persistent_off_buf_type;
+using UnifiedStringHash       = ::libs::utility::utils::UnifiedStringHash;
 }   // namespace dnodes::gens::vgen_motion::syn

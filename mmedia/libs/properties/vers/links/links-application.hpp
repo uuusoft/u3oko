@@ -122,13 +122,13 @@ struct LinksApplication final {
   operator[] (const key_storage_type& key) const -> const TTLinkPtr
   {
     std::scoped_lock lock (threadsan_mtx_);
-    auto             finger { module_links_.find (key) };
+    auto             fngr { module_links_.find (key) };
 
     ::libs::utility::checks::test (
-      finger != module_links_.end (),
+      fngr != module_links_.end (),
       U3_FORMAT ("failed get link to module {}", to_string (key)));
 
-    return finger != module_links_.end () ? finger->second : TTLinkPtr ();
+    return fngr != module_links_.end () ? fngr->second : TTLinkPtr ();
   }
 
   auto
@@ -142,15 +142,15 @@ struct LinksApplication final {
   reset_link (const key_storage_type& key) -> void
   {
     std::scoped_lock lock (threadsan_mtx_);
-    auto             finger { module_links_.find (key) };
+    auto             fngr { module_links_.find (key) };
 
     ::libs::utility::checks::test (
-      finger != module_links_.end (),
+      fngr != module_links_.end (),
       U3_FORMAT ("failed get link to module {}", to_string (key)));
 
-    if (finger != module_links_.end ())
+    if (fngr != module_links_.end ())
     {
-      finger->second.reset ();
+      fngr->second.reset ();
     }
   }
 

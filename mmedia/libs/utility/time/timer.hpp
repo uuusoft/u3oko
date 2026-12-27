@@ -22,7 +22,7 @@ class Timer final
   auto
   get_time () -> time_type const
   {
-    auto res = clock_type::now () - begin_time_;
+    auto res { clock_type::now () - begin_time_ };
     return std::chrono::duration_cast< time_type > (res);
   }
 

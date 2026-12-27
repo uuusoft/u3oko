@@ -33,12 +33,12 @@ to_string (const LogLevels& val) -> const std::string&
     { LogLevels::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     U3_XLOG_WARN ("Unknown LogLevels:{}", std::to_underlying (val));
-    finger = vals.find (LogLevels::unknown);
+    fngr = vals.find (LogLevels::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::events_base::props::modules::log

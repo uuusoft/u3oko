@@ -20,13 +20,13 @@ to_string (const OpsStatus& val) -> const std::string&
     { OpsStatus::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     U3_XLOG_ERROR ("unknown OpsStatus:{}", std::to_underlying (val));
-    finger = vals.find (OpsStatus::unknown);
+    fngr = vals.find (OpsStatus::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 

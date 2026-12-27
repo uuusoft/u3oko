@@ -22,13 +22,13 @@ to_string (const StreamUpdates& val)
     { StreamUpdates::unknown, "unknown" }
   };
 
-  auto finger = vals.find (val);
-  if (vals.end () == finger)
+  auto fngr = vals.find (val);
+  if (vals.end () == fngr)
   {
     ::libs::utility::checks::mark("received StreamUpdates::unknown");
-    finger = vals.find (StreamUpdates::unknown);
+    fngr = vals.find (StreamUpdates::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::events_storage
 #endif

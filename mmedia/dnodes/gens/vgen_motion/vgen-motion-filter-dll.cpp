@@ -12,8 +12,8 @@ namespace dnodes::gens::vgen_motion
 {
 auto
 Filter::load_int (
-  ::libs::icore::impl::base::obj::FilterInfo* info,
-  const ::pugi::xml_named_node_iterator&      node) -> void
+  syn::FilterInfo*                       info,
+  const ::pugi::xml_named_node_iterator& node) -> void
 {
   init_pts (&info->pts_);
 

@@ -1,6 +1,6 @@
 #pragma once
 /**
-\file       space-noise-ifilter-impl.hpp
+\file       ifilter-impl.hpp
 \date       01.08.2017
 \author     Erashov Anton erashov2026@proton.me
 */
@@ -20,7 +20,7 @@ class IFilterImpl
 
   // EAI-REFACT
   // IFilterImpl interface
-  virtual auto transform_int (const ::libs::core::graph::NodeId&, ::libs::icore::impl::base::obj::dll::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) -> void = 0;
-  virtual auto load_int () -> void                                                                                                                               = 0;
+  virtual auto transform_int (const ::libs::core::graph::NodeId&, syn::TransformInfo&, InfoFilter&, ::libs::bufs::Bufs*) -> void = 0;
+  virtual auto load_int () -> void                                                                                               = 0;
 };
 }   // namespace dnodes::noisez::space

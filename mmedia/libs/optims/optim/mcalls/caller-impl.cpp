@@ -36,7 +36,7 @@ CallerImpl::~CallerImpl ()
 
 
 auto
-get_count_work_threads_by_count_cpu (unsigned long val) -> unsigned long
+cpu_count2thread_count (unsigned long val) -> unsigned long
 {
   return val <= 1 ? 1 : (val <= 4 ? val - 1 : (val <= 8 ? val - 2 : val - 4));
 }
@@ -77,7 +77,7 @@ get_thread_per_height (
 
       selected_src_height = src.height_;
 
-      ::libs::optim::mcalls::helpers::split_height (
+      helpers::split_height (
         athreads,
         func.src_align_.ay_,
         selected_src_height,
@@ -100,7 +100,7 @@ get_thread_per_height (
 
       selected_dst_height = dst.height_;
 
-      ::libs::optim::mcalls::helpers::split_height (
+      helpers::split_height (
         athreads,
         func.dst_align_.ay_,
         selected_dst_height,
@@ -382,16 +382,14 @@ CallerImpl::create_threads () -> void
       thread_indx);
   }
 
-  ::libs::utility::checks::throw_ifn (threads_.size () == max_threads_);
+  ::libs::utility::checks::test (threads_.size () == max_threads_);
 }
 
 
 auto
 CallerImpl::thread_func_impl (const std::uint32_t thread_indx) -> void
 {
-  ::libs::utility::thread::set_thread_priority (
-    std::this_thread::get_id (),
-    ::libs::utility::thread::Priorities::below_normal);
+  ::libs::utility::thread::set_thread_priority (std::this_thread::get_id (), ::libs::utility::thread::Priorities::below_normal);
 
   do
   {
@@ -418,15 +416,15 @@ CallerImpl::thread_func_impl (const std::uint32_t thread_indx) -> void
     }
     catch (boost::exception& excpt)
     {
-      U3_LOG_DATA_ERROR ("CallerImpl boost what:{}", std::string (boost::diagnostic_information_what (excpt)));
+      U3_LOG_DATA_ERROR ("boost what:{}", std::string (boost::diagnostic_information_what (excpt)));
     }
     catch (std::exception& excpt)
     {
-      U3_LOG_DATA_ERROR ("CallerImpl what:{}", excpt.what ());
+      U3_LOG_DATA_ERROR ("what:{}", excpt.what ());
     }
     catch (...)
     {
-      U3_LOG_DATA_ERROR ("CallerImpl what:...");
+      U3_LOG_DATA_ERROR ("what:...");
     }
     //  release main thread
     sinfo_.bstart_->arrive_and_wait ();

@@ -17,11 +17,11 @@ to_string (const CallSyncs& val) -> const std::string&
     { CallSyncs::unknown, "unknown" }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
-    finger = vals.find (CallSyncs::unknown);
+    fngr = vals.find (CallSyncs::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::link::details

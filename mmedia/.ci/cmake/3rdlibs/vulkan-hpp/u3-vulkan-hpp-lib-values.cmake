@@ -5,11 +5,14 @@
 
 set(U3_3RDLIB_OSRC_URL_VULKAN_HPP https://github.com/KhronosGroup/Vulkan-Headers.git)
 set(U3_3RDLIB_NAME_VULKAN_HPP vulkan-hpp)
-set(U3_3RDLIB_VER_VULKAN_HPP 1.4.317)
+#set(U3_3RDLIB_VER_VULKAN_HPP 1.4.335)
+set(U3_3RDLIB_VER_VULKAN_HPP 1.3.231)
 set(U3_3RDLIB_VER_VULKAN_HPP_CID 0)
 
 # EAI-REFACT Текущая версия в NDK 30.0.14904198 - 317, надо бы автоматически вытягивать версию из core.hpp, но пока просто проверяем
-string(FIND "${ANDROID_NDK}" "30.0.14904198" U3_ANDROID_NDK_FOUND_INDEX)
+#string(FIND "${ANDROID_NDK}" "30.0.14904198" U3_ANDROID_NDK_FOUND_INDEX)
+# EAI-REFACT Текущая версия в 30.0.16248370 - 1.4.335, надо бы автоматически вытягивать версию из core.hpp, но пока просто проверяем
+string(FIND "${ANDROID_NDK}" "30.0.16248370" U3_ANDROID_NDK_FOUND_INDEX)
 if (U3_ANDROID_NDK_FOUND_INDEX EQUAL -1)
   message(FATAL_ERROR "вероятно нужно поправить версию U3_3RDLIB_VER_VULKAN_HPP=${U3_3RDLIB_VER_VULKAN_HPP} для ANDROID_NDK=${ANDROID_NDK}")
 endif ()

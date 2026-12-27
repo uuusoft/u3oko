@@ -9,6 +9,8 @@
 #include "../ioptim-alg.hpp"
 #include "../ioptim-impl.hpp"
 
+#include "skip-alg.hpp"
+
 #include "rgb2hsl-alg.hpp"
 #include "rgb2l-alg.hpp"
 #include "rgb2l2-alg.hpp"

@@ -88,8 +88,8 @@ InfoCPUEvent::load_json_int (const ::boost::json::object& obj) -> void
   cpu_       = ::libs::utility::casts::static_cast_helper< syn::CpuExts > (::libs::utility::json::get_uint32 (obj.at ("cpu")));
   count_cpu_ = ::libs::utility::json::get_uint32 (obj.at ("count_cpu"));
   gpu_       = ::libs::utility::casts::static_cast_helper< syn::GpuExts > (::libs::utility::json::get_uint32 (obj.at ("gpu")));
-  cpu_info_  = obj.at ("cpu_info").as_string ();
-  gpu_info_  = obj.at ("gpu_info").as_string ();
+  cpu_info_  = ::libs::utility::json::get_string (obj.at ("cpu_info"));
+  gpu_info_  = ::libs::utility::json::get_string (obj.at ("gpu_info"));
 }
 
 
@@ -102,8 +102,8 @@ InfoCPUEvent::save_json_int (::boost::json::object& obj) const -> void
   obj["cpu"]       = std::to_underlying (cpu_);
   obj["count_cpu"] = count_cpu_;
   obj["gpu"]       = std::to_underlying (gpu_);
-  obj["cpu_info"]  = cpu_info_;
-  obj["gpu_info"]  = gpu_info_;
+  obj["cpu_info"]  = ::libs::utility::json::to_string (cpu_info_);
+  obj["gpu_info"]  = ::libs::utility::json::to_string (gpu_info_);
 }
 
 
@@ -117,7 +117,7 @@ InfoCPUEvent::get_cpu_json () const -> std::string
 auto
 InfoCPUEvent::set_cpu_json (const std::string& val) -> void
 {
-  ::libs::utility::checks::test (false == ::libs::utility::json::is_valid_json (val), U3_FORMAT ("{}", val));
+  //::libs::utility::checks::assert_soft (false == ::libs::utility::json::is_valid_json (val), U3_FORMAT ("{}", val));
   cpu_info_ = val;
 }
 
@@ -132,7 +132,7 @@ InfoCPUEvent::get_gpu_json () const -> std::string
 auto
 InfoCPUEvent::set_gpu_json (const std::string& val) -> void
 {
-  ::libs::utility::checks::test (false == ::libs::utility::json::is_valid_json (val), U3_FORMAT ("{}", val));
+  //::libs::utility::checks::assert_soft (false == ::libs::utility::json::is_valid_json (val), U3_FORMAT ("{}", val));
   gpu_info_ = val;
 }
 

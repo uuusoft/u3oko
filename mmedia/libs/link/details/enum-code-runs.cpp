@@ -18,11 +18,11 @@ to_string (const CodeRuns& val) -> const std::string&
     { CodeRuns::unknown, "unknown" }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
-    finger = vals.find (CodeRuns::unknown);
+    fngr = vals.find (CodeRuns::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::link::details

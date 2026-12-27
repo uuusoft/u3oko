@@ -13,10 +13,21 @@ check_dims (
   const VideoBuf::dim_type width,
   const VideoBuf::dim_type height) -> void
 {
-  ::libs::utility::checks::throw_if (width < consts::min_width, U3_FORMAT ("width less {} {}", width, consts::min_width));
-  ::libs::utility::checks::throw_if (width > consts::max_width, U3_FORMAT ("width large {} {}", width, consts::max_width));
-  ::libs::utility::checks::throw_if (height < consts::min_height, U3_FORMAT ("height less {} {}", height, consts::min_height));
-  ::libs::utility::checks::throw_if (height > consts::max_height, U3_FORMAT ("height large {} {}", height, consts::max_height));
+  ::libs::utility::checks::throw_if (
+    width < consts::min_width,
+    U3_FORMAT ("width less {} {}", width, consts::min_width));
+
+  ::libs::utility::checks::throw_if (
+    width > consts::max_width,
+    U3_FORMAT ("width large {} {}", width, consts::max_width));
+
+  ::libs::utility::checks::throw_if (
+    height < consts::min_height,
+    U3_FORMAT ("height less {} {}", height, consts::min_height));
+
+  ::libs::utility::checks::throw_if (
+    height > consts::max_height,
+    U3_FORMAT ("height large {} {}", height, consts::max_height));
 }
 
 
@@ -48,7 +59,9 @@ VideoBuf::flush_int () -> void
 
 
 auto
-VideoBuf::set_dim_var_int (const Dims& dtype, dim_type dval) -> void
+VideoBuf::set_dim_var_int (
+  const Dims& dtype,
+  dim_type    dval) -> void
 {
   switch (dtype)
   {
@@ -102,7 +115,9 @@ VideoBuf::check_int (const check_func_type& obj) const -> bool
 
 
 auto
-VideoBuf::set_flag_int (const BufFlags& ftype, bool fval) -> void
+VideoBuf::set_flag_int (
+  const BufFlags& ftype,
+  bool            fval) -> void
 {
   ::libs::utility::checks::throw_if (ftype >= BufFlags::max_bound);
   switch (ftype)
@@ -136,7 +151,11 @@ VideoBuf::get_flag_int (const BufFlags& ftype) const -> bool
     return !get_block () || 0 == get_block ()->get_capacity () ? true : false;
   }
   case BufFlags::empty: {
-    return get_flag_int (BufFlags::null) || 0 == (*this)[MemVars::size_data] || ::libs::utility::uids::minor::id_val::unknown == params_.minor_ ? true : false;
+    return get_flag_int (BufFlags::null) ||
+               0 == (*this)[MemVars::size_data] ||
+               ::libs::utility::uids::minor::id_val::unknown == params_.minor_ ?
+             true :
+             false;
   }
   case BufFlags::convolution_data: {
     if (get_flag_int (BufFlags::empty))

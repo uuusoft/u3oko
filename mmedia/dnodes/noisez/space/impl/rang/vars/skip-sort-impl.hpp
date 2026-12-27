@@ -36,9 +36,13 @@ class SkipSortAlg final
 
       temp_beg_spx = ::libs::utility::mem::move_cptr_back (temp_beg_spx, beg_cond_core);
 
-      for (int indxyc = 0; indxyc < size_core; ++indxyc)
+      for (int indxyc { 0 }; indxyc < size_core; ++indxyc)
       {
-        std::copy (temp_beg_spx, temp_beg_spx + size_core, sort_vals_ + off_core);
+        std::copy (
+          temp_beg_spx,
+          temp_beg_spx + size_core,
+          sort_vals_ + off_core);
+
         off_core += size_core;
         temp_beg_spx = ::libs::utility::mem::move_cptr (temp_beg_spx, sstride);
       }

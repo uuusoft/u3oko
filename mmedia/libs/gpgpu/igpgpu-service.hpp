@@ -8,37 +8,41 @@
 
 namespace libs::gpgpu
 {
-/// Интерфейс ядра по обработки данных
-/// Все функции открытого интерфейса должны быть потокобезопасны
 class IGPGPUService
 {
   public:
   // ext types
-  // using out_wgraphs_type = std::list< graph::IGraph::weak_ptr >;
   U3_ADD_POINTERS_TO_SELF (IGPGPUService)
   U3_ADD_DELETE_MOVE_COPY (IGPGPUService)
+  using sync_type                = std::mutex;
+  using lock_type                = std::scoped_lock< sync_type >;
+  using use_gpu_func_type        = std::function< auto(IGPGPUService::raw_ptr)->void >;
+  using comp_shader_storage_type = std::vector< std::uint32_t >;
 
   virtual ~IGPGPUService () = default;
 
-#if 0  
+  // EAI-REFACT-DEV return value
+#if (U3_ENABLED_VULKAN_SUPPORT)
   auto
-  create_graph () -> graph::IGraph::weak_ptr
+  impl () -> std::weak_ptr< kp::Manager >
   {
-    return create_graph_int ();
-  }
-
-  auto
-  delete_graph (graph::IGraph::weak_ptr obj) -> bool
-  {
-    return delete_graph_int (obj);
-  }
-
-  auto
-  get_graphs (out_wgraphs_type& graphs) -> void
-  {
-    return get_graphs_int (graphs);
+    return impl_int ();
   }
 #endif
+
+  auto
+  use (const use_gpu_func_type& func) -> void
+  {
+    lock_type lock { mtx_ };
+    use_int (func);
+  }
+
+  auto
+  get_comp_shader (std::string_view id) const -> const comp_shader_storage_type&
+  {
+    return get_comp_shader_int (id);
+  }
+
 
   protected:
   /// Закрытый конструктор, т.к. это базовый класс и его экземпляры не могут существовать
@@ -46,10 +50,12 @@ class IGPGPUService
 
   private:
   //  IGPGPUService interface
-#if 0  
-  virtual auto create_graph_int () -> graph::IGraph::weak_ptr     = 0;
-  virtual auto get_graphs_int (out_wgraphs_type&) -> void         = 0;
-  virtual auto delete_graph_int (graph::IGraph::weak_ptr) -> bool = 0;
+#if (U3_ENABLED_VULKAN_SUPPORT)
+  virtual auto impl_int () -> std::weak_ptr< kp::Manager > = 0;
 #endif
+  virtual auto use_int (const use_gpu_func_type&) -> void                                      = 0;
+  virtual auto get_comp_shader_int (std::string_view) const -> const comp_shader_storage_type& = 0;
+
+  sync_type mtx_;   //<
 };
 }   // namespace libs::gpgpu

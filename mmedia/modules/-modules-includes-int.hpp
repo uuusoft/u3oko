@@ -23,6 +23,8 @@
 
 #include "mmedia/libs/icore/-libs-icore-includes.hpp"
 
+#include "mmedia/libs/gpgpu/-libs-gpgpu-includes.hpp"
+
 #include "mmedia/libs/events_gui/includes.hpp"
 #include "mmedia/libs/events_media/-events-media-includes.hpp"
 #include "mmedia/libs/events_msg/-events-msg-includes.hpp"

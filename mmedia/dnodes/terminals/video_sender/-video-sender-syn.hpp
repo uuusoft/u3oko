@@ -25,6 +25,7 @@ using ConnectInfo            = ::libs::icore::impl::base::obj::ConnectInfo;
 using CallSyncs              = ::libs::link::details::CallSyncs;
 using Calls                  = ::libs::link::details::Calls;
 using ILinksProperty         = ::libs::properties::vers::links::ILinksProperty;
+using IFilter                = ::libs::icore::impl::base::obj::dll::IFilter;
 
 namespace mids = libs::properties::vers::links::mids;
 namespace offs = ::services::dbufs::video::consts::offs;

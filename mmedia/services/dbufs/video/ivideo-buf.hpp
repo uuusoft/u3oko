@@ -28,97 +28,47 @@ class IVideoBuf : public IMemBuf
 
   /// Функция установки формата пикселя в буфере
   /// \param[in]  idv формат пикселей
-  auto
-  set_format (const libs::utility::uids::minor::id_val& idv) -> void
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    set_format_int (idv);
-  }
+  auto set_format (const libs::utility::uids::minor::id_val&) -> void;
 
   /// Функция получения  формата пикселя в буфере
   /// \return   формат пикселей
-  auto
-  get_format () const -> libs::utility::uids::minor::id_val
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    return get_format_int ();
-  }
+  auto get_format () const -> libs::utility::uids::minor::id_val;
 
   /// Функция установки значения переменной геометрии кадра
   /// \param[in]  type тип переменной
   /// \param[in]  val  значение переменной
-  auto
-  set_dim_var (const Dims& type, dim_type val) -> void
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    set_dim_var_int (type, val);
-  }
+  auto set_dim_var (const Dims&, dim_type) -> void;
 
   /// Функция получения значения переменной геометрии кадра
   /// \param[in]  type тип переменной
   /// \return     значение переменной
-  auto
-  get_dim_var (const Dims& type) const -> dim_type
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    return get_dim_var_int (type);
-  }
+  auto get_dim_var (const Dims&) const -> dim_type;
 
   /// Функция получения значений всех переменных геометрии кадра
   /// \return     значение переменной
-  auto
-  get_dim_vars () const -> const ::services::dbufs::video::DimVars&
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    return get_dim_vars_int ();
-  }
+  auto get_dim_vars () const -> const ::services::dbufs::video::DimVars&;
 
   /// Функция установки значения признака к кадру в целом
   /// \param[in]  type тип признака
   /// \param[in]  val  значение признака
-  auto
-  set_flag (const BufFlags& type, bool val) -> void
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    set_flag_int (type, val);
-  }
+  auto set_flag (const BufFlags&, bool) -> void;
 
   /// Функция получения значения признака к кадру в целом
   /// \param[in]  type тип признака
   /// \return     значение признака
-  auto
-  get_flag (const BufFlags& type) const -> bool
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    return get_flag_int (type);
-  }
+  auto get_flag (const BufFlags&) const -> bool;
 
   /// Функция выделения памяти под буфер
   /// \param[in]  info параметры выделения памяти
-  auto
-  buf_alloc (const AllocParams& info) -> void
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    buf_alloc_int (info);
-  }
+  auto buf_alloc (const AllocParams&) -> void;
 
   /// Функция сброса буфера в значение по умолчанию
-  auto
-  flush () -> void
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    flush_int ();
-  }
+  auto flush () -> void;
 
   /// Функция тестирования буфера с помощью специализированной функции
   /// \param[in]  _obj  функция тестирования
   /// \return     true, при успехе, иначе false
-  auto
-  check (const check_func_type& _obj) const -> bool
-  {
-    std::scoped_lock lock (threadsan_mtx_);
-    return check_int (_obj);
-  }
+  auto check (const check_func_type&) const -> bool;
 
   protected:
   /// Защищенный конструктор базового класса, т.е. объекты этого типа не могут существовать и тип предназначен для наследования

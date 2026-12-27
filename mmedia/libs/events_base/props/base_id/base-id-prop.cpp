@@ -54,9 +54,9 @@ auto
 BaseIdProp::load_buf2module (const ::pugi::xml_named_node_iterator& node, Buff2ModuleInfo* prop) -> void
 {
   ::libs::utility::checks::throw_if (nullptr == prop);
-  pugi::xml_attribute nfps      = node->attribute ("fps");
-  pugi::xml_attribute nindx_buf = node->attribute ("indx_buf");
-  pugi::xml_attribute nmodule   = node->attribute ("module");
+  pugi::xml_attribute nfps { node->attribute ("fps") };
+  pugi::xml_attribute nindx_buf { node->attribute ("indx_buf") };
+  pugi::xml_attribute nmodule { node->attribute ("module") };
 
   if (!nfps || !nindx_buf || !nmodule)
   {

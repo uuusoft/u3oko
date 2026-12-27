@@ -19,12 +19,12 @@ to_string (const Calls& val) -> const std::string&
     { Calls::unknown, "unknown" }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
-    finger = vals.find (Calls::unknown);
+    fngr = vals.find (Calls::unknown);
   }
-  return finger->second;
+  return fngr->second;
 }
 
 
@@ -39,12 +39,12 @@ to_request (const std::string& val) -> Calls
     { "unknown", Calls::unknown }
   };
 
-  auto finger { vals.find (val) };
-  if (vals.end () == finger)
+  auto fngr { vals.find (val) };
+  if (vals.end () == fngr)
   {
     U3_XLOG_WARN ("unknown Calls:{}", val);
     return Calls::request;
   }
-  return finger->second;
+  return fngr->second;
 }
 }   // namespace libs::link::details

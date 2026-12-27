@@ -18,8 +18,6 @@ class ServiceProxy final
   using raw_create_func_type = auto() -> service_raw_ptr;
   using create_func_type     = std::function< raw_create_func_type >;
 
-  // U3_ADD_POINTERS_TO_SELF (ServiceProxy< TTService, static_create_func >)
-  // U3_ADD_DELETE_MOVE_COPY (ServiceProxy< TTService, static_create_func >)
   U3_ADD_POINTERS_TO_SELF (ServiceProxy)
   U3_ADD_DELETE_MOVE_COPY (ServiceProxy)
 

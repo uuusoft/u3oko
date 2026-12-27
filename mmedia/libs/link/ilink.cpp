@@ -44,7 +44,9 @@ ILink::received_msg () -> ::libs::events::IEvent::ptr
 
 
 auto
-ILink::send_msg (const syn::IEvent::ptr& msg, const CallState& call) -> ::libs::events::IEvent::ptr
+ILink::send_msg (
+  const syn::IEvent::ptr& msg,
+  const CallState&        call) -> ::libs::events::IEvent::ptr
 {
   return send_msg_int (msg, call);
 }

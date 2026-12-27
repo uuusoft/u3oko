@@ -28,6 +28,8 @@
 #include "mmedia/libs/icore/impl/base/-libs-icore-impl-base-includes.hpp"
 #include "mmedia/libs/icore/-libs-icore-includes.hpp"
 
+#include "mmedia/libs/gpgpu/-libs-gpgpu-includes.hpp"
+
 #include "mmedia/libs/optims/-libs-optims-includes.hpp"
 
 #include "mmedia/libs/proxy/-lib-proxy-includes.hpp"

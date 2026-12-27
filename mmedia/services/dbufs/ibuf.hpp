@@ -19,49 +19,13 @@ class IBuf
 
   virtual ~IBuf () = default;
 
-  auto
-  set_mem_var (
-    const MemVars&      type,
-    const mem_var_type& val) -> void
-  {
-    set_mem_var_int (type, val);
-  }
-
-  auto
-  operator[] (const MemVars& type) const -> mem_var_type
-  {
-    return get_mem_var_int (type);
-  }
-
-  auto
-  clone (IBuf::ptr& src, float percent) -> void
-  {
-    clone_int (src.get (), percent);
-  }
-
-  auto
-  clone (IBuf::craw_ptr src, float percent) -> void
-  {
-    clone_int (src, percent);
-  }
-
-  auto
-  swap (IBuf& buf) -> void
-  {
-    swap_int (buf);
-  }
-
-  auto
-  get_buf () -> std::uint8_t*
-  {
-    return get_buf_int ();
-  }
-
-  auto
-  get_cbuf () const -> const std::uint8_t*
-  {
-    return get_cbuf_int ();
-  }
+  auto set_mem_var (const MemVars&, const mem_var_type&) -> void;
+  auto operator[] (const MemVars&) const -> mem_var_type;
+  auto clone (IBuf::ptr&, float) -> void;
+  auto clone (IBuf::craw_ptr, float) -> void;
+  auto swap (IBuf&) -> void;
+  auto get_buf () -> std::uint8_t*;
+  auto get_cbuf () const -> const std::uint8_t*;
 
   protected:
   IBuf () = default;

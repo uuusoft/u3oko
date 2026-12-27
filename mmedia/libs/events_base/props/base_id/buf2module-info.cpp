@@ -49,7 +49,7 @@ tag_invoke (
   const ::boost::json::value& jvs) -> Buff2ModuleInfo
 {
   Buff2ModuleInfo              ret;
-  const ::boost::json::object& obj = jvs.as_object ();
+  const ::boost::json::object& obj { jvs.as_object () };
   ::libs::utility::json::extract (obj, ret.fps_, "fps");
   ::libs::utility::json::extract (obj, ret.indx_buf_, "indx_buf");
   ::libs::utility::json::extract (obj, ret.dest_module_id_, "dest_module_id");

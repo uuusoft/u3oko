@@ -18,4 +18,5 @@ using ProxyBuf                = ::libs::optim::io::ProxyBuf;
 using IEvent                  = ::libs::events::IEvent;
 using AddEvent2EventsMsg      = ::libs::events_msg::events::AddEvent2EventsMsg;
 using VideoDiffProp           = ::libs::events_base::props::videos::gens::diff::VideoDiffProp;
+using UnifiedStringHash       = ::libs::utility::utils::UnifiedStringHash;
 }   // namespace dnodes::gens::vgen_diff::syn

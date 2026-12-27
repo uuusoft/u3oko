@@ -10,5 +10,5 @@ namespace services::dbufs::video::consts::offs
 /// Вспомогательная свободная функция для конвертации строки в индекс буфера
 /// \param[in]  str  строка
 /// \return     тип буфера
-auto str2eoffbuf (const std::string& str) -> const off_buf_type;
+auto str2eoffbuf (const std::string&) -> const off_buf_type;
 }   // namespace services::dbufs::video::consts::offs

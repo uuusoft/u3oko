@@ -82,6 +82,7 @@ Filter::transform_int (syn::TransformInfo& info) -> void
 auto
 Filter::call_int (syn::CallInterfInfo& info) -> void
 {
+  U3_CALL_TRACE_DBG;
   super::prepare_call (info);
   super::call_gen (info);
 }

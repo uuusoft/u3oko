@@ -24,23 +24,10 @@ class IMemBuf : public IBuf
 
   virtual ~IMemBuf () = default;
 
-  auto
-  get_block () const -> ::libs::utility::mem::IBlockMem::ptr
-  {
-    return raw_block_;
-  }
-
-  auto
-  get_fragments () const -> const fragments_type&
-  {
-    return fragments_;
-  }
-
-  auto
-  set_fragments (const fragments_type& src) -> void
-  {
-    fragments_ = src;
-  }
+  // IMemBuf
+  auto get_block () const -> ::libs::utility::mem::IBlockMem::ptr;
+  auto get_fragments () const -> const fragments_type&;
+  auto set_fragments (const fragments_type&) -> void;
 
   protected:
   //  internal types
